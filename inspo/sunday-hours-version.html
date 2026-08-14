@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Church of the Harvest — Sundays 10:00 AM, Wayne City, Illinois</title>
+<meta name="description" content="Church of the Harvest, 110 Industrial Drive, Wayne City, Illinois. Sundays at 10:00 AM. Travel through one Sunday morning with us — from first light to the road home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   COME AT TEN — the sideways morning.
+   One continuous painted world, traveled left to right.
+   The sky pans and brightens as you go; doves cross between
+   the hours. Without JS the panels stack vertically: a plain,
+   complete church page. The journey is presentation only.
+   ============================================================ */
+:root{
+  --ink:#12100F; --ink-raise:#1C1917; --ink-soft:#262019; --ink-deep:#0E0C0B;
+  --gold:#C99943; --gold-lit:#E8C273; --bronze:#8A6642;
+  --linen:#F0E9DC; --linen-dim:#BBB0A0; --linen-faint:#877C6C;
+  --r-control:12px; --r-card:18px; --r-panel:24px;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --script:"Pinyon Script",cursive;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --t:0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  background:var(--ink-deep);color:var(--linen);
+  font-family:var(--sans);font-size:1.0625rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-lit);outline-offset:3px;border-radius:4px}
+
+h1,h2{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:.03em;text-transform:uppercase}
+h1{font-size:clamp(2rem,4.6vw,3.9rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.9rem)}
+em{font-style:italic;color:var(--gold-lit);text-transform:none}
+.script{font-family:var(--script);font-size:clamp(1.7rem,3.2vw,2.6rem);color:var(--gold);line-height:1.2}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:46px;padding:12px 24px;border-radius:999px;
+  font-family:var(--sans);font-size:.92rem;font-weight:500;
+  text-decoration:none;white-space:nowrap;cursor:pointer;border:0;
+  transition:filter .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease);
+}
+.btn-gold{background:linear-gradient(135deg,#E8C273,#C99943,#8A6642);color:#1A1408;font-weight:600;box-shadow:0 10px 30px rgba(201,153,67,.25)}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-ghost{
+  background:rgba(18,16,15,.4);color:var(--linen);
+  border:1px solid rgba(201,153,67,.4);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.btn-ghost:hover{background:rgba(201,153,67,.16);border-color:rgba(201,153,67,.65)}
+.btn-sm{min-height:38px;padding:8px 16px;font-size:.82rem}
+
+/* ================= THE SKY — one panning world ================= */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink-deep);pointer-events:none}
+.sky-pan{position:absolute;inset:0 -14vw;will-change:transform}
+.sky-layer{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1.2s var(--ease);
+}
+.sky-layer.on{opacity:1}
+.sky-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(60% 46% at calc(14% + 66% * var(--t)) calc(80% - 52% * var(--t)),
+    rgba(232,194,115,calc(.07 + .13 * var(--t))),transparent 62%);
+}
+.sky-stars{
+  position:absolute;inset:0;opacity:calc((1 - var(--t)) * (1 - var(--t)));
+  background:
+    radial-gradient(1px 1px at 12% 18%,rgba(240,233,220,.55),transparent),
+    radial-gradient(1px 1px at 28% 9%,rgba(240,233,220,.4),transparent),
+    radial-gradient(1.2px 1.2px at 43% 24%,rgba(240,233,220,.5),transparent),
+    radial-gradient(1px 1px at 61% 12%,rgba(240,233,220,.36),transparent),
+    radial-gradient(1.3px 1.3px at 74% 21%,rgba(240,233,220,.45),transparent),
+    radial-gradient(1px 1px at 88% 15%,rgba(240,233,220,.48),transparent),
+    radial-gradient(1px 1px at 22% 34%,rgba(240,233,220,.28),transparent),
+    radial-gradient(1px 1px at 55% 30%,rgba(240,233,220,.26),transparent);
+}
+.sky-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(14,12,11,.5),rgba(14,12,11,.16) 30%,rgba(14,12,11,.44));
+}
+.sky-noon-veil{position:absolute;inset:0;background:rgba(14,12,11,.52);opacity:var(--t)}
+.grainy{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ================= THE LINTEL ================= */
+.lintel{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  padding:11px clamp(14px,4vw,40px) 9px;text-align:center;
+  background:linear-gradient(180deg,rgba(14,12,11,.82),rgba(14,12,11,0));
+  pointer-events:none;
+}
+.lintel a,.lintel .btn{pointer-events:auto}
+.lintel-inner{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}
+.lintel-text{
+  font-family:var(--sans);font-weight:600;font-size:clamp(.56rem,.9vw,.68rem);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lit);
+  text-shadow:0 1px 16px rgba(14,12,11,.95);
+}
+.lintel-text a{text-decoration:none}
+.lintel-text a:hover{color:var(--linen)}
+.lintel-rule{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:7px;color:var(--gold)}
+.lintel-rule::before,.lintel-rule::after{content:"";height:1px;width:min(140px,16vw)}
+.lintel-rule::before{background:linear-gradient(90deg,rgba(201,153,67,0),rgba(201,153,67,.6))}
+.lintel-rule::after{background:linear-gradient(90deg,rgba(201,153,67,.6),rgba(201,153,67,0))}
+.lintel-rule svg{width:8px;height:8px;fill:currentColor}
+
+/* ================= THE SUNDIAL ================= */
+.sundial{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;height:92px;
+  padding:0 clamp(26px,5vw,70px);pointer-events:none;
+}
+.sundial::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:135%;
+  background:linear-gradient(180deg,transparent,rgba(14,12,11,.66));
+}
+.sundial svg{position:absolute;left:clamp(26px,5vw,70px);right:clamp(26px,5vw,70px);top:12px;bottom:26px;width:auto;height:auto;overflow:visible}
+.dial-path{fill:none;stroke:rgba(201,153,67,.34);stroke-width:1}
+.dial-sun{fill:var(--gold-lit);filter:drop-shadow(0 0 10px rgba(232,194,115,.85))}
+.dial-stations{position:absolute;left:clamp(26px,5vw,70px);right:clamp(26px,5vw,70px);top:12px;bottom:26px;list-style:none;margin:0}
+.dial-st{
+  position:absolute;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  min-width:44px;min-height:44px;justify-content:center;
+  text-decoration:none;color:var(--linen-faint);pointer-events:auto;cursor:pointer;
+  background:none;border:0;font:inherit;
+  transition:color .3s var(--ease);
+}
+.dial-st:hover{color:var(--linen)}
+.dial-st .dot{width:6px;height:6px;background:currentColor;transform:rotate(45deg)}
+.dial-st .t{font-family:var(--sans);font-weight:600;font-size:.54rem;letter-spacing:.12em}
+.dial-st .lbl{font-family:var(--serif);font-size:.84rem;white-space:nowrap}
+.dial-st.now{color:var(--gold-lit)}
+.now-chip{
+  display:none;position:fixed;right:12px;bottom:12px;z-index:45;
+  padding:8px 13px;border-radius:999px;
+  background:rgba(18,16,15,.62);border:1px solid rgba(201,153,67,.36);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font-family:var(--sans);font-weight:600;font-size:.6rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lit);
+  pointer-events:none;
+}
+.js .now-chip{display:block}
+@media (min-width:901px){.js .now-chip{right:auto;left:14px;bottom:14px}}
+@media (max-width:900px){.sundial{display:none}}
+
+/* ================= THE JOURNEY — a sideways morning ================= */
+/* Base (no JS): plain vertical document. */
+.hour{
+  position:relative;min-height:70svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(80px,12svh,120px) clamp(22px,6vw,72px);
+  max-width:1100px;margin-inline:auto;
+}
+/* JS: the same sections become panels on a horizontal track. */
+.js .track{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-wrap:nowrap;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.js .track::-webkit-scrollbar{display:none}
+.js .hour{
+  flex:0 0 100vw;width:100vw;min-height:0;height:100%;
+  max-width:none;margin:0;
+  scroll-snap-align:center;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:clamp(74px,11svh,110px) clamp(20px,5vw,72px) clamp(88px,14svh,124px);
+  overflow-y:auto;overscroll-behavior-y:contain;
+}
+.hour-core{width:min(1060px,100%)}
+.hour-time{
+  font-family:var(--sans);font-weight:600;font-size:.66rem;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold-lit);margin-bottom:12px;
+  text-shadow:0 1px 14px rgba(14,12,11,.8);
+}
+.hour h1,.hour h2{margin-bottom:16px;text-shadow:0 2px 30px rgba(14,12,11,.75);text-wrap:balance}
+.hour p{color:var(--linen-dim);text-shadow:0 1px 12px rgba(14,12,11,.7);max-width:56ch}
+.hour p + p{margin-top:.9em}
+.hour p strong{color:var(--linen);font-weight:500}
+.hour ul{list-style:none;margin-top:14px;display:grid;gap:9px;max-width:56ch}
+.hour li{position:relative;padding-left:19px;color:var(--linen-dim);text-shadow:0 1px 12px rgba(14,12,11,.7)}
+.hour li::before{content:"";position:absolute;left:0;top:.64em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.hour li strong{color:var(--linen);font-weight:500}
+.hour-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
+
+.float-img{
+  border-radius:var(--r-panel);overflow:hidden;
+  border:1px solid rgba(201,153,67,.26);
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+  margin-block:20px;max-width:560px;
+}
+.float-img img,.float-img video{width:100%;height:auto}
+.float-img.arch{border-radius:999px 999px var(--r-card) var(--r-card);max-width:400px}
+.img-cap{
+  position:relative;margin-top:-44px;margin-left:12px;display:inline-block;
+  padding:6px 11px;border-radius:var(--r-control);
+  background:rgba(18,16,15,.62);border:1px solid rgba(201,153,67,.2);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font-family:var(--sans);font-weight:600;font-size:.56rem;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(232,194,115,.9);
+}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.lane > div{min-width:0}
+@media (max-width:900px), (max-height:700px){
+  .lane{grid-template-columns:1fr;gap:10px}
+  .float-img{margin-inline:auto;max-width:min(440px,86vw)}
+  .float-img img,.float-img video{max-height:30svh;object-fit:cover}
+  .hour h1,.hour h2{font-size:clamp(1.5rem,6vw,2.2rem)}
+  .hour p,.hour li{font-size:.95rem}
+}
+
+/* opening + closing panels */
+#h-first,#h-1210{text-align:center;align-items:center}
+#h-first .hour-core,#h-1210 .hour-core{display:flex;flex-direction:column;align-items:center}
+#h-first .lede{
+  font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.7vw,1.3rem);
+  color:var(--linen-dim);max-width:42ch;
+}
+.first-arch{
+  width:min(168px,40vw);border-radius:999px 999px var(--r-card) var(--r-card);
+  overflow:hidden;border:1px solid rgba(201,153,67,.34);
+  box-shadow:0 36px 90px rgba(0,0,0,.55);margin-bottom:20px;
+}
+.first-arch img,.first-arch video{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.go-hint{
+  margin-top:26px;display:inline-flex;align-items:center;gap:10px;
+  color:var(--linen-faint);font-family:var(--sans);font-size:.6rem;
+  font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+}
+.go-hint svg{width:22px;height:14px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){
+  .go-hint svg{animation:nudge 2.4s var(--ease) infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+}
+#h-1210 ul{max-width:none}
+#h-1210 li{padding-left:0}
+#h-1210 li::before{display:none}
+#h-1210 .script{margin-top:24px}
+
+/* ================= ORNAMENTS — crossing between the hours ================= */
+.orn{position:absolute;pointer-events:none;z-index:6;opacity:.92;will-change:transform}
+.orn img{width:100%;height:auto;filter:drop-shadow(0 12px 30px rgba(14,12,11,.45))}
+@media (prefers-reduced-motion:no-preference){
+  .orn.bob img{animation:bob 3s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(7px)}}
+}
+.orn-dove{width:clamp(64px,8vw,132px)}
+.orn-dove.small{width:clamp(44px,5.4vw,88px)}
+.orn-cloud{width:clamp(180px,26vw,430px);opacity:.8}
+.orn-sprig{width:clamp(80px,10vw,170px);opacity:.9}
+@media (max-width:900px){
+  .orn-cloud{width:clamp(150px,40vw,260px)}
+  .orn.desktop-only{display:none}
+}
+
+/* reveals inside the active panel */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .hour.live .rv{opacity:1;transform:none}
+.js .hour.live .rv:nth-child(2){transition-delay:.08s}
+.js .hour.live .rv:nth-child(3){transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .sky-layer{transition:none}
+  .sky-pan{transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- THE SKY — one world, panning as you travel -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-pan" id="skyPan">
+    <img class="sky-layer on" id="sky-dawn" src="assets/sky-0930.jpg" alt="">
+    <img class="sky-layer" id="sky-mid" src="assets/sky-1020.jpg" alt="">
+    <img class="sky-layer" id="sky-noon" src="assets/sky-1140.jpg" alt="">
+  </div>
+  <div class="sky-glow"></div>
+  <div class="sky-stars"></div>
+  <div class="sky-veil"></div>
+  <div class="sky-noon-veil"></div>
+</div>
+<div class="grainy" aria-hidden="true"></div>
+
+<!-- THE LINTEL -->
+<header class="lintel">
+  <div class="lintel-inner">
+    <p class="lintel-text">
+      Sunday 10:00 AM &nbsp;·&nbsp; <a href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">110 Industrial Drive, Wayne City, IL</a> &nbsp;·&nbsp; <a href="tel:+16188953229">(618) 895-3229</a>
+    </p>
+    <a class="btn btn-ghost btn-sm" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">Directions</a>
+  </div>
+  <div class="lintel-rule" aria-hidden="true">
+    <svg viewBox="0 0 12 12"><path d="M6 0 L8 4 L12 6 L8 8 L6 12 L4 8 L0 6 L4 4 Z"/></svg>
+  </div>
+</header>
+
+<!-- THE SUNDIAL -->
+<nav class="sundial" aria-label="The hours of a Sunday morning">
+  <svg viewBox="0 0 1000 54" preserveAspectRatio="none" aria-hidden="true">
+    <path class="dial-path" id="dialPath" d="M 24 44 Q 500 4 976 44"/>
+    <circle class="dial-sun" id="dialSun" r="5" cx="24" cy="44"/>
+  </svg>
+  <ul class="dial-stations" id="dialStations"></ul>
+</nav>
+<p class="now-chip" id="nowChip" aria-hidden="true">First light</p>
+
+<main class="track" id="track">
+
+  <!-- FIRST LIGHT -->
+  <section class="hour" id="h-first" aria-labelledby="t-first">
+    <div class="orn orn-cloud" style="left:-3%;top:14%" data-drift="-0.25"><img src="assets/orn-cloud.png" alt=""></div>
+    <div class="orn orn-dove bob" style="right:9%;top:18%" data-drift="0.35"><img src="assets/orn-dove-glide.png" alt=""></div>
+    <div class="orn orn-dove small bob desktop-only" style="right:24%;top:34%" data-drift="0.2"><img src="assets/orn-dove-rise.png" alt=""></div>
+    <div class="hour-core">
+      <div class="first-arch rv" aria-hidden="true">
+        <video muted loop playsinline autoplay preload="none" poster="assets/hero-jesus.jpg" data-src="assets/hero-loop-1080.mp4"></video>
+      </div>
+      <p class="script rv">Good morning, beloved.</p>
+      <h1 id="t-first" class="rv">One Sunday morning in Wayne&nbsp;City</h1>
+      <p class="lede rv">Travel through a whole morning at Church of the Harvest — pulling in at 9:38, the road home at noon. The sky keeps the time as you go.</p>
+      <div class="hour-actions rv" style="justify-content:center">
+        <a class="btn btn-gold" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <span class="go-hint rv" aria-hidden="true">Begin the morning
+        <svg viewBox="0 0 22 14"><path d="M2 7 h16 M13.5 2.6 L18.4 7 L13.5 11.4"/></svg>
+      </span>
+    </div>
+  </section>
+
+  <!-- 9:38 PULLING IN -->
+  <section class="hour" id="h-0938" aria-labelledby="t-0938">
+    <div class="orn orn-cloud desktop-only" style="right:-5%;top:6%" data-drift="-0.3"><img src="assets/orn-cloud.png" alt=""></div>
+    <div class="orn orn-dove small bob" style="left:7%;top:12%" data-drift="0.28"><img src="assets/orn-dove-glide.png" alt=""></div>
+    <div class="hour-core lane">
+      <div>
+        <p class="hour-time rv" id="t-0938">9:38 AM · Pulling in</p>
+        <h2 class="rv">Easy to spot, easy to <em>park</em></h2>
+        <p class="rv">A black-timber building with a cross out front, on <strong>110 Industrial Drive</strong>. Park anywhere — nobody saves spots. Come as you are; jeans, boots, the occasional suit, and nobody keeping track.</p>
+        <div class="hour-actions rv">
+          <a class="btn btn-ghost" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+      <div>
+        <figure class="float-img rv">
+          <img src="assets/gravel-lot-dawn.jpg" alt="The church at first light, seen from across the gravel lot" loading="lazy">
+        </figure>
+        <span class="img-cap rv">110 Industrial Drive · First light</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9:52 THE DOOR -->
+  <section class="hour" id="h-0952" aria-labelledby="t-0952">
+    <div class="orn orn-sprig" style="left:-2%;bottom:12%" data-drift="-0.18"><img src="assets/orn-sprig.png" alt=""></div>
+    <div class="orn orn-dove small bob desktop-only" style="right:11%;top:10%" data-drift="0.32"><img src="assets/orn-dove-rise.png" alt=""></div>
+    <div class="hour-core lane">
+      <div>
+        <figure class="float-img rv">
+          <img src="assets/lobby.jpg" alt="Coffee and conversation inside before the service" loading="lazy">
+        </figure>
+        <span class="img-cap rv">Just inside · Coffee's on</span>
+      </div>
+      <div>
+        <p class="hour-time rv" id="t-0952">9:52 AM · The door</p>
+        <h2 class="rv">Somebody will say <em>hello</em></h2>
+        <ul class="rv">
+          <li><strong>You won't be singled out</strong> — no standing up, no name tag.</li>
+          <li><strong>Kids are welcome</strong> — wiggles and all. Ask about little ones when you arrive.</li>
+          <li><strong>Sit anywhere.</strong> The back row is a fine place to start.</li>
+          <li><strong>About an hour and a half</strong>, give or take.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10:00 THE SINGING -->
+  <section class="hour" id="h-1000" aria-labelledby="t-1000">
+    <div class="orn orn-cloud" style="left:-7%;bottom:4%" data-drift="-0.22"><img src="assets/orn-cloud.png" alt=""></div>
+    <div class="orn orn-dove bob" style="right:5%;top:8%" data-drift="0.4"><img src="assets/orn-dove-rise.png" alt=""></div>
+    <div class="hour-core lane">
+      <div>
+        <p class="hour-time rv" id="t-1000">10:00 AM · The singing</p>
+        <h2 class="rv">We praise the <em>Lord</em></h2>
+        <p class="rv">Some of it will be familiar, some of it won't. Stand if you want to stand, sit if you'd rather sit — both are entirely normal here.</p>
+      </div>
+      <div>
+        <figure class="float-img rv">
+          <video muted loop playsinline preload="none" poster="assets/worship-team.jpg" data-src="assets/worship-loop.mp4"></video>
+        </figure>
+        <span class="img-cap rv">Sunday · 10:00 AM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10:20 THE TEACHING -->
+  <section class="hour" id="h-1020" aria-labelledby="t-1020">
+    <div class="orn orn-dove small bob desktop-only" style="left:9%;top:14%" data-drift="0.26"><img src="assets/orn-dove-glide.png" alt=""></div>
+    <div class="hour-core lane">
+      <div>
+        <figure class="float-img rv">
+          <img src="assets/sermon.jpg" alt="Teaching under warm stage light" loading="lazy">
+        </figure>
+        <span class="img-cap rv">Pastor Laythan Musgrave</span>
+      </div>
+      <div>
+        <p class="hour-time rv" id="t-1020">10:20 AM · The teaching</p>
+        <h2 class="rv">Who you are in Christ — and how to <em>pray</em></h2>
+        <p class="rv">Nondenominational since 1989. <strong>We believe the Lord paid the price for us to have life abundantly and to live in victory</strong> — taught straight from the Word, in plain language.</p>
+        <p class="rv">Every message goes up on YouTube — hear one before you ever walk in.</p>
+        <div class="hour-actions rv">
+          <a class="btn btn-gold" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10:55 THE OFFERING -->
+  <section class="hour" id="h-1055" aria-labelledby="t-1055">
+    <div class="orn orn-sprig flip" style="right:-2%;top:16%" data-drift="-0.16"><img src="assets/orn-sprig.png" alt=""></div>
+    <div class="orn orn-dove small bob desktop-only" style="left:12%;top:10%" data-drift="0.3"><img src="assets/orn-dove-glide.png" alt=""></div>
+    <div class="hour-core">
+      <p class="hour-time rv" id="t-1055">10:55 AM · The offering</p>
+      <h2 class="rv">Never <em>required</em></h2>
+      <p class="rv"><strong>Giving is never required to be here.</strong> The offering is for the people who call Harvest home — if you're visiting, keep your wallet in your pocket. We mean that.</p>
+      <p class="rv">For those who do give, the simplest ways are Venmo and PayPal.</p>
+      <div class="hour-actions rv">
+        <a class="btn btn-ghost" href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a>
+        <a class="btn btn-ghost" href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11:15 COFFEE -->
+  <section class="hour" id="h-1115" aria-labelledby="t-1115">
+    <div class="orn orn-cloud desktop-only" style="right:-5%;bottom:8%" data-drift="-0.26"><img src="assets/orn-cloud.png" alt=""></div>
+    <div class="orn orn-dove small bob" style="left:11%;top:8%" data-drift="0.34"><img src="assets/orn-dove-rise.png" alt=""></div>
+    <div class="hour-core lane">
+      <div>
+        <p class="hour-time rv" id="t-1115">11:15 AM · Coffee</p>
+        <h2 class="rv">Nobody's in a <em>hurry</em></h2>
+        <p class="rv">This is where most of the fellowship actually happens — and where you'd hear what's coming up. Special services and fellowship dinners land on our Facebook page first.</p>
+        <div class="hour-actions rv">
+          <a class="btn btn-gold" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Follow on Facebook</a>
+        </div>
+      </div>
+      <div>
+        <figure class="float-img rv">
+          <img src="assets/bonfire.jpg" alt="Fellowship around a fire after dark" loading="lazy">
+        </figure>
+        <span class="img-cap rv">Fellowship · facebook.com/wccoth</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11:40 THE STORY -->
+  <section class="hour" id="h-1140" aria-labelledby="t-1140">
+    <div class="orn orn-dove bob desktop-only" style="right:7%;top:12%" data-drift="0.38"><img src="assets/orn-dove-glide.png" alt=""></div>
+    <div class="hour-core lane">
+      <div>
+        <figure class="float-img arch rv">
+          <img src="assets/arch-heavens.jpg" alt="A painting of the road home under breaking light, framed in a stone arch" loading="lazy">
+        </figure>
+      </div>
+      <div>
+        <p class="hour-time rv" id="t-1140">11:40 AM · The story</p>
+        <h2 class="rv">Thirty-seven years of small, faithful <em>things</em></h2>
+        <ul class="rv">
+          <li><strong>1987</strong> — Bill and Vicki Clark graduate from Rhema Bible Training Center in Tulsa.</li>
+          <li><strong>1989</strong> — They come home to Wayne City and start Church of the Harvest.</li>
+          <li><strong>2019</strong> — Laythan and Kristin Musgrave become pastors, carrying the same message forward.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12:10 THE ROAD HOME -->
+  <section class="hour" id="h-1210" aria-labelledby="t-1210">
+    <div class="orn orn-dove small bob" style="left:15%;top:16%" data-drift="0.3"><img src="assets/orn-dove-glide.png" alt=""></div>
+    <div class="orn orn-dove small bob desktop-only" style="right:17%;top:26%" data-drift="0.22"><img src="assets/orn-dove-rise.png" alt=""></div>
+    <div class="hour-core">
+      <p class="hour-time rv" id="t-1210">12:10 PM · The road home</p>
+      <h2 class="rv">Come see us <em>Sunday</em></h2>
+      <ul class="rv">
+        <li><strong>110 Industrial Drive</strong>, Wayne City, Illinois 62895</li>
+        <li><a href="tel:+16188953229"><strong>(618) 895-3229</strong></a> · <a href="mailto:Contactcoth@yahoo.com">Contactcoth@yahoo.com</a></li>
+        <li><a href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+      <div class="hour-actions rv" style="justify-content:center">
+        <a class="btn btn-gold" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <p class="script rv">See you Sunday.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var track = document.getElementById('track');
+  if (!track || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  var HOURS = [
+    { id:'h-first', time:'First light', label:'Good morning' },
+    { id:'h-0938',  time:'9:38',  label:'Pulling in' },
+    { id:'h-0952',  time:'9:52',  label:'The door' },
+    { id:'h-1000',  time:'10:00', label:'The singing' },
+    { id:'h-1020',  time:'10:20', label:'The teaching' },
+    { id:'h-1055',  time:'10:55', label:'The offering' },
+    { id:'h-1115',  time:'11:15', label:'Coffee' },
+    { id:'h-1140',  time:'11:40', label:'The story' },
+    { id:'h-1210',  time:'12:10', label:'The road home' }
+  ];
+  var panels = HOURS.map(function (h) { return document.getElementById(h.id); });
+
+  /* ---- flip ornaments marked .flip (transform is owned by the drift) ---- */
+  $$('.orn.flip').forEach(function (o) { o.dataset.flip = '1'; });
+
+  /* ---- sundial stations jump the track ---- */
+  var dial = document.getElementById('dialStations');
+  var dialPath = document.getElementById('dialPath');
+  var sun = document.getElementById('dialSun');
+  HOURS.forEach(function (h, i) {
+    if (i === 0) return;
+    var li = document.createElement('li');
+    li.style.display = 'contents';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dial-st';
+    b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="t">' + h.time + '</span><span class="lbl">' + h.label + '</span>';
+    b.setAttribute('aria-label', h.time + ', ' + h.label);
+    b.addEventListener('click', function () {
+      track.scrollTo({ left: panels[i].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    li.appendChild(b);
+    dial.appendChild(li);
+  });
+  var stations = $$('.dial-st', dial);
+  function layoutDial() {
+    if (window.innerWidth <= 900) return;
+    var len = dialPath.getTotalLength();
+    stations.forEach(function (s, i) {
+      var p = dialPath.getPointAtLength(len * (i / (stations.length - 1)));
+      s.style.left = (p.x / 1000 * 100) + '%';
+      s.style.top = (p.y / 54 * 100) + '%';
+    });
+  }
+
+  /* ---- the world moves with the track ---- */
+  var skyPan = document.getElementById('skyPan');
+  var skyDawn = document.getElementById('sky-dawn');
+  var skyMid = document.getElementById('sky-mid');
+  var skyNoon = document.getElementById('sky-noon');
+  var chip = document.getElementById('nowChip');
+  var orns = $$('.orn');
+  var current = -1, ticking = false;
+
+  function render() {
+    ticking = false;
+    var max = track.scrollWidth - track.clientWidth;
+    var x = track.scrollLeft;
+    var t = max > 0 ? Math.min(1, Math.max(0, x / max)) : 0;
+    document.documentElement.style.setProperty('--t', t.toFixed(4));
+
+    // the sky slides past, slower than you travel
+    if (!reduce) skyPan.style.transform = 'translateX(' + (12 - t * 24) + 'vw)';
+    skyDawn.classList.toggle('on', t < 0.36);
+    skyMid.classList.toggle('on', t >= 0.36 && t < 0.72);
+    skyNoon.classList.toggle('on', t >= 0.72);
+
+    // the sun rides the dial
+    if (window.innerWidth > 900) {
+      var len = dialPath.getTotalLength();
+      var p = dialPath.getPointAtLength(len * t);
+      sun.setAttribute('cx', p.x); sun.setAttribute('cy', p.y);
+    }
+
+    // ornaments drift relative to the track — crossing between hours
+    if (!reduce) {
+      orns.forEach(function (o) {
+        var d = parseFloat(o.dataset.drift || 0);
+        o.style.transform = 'translateX(' + (x * d * -0.2).toFixed(1) + 'px)' + (o.dataset.flip ? ' scaleX(-1)' : '');
+      });
+    }
+
+    // which hour is centered?
+    var mid = x + track.clientWidth / 2, idx = 0;
+    panels.forEach(function (pn, i) { if (pn.offsetLeft <= mid) idx = i; });
+    if (idx !== current) {
+      current = idx;
+      var h = HOURS[idx];
+      chip.textContent = idx === 0 ? h.time : h.time + ' · ' + h.label;
+      stations.forEach(function (s, k) { s.classList.toggle('now', k === idx - 1); });
+      panels.forEach(function (pn, k) {
+        pn.classList.toggle('live', k === idx);
+        $$('video', pn).forEach(function (v) {
+          if (k === idx && !reduce) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(function(){}); }
+          else v.pause();
+        });
+      });
+      if (history.replaceState) history.replaceState(null, '', '#' + h.id);
+    }
+  }
+  track.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(render); }
+  }, { passive: true });
+
+  /* ---- desktop: vertical wheel travels the morning ---- */
+  track.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;  // trackpad horizontal pans natively
+    e.preventDefault();
+    track.scrollLeft += e.deltaY;
+  }, { passive: false });
+
+  /* ---- keyboard ---- */
+  document.addEventListener('keydown', function (e) {
+    var step = track.clientWidth;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); track.scrollBy({ left: step, behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); track.scrollBy({ left: -step, behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (e.key === 'Home') { e.preventDefault(); track.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (e.key === 'End') { e.preventDefault(); track.scrollTo({ left: track.scrollWidth, behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+
+  /* ---- boot ---- */
+  layoutDial();
+  window.addEventListener('resize', function () { layoutDial(); render(); });
+  var fromHash = location.hash.replace('#', '');
+  var startIdx = HOURS.findIndex(function (h) { return h.id === fromHash; });
+  if (startIdx > 0) track.scrollLeft = panels[startIdx].offsetLeft;
+  render();
+  panels[Math.max(0, startIdx)].classList.add('live');
+
+  window.addEventListener('load', function () {
+    var v = panels[0].querySelector('video');
+    if (v && !reduce && current === 0) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(function(){}); }
+  });
+})();
+</script>
+</body>
+</html>
