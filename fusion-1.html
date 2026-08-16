@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church of the Harvest · Wayne City, Illinois</title>
+<meta name="description" content="Church of the Harvest, Wayne City, Illinois. Sundays at 10:00 AM, one service. Planted 1989 by Bill and Vicki Clark. Come home to the harvest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171310'/%3E%3Cpath d='M8 2 L11 8 L8 14 L5 8 Z' fill='%23C9A96A'/%3E%3C/svg%3E">
+<script>
+  /* gate reveal animations: real, motion-friendly browsers only */
+  (function(){
+    var wd = navigator.webdriver;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!wd && !rm && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('anim');
+    }
+  })();
+</script>
+<style>
+  /* ============ HEARTH x LUNA · fusion 1 ============
+     Warm parchment world, paced one idea per screen.   */
+  :root{
+    --parchment:#F2EAD9;
+    --parchment-lift:#F7F1E4;
+    --parchment-deep:#EAE0C9;
+    --ink:#171310;
+    --ink-soft:#2E2619;
+    --ink-mute:#5C4F3A;
+    --gold:#C9A96A;
+    --gold-deep:#8A6D3E;
+    --gold-line:rgba(138,109,62,.38);
+    --gold-hairline:rgba(138,109,62,.22);
+    --frame:#1B150F;
+    --serif:'Sorts Mill Goudy', Georgia, serif;
+    --sans:'Jost', 'Segoe UI', sans-serif;
+    --measure:64ch;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--ink-soft);
+    font-family:var(--serif);
+    font-size:1.075rem;
+    line-height:1.66;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  :focus{outline:none;}
+  :focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;border-radius:2px;}
+  ::selection{background:var(--gold);color:var(--ink);}
+
+  .skip{
+    position:absolute;left:-999px;top:0;z-index:200;
+    background:var(--ink);color:var(--parchment);
+    font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:.8rem 1.4rem;text-decoration:none;
+  }
+  .skip:focus{left:0;}
+
+  .wrap{width:min(1180px, 92vw);margin-inline:auto;}
+  .wrap-tight{width:min(1040px, 92vw);margin-inline:auto;}
+
+  /* ---------- chip labels (Luna device, engraved gold) ---------- */
+  .chip{
+    display:inline-flex;align-items:center;gap:.65rem;
+    font-family:var(--sans);font-size:.64rem;font-weight:600;
+    letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold-deep);
+    padding:.58rem 1.15rem;
+    border:1px solid var(--gold-line);
+    border-radius:3px;
+    background:rgba(201,169,106,.09);
+  }
+  .chip::before{content:"◆";font-size:.55em;transform:translateY(-.08em);color:var(--gold);}
+  .chip.on-dark{color:var(--gold);border-color:rgba(201,169,106,.45);background:rgba(201,169,106,.08);}
+
+  /* ---------- buttons: square-cut, uppercase, letterspaced ---------- */
+  .btn{
+    display:inline-block;
+    font-family:var(--sans);font-size:.72rem;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+    padding:1.05rem 2rem;border-radius:2px;
+    transition:background-color .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink);border:1px solid var(--gold);}
+  .btn-gold:hover{background:#BB9857;border-color:#BB9857;}
+  .btn-line{background:transparent;color:var(--ink-mute);border:1px solid var(--gold-line);}
+  .btn-line:hover{border-color:var(--gold-deep);color:var(--ink);}
+  .btn-line.on-dark{color:var(--parchment);border-color:rgba(201,169,106,.5);}
+  .btn-line.on-dark:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* ---------- gilt frame (Hearth device) ---------- */
+  .frame{
+    background:var(--frame);
+    padding:clamp(.55rem, 1.4vw, .9rem);
+    border:1px solid rgba(201,169,106,.55);
+    box-shadow:0 30px 60px -34px rgba(23,19,16,.45);
+  }
+  .frame img{border:1px solid rgba(201,169,106,.3);filter:sepia(.14) saturate(.96);}
+  .frame-cap{
+    font-family:var(--serif);font-style:italic;
+    font-size:.92rem;color:var(--ink-mute);
+    margin-top:1rem;
+  }
+
+  /* ---------- ornament rule ---------- */
+  .rule-orn{
+    display:flex;align-items:center;gap:1.1rem;
+    width:min(320px, 60vw);margin-inline:auto;
+    color:var(--gold-deep);
+  }
+  .rule-orn::before,.rule-orn::after{content:"";flex:1;height:1px;background:var(--gold-hairline);}
+  .rule-orn span{font-size:.55rem;letter-spacing:.1em;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--parchment);
+    border-bottom:1px solid var(--gold-hairline);
+  }
+  .head-in{
+    display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+    padding:1.05rem 0;flex-wrap:wrap;
+  }
+  .brand{text-decoration:none;line-height:1.15;}
+  .brand-city{
+    display:block;font-family:var(--sans);font-size:.56rem;font-weight:600;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);
+    margin-bottom:.22rem;
+  }
+  .brand-name{font-family:var(--serif);font-size:1.22rem;color:var(--ink);letter-spacing:.01em;}
+  nav.primary{display:flex;align-items:center;gap:clamp(1.1rem,2.4vw,2.2rem);}
+  nav.primary a{
+    font-family:var(--sans);font-size:.66rem;font-weight:500;
+    letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink-mute);padding:.35rem 0;
+    border-bottom:1px solid transparent;
+    transition:color .25s ease, border-color .25s ease;
+  }
+  nav.primary a:hover{color:var(--ink);border-bottom-color:var(--gold);}
+  .head-cta{padding:.85rem 1.5rem;}
+  @media (max-width:860px){
+    nav.primary{display:none;}
+  }
+
+  /* ---------- section rhythm: one idea per screen ---------- */
+  section{position:relative;}
+  .screen{padding-block:clamp(6rem, 14vh, 11rem);}
+  .screen-first{padding-block:clamp(5rem, 12vh, 9rem) clamp(4rem, 8vh, 6rem);}
+  .center{text-align:center;}
+  .center .chip{margin-inline:auto;}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:calc(100vh - 76px);display:flex;flex-direction:column;justify-content:center;}
+  .hero-in{display:flex;flex-direction:column;align-items:center;gap:2.2rem;text-align:center;}
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(3rem, 8.4vw, 6.4rem);
+    line-height:1.04;letter-spacing:-.012em;
+    color:var(--ink);max-width:14ch;
+  }
+  h1 em{font-style:italic;color:var(--gold-deep);}
+  .hero-sub{
+    max-width:46ch;font-size:clamp(1.05rem, 1.5vw, 1.2rem);color:var(--ink-mute);
+  }
+  .hero-sub strong{font-weight:400;color:var(--ink);}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+  .hero-meta{
+    display:flex;align-items:baseline;gap:.9rem;justify-content:center;flex-wrap:wrap;
+    margin-top:1.4rem;
+  }
+  .hero-meta .year{
+    font-family:var(--serif);font-size:1.5rem;color:var(--gold-deep);
+  }
+  .hero-meta p{
+    font-family:var(--sans);font-size:.68rem;font-weight:500;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);
+  }
+
+  /* hero frame screen */
+  .hero-frame-screen{padding-block:clamp(2rem,5vh,4rem) clamp(6rem,13vh,10rem);}
+  .hero-frame{width:min(880px, 92vw);margin-inline:auto;}
+  .hero-frame .frame img{width:100%;height:clamp(320px, 56vw, 540px);object-fit:cover;}
+  .hero-frame-row{
+    display:flex;justify-content:space-between;gap:1.5rem;align-items:baseline;flex-wrap:wrap;
+    margin-top:1.1rem;
+  }
+  .hero-frame-row .label{
+    font-family:var(--sans);font-size:.6rem;font-weight:600;
+    letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);
+  }
+  .hero-frame-row .frame-cap{margin-top:0;}
+
+  /* ---------- statement (Luna centered statement) ---------- */
+  .statement{background:var(--parchment-deep);border-block:1px solid var(--gold-hairline);}
+  .statement-in{display:flex;flex-direction:column;align-items:center;gap:2.6rem;}
+  .statement h2{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.5rem, 6.6vw, 5.2rem);
+    line-height:1.08;letter-spacing:-.012em;color:var(--ink);
+    max-width:18ch;text-align:center;
+  }
+  .statement h2 em{font-style:italic;color:var(--gold-deep);}
+  .statement-sub{
+    font-style:italic;font-size:clamp(1.1rem, 1.7vw, 1.3rem);
+    color:var(--ink-mute);max-width:44ch;text-align:center;
+  }
+
+  /* ---------- founders letter ---------- */
+  .letter-head{display:flex;flex-direction:column;gap:1.6rem;margin-bottom:clamp(3rem,6vw,4.5rem);}
+  h2.section-title{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.1rem, 4.6vw, 3.4rem);
+    line-height:1.12;color:var(--ink);letter-spacing:-.01em;
+  }
+  .letter-grid{
+    display:grid;grid-template-columns:minmax(260px,.72fr) 1.28fr;
+    gap:clamp(2.5rem, 6vw, 5.5rem);align-items:start;
+  }
+  .letter-photo .frame img{width:100%;aspect-ratio:4/4.7;object-fit:cover;}
+  .letter-photo-cap{margin-top:1.1rem;}
+  .letter-photo-cap .who{
+    font-family:var(--sans);font-size:.62rem;font-weight:600;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--ink);
+  }
+  .letter-photo-cap .what{font-style:italic;font-size:.92rem;color:var(--ink-mute);margin-top:.25rem;}
+  .letter-years{margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid var(--gold-line);max-width:24ch;}
+  .letter-years .big{font-family:var(--serif);font-size:1.5rem;line-height:1.25;color:var(--ink);}
+  .letter-years .small{
+    font-family:var(--sans);font-size:.64rem;font-weight:500;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-top:.5rem;
+  }
+  .letter-body p{max-width:var(--measure);margin-bottom:1.5rem;font-size:1.12rem;}
+  .letter-body p em{color:var(--gold-deep);}
+  .dropcap::first-letter{
+    font-family:var(--serif);
+    float:left;
+    font-size:4.9em;line-height:.78;
+    padding:.08em .12em 0 0;
+    color:var(--gold-deep);
+  }
+  .letter-sig{margin-top:2.6rem;}
+  .letter-sig .name{font-family:var(--serif);font-style:italic;font-size:1.75rem;color:var(--ink);}
+  .letter-sig .role{
+    font-family:var(--sans);font-size:.62rem;font-weight:600;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);margin-top:.55rem;
+  }
+  @media (max-width:820px){
+    .letter-grid{grid-template-columns:1fr;}
+    .letter-photo{max-width:420px;}
+  }
+
+  /* ---------- gatherings: Luna split panels, Hearth material ---------- */
+  .gather-head{display:flex;flex-direction:column;align-items:center;gap:1.6rem;text-align:center;margin-bottom:clamp(3.5rem,7vw,5.5rem);}
+  .gather-head .lede{font-style:italic;color:var(--ink-mute);font-size:1.12rem;max-width:38ch;}
+  .panel{
+    display:grid;grid-template-columns:1.02fr 1fr;
+    gap:clamp(2rem, 5.5vw, 5rem);align-items:center;
+    background:var(--parchment-lift);
+    border:1px solid var(--gold-hairline);
+    border-radius:4px;
+    padding:clamp(1.6rem, 4vw, 3.4rem);
+  }
+  .panel + .panel{margin-top:clamp(2.5rem, 5vw, 4rem);}
+  .panel.flip .panel-media{order:2;}
+  .panel.flip .panel-copy{order:1;}
+  .panel-media .frame img{width:100%;aspect-ratio:16/10.5;object-fit:cover;}
+  .panel-kicker{
+    font-family:var(--sans);font-size:.6rem;font-weight:600;
+    letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);
+    margin-bottom:1rem;
+  }
+  .panel h3{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.7rem, 3vw, 2.3rem);color:var(--ink);line-height:1.15;
+  }
+  .panel .desc{font-style:italic;color:var(--ink-mute);margin-top:.7rem;font-size:1.08rem;max-width:40ch;}
+  .plus-list{list-style:none;margin-top:1.7rem;max-width:44ch;}
+  .plus-list li{
+    display:flex;gap:.95rem;align-items:baseline;
+    padding:.78rem 0;font-size:1.03rem;
+    border-top:1px solid var(--gold-hairline);
+  }
+  .plus-list li:last-child{border-bottom:1px solid var(--gold-hairline);}
+  .plus-list .plus{
+    font-family:var(--sans);font-weight:500;color:var(--gold-deep);
+    font-size:1rem;line-height:1;transform:translateY(-.05em);
+  }
+  .panel-meta{
+    display:inline-block;margin-top:1.7rem;
+    font-family:var(--sans);font-size:.64rem;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--ink);
+    border-left:2px solid var(--gold);padding-left:.85rem;
+  }
+  @media (max-width:820px){
+    .panel{grid-template-columns:1fr;}
+    .panel.flip .panel-media{order:0;}
+    .panel.flip .panel-copy{order:0;}
+  }
+
+  /* ---------- the one dark color-block: plan your visit ---------- */
+  .visit{background:var(--ink);color:var(--parchment);isolation:isolate;}
+  .visit .bg{
+    position:absolute;inset:0;z-index:-2;
+    background-image:url('assets/lobby.webp');
+    background-size:cover;background-position:center;
+    filter:sepia(.22) brightness(.9);
+  }
+  .visit .scrim{position:absolute;inset:0;z-index:-1;background:rgba(23,19,16,.84);}
+  .visit-in{display:flex;flex-direction:column;align-items:center;gap:2.2rem;text-align:center;}
+  .visit h2{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.3rem, 5.4vw, 4rem);line-height:1.1;
+    color:var(--parchment);max-width:18ch;letter-spacing:-.01em;
+  }
+  .visit .lede{font-style:italic;color:rgba(242,234,217,.72);font-size:1.12rem;max-width:40ch;}
+  .steps{width:min(660px, 100%);margin-top:1.2rem;text-align:left;}
+  .step{
+    display:grid;grid-template-columns:3.2rem 1fr;gap:1.1rem;
+    padding:1.35rem 0;border-top:1px solid rgba(201,169,106,.26);
+  }
+  .step:last-child{border-bottom:1px solid rgba(201,169,106,.26);}
+  .step .num{
+    font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--gold);
+  }
+  .step p{color:rgba(242,234,217,.82);font-size:1.03rem;}
+  .step p strong{font-weight:400;color:var(--parchment);}
+  .visit-foot{
+    display:flex;align-items:center;gap:2.2rem;flex-wrap:wrap;justify-content:center;
+    margin-top:1.6rem;
+  }
+  .visit-addr{text-align:left;}
+  .visit-addr .find{
+    font-family:var(--sans);font-size:.58rem;font-weight:600;
+    letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;
+  }
+  .visit-addr p{font-size:.98rem;color:rgba(242,234,217,.85);line-height:1.5;}
+
+  /* ---------- media ---------- */
+  .media-in{
+    display:grid;grid-template-columns:minmax(200px,.55fr) 1.45fr;
+    gap:clamp(2.5rem, 6vw, 5rem);align-items:center;
+  }
+  .media-photo .frame img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .media-copy h2{margin-top:1.4rem;}
+  .media-copy p{max-width:52ch;margin-top:1.1rem;color:var(--ink-mute);}
+  .media-copy .btn{margin-top:2rem;}
+  @media (max-width:760px){
+    .media-in{grid-template-columns:1fr;}
+    .media-photo{max-width:340px;}
+  }
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:rgba(242,234,217,.78);border-top:3px solid var(--gold);}
+  .foot-in{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;
+    gap:clamp(2rem, 5vw, 4rem);
+    padding-block:clamp(3.5rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+  .foot-brand .brand-city{color:var(--gold);}
+  .foot-brand .brand-name{color:var(--parchment);font-size:1.45rem;}
+  .foot-brand .tag{font-style:italic;color:rgba(242,234,217,.6);margin-top:.7rem;}
+  .foot-brand .btn{margin-top:1.8rem;}
+  .foot-col h4{
+    font-family:var(--sans);font-size:.6rem;font-weight:600;
+    letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:1.2rem;
+  }
+  .foot-col p, .foot-col a{
+    font-size:.96rem;color:rgba(242,234,217,.78);
+    line-height:1.55;text-decoration:none;
+  }
+  .foot-col a{display:inline-block;padding:.14rem 0;border-bottom:1px solid transparent;transition:color .25s, border-color .25s;}
+  .foot-col a:hover{color:var(--parchment);border-bottom-color:var(--gold);}
+  .foot-col li{list-style:none;margin-bottom:.35rem;}
+  .foot-col .gap{margin-top:1rem;}
+  .foot-base{
+    display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+    padding-block:1.5rem;border-top:1px solid rgba(201,169,106,.2);
+  }
+  .foot-base p{
+    font-family:var(--sans);font-size:.62rem;font-weight:500;
+    letter-spacing:.16em;text-transform:uppercase;color:rgba(242,234,217,.5);
+  }
+  @media (max-width:900px){
+    .foot-in{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .foot-in{grid-template-columns:1fr;}
+  }
+
+  /* ---------- scroll reveals (hidden state only when .anim is on <html>) ---------- */
+  .anim .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease, transform .95s cubic-bezier(.22,.61,.36,1);}
+  .anim .rv.in{opacity:1;transform:none;}
+  .anim .d1{transition-delay:.12s;}
+  .anim .d2{transition-delay:.24s;}
+  .anim .d3{transition-delay:.36s;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .anim .rv{opacity:1;transform:none;transition:none;}
+    .anim .d1,.anim .d2,.anim .d3{transition-delay:0s;}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="#">
+      <span class="brand-city">Wayne City · Illinois</span>
+      <span class="brand-name">Church of the Harvest</span>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <a href="#">Home</a>
+      <a href="#letter">About</a>
+      <a href="#gatherings">Gatherings</a>
+      <a href="#visit">Visit</a>
+      <a href="#media">Media</a>
+    </nav>
+    <a class="btn btn-gold head-cta" href="#visit">Plan Your Visit</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO · screen one: the invitation ================= -->
+<section class="hero screen-first" aria-label="Welcome">
+  <div class="wrap hero-in">
+    <span class="chip rv">Sundays at 10:00 AM · One Service</span>
+    <h1 class="rv d1">Come home to the <em>harvest.</em></h1>
+    <p class="hero-sub rv d2">One congregation, one service, one long table of ordinary people
+      in Wayne City, Illinois. <strong>No pressure. Come as you are.</strong></p>
+    <div class="hero-ctas rv d3">
+      <a class="btn btn-gold" href="#visit">Plan Your Visit</a>
+      <a class="btn btn-line" href="#media">Watch Sermons</a>
+    </div>
+    <div class="hero-meta rv d3">
+      <span class="year">1989</span>
+      <p>Planted by Bill &amp; Vicki Clark · Thirty-seven years and counting</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HERO · screen two: the sanctuary, gilt-framed ================= -->
+<section class="hero-frame-screen" aria-label="The sanctuary">
+  <div class="hero-frame rv">
+    <div class="frame">
+      <img src="assets/sanctuary.webp" alt="The sanctuary at Church of the Harvest on a Sunday morning, warm lights over rows of chairs and a wooden cross" loading="lazy">
+    </div>
+    <div class="hero-frame-row">
+      <span class="label">The Sanctuary · Sunday Morning</span>
+      <p class="frame-cap">The doors, and the mornings, are open to you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATEMENT · one idea, all the room it needs ================= -->
+<section class="statement screen" aria-label="Our purpose">
+  <div class="wrap statement-in">
+    <span class="chip rv">Our Purpose</span>
+    <h2 class="rv d1">Church is a <em>table,</em> not a stage.</h2>
+    <p class="statement-sub rv d2">We were planted to teach people who they are in Christ
+      and how to pray. Everything else is a chair pulled up to that.</p>
+    <div class="rule-orn rv d3" aria-hidden="true"><span>◆</span></div>
+  </div>
+</section>
+
+<!-- ================= FOUNDERS LETTER · the emotional core ================= -->
+<section class="screen" id="letter" aria-label="A letter from the founders">
+  <div class="wrap-tight">
+    <div class="letter-head">
+      <span class="chip rv">From Bill &amp; Vicki Clark</span>
+      <h2 class="section-title rv d1">A letter from the founders</h2>
+    </div>
+    <div class="letter-grid">
+      <div class="letter-photo rv">
+        <div class="frame">
+          <img src="assets/pastors.webp" alt="Bill and Vicki Clark, founding pastors of Church of the Harvest, standing together in front of a bookshelf" loading="lazy">
+        </div>
+        <div class="letter-photo-cap">
+          <p class="who">Bill &amp; Vicki Clark</p>
+          <p class="what">Planted the church, 1989.</p>
+        </div>
+        <div class="letter-years">
+          <p class="big">Thirty-seven years and counting.</p>
+          <p class="small">Same town. Same purpose. Same open door.</p>
+        </div>
+      </div>
+      <div class="letter-body rv d1">
+        <p class="dropcap">We planted this church in 1989 with one purpose, and we have never
+          needed another: <em>to teach people who they are in Christ and how to pray.</em>
+          Thirty-seven years later, that is still the whole of it.</p>
+        <p>There are no stage lights here and no fine print. What there is, is a room of
+          ordinary people who have found that God is kind. That prayer is learned the way
+          anything is learned, by doing it together. And that a Sunday morning is a very
+          good place to begin.</p>
+        <p>If you have been away from church a long while, or have never been at all, you
+          will not be singled out or asked to stand. Come sit with us. Stay for coffee
+          afterward. The doors, and the mornings, are open to you.</p>
+        <div class="letter-sig">
+          <p class="name">Bill &amp; Vicki Clark</p>
+          <p class="role">Founding Pastors · Church of the Harvest</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GATHERINGS · Luna split panels, + bullets ================= -->
+<section class="screen" id="gatherings" aria-label="Gatherings">
+  <div class="wrap">
+    <div class="gather-head">
+      <span class="chip rv">Gatherings</span>
+      <h2 class="section-title rv d1">The week, kept simply</h2>
+      <p class="lede rv d2">Three gatherings. Every one of them open to you.</p>
+    </div>
+
+    <article class="panel rv">
+      <div class="panel-media">
+        <div class="frame">
+          <img src="assets/worship.webp" alt="The congregation singing together in warm light on a Sunday morning" loading="lazy">
+        </div>
+      </div>
+      <div class="panel-copy">
+        <p class="panel-kicker">01 · The Gathering</p>
+        <h3>Sunday Worship</h3>
+        <p class="desc">Songs, scripture, and a plain-spoken word.</p>
+        <ul class="plus-list">
+          <li><span class="plus" aria-hidden="true">+</span>One service, no overflow, no big production</li>
+          <li><span class="plus" aria-hidden="true">+</span>Singing that is meant to be sung along with</li>
+          <li><span class="plus" aria-hidden="true">+</span>A word you can carry into Monday</li>
+        </ul>
+        <span class="panel-meta">Sundays · 10:00 AM</span>
+      </div>
+    </article>
+
+    <article class="panel flip rv">
+      <div class="panel-media">
+        <div class="frame">
+          <img src="assets/dinner.webp" alt="A shared dinner around a long table, plates passed and conversation going" loading="lazy">
+        </div>
+      </div>
+      <div class="panel-copy">
+        <p class="panel-kicker">02 · The Meal</p>
+        <h3>The Table</h3>
+        <p class="desc">A shared meal, unhurried prayer, real conversation.</p>
+        <ul class="plus-list">
+          <li><span class="plus" aria-hidden="true">+</span>A seat saved whether you cook or not</li>
+          <li><span class="plus" aria-hidden="true">+</span>Prayer learned by praying, together</li>
+          <li><span class="plus" aria-hidden="true">+</span>Conversation that outlasts the dishes</li>
+        </ul>
+        <span class="panel-meta">Midweek · In Homes</span>
+      </div>
+    </article>
+
+    <article class="panel rv">
+      <div class="panel-media">
+        <div class="frame">
+          <img src="assets/kids.webp" alt="Children at a craft table with their teachers during the Sunday service" loading="lazy">
+        </div>
+      </div>
+      <div class="panel-copy">
+        <p class="panel-kicker">03 · The Little Ones</p>
+        <h3>Harvest Kids</h3>
+        <p class="desc">Checked in, cared for, and home with glitter on their shoes.</p>
+        <ul class="plus-list">
+          <li><span class="plus" aria-hidden="true">+</span>Safe check-in right at the door</li>
+          <li><span class="plus" aria-hidden="true">+</span>Teachers who know every name</li>
+          <li><span class="plus" aria-hidden="true">+</span>Scripture told at kid height</li>
+        </ul>
+        <span class="panel-meta">Sundays · During Service</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= VISIT · the one dark color-block moment ================= -->
+<section class="visit screen" id="visit" aria-label="Plan your visit">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="wrap visit-in">
+    <span class="chip on-dark rv">Plan Your Visit</span>
+    <h2 class="rv d1">Your first Sunday, start to finish</h2>
+    <p class="lede rv d2">Here is the whole morning, so nothing surprises you.</p>
+
+    <div class="steps rv d2">
+      <div class="step">
+        <span class="num">i.</span>
+        <p><strong>Pull in.</strong> Park anywhere. Someone at the door will be glad you came,
+          not curious why.</p>
+      </div>
+      <div class="step">
+        <span class="num">ii.</span>
+        <p><strong>Coffee first.</strong> The lobby pot is on well before ten. Wear whatever
+          you woke up loving.</p>
+      </div>
+      <div class="step">
+        <span class="num">iii.</span>
+        <p><strong>One service.</strong> Singing, scripture, prayer, and a word you can carry.
+          About an hour.</p>
+      </div>
+      <div class="step">
+        <span class="num">iv.</span>
+        <p><strong>No pressure.</strong> You will not be singled out, called on, or asked for
+          anything. Come as you are.</p>
+      </div>
+    </div>
+
+    <div class="visit-foot rv d3">
+      <div class="visit-addr">
+        <p class="find">Find Us</p>
+        <p>110 Industrial Drive<br>Wayne City, IL 62895</p>
+      </div>
+      <a class="btn btn-gold" href="#">Plan Your Visit</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEDIA · a quiet coda ================= -->
+<section class="screen" id="media" aria-label="Media">
+  <div class="wrap-tight media-in">
+    <div class="media-photo rv">
+      <div class="frame">
+        <img src="assets/studio.webp" alt="A small recording desk with a lamp on, where each week's message is posted" loading="lazy">
+      </div>
+    </div>
+    <div class="media-copy rv d1">
+      <span class="chip">Media</span>
+      <h2 class="section-title">Missed a Sunday?</h2>
+      <p>Each week's word is recorded and posted plainly. No clips, no countdowns.
+        Listen on the drive, or hear a few before you ever walk in.</p>
+      <a class="btn btn-line" href="#">Watch Sermons</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <span class="brand-city">Wayne City · Illinois</span>
+        <p class="brand-name">Church of the Harvest</p>
+        <p class="tag">Come home to the harvest.</p>
+        <a class="btn btn-line on-dark" href="#visit">Plan Your Visit</a>
+      </div>
+      <div class="foot-col">
+        <h4>Gather</h4>
+        <p>Sundays at 10:00 AM<br>One service</p>
+        <p class="gap">110 Industrial Drive<br>Wayne City, IL 62895</p>
+      </div>
+      <div class="foot-col">
+        <h4>Reach Us</h4>
+        <p><a href="tel:+16188953229">(618) 895-3229</a></p>
+        <p><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></p>
+      </div>
+      <div class="foot-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#letter">About</a></li>
+          <li><a href="#gatherings">Gatherings</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a href="#media">Media</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p>© 2026 Church of the Harvest · Wayne City, Illinois</p>
+      <p>Planted in 1989 by Bill &amp; Vicki Clark</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    if (!document.documentElement.classList.contains('anim')) return;
+    var els = document.querySelectorAll('.rv');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>

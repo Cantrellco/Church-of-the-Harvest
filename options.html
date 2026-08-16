@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All your options — Church of the Harvest</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0E0C0A; color:#F2EAD9; font-family: Georgia, serif; padding:52px 24px 100px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { font-size:2.1rem; font-weight:normal; margin-bottom:10px; }
+  h1 em { color:#C9A96A; font-style:italic; }
+  .sub { font-family: Verdana, sans-serif; font-size:.9rem; color:#A79C8D; margin-bottom:14px; max-width:80ch; line-height:1.7; }
+  .now { font-family: Verdana, sans-serif; font-size:.84rem; color:#E9DFCB; border:1px solid #5C4A2A; background:#1A1509; padding:14px 18px; margin-bottom:42px; max-width:80ch; line-height:1.7; }
+  .now b { color:#C9A96A; font-weight:normal; }
+  h2 { font-size:1.15rem; font-weight:normal; margin:38px 0 4px; color:#C9A96A; }
+  h2 span { color:#6E645A; font-size:.8rem; font-family:Verdana, sans-serif; margin-left:10px; }
+  .row { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:14px; margin-top:16px; }
+  a.tile {
+    display:block; border:1px solid #3A322A; background:#161310; padding:18px 20px;
+    text-decoration:none; color:#F2EAD9; transition:border-color .25s, background .25s;
+  }
+  a.tile:hover { border-color:#C9A96A; background:#1C1813; }
+  a.tile strong { display:block; font-weight:normal; font-size:1.02rem; margin-bottom:6px; }
+  a.tile span { display:block; font-family:Verdana, sans-serif; font-size:.75rem; color:#A79C8D; line-height:1.6; }
+  a.tile.live { border-color:#5C4A2A; background:#1A1509; }
+  a.tile.live strong::after { content:" · LIVE"; color:#C9A96A; font-size:.7rem; font-family:Verdana, sans-serif; letter-spacing:.1em; }
+  .hint { font-family:Verdana, sans-serif; font-size:.78rem; color:#6E645A; margin-top:44px; line-height:1.7; }
+  .hint code { color:#A79C8D; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Everything I&rsquo;ve built you, <em>in one place</em></h1>
+  <p class="sub">Bookmark this page. Every version, every option, every reference capture lives here.</p>
+  <p class="now"><b>Where we are right now:</b> the whole site is built and live &mdash; five pages on <b>one continuous dark field</b> with no section edges anywhere, the way Luna does it. Verified page by page: every section transparent, one field color, the footer as the only break. Your hero is frozen and byte-verified.</p>
+
+  <h2>&#9733; The live site <span>five pages, one unbroken field</span></h2>
+  <div class="row">
+    <a class="tile live" href="index.html"><strong>Home</strong><span>Painterly hero, manifesto screen, GATHER / PRAY / EAT marquees, sticky process, pinned finale</span></a>
+    <a class="tile" href="about.html"><strong>About</strong><span>Founders letter, the &ldquo;home&rdquo; marquee, purpose statement, compass, 1989 timeline as a lit spine</span></a>
+    <a class="tile" href="_retired/gatherings.html"><strong>Gatherings (retired)</strong><span>Out of the nav since Aug 2026. Its Sunday content moved to visit.html</span></a>
+    <a class="tile" href="visit.html"><strong>Visit</strong><span>Floating gold facts, four sticky steps, FAQ tabs, working form</span></a>
+    <a class="tile" href="media.html"><strong>Media</strong><span>Latest message, archive spine, LISTEN marquee, verse cards</span></a>
+  </div>
+
+  <h2>The road here <span>every version, still browsable</span></h2>
+  <div class="row">
+    <a class="tile" href="fields.html"><strong>Dark vs parchment field</strong><span>The two continuous fields, where you picked dark</span></a>
+    <a class="tile" href="index-field-light.html"><strong>The parchment field</strong><span>The road not taken, kept in case you ever want to see it again</span></a>
+    <a class="tile" href="luna-doses.html"><strong>Luna dosages A and B</strong><span>The body flow, before the seams were dissolved</span></a>
+    <a class="tile" href="index-banded-backup.html"><strong>The banded version</strong><span>The site as it was before the field, with visible section edges</span></a>
+  </div>
+
+  <h2>Earlier rounds <span>still browsable</span></h2>
+  <div class="row">
+    <a class="tile" href="flows.html"><strong>The two transplants</strong><span>Luna flow vs TRBN flow &mdash; where you picked TRBN</span></a>
+    <a class="tile" href="fusions.html"><strong>The four fusions</strong><span>Hearth &times; Luna &times; TRBN blends</span></a>
+    <a class="tile" href="directions.html"><strong>The four directions</strong><span>Hearth, Cathedral, Table, Estate &mdash; where you picked Hearth</span></a>
+    <a class="tile" href="compare.html"><strong>The seven early versions</strong><span>From the original amber site through warm marble</span></a>
+    <a class="tile" href="refs.html"><strong>My reference captures</strong><span>What I actually pulled from lunaui.co and trbn.design</span></a>
+  </div>
+
+  <p class="hint">Preview server: <code>npx http-server -p 8317</code> from the project folder. If a link ever fails to load, that server stopped and just needs restarting.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church of the Harvest · Wayne City, Illinois</title>
+<meta name="description" content="Church of the Harvest, Wayne City, Illinois. Sundays 10:00 AM. Come home to the harvest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============ ROOT / RESET — Luna's near-black, warmed ============ */
+  :root{
+    --ink:#0D0B09;            /* Luna rgb(8,8,8) -> warm near-black */
+    --ink-2:#131009;          /* card ground */
+    --ink-3:#181410;          /* raised card */
+    --ivory:#F2EAD9;          /* Luna's white -> warm ivory */
+    --ivory-dim:rgba(242,234,217,.62);
+    --ivory-faint:rgba(242,234,217,.38);
+    --hair:rgba(242,234,217,.14);
+    --hair-soft:rgba(242,234,217,.08);
+    --gold:#C9A96A;
+    --gold-deep:#8A6D3E;
+    --h2:clamp(34px,4.6vw,48px);   /* ONE heading scale, Luna's discipline */
+    --wrap:1240px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:"Schibsted Grotesk",sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--gold);outline-offset:3px;border-radius:2px;
+  }
+  ::selection{background:var(--gold);color:var(--ink)}
+
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+  /* star-dust: tiny 1px gold dots, no glow */
+  #dust{position:fixed;inset:0;pointer-events:none;z-index:0}
+  #dust i{position:absolute;width:1px;height:1px;background:rgba(201,169,106,.38);border-radius:0}
+  #dust i.b{width:2px;height:2px;background:rgba(242,234,217,.20)}
+  main{position:relative;z-index:1}
+
+  /* ============ TYPE ============ */
+  h2.sec{
+    font-family:"Schibsted Grotesk",sans-serif;
+    font-size:var(--h2);
+    font-weight:500;
+    line-height:1.12;
+    letter-spacing:-.015em;
+    text-align:center;
+  }
+  .chip{
+    display:inline-block;
+    font-size:14px;letter-spacing:.04em;
+    color:var(--ivory-dim);
+    border:1px solid var(--hair);
+    background:rgba(242,234,217,.04);
+    padding:9px 20px;border-radius:999px; /* floating chip label, Luna's device */
+  }
+  .sec-head{display:flex;flex-direction:column;align-items:center;gap:26px;margin-bottom:clamp(56px,7vw,92px)}
+
+  /* ============ BUTTONS — square-cut translation of Luna's pills ============ */
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;
+    font-family:"Schibsted Grotesk",sans-serif;
+    font-size:12.5px;font-weight:600;
+    text-transform:uppercase;letter-spacing:.18em;
+    padding:16px 28px;border-radius:2px;
+    border:1px solid transparent;cursor:pointer;
+    transition:background .25s,color .25s,border-color .25s,transform .25s;
+  }
+  .btn .dots{display:inline-flex;gap:4px}
+  .btn .dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
+  .btn .dots i:last-child{opacity:1}
+  .btn-gold{background:var(--gold);color:#141005}
+  .btn-gold:hover{background:var(--ivory)}
+  .btn-line{border-color:var(--hair);color:var(--ivory);background:transparent}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold)}
+  .btn:active{transform:translateY(1px)}
+
+  /* reveal-on-scroll */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    *{animation:none!important;transition-duration:.01ms!important}
+  }
+
+  /* ============ 1 · HERO — giant wordmark, vast emptiness ============ */
+  .hero{min-height:100svh;position:relative;display:flex;flex-direction:column}
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px clamp(20px,4vw,48px);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.06em;color:var(--ivory-dim)}
+  .brand .mark{width:30px;height:30px;border:1px solid var(--gold-deep);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:13px}
+  .nav-links{display:flex;gap:30px;font-size:13.5px;color:var(--ivory-dim)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{display:flex;align-items:center;gap:18px}
+  .hero-core{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;padding:0 clamp(20px,4vw,48px)}
+  .hero-meta{
+    text-align:center;
+    transform:translateX(clamp(0px,10vw,180px));
+    font-size:14.5px;color:var(--ivory-dim);line-height:1.6;margin-bottom:10px;
+  }
+  .hero-meta b{font-weight:600;color:var(--ivory)}
+  .wordmark{
+    font-family:"Outfit",sans-serif;
+    font-weight:200;
+    font-size:clamp(72px,15.5vw,178px); /* Luna's 178px wordmark scale */
+    line-height:.95;
+    letter-spacing:.01em;
+    text-align:center;
+    color:var(--ivory);
+  }
+  .hero-foot{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+    padding:0 clamp(20px,4vw,48px) clamp(34px,5vh,60px);
+  }
+  .hero-intro{max-width:330px;font-size:16.5px;line-height:1.55}
+  .hero-intro .lead b{font-weight:600;color:var(--ivory)}
+  .hero-intro .lead{color:var(--ivory-dim)}
+  .hero-intro .sig{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--ivory-faint)}
+  .hero-intro .sig .star{color:var(--gold);font-size:15px}
+  .hero-card{
+    width:min(330px,42vw);
+    border:1px solid var(--hair);
+    background:var(--ink-2);
+    border-radius:10px;
+    padding:9px;position:relative;
+    will-change:transform;
+  }
+  .hero-card .ph{position:relative;border-radius:6px;overflow:hidden}
+  .hero-card img{height:230px;width:100%;object-fit:cover;filter:saturate(.94)}
+  .hero-card .shade{position:absolute;inset:0;background:rgba(13,11,9,.18)} /* flat overlay, no gradient */
+  .hero-card .tag{
+    position:absolute;right:9px;bottom:9px;
+    background:rgba(13,11,9,.82);
+    font-size:11px;text-transform:uppercase;letter-spacing:.16em;
+    padding:10px 14px;border-radius:2px;color:var(--ivory);
+    display:flex;align-items:center;gap:8px;
+  }
+  .hero-card .tag span{color:var(--gold)}
+  .scroll-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-faint)}
+
+  /* ============ 2 · ABOUT — manifesto, words dim-to-lit ============ */
+  .about{padding:clamp(120px,16vh,200px) 0;min-height:80vh;display:flex;align-items:center}
+  .manifesto{
+    max-width:880px;margin:0 auto;text-align:center;
+    font-family:"Schibsted Grotesk",sans-serif;
+    font-size:clamp(26px,3.4vw,40px);
+    font-weight:400;line-height:1.5;letter-spacing:-.01em;
+    padding:0 clamp(20px,4vw,48px);
+  }
+  .manifesto .w{opacity:.13;transition:opacity .35s linear}
+  .manifesto .w.lit{opacity:1}
+  .manifesto .w.gold{color:var(--gold)}
+
+  /* ============ 3 · SPACING — deliberate emptiness ============ */
+  .void{height:clamp(300px,44vh,460px)}
+
+  /* ============ 4 · ECOSYSTEM — bento: tilted collage + split panel ============ */
+  .table-sec{padding:clamp(90px,10vw,140px) 0}
+  .bento{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:0;
+    border:1px solid var(--hair);border-radius:14px;overflow:hidden;
+    background:var(--ink-2);
+  }
+  .collage{
+    position:relative;min-height:520px;overflow:hidden;
+    border-right:1px solid var(--hair-soft);
+    background:#0B0906;
+  }
+  .collage .shot{
+    position:absolute;border-radius:8px;overflow:hidden;
+    border:1px solid rgba(242,234,217,.18);
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+  }
+  .collage .shot img{width:100%;height:100%;object-fit:cover}
+  .shot-a{width:58%;height:52%;top:6%;left:-6%;transform:rotate(-7deg)}
+  .shot-b{width:52%;height:46%;top:14%;right:-4%;transform:rotate(4deg)}
+  .shot-c{width:66%;height:54%;bottom:-8%;left:12%;transform:rotate(-2deg)}
+  .split{padding:clamp(36px,4vw,60px);display:flex;flex-direction:column;justify-content:center}
+  .split h3{font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.01em;margin-bottom:16px}
+  .split .desc{color:var(--ivory-dim);font-size:16.5px;max-width:40ch;margin-bottom:30px}
+  .plus-list{list-style:none;display:flex;flex-direction:column;gap:18px;margin-bottom:38px}
+  .plus-list li{display:flex;gap:14px;align-items:baseline;font-size:16.5px}
+  .plus-list .pl{
+    flex:none;width:22px;height:22px;border:1px solid var(--gold-deep);border-radius:50%;
+    display:inline-grid;place-items:center;color:var(--gold);font-size:13px;line-height:1;
+    transform:translateY(3px);
+  }
+  .plus-list b{font-weight:600}
+  .plus-list span.mut{color:var(--ivory-dim)}
+
+  /* ============ 5 · PARTNERSHIP — statement + one large photo ============ */
+  .week-sec{padding:clamp(90px,10vw,150px) 0}
+  .big-frame{
+    border:1px solid var(--hair);border-radius:14px;overflow:hidden;
+    background:var(--ink-2);padding:10px;
+  }
+  .big-frame .ph{position:relative;border-radius:8px;overflow:hidden}
+  .big-frame img{width:100%;height:clamp(340px,62vh,640px);object-fit:cover;will-change:transform}
+  .big-frame .shade{position:absolute;inset:0;background:rgba(13,11,9,.12)}
+  .big-frame .cap{
+    position:absolute;left:18px;bottom:18px;
+    background:rgba(13,11,9,.82);padding:12px 18px;border-radius:2px;
+    font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--ivory);
+  }
+  .big-frame .cap em{font-style:normal;color:var(--gold)}
+
+  /* ============ 6 · PROJECTS — full-width showcase rows ============ */
+  .sundays-sec{padding:clamp(90px,10vw,150px) 0}
+  .show-row{
+    display:grid;grid-template-columns:170px 1fr 170px;gap:clamp(18px,2.5vw,36px);
+    align-items:start;margin-bottom:clamp(70px,8vw,110px);
+  }
+  .show-row:last-child{margin-bottom:0}
+  .show-side{font-size:15px;padding-top:14px}
+  .show-side .t{font-weight:600;border-bottom:1px solid var(--hair);padding-bottom:12px;margin-bottom:12px}
+  .show-side .s{color:var(--ivory-dim)}
+  .show-side.right{text-align:right;color:var(--ivory-dim)}
+  .show-frame{
+    border:1px solid var(--hair);border-radius:14px;background:var(--ink-2);
+    padding:10px;overflow:hidden;
+  }
+  .show-frame .ph{position:relative;border-radius:8px;overflow:hidden}
+  .show-frame img{width:100%;height:clamp(320px,58vh,560px);object-fit:cover;will-change:transform}
+  .show-frame .shade{position:absolute;inset:0;background:rgba(13,11,9,.10)}
+  .show-frame .badge{
+    position:absolute;left:16px;top:16px;background:rgba(13,11,9,.82);
+    font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);
+    padding:9px 14px;border-radius:2px;
+  }
+
+  /* ============ 7 · TESTIMONIALS — switcher ============ */
+  .voices-sec{padding:clamp(90px,10vw,150px) 0}
+  .voice-card{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,4vw,56px);
+    border:1px solid var(--hair);border-radius:14px;background:var(--ink-2);
+    padding:clamp(28px,4vw,52px);align-items:stretch;
+  }
+  .voice-quote{display:flex;flex-direction:column}
+  .voice-quote blockquote{
+    font-size:clamp(19px,2vw,23px);font-weight:500;line-height:1.55;letter-spacing:-.005em;
+    min-height:9.5em;
+  }
+  .voice-quote .who{margin-top:22px;color:var(--ivory-dim);font-size:15.5px}
+  .voice-quote .who b{color:var(--ivory);font-weight:600}
+  .voice-foot{margin-top:auto;padding-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .avatars{display:flex;gap:10px;flex-wrap:wrap}
+  .avatars button{
+    width:44px;height:44px;border-radius:50%;overflow:hidden;padding:0;cursor:pointer;
+    border:1px solid var(--hair);background:none;opacity:.45;transition:opacity .25s,border-color .25s;
+  }
+  .avatars button img{width:100%;height:100%;object-fit:cover}
+  .avatars button.on{opacity:1;border-color:var(--gold)}
+  .voice-photo{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--hair-soft);min-height:300px}
+  .voice-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .voice-photo .shade{position:absolute;inset:0;background:rgba(13,11,9,.16)}
+  .voice-nav{position:absolute;right:14px;bottom:14px;display:flex;gap:10px}
+  .voice-nav button{
+    width:42px;height:42px;border-radius:2px;border:1px solid rgba(242,234,217,.3);
+    background:rgba(13,11,9,.82);color:var(--ivory);font-size:16px;cursor:pointer;
+    transition:background .2s,color .2s;
+  }
+  .voice-nav button:hover{background:var(--gold);color:#141005}
+
+  /* ============ 8 · PROCESS — numbered rows, two-column ============ */
+  .process-sec{padding:clamp(90px,10vw,150px) 0}
+  .process-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,6vw,100px)}
+  .process-left{position:sticky;top:110px;align-self:start}
+  .process-left .chip{margin-bottom:26px}
+  .process-left h2{text-align:left}
+  .process-left p{color:var(--ivory-dim);margin:24px 0 34px;max-width:38ch;font-size:16.5px}
+  .steps{border-left:1px solid var(--hair);padding-left:clamp(26px,3vw,48px);display:flex;flex-direction:column;gap:clamp(64px,8vh,110px)}
+  .step{position:relative}
+  .step::before{
+    content:"";position:absolute;left:calc(-1 * clamp(26px,3vw,48px) - 5px);top:14px;
+    width:9px;height:9px;border-radius:50%;background:var(--gold);
+  }
+  .step .num{font-size:13px;letter-spacing:.35em;color:var(--gold);margin-bottom:10px}
+  .step h3{font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(22px,2.4vw,32px);font-weight:500;letter-spacing:-.01em;margin-bottom:14px}
+  .step p{color:var(--ivory-dim);font-size:16.5px;max-width:48ch}
+
+  /* ============ 9 · PRICING slot — "It costs nothing to come" ============ */
+  .free-sec{padding:clamp(90px,10vw,150px) 0}
+  .free-card{
+    max-width:780px;margin:0 auto;
+    border:1px solid var(--hair);border-radius:14px;background:var(--ink-2);
+    padding:clamp(32px,4.5vw,56px);
+  }
+  .free-card .k{font-family:"Schibsted Grotesk",sans-serif;font-size:24px;font-weight:600;margin-bottom:8px}
+  .free-card .sub{color:var(--ivory-dim);font-size:16px;max-width:44ch}
+  .free-price{display:flex;align-items:baseline;gap:10px;margin:26px 0 8px}
+  .free-price .amt{font-family:"Outfit",sans-serif;font-weight:300;font-size:clamp(44px,6vw,64px);letter-spacing:-.01em}
+  .free-price .per{color:var(--ivory-dim);font-size:16px}
+  .free-star{color:var(--gold);font-size:18px;margin:18px 0 26px}
+  .free-card .inc{font-size:14px;letter-spacing:.05em;color:var(--ivory-dim);margin-bottom:20px}
+  .free-cta{display:flex;align-items:center;gap:26px;margin-top:36px;flex-wrap:wrap}
+  .free-cta .mail{font-size:15px;color:var(--ivory-dim)}
+  .free-cta .mail a{border-bottom:1px solid var(--gold-deep);padding-bottom:2px;transition:color .2s}
+  .free-cta .mail a:hover{color:var(--gold)}
+  .free-note{margin-top:22px;font-size:14px;color:var(--ivory-faint)}
+
+  /* ============ 10 · FAQ ============ */
+  .faq-sec{padding:clamp(90px,10vw,150px) 0}
+  .faq{max-width:860px;margin:0 auto}
+  .faq-item{border:1px solid var(--hair);border-radius:6px;background:var(--ink-2);margin-bottom:14px;overflow:hidden}
+  .faq-q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    background:none;border:none;color:var(--ivory);cursor:pointer;text-align:left;
+    font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(17px,1.8vw,20px);font-weight:500;
+    padding:24px clamp(20px,3vw,32px);
+  }
+  .faq-q .tg{
+    flex:none;width:34px;height:34px;border:1px solid var(--gold-deep);border-radius:50%;
+    display:grid;place-items:center;color:var(--gold);font-size:17px;font-weight:400;
+    transition:transform .35s;
+  }
+  .faq-item.open .tg{transform:rotate(45deg)}
+  .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
+  .faq-item.open .faq-a{grid-template-rows:1fr}
+  .faq-a p{overflow:hidden;min-height:0;padding:0 clamp(20px,3vw,32px);color:var(--ivory-dim);font-size:16px;max-width:62ch}
+  .faq-a p::after{content:"";display:block;height:26px}
+
+  /* ============ 11 · JOURNAL — sermon cards ============ */
+  .sermons-sec{padding:clamp(90px,10vw,150px) 0}
+  .sermon-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px)}
+  .sermon-card{
+    border:1px solid var(--hair);border-radius:14px;background:var(--ink-2);
+    overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s;
+  }
+  .sermon-card:hover{border-color:var(--gold-deep)}
+  .sermon-card .ph{position:relative;overflow:hidden}
+  .sermon-card img{height:270px;width:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+  .sermon-card:hover img{transform:scale(1.04)}
+  .sermon-card .shade{position:absolute;inset:0;background:rgba(13,11,9,.14)}
+  .sermon-card .body{padding:clamp(22px,2.6vw,32px)}
+  .sermon-card .kick{font-size:11.5px;text-transform:uppercase;letter-spacing:.22em;color:var(--gold);margin-bottom:12px}
+  .sermon-card h3{font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:500;margin-bottom:12px;letter-spacing:-.01em}
+  .sermon-card p{color:var(--ivory-dim);font-size:15.5px;margin-bottom:20px}
+  .sermon-card .go{font-size:12.5px;text-transform:uppercase;letter-spacing:.18em;color:var(--ivory);border-bottom:1px solid var(--gold-deep);padding-bottom:3px;align-self:flex-start;display:inline-block}
+
+  /* ============ 12 · FOOTER — form + columns + giant wordmark ============ */
+  footer{border-top:1px solid var(--hair-soft);padding-top:clamp(90px,10vw,150px);position:relative;z-index:1}
+  .foot-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(48px,7vw,120px);margin-bottom:clamp(80px,9vw,130px)}
+  .foot-say{font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(22px,2.5vw,30px);font-weight:500;line-height:1.5;letter-spacing:-.01em}
+  .foot-say b{color:var(--gold);font-weight:500}
+  .foot-person{display:flex;align-items:center;gap:14px;margin-top:34px}
+  .foot-person img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-deep)}
+  .foot-person .n{font-weight:600;font-size:15.5px}
+  .foot-person .r{color:var(--ivory-dim);font-size:14px}
+  .foot-form h2{text-align:left;margin-bottom:34px}
+  .field{margin-bottom:8px}
+  .field input,.field textarea{
+    width:100%;background:transparent;border:none;border-bottom:1px solid var(--hair);
+    color:var(--ivory);font-family:"Schibsted Grotesk",sans-serif;font-size:16.5px;
+    padding:16px 2px;resize:vertical;transition:border-color .25s;
+  }
+  .field textarea{min-height:120px}
+  .field input::placeholder,.field textarea::placeholder{color:var(--ivory-faint)}
+  .field input:focus,.field textarea:focus{border-bottom-color:var(--gold);outline:none}
+  .foot-form .btn{margin-top:28px}
+  .foot-form .fine{margin-top:18px;font-size:14px;color:var(--ivory-faint)}
+  .foot-cols{
+    display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(30px,5vw,80px);
+    border-top:1px solid var(--hair-soft);padding-top:clamp(48px,6vw,72px);
+    margin-bottom:clamp(60px,7vw,100px);
+  }
+  .foot-col .star{color:var(--gold);font-size:16px;margin-bottom:22px}
+  .foot-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(--ivory-faint);font-weight:500;margin-bottom:20px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15.5px;color:var(--ivory-dim)}
+  .foot-col ul a{transition:color .2s}
+  .foot-col ul a:hover{color:var(--gold)}
+  .foot-col address{font-style:normal;color:var(--ivory-dim);font-size:15.5px;line-height:1.9}
+  .foot-mark{
+    font-family:"Outfit",sans-serif;font-weight:200;
+    font-size:clamp(80px,17vw,220px);line-height:.9;letter-spacing:.01em;
+    text-align:center;color:rgba(242,234,217,.16);
+    padding-bottom:10px;user-select:none;
+  }
+  .foot-legal{
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    border-top:1px solid var(--hair-soft);
+    padding:26px clamp(20px,4vw,48px) 34px;
+    font-size:13.5px;color:var(--ivory-faint);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .bento{grid-template-columns:1fr}
+    .collage{min-height:420px;border-right:none;border-bottom:1px solid var(--hair-soft)}
+    .process-grid{grid-template-columns:1fr}
+    .process-left{position:static}
+    .show-row{grid-template-columns:1fr;gap:16px}
+    .show-side.right{text-align:left;padding-top:0}
+    .voice-card{grid-template-columns:1fr}
+    .voice-photo{min-height:260px}
+    .sermon-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .foot-cols{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .hero-meta{transform:none}
+    .hero-foot{flex-direction:column;align-items:flex-start}
+    .hero-card{width:100%}
+    .free-cta{align-items:flex-start;flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div id="dust" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ============ 1 · HERO ============ -->
+  <header class="hero">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#home">
+        <span class="mark" aria-hidden="true">&#10022;</span>
+        <span>Church of the Harvest</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gatherings">Gatherings</a>
+        <a href="#visit">Visit</a>
+        <a href="#media">Media</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-gold" href="#visit">Plan Your Visit <span class="dots"><i></i><i></i></span></a>
+      </div>
+    </nav>
+
+    <div class="hero-core" id="home">
+      <p class="hero-meta rv"><b>Since 1989</b><br>Wayne City, Illinois</p>
+      <h1 class="wordmark rv d1">Harvest</h1>
+    </div>
+
+    <div class="hero-foot">
+      <div class="hero-intro rv d2">
+        <p class="lead"><b>Come home to the harvest.</b> One church, one service, every Sunday morning in Wayne City.</p>
+        <p class="sig"><span class="star" aria-hidden="true">&#10022;</span> Bill &amp; Vicki Clark, Founding Pastors</p>
+      </div>
+      <div class="hero-card rv d3" id="heroCard">
+        <div class="ph">
+          <img src="assets/painterly.webp" alt="Storm light breaking over golden wheat fields, a small white church on the horizon">
+          <div class="shade" aria-hidden="true"></div>
+          <a class="tag" href="#visit">Sundays 10:00 AM <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">Scroll</p>
+  </header>
+
+  <!-- ============ 2 · ABOUT — manifesto, dim-to-lit ============ -->
+  <section class="about" id="about" aria-label="Our purpose">
+    <p class="manifesto" id="manifesto" data-gold="1989,Christ,pray">We planted this church in 1989 with one purpose: to teach people who they are in Christ and how to pray.</p>
+  </section>
+
+  <!-- ============ 3 · SPACING — deliberate emptiness ============ -->
+  <div class="void" aria-hidden="true"></div>
+
+  <!-- ============ 4 · ECOSYSTEM — one table ============ -->
+  <section class="table-sec" id="gatherings">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip rv">Church of the Harvest</span>
+        <h2 class="sec rv d1">Everything here<br>works as one table</h2>
+      </div>
+      <div class="bento rv">
+        <div class="collage" aria-hidden="true">
+          <div class="shot shot-a"><img src="assets/sanctuary.webp" alt=""></div>
+          <div class="shot shot-b"><img src="assets/kids.webp" alt=""></div>
+          <div class="shot shot-c"><img src="assets/dinner.webp" alt=""></div>
+        </div>
+        <div class="split">
+          <h3>One family, gathered</h3>
+          <p class="desc">Worship, the Word, the kids, the meal afterward. None of it is a program. All of it is one table, and there is a chair for you.</p>
+          <ul class="plus-list">
+            <li><span class="pl" aria-hidden="true">+</span><span><b>Sunday Worship</b> <span class="mut">· one service, 10:00 AM</span></span></li>
+            <li><span class="pl" aria-hidden="true">+</span><span><b>Prayer</b> <span class="mut">· the center of everything we do</span></span></li>
+            <li><span class="pl" aria-hidden="true">+</span><span><b>Kids &amp; Youth</b> <span class="mut">· welcomed, taught, loved</span></span></li>
+          </ul>
+          <a class="btn btn-line" href="#visit">Plan Your Visit <span class="dots"><i></i><i></i></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · PARTNERSHIP — we walk the week together ============ -->
+  <section class="week-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip rv">Walking Together</span>
+        <h2 class="sec rv d1">We walk the<br>week together</h2>
+      </div>
+      <div class="big-frame rv">
+        <div class="ph">
+          <img class="drift" src="assets/group.webp" alt="Members of the congregation praying together">
+          <div class="shade" aria-hidden="true"></div>
+          <p class="cap">Prayer, every week <em aria-hidden="true">&#10022;</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · PROJECTS — Sundays that speak for themselves ============ -->
+  <section class="sundays-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip rv">Sundays</span>
+        <h2 class="sec rv d1">Sundays that speak<br>for themselves</h2>
+      </div>
+
+      <div class="show-row rv">
+        <div class="show-side">
+          <p class="t">The Sanctuary</p>
+          <p class="s">Worship &amp; the Word</p>
+        </div>
+        <div class="show-frame">
+          <div class="ph">
+            <img class="drift" src="assets/sanctuary.webp" alt="The sanctuary at Church of the Harvest, lit warm before the service">
+            <div class="shade" aria-hidden="true"></div>
+            <span class="badge">10:00 AM</span>
+          </div>
+        </div>
+        <div class="show-side right">
+          <p>One service.<br>Every Sunday.</p>
+        </div>
+      </div>
+
+      <div class="show-row rv">
+        <div class="show-side">
+          <p class="t">The Table</p>
+          <p class="s">Fellowship meals</p>
+        </div>
+        <div class="show-frame">
+          <div class="ph">
+            <img class="drift" src="assets/dinner.webp" alt="A long fellowship dinner table, food shared after the service">
+            <div class="shade" aria-hidden="true"></div>
+            <span class="badge">After the service</span>
+          </div>
+        </div>
+        <div class="show-side right">
+          <p>Stay for the meal.<br>There is room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7 · TESTIMONIALS — voices switcher ============ -->
+  <section class="voices-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip rv">Voices</span>
+        <h2 class="sec rv d1">What it feels like<br>to come home</h2>
+      </div>
+      <div class="voice-card rv">
+        <div class="voice-quote">
+          <blockquote id="vQuote">"I walked in nervous and left feeling like family. Nobody asked me to be anything but myself."</blockquote>
+          <p class="who" id="vWho"><b>Sarah</b> · part of the church family</p>
+          <div class="voice-foot">
+            <div class="avatars" id="vAvatars" role="tablist" aria-label="Choose a voice"></div>
+          </div>
+        </div>
+        <div class="voice-photo">
+          <img id="vPhoto" src="assets/worship.webp" alt="Hands raised in worship at Church of the Harvest">
+          <div class="shade" aria-hidden="true"></div>
+          <div class="voice-nav">
+            <button type="button" id="vPrev" aria-label="Previous voice">&#8592;</button>
+            <button type="button" id="vNext" aria-label="Next voice">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8 · PROCESS — no surprises ============ -->
+  <section class="process-sec" id="visit">
+    <div class="wrap">
+      <div class="process-grid">
+        <div class="process-left rv">
+          <span class="chip">What to Expect</span>
+          <h2 class="sec">No surprises, from the parking lot to the last song</h2>
+          <p>Four simple steps. No pressure at any of them. Come as you are, and leave whenever you need to.</p>
+          <a class="btn btn-gold" href="#footer">Plan Your Visit <span class="dots"><i></i><i></i></span></a>
+        </div>
+        <div class="steps">
+          <div class="step rv">
+            <p class="num">01</p>
+            <h3>Park and walk in</h3>
+            <p>We are at 110 Industrial Drive in Wayne City. Parking is easy and the doors are open well before 10:00 AM. Someone will smile at you. That is the whole program.</p>
+          </div>
+          <div class="step rv">
+            <p class="num">02</p>
+            <h3>Come as you are</h3>
+            <p>Jeans, boots, Sunday best, whatever you woke up in. Find any seat you like. Nobody is checking, and nobody will single you out or put you on the spot.</p>
+          </div>
+          <div class="step rv">
+            <p class="num">03</p>
+            <h3>Worship and the Word</h3>
+            <p>One service, 10:00 AM. We sing, we pray, and we open the Bible to learn who we are in Christ. It is honest, warm, and unhurried.</p>
+          </div>
+          <div class="step rv">
+            <p class="num">04</p>
+            <h3>Stay a while</h3>
+            <p>Say hello, ask questions, let the kids run a bit. If you would like someone to pray with you, we would be honored. If you need to slip out, that is fine too.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9 · PRICING slot — it costs nothing to come ============ -->
+  <section class="free-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip rv">An Open Door</span>
+        <h2 class="sec rv d1">It costs nothing<br>to come</h2>
+      </div>
+      <div class="free-card rv">
+        <p class="k">Sunday Morning</p>
+        <p class="sub">The doors, and the mornings, are open to you. Everything below is already yours.</p>
+        <div class="free-price">
+          <span class="amt">10:00 AM</span>
+          <span class="per">/ every Sunday</span>
+        </div>
+        <p class="free-star" aria-hidden="true">&#10022;</p>
+        <p class="inc">What's waiting for you</p>
+        <ul class="plus-list">
+          <li><span class="pl" aria-hidden="true">+</span><span>One service, so the whole church is in one room</span></li>
+          <li><span class="pl" aria-hidden="true">+</span><span>A seat that no one has to earn</span></li>
+          <li><span class="pl" aria-hidden="true">+</span><span>Kids and youth welcomed every week</span></li>
+          <li><span class="pl" aria-hidden="true">+</span><span>Someone to pray with you, if you want that</span></li>
+          <li><span class="pl" aria-hidden="true">+</span><span>110 Industrial Drive, Wayne City, IL 62895</span></li>
+        </ul>
+        <div class="free-cta">
+          <a class="btn btn-gold" href="#footer">Plan Your Visit <span class="dots"><i></i><i></i></span></a>
+          <p class="mail">Prefer to call? <a href="tel:+16188953229">(618) 895-3229</a></p>
+        </div>
+        <p class="free-note">No pressure. Come as you are.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 · FAQ ============ -->
+  <section class="faq-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip rv">Questions</span>
+        <h2 class="sec rv d1">Answers to<br>common questions</h2>
+      </div>
+      <div class="faq rv">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>What should I wear?</span><span class="tg" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>Whatever you have on. Some folks dress up, plenty do not. You will not be out of place either way.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>When and where do you meet?</span><span class="tg" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>Sundays at 10:00 AM, one service, at 110 Industrial Drive, Wayne City, IL 62895. The doors open early, so come when you can.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>What about my kids?</span><span class="tg" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>Bring them. Kids and youth are part of the family here, every Sunday. Wiggles and noise do not bother us.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Will I be asked to give money?</span><span class="tg" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>No. Giving is something our church family does; guests are simply guests. It costs nothing to come, and no one will pass you a plate with expectations.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>What does the church believe?</span><span class="tg" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>Bill and Vicki Clark planted this church in 1989 with one purpose: to teach people who they are in Christ and how to pray. Thirty-seven years later, that is still the whole heart of it.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>I have not been to church in years. Is that a problem?</span><span class="tg" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>Not even a little. The doors, and the mornings, are open to you. Come home to the harvest whenever you are ready.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 · JOURNAL — missed a Sunday ============ -->
+  <section class="sermons-sec" id="media">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip rv">Media</span>
+        <h2 class="sec rv d1">Missed a Sunday?</h2>
+      </div>
+      <div class="sermon-grid">
+        <a class="sermon-card rv" href="#">
+          <div class="ph">
+            <img src="assets/studio.webp" alt="The media desk where Sunday messages are recorded">
+            <div class="shade" aria-hidden="true"></div>
+          </div>
+          <div class="body">
+            <p class="kick">Latest Message</p>
+            <h3>This week from the Harvest</h3>
+            <p>The most recent Sunday message, posted each week so you can catch up wherever you are.</p>
+            <span class="go">Watch Sermons</span>
+          </div>
+        </a>
+        <a class="sermon-card rv d1" href="#">
+          <div class="ph">
+            <img src="assets/library.webp" alt="Shelves of well-worn Bibles and study books">
+            <div class="shade" aria-hidden="true"></div>
+          </div>
+          <div class="body">
+            <p class="kick">The Archive</p>
+            <h3>Teaching from past Sundays</h3>
+            <p>Messages on who you are in Christ and how to pray, gathered in one place to revisit anytime.</p>
+            <span class="go">Browse the Archive</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 · FOOTER ============ -->
+  <footer id="footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="rv">
+          <p class="foot-say">Whether it has been a week or a lifetime since you were last in church, <b>we are here, and the light is on.</b></p>
+          <div class="foot-person">
+            <img src="assets/pastors.webp" alt="Bill and Vicki Clark">
+            <div>
+              <p class="n">Bill &amp; Vicki Clark</p>
+              <p class="r">Founding Pastors, since 1989</p>
+            </div>
+          </div>
+        </div>
+        <div class="foot-form rv d1">
+          <h2 class="sec">Get in Touch</h2>
+          <form action="#" method="post">
+            <div class="field"><label class="sr" for="fName" hidden>Your name</label><input id="fName" name="name" type="text" placeholder="Your name *" required></div>
+            <div class="field"><label for="fEmail" hidden>Email</label><input id="fEmail" name="email" type="email" placeholder="Email *" required></div>
+            <div class="field"><label for="fMsg" hidden>Message</label><textarea id="fMsg" name="message" placeholder="Ask a question, or just say hello..."></textarea></div>
+            <button class="btn btn-gold" type="submit">Send Message <span class="dots"><i></i><i></i></span></button>
+            <p class="fine">Or write us anytime at <a href="mailto:contactcoth@yahoo.com" style="border-bottom:1px solid var(--gold-deep)">contactcoth@yahoo.com</a></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="foot-cols rv">
+        <div class="foot-col">
+          <p class="star" aria-hidden="true">&#10022;</p>
+          <h4>Find Us</h4>
+          <address>
+            110 Industrial Drive<br>
+            Wayne City, IL 62895<br>
+            <a href="tel:+16188953229">(618) 895-3229</a><br>
+            Sundays · 10:00 AM
+          </address>
+        </div>
+        <div class="foot-col">
+          <p class="star" aria-hidden="true">&#10022;</p>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gatherings">Gatherings</a></li>
+            <li><a href="#visit">Visit</a></li>
+            <li><a href="#media">Media</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <p class="star" aria-hidden="true">&#10022;</p>
+          <h4>Next Steps</h4>
+          <ul>
+            <li><a href="#visit">Plan Your Visit</a></li>
+            <li><a href="#media">Watch Sermons</a></li>
+            <li><a href="mailto:contactcoth@yahoo.com">Email the Church</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot-mark" aria-hidden="true">Harvest</p>
+    <div class="foot-legal">
+      <p>&copy; 1989&ndash;2026 Church of the Harvest, Wayne City, Illinois</p>
+      <p>Come home to the harvest.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- star-dust field: tiny 1px gold dots, no glow ---------- */
+  var dust = document.getElementById("dust");
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < 130; i++){
+    var s = document.createElement("i");
+    if (i % 7 === 0) s.className = "b";
+    s.style.left = (Math.random() * 100).toFixed(2) + "%";
+    s.style.top  = (Math.random() * 100).toFixed(2) + "%";
+    s.style.opacity = (0.25 + Math.random() * 0.6).toFixed(2);
+    frag.appendChild(s);
+  }
+  dust.appendChild(frag);
+
+  /* ---------- reveal on scroll ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+
+  /* ---------- manifesto: words dim-to-lit as you scroll (Luna's device) ---------- */
+  var man = document.getElementById("manifesto");
+  var goldWords = (man.getAttribute("data-gold") || "").split(",");
+  var words = man.textContent.trim().split(/\s+/);
+  man.innerHTML = words.map(function(w){
+    var bare = w.replace(/[.,:;!?"]/g, "");
+    var g = goldWords.indexOf(bare) > -1 ? " gold" : "";
+    return '<span class="w' + g + '">' + w + "</span>";
+  }).join(" ");
+  var spans = man.querySelectorAll(".w");
+
+  function lightWords(){
+    var r = man.getBoundingClientRect();
+    var vh = window.innerHeight;
+    /* progress: 0 when manifesto center enters at 85% viewport, 1 at 35% */
+    var center = r.top + r.height / 2;
+    var p = (vh * 0.9 - center) / (vh * 0.55);
+    p = Math.max(0, Math.min(1, p));
+    var lit = Math.floor(p * spans.length);
+    for (var i = 0; i < spans.length; i++){
+      spans[i].classList.toggle("lit", i < lit);
+    }
+  }
+  if (reduced){
+    spans.forEach(function(s){ s.classList.add("lit"); });
+  }
+
+  /* ---------- scroll-driven drift: hero card + big photos ---------- */
+  var heroCard = document.getElementById("heroCard");
+  var drifts = document.querySelectorAll("img.drift");
+  var ticking = false;
+
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      if (!reduced){
+        var y = window.scrollY;
+        if (heroCard && y < window.innerHeight * 1.4){
+          heroCard.style.transform = "translateY(" + (y * -0.06).toFixed(1) + "px)";
+        }
+        drifts.forEach(function(img){
+          var r = img.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) return;
+          var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          img.style.transform = "translateY(" + (p * 26).toFixed(1) + "px) scale(1.08)";
+        });
+      }
+      lightWords();
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- testimonial switcher ---------- */
+  var voices = [
+    { name: "Sarah",  quote: "“I walked in nervous and left feeling like family. Nobody asked me to be anything but myself.”", img: "assets/worship.webp", pos: "50% 30%" },
+    { name: "James",  quote: "“What kept me coming back was the prayer. People here actually pray with you, not just for you.”", img: "assets/group.webp", pos: "50% 40%" },
+    { name: "Deb",    quote: "“It is one service, so you see the whole church in one room. The kids, the grandparents, everybody.”", img: "assets/sanctuary.webp", pos: "50% 55%" },
+    { name: "Marcus", quote: "“I had not set foot in a church in years. Nobody made a thing of it. They just made room at the table.”", img: "assets/dinner.webp", pos: "50% 50%" },
+    { name: "Ann",    quote: "“The teaching is simple in the best way. Who you are in Christ, and how to pray. It changed my mornings.”", img: "assets/library.webp", pos: "50% 50%" },
+    { name: "Tyler",  quote: "“The youth here get taken seriously. My questions were never too big or too messy for anyone.”", img: "assets/youth.webp", pos: "50% 35%" }
+  ];
+  var avatarCrops = ["assets/group.webp","assets/worship.webp","assets/dinner.webp","assets/kids.webp","assets/courtyard.webp","assets/youth.webp"];
+  var vQuote = document.getElementById("vQuote");
+  var vWho = document.getElementById("vWho");
+  var vPhoto = document.getElementById("vPhoto");
+  var vAvatars = document.getElementById("vAvatars");
+  var current = 0;
+
+  voices.forEach(function(v, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", "Voice: " + v.name);
+    var im = document.createElement("img");
+    im.src = avatarCrops[idx % avatarCrops.length];
+    im.alt = "";
+    im.style.objectPosition = "50% " + (20 + (idx * 13) % 55) + "%";
+    b.appendChild(im);
+    b.addEventListener("click", function(){ setVoice(idx); });
+    vAvatars.appendChild(b);
+  });
+  var avBtns = vAvatars.querySelectorAll("button");
+
+  function setVoice(i){
+    current = (i + voices.length) % voices.length;
+    var v = voices[current];
+    vQuote.textContent = v.quote;
+    vWho.innerHTML = "<b>" + v.name + "</b> · part of the church family";
+    vPhoto.src = v.img;
+    vPhoto.style.objectPosition = v.pos;
+    avBtns.forEach(function(b, k){
+      b.classList.toggle("on", k === current);
+      b.setAttribute("aria-selected", k === current ? "true" : "false");
+    });
+  }
+  document.getElementById("vPrev").addEventListener("click", function(){ setVoice(current - 1); });
+  document.getElementById("vNext").addEventListener("click", function(){ setVoice(current + 1); });
+  setVoice(0);
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!open){
+        item.classList.add("open");
+        q.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* ---------- form: prevent dead submit on href="#" era page ---------- */
+  var form = document.querySelector(".foot-form form");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = form.querySelector("button[type=submit]");
+    btn.textContent = "Thank you. We will be in touch.";
+  });
+})();
+</script>
+</body>
+</html>

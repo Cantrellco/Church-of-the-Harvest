@@ -1,0 +1,23 @@
+node_modules/
+.impeccable/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+
+# Image masters. The site renders entirely from .webp — no shipped page,
+# stylesheet, or script references a .png. Masters stay local.
+*.png
+
+# Raw generations behind the 18 painted objects in assets/obj/ (74 MB)
+assets/obj-src/
+
+# Screenshot archives stay local. The exception: shots2/ and shots3/ keep
+# the 26 .webp thumbnails the hub pages render as preview cards.
+shots/
+shots-final/
+shots-jesus/
+shots2/*
+shots3/*
+!shots2/*.webp
+!shots3/*.webp

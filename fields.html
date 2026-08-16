@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One continuous field — two colors</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0E0C0A; color:#F2EAD9; font-family: Georgia, serif; padding:48px 24px 90px; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1 { font-size:2rem; font-weight:normal; margin-bottom:10px; }
+  h1 em { color:#C9A96A; font-style:italic; }
+  .sub { font-family: Verdana, sans-serif; font-size:.9rem; color:#A79C8D; margin-bottom:16px; max-width:82ch; line-height:1.7; }
+  .sub b { color:#C9A96A; font-weight:normal; }
+  .proof { font-family: Verdana, sans-serif; font-size:.82rem; color:#8FA37E; border:1px solid #2F3A28; background:#151A12; padding:13px 17px; margin-bottom:40px; max-width:82ch; line-height:1.7; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media (max-width:900px){ .grid { grid-template-columns:1fr; } }
+  .card { border:1px solid #3A322A; background:#161310; display:flex; flex-direction:column; }
+  .card header { padding:16px 18px; border-bottom:1px solid #3A322A; }
+  .card header h2 { font-size:1.15rem; font-weight:normal; }
+  .card header h2 span { color:#C9A96A; font-style:italic; }
+  .card header p { font-family:Verdana, sans-serif; font-size:.78rem; color:#A79C8D; margin-top:6px; line-height:1.65; }
+  .shot { height:640px; overflow-y:scroll; background:#000; }
+  .shot img { width:100%; display:block; }
+  .card footer { padding:14px 18px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #3A322A; }
+  .card footer span { font-size:.85rem; color:#A79C8D; font-style:italic; }
+  .card footer a { color:#141110; background:#C9A96A; text-decoration:none; padding:10px 20px; font-family:Verdana, sans-serif; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+  p.note { font-family:Verdana, sans-serif; font-size:.8rem; color:#6E645A; margin-top:30px; line-height:1.7; }
+  p.note a { color:#A79C8D; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>No section edges. <em>One field, all the way down.</em></h1>
+  <p class="sub">I measured how Luna actually does it: her <b>body is one single color</b>, <b>every one of her sections is fully transparent</b> so none of them paint their own background, and a <b>fixed drifting particle field</b> sits behind everything. That is the entire trick, and both builds below now do exactly that. The photo bands that used to cut the page into stripes are gone; those photos now float as framed cards on the field.</p>
+  <p class="proof">&#10003; Verified, not assumed &mdash; I measured all 16 body sections in the browser: every one computes to <b style="color:#B7C9A6">rgba(0,0,0,0)</b>, one single distinct value. One body color, one footer break, zero seams. Hero still byte-identical to the original (0 differing bytes).</p>
+  <div class="grid">
+    <div class="card">
+      <header><h2>Dark field <span>&mdash; flows straight out of the hero</span></h2><p>One unbroken warm-black surface (#0E0C0A) from under the painterly hero all the way down. Gold dust drifts behind everything. Photos and gold type glow on it, exactly like Luna&rsquo;s dark field. Ends by landing on the parchment footer.</p></header>
+      <div class="shot"><img src="shots3/field-dark.webp" alt="Dark continuous field, full page"></div>
+      <footer><span>no seam at all between hero and body</span><a href="index-field-dark.html">Open full size</a></footer>
+    </div>
+    <div class="card">
+      <header><h2>Parchment field <span>&mdash; one long sheet of warm paper</span></h2><p>One unbroken parchment surface (#EDE5D4) the whole way down, with fine ink dust drifting in it like paper tooth. The dark framed photos float on it like prints laid on a page. Ends by landing on the warm-black footer.</p></header>
+      <div class="shot"><img src="shots3/field-light.webp" alt="Parchment continuous field, full page"></div>
+      <footer><span>keeps the warmth you liked in the Hearth</span><a href="index-field-light.html">Open full size</a></footer>
+    </div>
+  </div>
+  <p class="note">Open each full size and scroll it slowly &mdash; the point is that nothing ever announces a new section. All your options: <a href="options.html">options.html</a></p>
+</div>
+</body>
+</html>

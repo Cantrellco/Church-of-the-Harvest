@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pick a direction — Church of the Harvest redesign</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#141110; color:#EDE5D2; font-family: Georgia, serif; padding:48px 24px 90px; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1 { font-size:2.1rem; font-weight:normal; margin-bottom:10px; }
+  .sub { font-size:1rem; color:#A79C8D; margin-bottom:44px; max-width:75ch; line-height:1.65; }
+  .sub b { color:#C9A96A; font-weight:normal; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media (max-width:900px){ .grid { grid-template-columns:1fr; } }
+  .card { border:1px solid #3A322A; background:#1B1713; display:flex; flex-direction:column; }
+  .card header { padding:16px 18px; display:flex; align-items:baseline; gap:12px; border-bottom:1px solid #3A322A; }
+  .card header .n { font-size:1.5rem; color:#C9A96A; }
+  .card header h2 { font-size:1.05rem; font-weight:normal; }
+  .card header p { font-size:.78rem; color:#A79C8D; margin-left:auto; text-align:right; font-family:Verdana, sans-serif; }
+  .shot { height:520px; overflow-y:scroll; background:#000; }
+  .shot img { width:100%; display:block; }
+  .card footer { padding:14px 18px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #3A322A; }
+  .card footer span { font-size:.85rem; color:#A79C8D; font-style:italic; }
+  .card footer a { color:#141110; background:#C9A96A; text-decoration:none; padding:10px 20px; font-family:Verdana, sans-serif; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Four fresh starts. Pick one.</h1>
+  <p class="sub">Complete redesigns, built from scratch on everything locked in so far: your real info, warmth, dark-marble luxury, square buttons, no gradients, no glows, no sign hero. Each thumbnail <b>scrolls</b> — scroll inside it to see the whole page, or open it full size. Then tell me: <b>&ldquo;build out B&rdquo;</b>, or mix — <b>&ldquo;A&rsquo;s warmth with B&rsquo;s arches&rdquo;</b>. Whichever you pick, I&rsquo;ll build the full five-page site in that direction.</p>
+  <div class="grid">
+    <div class="card">
+      <header><span class="n">A</span><h2>The Hearth</h2><p>warm parchment editorial<br>hymnal drop-cap letter, gilt-framed photos</p></header>
+      <div class="shot"><img src="shots3/dir-a.webp" alt="Direction A full page"></div>
+      <footer><span>the light one, warmest of all</span><a href="direction-a.html">Open full size</a></footer>
+    </div>
+    <div class="card">
+      <header><span class="n">B</span><h2>The Cathedral</h2><p>dark marble monolith<br>carved inscriptions, arched colonnade</p></header>
+      <div class="shot"><img src="shots3/dir-b.webp" alt="Direction B full page"></div>
+      <footer><span>the reverent one, most luxurious</span><a href="direction-b.html">Open full size</a></footer>
+    </div>
+    <div class="card">
+      <header><span class="n">C</span><h2>The Table</h2><p>photo-first documentary<br>&ldquo;The table is set.&rdquo;</p></header>
+      <div class="shot"><img src="shots3/dir-c.webp" alt="Direction C full page"></div>
+      <footer><span>the human one, photography leads</span><a href="direction-c.html">Open full size</a></footer>
+    </div>
+    <div class="card">
+      <header><span class="n">D</span><h2>The Estate</h2><p>quiet luxury stationery<br>engraved gold frame, CH monogram</p></header>
+      <div class="shot"><img src="shots3/dir-d.webp" alt="Direction D full page"></div>
+      <footer><span>the refined one, quietest luxury</span><a href="direction-d.html">Open full size</a></footer>
+    </div>
+  </div>
+</div>
+</body>
+</html>

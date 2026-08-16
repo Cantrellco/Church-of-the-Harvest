@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church of the Harvest · Wayne City, Illinois</title>
+<meta name="description" content="Come home to the harvest. One congregation, one service, Sundays at 10:00 AM. Planted 1989 in Wayne City, Illinois by Bill and Vicki Clark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --parchment:#F2EAD9;
+    --cream:#F7F1E4;
+    --band:#EAE0C9;
+    --ink:#2B2118;
+    --ink-soft:#5A4B3C;
+    --dark:#171310;
+    --dark-2:#211913;
+    --gold:#C9A96A;
+    --gold-deep:#8A6D3E;
+    --hairline:rgba(43,33,24,.16);
+    --hairline-strong:rgba(43,33,24,.32);
+    --hairline-light:rgba(242,234,217,.22);
+    --serif:'Sorts Mill Goudy', Georgia, serif;
+    --display:'Cormorant Garamond', Georgia, serif;
+    --sans:'Archivo', Helvetica, sans-serif;
+    --wrap:1240px;
+  }
+
+  /* ============ RESET ============ */
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);
+    background:var(--parchment);
+    color:var(--ink);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+  .on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--gold)}
+
+  .skip-link{
+    position:absolute;left:-9999px;top:0;z-index:200;
+    background:var(--dark);color:var(--parchment);
+    font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    padding:12px 20px;
+  }
+  .skip-link:focus{left:0}
+
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+  /* ============ TYPE UTILITIES ============ */
+  .kicker{
+    font-family:var(--sans);font-weight:600;font-size:10.5px;
+    letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);
+  }
+  .chip{
+    display:inline-block;
+    font-family:var(--sans);font-weight:600;font-size:10.5px;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);
+    border:1px solid rgba(138,109,62,.42);border-radius:3px;
+    padding:.62em 1.1em;background:rgba(247,241,228,.55);
+  }
+  .on-dark .chip{color:#E8DEC7;border-color:rgba(242,234,217,.32);background:rgba(23,19,16,.35)}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.01em}
+  h1 em,h2 em,.opener em{
+    font-family:var(--display);font-style:italic;font-weight:500;
+    color:var(--gold-deep);letter-spacing:0;
+  }
+  .on-dark h2 em,.on-dark .opener em{color:var(--gold)}
+
+  .lede{font-size:1.16rem;line-height:1.7;color:var(--ink-soft);max-width:34em}
+  .lede strong{color:var(--ink);font-weight:400}
+  .note-italic{font-family:var(--display);font-style:italic;font-size:1.22rem;color:var(--ink-soft)}
+
+  /* ============ BUTTONS ============ */
+  .btn{
+    display:inline-block;cursor:pointer;
+    font-family:var(--sans);font-weight:600;font-size:11.5px;
+    letter-spacing:.18em;text-transform:uppercase;
+    padding:17px 30px;border-radius:2px;border:1px solid transparent;
+    transition:background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .btn-gold{background:var(--gold);color:#1C1509}
+  .btn-gold:hover{background:#B8975A}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--hairline-strong)}
+  .btn-ghost:hover{border-color:var(--gold-deep);color:var(--gold-deep)}
+  .btn-ghost-light{background:transparent;color:var(--parchment);border-color:rgba(242,234,217,.42)}
+  .btn-ghost-light:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ============ GILT FRAME DEVICE ============ */
+  .frame{
+    background:var(--dark-2);
+    padding:clamp(10px,1.4vw,16px);
+    border:1px solid rgba(201,169,106,.6);
+    box-shadow:0 30px 60px -30px rgba(23,19,16,.45);
+  }
+  .frame img{width:100%;height:100%;object-fit:cover;border:1px solid rgba(201,169,106,.35)}
+  .frame img.warm{filter:sepia(.38) hue-rotate(-8deg) saturate(1.12) brightness(.97)}
+
+  .vert-caption{
+    font-family:var(--sans);font-weight:600;font-size:9.5px;
+    letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);
+    writing-mode:vertical-rl;transform:rotate(180deg);
+    white-space:nowrap;
+  }
+
+  /* ============ REVEAL MOTION (gated behind html.js so no-JS still renders) ============ */
+  html.js .rv{opacity:0;transform:translateY(30px);
+    transition:opacity .95s ease,transform .95s cubic-bezier(.22,.61,.21,1);
+    transition-delay:var(--d,0s);
+  }
+  html.js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    html.js .rv{opacity:1;transform:none;transition:none}
+    .wline span{opacity:1 !important;transform:none !important;transition:none !important}
+    .marquee-word{transform:translateY(-50%) !important}
+  }
+
+  /* ============ HEADER ============ */
+  .topline{height:3px;background:var(--gold)}
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:var(--parchment);
+    border-bottom:1px solid var(--hairline);
+    transition:box-shadow .3s ease;
+  }
+  header.site.scrolled{box-shadow:0 14px 34px -22px rgba(23,19,16,.35)}
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(20px,4vw,48px);max-width:var(--wrap);margin:0 auto;
+  }
+  .brand .kicker{display:block;font-size:9px;margin-bottom:2px}
+  .brand .wordmark{font-family:var(--serif);font-size:1.35rem;line-height:1.1;letter-spacing:.005em}
+  .nav-links{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px)}
+  .nav-links a{
+    font-family:var(--sans);font-weight:600;font-size:10.5px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+    padding:6px 2px;border-bottom:1px solid transparent;
+    transition:color .2s ease,border-color .2s ease;
+  }
+  .nav-links a:hover{color:var(--gold-deep);border-bottom-color:var(--gold)}
+  .nav-cta{margin-left:6px}
+  .menu-btn{
+    display:none;background:none;border:1px solid var(--hairline-strong);border-radius:2px;
+    padding:10px 12px;cursor:pointer;
+  }
+  .menu-btn span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0}
+  .mobile-panel{display:none;border-top:1px solid var(--hairline);background:var(--cream)}
+  .mobile-panel a{
+    display:block;padding:16px clamp(20px,4vw,48px);
+    font-family:var(--sans);font-weight:600;font-size:11px;
+    letter-spacing:.2em;text-transform:uppercase;
+    border-bottom:1px solid var(--hairline);
+  }
+  header.site.open .mobile-panel{display:block}
+
+  /* ============ HERO ============ */
+  .hero{padding:clamp(64px,9vh,120px) 0 clamp(64px,8vh,110px);position:relative}
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+    gap:clamp(40px,6vw,90px);align-items:center;
+  }
+  .hero h1{font-size:clamp(3.4rem,6.6vw,6.1rem);margin:26px 0 30px;max-width:9.5em}
+  .hero h1 em{font-size:1.04em}
+  .hero .lede{margin-bottom:40px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:56px}
+  .hero-fact{
+    border-top:1px solid var(--hairline);padding-top:22px;
+    display:flex;align-items:baseline;gap:18px;max-width:520px;
+  }
+  .hero-fact .year{font-family:var(--serif);font-size:1.7rem;color:var(--gold-deep)}
+  .hero-fact p{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;color:var(--ink-soft);line-height:1.6}
+  .hero-visual{position:relative;display:flex;gap:16px;align-items:stretch}
+  .hero-visual .vert-caption{align-self:flex-start;padding-top:6px}
+  .hero-figure{flex:1}
+  .hero-figure .frame{aspect-ratio:4/4.6}
+  .hero-figure figcaption{
+    margin-top:16px;text-align:right;
+    font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--ink-soft);
+  }
+
+  /* ============ PURPOSE LINE ============ */
+  .purpose{
+    padding:clamp(90px,14vh,170px) 0;
+    border-top:1px solid var(--hairline);
+    text-align:center;
+  }
+  .purpose .kicker{display:block;margin-bottom:34px}
+  .wline{
+    font-family:var(--display);font-style:italic;font-weight:400;
+    font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:1.28;
+    max-width:24em;margin:0 auto;color:var(--ink);
+  }
+  .wline .gld{color:var(--gold-deep)}
+  .wline span{display:inline-block;opacity:0;transform:translateY(.55em);
+    transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.21,1);
+    transition-delay:var(--wd,0s);
+  }
+  .wline.in span{opacity:1;transform:none}
+  .purpose .attribution{
+    margin-top:36px;font-family:var(--sans);font-weight:600;font-size:10.5px;
+    letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);
+  }
+
+  /* ============ FOUNDERS LETTER + MARQUEE WORD ============ */
+  .letter-sect{
+    position:relative;overflow:hidden;
+    padding:clamp(90px,13vh,170px) 0;
+    border-top:1px solid var(--hairline);
+  }
+  .marquee-word{
+    position:absolute;top:50%;left:-4%;transform:translateY(-50%);
+    font-family:var(--display);font-style:italic;font-weight:400;
+    font-size:clamp(11rem,30vw,25rem);line-height:1;
+    color:rgba(138,109,62,.12);white-space:nowrap;
+    pointer-events:none;user-select:none;z-index:0;
+  }
+  .letter-card{
+    position:relative;z-index:1;
+    max-width:1020px;margin:0 auto;
+    background:var(--cream);
+    border:1px solid var(--hairline);
+    border-radius:4px;
+    box-shadow:0 34px 70px -40px rgba(23,19,16,.35);
+    padding:clamp(36px,5.5vw,72px);
+  }
+  .letter-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,4.5vw,64px)}
+  .letter-photo .frame{aspect-ratio:4/4.9}
+  .letter-photo .photo-meta{margin-top:16px}
+  .letter-photo .photo-meta .name{
+    font-family:var(--sans);font-weight:600;font-size:10.5px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--ink);
+  }
+  .letter-photo .photo-meta .role{
+    font-family:var(--display);font-style:italic;font-size:1rem;color:var(--ink-soft);margin-top:3px;
+  }
+  .letter-photo .count{
+    margin-top:30px;padding-top:20px;border-top:1px solid var(--hairline);
+  }
+  .letter-photo .count .big{font-size:1.5rem;line-height:1.25}
+  .letter-photo .count .small{
+    font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft);margin-top:6px;
+  }
+  .letter-body h2{font-size:clamp(2.1rem,3.4vw,2.9rem);margin:16px 0 30px}
+  .letter-body p{margin-bottom:1.35em;color:#3A2F24;font-size:1.06rem}
+  .letter-body > p:first-of-type::first-letter{
+    font-family:var(--serif);float:left;
+    font-size:4.9em;line-height:.78;
+    padding:.06em .14em 0 0;color:var(--gold-deep);
+  }
+  .letter-body .purpose-quote{font-family:var(--display);font-style:italic;color:var(--gold-deep)}
+  .signature{margin-top:34px;border-top:1px solid var(--hairline);padding-top:24px}
+  .signature .sig-name{font-family:var(--display);font-style:italic;font-size:1.75rem;color:var(--ink)}
+  .signature .sig-role{
+    margin-top:6px;font-family:var(--sans);font-weight:600;font-size:10px;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);
+  }
+
+  /* ============ GATHERINGS ============ */
+  .gatherings{background:var(--band);border-top:1px solid var(--hairline);padding:clamp(90px,13vh,170px) 0}
+  .sect-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:clamp(48px,7vh,84px)}
+  .sect-head h2{font-size:clamp(2.7rem,4.8vw,4.1rem);margin-top:20px;max-width:12em}
+  .sect-head .note-italic{max-width:17em;text-align:right;padding-bottom:10px}
+  .gather-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,90px);align-items:start}
+  .gather-visual{display:flex;gap:16px}
+  .gather-visual .frame{flex:1;aspect-ratio:4/4.7}
+  .gather-list li{border-top:1px solid var(--hairline-strong);padding:30px 0 32px}
+  .gather-list li:last-child{border-bottom:1px solid var(--hairline-strong)}
+  .g-row-top{display:flex;align-items:baseline;gap:16px}
+  .g-plus{font-family:var(--display);font-size:1.5rem;color:var(--gold-deep);line-height:1;transform:translateY(2px)}
+  .g-title{font-size:1.55rem;line-height:1.2}
+  .g-time{
+    margin-left:auto;font-family:var(--sans);font-weight:600;font-size:10px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);white-space:nowrap;
+    padding-top:6px;
+  }
+  .g-desc{margin-top:10px;padding-left:34px;font-family:var(--display);font-style:italic;font-size:1.14rem;color:var(--ink-soft)}
+  .gather-cta{margin-top:38px;padding-left:34px}
+
+  /* ============ DARK STATS BLOCK (the one full-bleed photo moment) ============ */
+  .story{position:relative;color:var(--parchment);overflow:hidden}
+  .story .bg{position:absolute;inset:0;z-index:0}
+  .story .bg img{width:100%;height:100%;object-fit:cover;filter:sepia(.22) brightness(.92)}
+  .story .veil{position:absolute;inset:0;background:rgba(23,19,16,.78);z-index:1}
+  .story .inner{position:relative;z-index:2;padding:clamp(100px,15vh,190px) 0}
+  .story .chip{margin-bottom:44px}
+  .opener{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(3rem,7vw,6.4rem);line-height:1;
+    max-width:10em;margin-bottom:clamp(60px,9vh,110px);
+  }
+  .opener em{font-size:1.04em}
+  .story-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,3.5vw,48px)}
+  .stat{border-left:1px solid var(--hairline-light);padding-left:clamp(20px,2.4vw,34px)}
+  .stat .num{
+    font-family:var(--display);font-style:italic;font-weight:300;
+    font-size:clamp(4.2rem,8.5vw,7.5rem);line-height:.95;color:var(--gold);
+  }
+  .stat .num .suffix{font-size:.34em;font-style:italic;letter-spacing:.02em;color:rgba(242,234,217,.85)}
+  .stat p{margin-top:18px;font-size:1rem;color:rgba(242,234,217,.82);max-width:22em;line-height:1.7}
+  .stat-1{grid-column:1 / span 4}
+  .stat-2{grid-column:5 / span 4;margin-top:clamp(40px,7vh,90px)}
+  .stat-3{grid-column:9 / span 4;margin-top:clamp(80px,13vh,160px)}
+  .story-aside{
+    grid-column:8 / span 5;margin-top:clamp(56px,9vh,110px);
+    border-left:1px solid var(--hairline-light);padding-left:clamp(20px,2.4vw,34px);
+  }
+  .story-aside p{font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,1.9vw,1.55rem);line-height:1.55;color:rgba(242,234,217,.92)}
+
+  /* ============ VISIT / STICKY STEPS ============ */
+  .visit{padding:clamp(90px,13vh,170px) 0;border-top:1px solid var(--hairline)}
+  .visit-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(48px,6.5vw,100px);align-items:start}
+  .visit-left{position:sticky;top:130px}
+  .visit-left h2{font-size:clamp(2.7rem,4.8vw,4.1rem);margin:20px 0 22px;max-width:9em}
+  .visit-left .note-italic{display:block;margin-bottom:42px}
+  .find-us{border-top:1px solid var(--hairline);padding-top:26px;max-width:420px}
+  .find-us .kicker{display:block;margin-bottom:14px}
+  .find-us address{font-style:normal;font-size:1.12rem;line-height:1.6}
+  .find-us .meta{
+    margin-top:10px;font-family:var(--sans);font-size:12.5px;
+    letter-spacing:.03em;color:var(--ink-soft);
+  }
+  .visit-left .btn{margin-top:30px}
+  .steps li{
+    background:var(--cream);border:1px solid var(--hairline);border-radius:4px;
+    padding:clamp(28px,3.4vw,44px);
+    display:flex;gap:clamp(20px,2.6vw,36px);align-items:flex-start;
+  }
+  .steps li + li{margin-top:22px}
+  .step-num{
+    font-family:var(--display);font-style:italic;font-weight:400;
+    font-size:clamp(2.6rem,3.6vw,3.4rem);line-height:.9;color:var(--gold-deep);
+    min-width:1.6em;
+  }
+  .step-body h3{font-size:1.45rem;margin-bottom:10px}
+  .step-body p{color:var(--ink-soft);font-size:1.04rem}
+
+  /* ============ MEDIA STRIP ============ */
+  .media-strip{border-top:1px solid var(--hairline);padding:clamp(70px,10vh,120px) 0}
+  .media-grid{
+    display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) auto;
+    gap:clamp(32px,5vw,72px);align-items:center;
+  }
+  .media-grid .frame{aspect-ratio:16/11}
+  .media-copy h2{font-size:clamp(2rem,3.2vw,2.8rem);margin:16px 0 18px}
+  .media-copy p{color:var(--ink-soft);max-width:34em}
+
+  /* ============ FOOTER ============ */
+  footer.site{background:var(--dark);color:var(--parchment)}
+  .foot-gold{height:3px;background:var(--gold)}
+  .foot-main{
+    display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2.6fr));
+    gap:clamp(36px,5vw,72px);
+    padding:clamp(64px,9vh,110px) 0 clamp(48px,7vh,80px);
+  }
+  .foot-brand .kicker{color:var(--gold)}
+  .foot-brand .wordmark{font-size:1.9rem;line-height:1.15;margin:10px 0 8px}
+  .foot-brand .tag{font-family:var(--display);font-style:italic;font-size:1.15rem;color:rgba(242,234,217,.75)}
+  .foot-brand .btn{margin-top:30px}
+  .foot-col h4{
+    font-family:var(--sans);font-weight:600;font-size:10px;
+    letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;
+  }
+  .foot-col li{margin-bottom:10px;font-size:1rem;color:rgba(242,234,217,.85)}
+  .foot-col a{border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease}
+  .foot-col a:hover{color:var(--gold);border-bottom-color:rgba(201,169,106,.5)}
+  .foot-bottom{
+    border-top:1px solid var(--hairline-light);
+    padding:26px 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+    font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:rgba(242,234,217,.55);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1020px){
+    .story-grid{gap:34px}
+    .stat-1{grid-column:1 / span 6}
+    .stat-2{grid-column:7 / span 6;margin-top:60px}
+    .stat-3{grid-column:1 / span 6;margin-top:40px}
+    .story-aside{grid-column:7 / span 6;margin-top:60px}
+  }
+  @media (max-width:940px){
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .hero-grid,.gather-grid,.visit-grid,.letter-grid{grid-template-columns:1fr}
+    .hero-visual{max-width:560px}
+    .sect-head .note-italic{text-align:left}
+    .visit-left{position:static}
+    .media-grid{grid-template-columns:1fr;align-items:start}
+    .media-grid .frame{max-width:420px}
+    .foot-main{grid-template-columns:1fr 1fr}
+    .letter-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+    .letter-photo .count{margin-top:0}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .hero-ctas .btn{width:100%;text-align:center}
+    .story-grid{display:block}
+    .stat,.story-aside{margin-top:48px !important}
+    .stat-1{margin-top:0 !important}
+    .g-time{margin-left:34px;flex-basis:100%}
+    .g-row-top{flex-wrap:wrap}
+    .foot-main{grid-template-columns:1fr}
+    .steps li{flex-direction:column;gap:14px}
+    .letter-photo{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topline"></div>
+
+<header class="site" id="siteHeader">
+  <div class="nav-row">
+    <a class="brand" href="#" aria-label="Church of the Harvest, Wayne City, Illinois. Home.">
+      <span class="kicker">Wayne City · Illinois</span>
+      <span class="wordmark">Church of the Harvest</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Gatherings</a>
+      <a href="#">Visit</a>
+      <a href="#">Media</a>
+      <a href="#" class="btn btn-gold nav-cta" style="padding:13px 22px">Plan Your Visit</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobilePanel" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Gatherings</a>
+    <a href="#">Visit</a>
+    <a href="#">Media</a>
+    <a href="#">Plan Your Visit</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="chip rv">Sundays at 10:00 AM · One Service</span>
+        <h1 class="rv" style="--d:.08s">Come home<br>to the <em>harvest.</em></h1>
+        <p class="lede rv" style="--d:.16s">One congregation, one service, one long table of ordinary people in Wayne City, Illinois. <strong>No pressure. Come as you are.</strong></p>
+        <div class="hero-ctas rv" style="--d:.24s">
+          <a href="#" class="btn btn-gold">Plan Your Visit</a>
+          <a href="#" class="btn btn-ghost">Watch Sermons</a>
+        </div>
+        <div class="hero-fact rv" style="--d:.32s">
+          <span class="year">1989</span>
+          <p>Planted by Bill &amp; Vicki Clark. Thirty-seven years and counting. Same town, same purpose, same open door.</p>
+        </div>
+      </div>
+      <div class="hero-visual rv" style="--d:.2s">
+        <span class="vert-caption" aria-hidden="true">The Sanctuary · Sunday Morning</span>
+        <figure class="hero-figure">
+          <div class="frame"><img src="assets/sanctuary.webp" alt="The sanctuary of Church of the Harvest on a Sunday morning, warm lights hung above rows of chairs and a wooden cross at the front."></div>
+          <figcaption>The doors, and the mornings, are open to you.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PURPOSE LINE ================= -->
+  <section class="purpose">
+    <div class="wrap">
+      <span class="kicker rv">Our purpose, unchanged since 1989</span>
+      <p class="wline" id="purposeLine">To teach people who they are in Christ, and <span class="gld">how to pray.</span></p>
+      <p class="attribution rv" style="--d:.4s">The whole of it, in one sentence</p>
+    </div>
+  </section>
+
+  <!-- ================= FOUNDERS LETTER ================= -->
+  <section class="letter-sect" id="letterSect">
+    <div class="marquee-word" id="marqueeWord" aria-hidden="true">home, home, home,</div>
+    <div class="wrap">
+      <div class="letter-card rv">
+        <div class="letter-grid">
+          <div class="letter-photo">
+            <div>
+              <div class="frame"><img src="assets/pastors.webp" alt="Bill and Vicki Clark standing together in front of a bookshelf in the church library."></div>
+              <div class="photo-meta">
+                <p class="name">Bill &amp; Vicki Clark</p>
+                <p class="role">Planted the church, 1989</p>
+              </div>
+            </div>
+            <div class="count">
+              <p class="big">Thirty-seven years and counting.</p>
+              <p class="small">Same town. Same purpose. Same open door.</p>
+            </div>
+          </div>
+          <div class="letter-body">
+            <span class="chip">From Bill &amp; Vicki Clark</span>
+            <h2>A letter from the <em>founders</em></h2>
+            <p>We planted this church in 1989 with one purpose, and we have never needed another: <span class="purpose-quote">to teach people who they are in Christ and how to pray.</span> Thirty-seven years later, that is still the whole of it.</p>
+            <p>There are no stage lights here and no fine print. What there is, is a room of ordinary people who have found that God is kind, that prayer is learned the way anything is learned, by doing it together, and that a Sunday morning is a very good place to begin.</p>
+            <p>If you have been away from church a long while, or have never been at all, you will not be singled out or asked to stand. Come sit with us. Stay for coffee afterward. The doors, and the mornings, are open to you.</p>
+            <div class="signature">
+              <p class="sig-name">Bill &amp; Vicki Clark</p>
+              <p class="sig-role">Founding Pastors · Church of the Harvest</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GATHERINGS ================= -->
+  <section class="gatherings">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="chip rv">Gatherings</span>
+          <h2 class="rv" style="--d:.08s">The week, kept <em>simply.</em></h2>
+        </div>
+        <p class="note-italic rv" style="--d:.16s">Three gatherings. Every one of them open to you.</p>
+      </div>
+      <div class="gather-grid">
+        <div class="gather-visual rv">
+          <span class="vert-caption" aria-hidden="true">Sunday Worship · 10:00 AM</span>
+          <div class="frame"><img src="assets/worship.webp" class="warm" alt="The congregation gathered under warm hanging lights during Sunday worship."></div>
+        </div>
+        <div>
+          <ul class="gather-list">
+            <li class="rv">
+              <div class="g-row-top">
+                <span class="g-plus" aria-hidden="true">+</span>
+                <h3 class="g-title">Sunday Worship</h3>
+                <span class="g-time">Sundays · 10:00 AM</span>
+              </div>
+              <p class="g-desc">Songs, scripture, and a plain-spoken word. One service, about an hour, coffee before.</p>
+            </li>
+            <li class="rv" style="--d:.1s">
+              <div class="g-row-top">
+                <span class="g-plus" aria-hidden="true">+</span>
+                <h3 class="g-title">The Table</h3>
+                <span class="g-time">Midweek · In Homes</span>
+              </div>
+              <p class="g-desc">A shared meal, unhurried prayer, real conversation. The way prayer gets learned.</p>
+            </li>
+            <li class="rv" style="--d:.2s">
+              <div class="g-row-top">
+                <span class="g-plus" aria-hidden="true">+</span>
+                <h3 class="g-title">Harvest Kids</h3>
+                <span class="g-time">Sundays · During Service</span>
+              </div>
+              <p class="g-desc">Checked in, cared for, and home with glitter on their shoes.</p>
+            </li>
+          </ul>
+          <div class="gather-cta rv" style="--d:.28s">
+            <a href="#" class="btn btn-ghost">See All Gatherings</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE STORY, IN PLAIN NUMBERS (single dark photo block) ================= -->
+  <section class="story on-dark">
+    <div class="bg" aria-hidden="true"><img src="assets/group.webp" alt=""></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="wrap">
+        <span class="chip rv">Wayne City, Illinois</span>
+        <h2 class="opener rv" style="--d:.08s"><em>Thirty-seven</em> years, kept plainly.</h2>
+        <div class="story-grid">
+          <div class="stat stat-1 rv">
+            <p class="num">1989</p>
+            <p>The year Bill and Vicki Clark planted the church. It has never needed a second purpose, or a second location.</p>
+          </div>
+          <div class="stat stat-2 rv" style="--d:.12s">
+            <p class="num">10:00<span class="suffix"> AM</span></p>
+            <p>Sunday morning, every week. One service, about an hour, and the coffee pot is on well before ten.</p>
+          </div>
+          <div class="stat stat-3 rv" style="--d:.24s">
+            <p class="num">110</p>
+            <p>Industrial Drive. Park anywhere. Someone at the door will be glad you came, not curious why.</p>
+          </div>
+          <div class="story-aside rv" style="--d:.3s">
+            <p>No stage lights, no fine print. A room of ordinary people who have found that God is kind, and that a Sunday morning is a very good place to begin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= YOUR FIRST SUNDAY ================= -->
+  <section class="visit">
+    <div class="wrap visit-grid">
+      <div class="visit-left">
+        <span class="chip rv">Plan Your Visit</span>
+        <h2 class="rv" style="--d:.08s">Your first Sunday, <em>start to finish.</em></h2>
+        <span class="note-italic rv" style="--d:.14s">Here is the whole morning, so nothing surprises you.</span>
+        <div class="find-us rv" style="--d:.2s">
+          <span class="kicker">Find Us</span>
+          <address>110 Industrial Drive<br>Wayne City, IL 62895</address>
+          <p class="meta">(618) 895-3229 · contactcoth@yahoo.com</p>
+          <a href="#" class="btn btn-gold">Plan Your Visit</a>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="rv">
+          <span class="step-num" aria-hidden="true">i.</span>
+          <div class="step-body">
+            <h3>Pull in.</h3>
+            <p>Park anywhere. Someone at the door will be glad you came, not curious why.</p>
+          </div>
+        </li>
+        <li class="rv" style="--d:.08s">
+          <span class="step-num" aria-hidden="true">ii.</span>
+          <div class="step-body">
+            <h3>Coffee first.</h3>
+            <p>The lobby pot is on well before ten. Wear whatever you woke up loving.</p>
+          </div>
+        </li>
+        <li class="rv" style="--d:.16s">
+          <span class="step-num" aria-hidden="true">iii.</span>
+          <div class="step-body">
+            <h3>One service.</h3>
+            <p>Singing, scripture, prayer, and a word you can carry into Monday. About an hour.</p>
+          </div>
+        </li>
+        <li class="rv" style="--d:.24s">
+          <span class="step-num" aria-hidden="true">iv.</span>
+          <div class="step-body">
+            <h3>No pressure.</h3>
+            <p>You will not be singled out, called on, or asked for anything. Come as you are.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= MEDIA ================= -->
+  <section class="media-strip">
+    <div class="wrap media-grid">
+      <div class="frame rv"><img src="assets/studio.webp" alt="A small recording desk with a warm lamp where each week's sermon is prepared for posting."></div>
+      <div class="media-copy">
+        <span class="chip rv" style="--d:.06s">Media</span>
+        <h2 class="rv" style="--d:.12s">Missed a <em>Sunday?</em></h2>
+        <p class="rv" style="--d:.18s">Each week's word is recorded and posted plainly, no clips, no countdowns. Listen on the drive, or hear a few before you ever walk in.</p>
+      </div>
+      <a href="#" class="btn btn-ghost rv" style="--d:.24s">Watch Sermons</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site on-dark">
+  <div class="foot-gold"></div>
+  <div class="wrap">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <span class="kicker">Wayne City · Illinois</span>
+        <p class="wordmark">Church of the Harvest</p>
+        <p class="tag">Come home to the harvest.</p>
+        <a href="#" class="btn btn-gold">Plan Your Visit</a>
+      </div>
+      <div class="foot-col">
+        <h4>Gather</h4>
+        <ul>
+          <li>Sundays at 10:00 AM</li>
+          <li>One service</li>
+          <li>110 Industrial Drive<br>Wayne City, IL 62895</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Reach Us</h4>
+        <ul>
+          <li><a href="tel:+16188953229">(618) 895-3229</a></li>
+          <li><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Gatherings</a></li>
+          <li><a href="#">Visit</a></li>
+          <li><a href="#">Media</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Church of the Harvest · Wayne City, Illinois</p>
+      <p>Planted in 1989 by Bill &amp; Vicki Clark</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Header state ---------- */
+  var header = document.getElementById('siteHeader');
+  var onScrollHeader = function(){
+    if(window.scrollY > 12){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  };
+  window.addEventListener('scroll', onScrollHeader, {passive:true});
+  onScrollHeader();
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function(){
+    var open = header.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+
+  /* ---------- Word-by-word purpose line ---------- */
+  var line = document.getElementById('purposeLine');
+  if(line){
+    var walk = function(node){
+      var out = [];
+      node.childNodes.forEach(function(child){
+        if(child.nodeType === 3){
+          child.textContent.split(/\s+/).forEach(function(w){
+            if(w){ out.push({word:w, cls:''}); }
+          });
+        }else if(child.nodeType === 1){
+          var cls = child.className || '';
+          child.textContent.split(/\s+/).forEach(function(w){
+            if(w){ out.push({word:w, cls:cls}); }
+          });
+        }
+      });
+      return out;
+    };
+    var words = walk(line);
+    line.textContent = '';
+    words.forEach(function(item, i){
+      var s = document.createElement('span');
+      s.textContent = item.word;
+      if(item.cls){ s.className = item.cls; }
+      s.style.setProperty('--wd', (i * 0.085) + 's');
+      line.appendChild(s);
+      line.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  /* ---------- Scroll reveals ---------- */
+  var revealables = document.querySelectorAll('.rv');
+  if(reduced || !('IntersectionObserver' in window)){
+    revealables.forEach(function(el){ el.classList.add('in'); });
+    if(line){ line.classList.add('in'); }
+  }else{
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+    revealables.forEach(function(el){ io.observe(el); });
+    if(line){
+      var lio = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            line.classList.add('in');
+            lio.unobserve(line);
+          }
+        });
+      }, {threshold:.4});
+      lio.observe(line);
+    }
+  }
+
+  /* ---------- Marquee word drift (transform only) ---------- */
+  var sect = document.getElementById('letterSect');
+  var word = document.getElementById('marqueeWord');
+  if(sect && word && !reduced){
+    var ticking = false;
+    var drift = function(){
+      ticking = false;
+      var rect = sect.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if(rect.bottom < 0 || rect.top > vh){ return; }
+      var progress = (vh - rect.top) / (vh + rect.height); /* 0 to 1 through viewport */
+      var x = (0.5 - progress) * 420; /* px drift */
+      word.style.transform = 'translate(' + x.toFixed(1) + 'px, -50%)';
+    };
+    window.addEventListener('scroll', function(){
+      if(!ticking){ ticking = true; window.requestAnimationFrame(drift); }
+    }, {passive:true});
+    drift();
+  }
+})();
+</script>
+
+</body>
+</html>

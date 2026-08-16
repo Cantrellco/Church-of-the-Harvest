@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church of the Harvest · Wayne City, Illinois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     THE CATHEDRAL · dark marble monolith
+     Church of the Harvest · Wayne City, Illinois
+     ============================================================ */
+
+  :root {
+    --black:        #171109;         /* warm brown-black ground        */
+    --panel:        rgba(23, 17, 9, .66);   /* flat veil over marble  */
+    --panel-deep:   rgba(18, 13, 7, .82);   /* deeper flat veil       */
+    --panel-solid:  rgba(16, 12, 6, .92);   /* near-solid bar         */
+    --ivory:        #F1EADC;
+    --ivory-dim:    rgba(241, 234, 220, .70);
+    --ivory-faint:  rgba(241, 234, 220, .46);
+    --gold:         #C9A96A;
+    --gold-bright:  #E4C87F;
+    --hairline:     rgba(201, 169, 106, .38);
+    --hairline-dim: rgba(201, 169, 106, .22);
+    --display: 'Cinzel', serif;
+    --body:    'EB Garamond', serif;
+    --ui:      'Cabin', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--black);
+    color: var(--ivory);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  /* ---- the marble ground: one warmed stone slab behind everything ---- */
+  .ground {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--black) url('./assets/marble.webp') center / cover no-repeat;
+    filter: sepia(.18) saturate(.92) brightness(.88);
+  }
+
+  /* ---- focus ---- */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 3px;
+  }
+
+  /* ---- type utilities ---- */
+  .eyebrow {
+    font-family: var(--ui);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .36em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .display {
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: .05em;
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+
+  .gold { color: var(--gold-bright); }
+
+  .lede {
+    color: var(--ivory-dim);
+    font-size: 1.2rem;
+    max-width: 34em;
+  }
+
+  /* ---- buttons: square-cut, uppercase, tracked ---- */
+  .btn {
+    display: inline-block;
+    font-family: var(--ui);
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1.05rem 2.3rem 1rem;
+    border-radius: 0;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: #1A130A;
+    border: 1px solid var(--gold);
+  }
+  .btn-gold:hover { background: var(--gold-bright); border-color: var(--gold-bright); }
+  .btn-line {
+    background: transparent;
+    color: var(--ivory);
+    border: 1px solid var(--hairline);
+  }
+  .btn-line:hover { color: var(--gold-bright); border-color: var(--gold); }
+
+  .btn-row {
+    display: flex;
+    gap: 1.1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ---- skip link ---- */
+  .skip {
+    position: absolute;
+    left: 50%;
+    top: -3.5rem;
+    transform: translateX(-50%);
+    z-index: 60;
+    background: var(--gold);
+    color: #1A130A;
+    font-family: var(--ui);
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .7rem 1.4rem;
+    transition: top .2s ease;
+  }
+  .skip:focus-visible { top: 0; }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  .site-head {
+    position: relative;
+    z-index: 10;
+    background: var(--panel-deep);
+    border-bottom: 1px solid var(--hairline-dim);
+  }
+  .site-head-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .brand {
+    font-family: var(--display);
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand .gold { color: var(--gold); }
+  .nav {
+    display: flex;
+    gap: 2.2rem;
+  }
+  .nav a {
+    font-family: var(--ui);
+    font-size: .74rem;
+    font-weight: 500;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+    text-decoration: none;
+    padding: .35rem 0;
+    border-bottom: 1px solid transparent;
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .nav a:hover { color: var(--gold-bright); border-bottom-color: var(--gold); }
+  .head-cta {
+    font-family: var(--ui);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #1A130A;
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 0;
+    padding: .7rem 1.4rem .65rem;
+    white-space: nowrap;
+    transition: background-color .25s ease;
+  }
+  .head-cta:hover { background: var(--gold-bright); }
+
+  /* ============================================================
+     HERO · pure inscription on stone
+     ============================================================ */
+  .hero {
+    position: relative;
+    background: var(--panel);
+    text-align: center;
+    padding: clamp(5rem, 11vh, 8.5rem) 2rem clamp(4rem, 9vh, 7rem);
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    animation: rise 1.1s ease both;
+  }
+  .hero .eyebrow { display: block; margin-bottom: 2.4rem; }
+  .hero h1 {
+    font-size: clamp(2.5rem, 7.2vw, 5.6rem);
+    margin-bottom: 2.2rem;
+  }
+  .hero .lede {
+    margin: 0 auto 3rem;
+  }
+  .hero-ornament {
+    width: 1px;
+    height: 64px;
+    margin: 3.4rem auto 0;
+    background: var(--hairline);
+    position: relative;
+  }
+  .hero-ornament::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 7px;
+    height: 7px;
+    transform: translateX(-50%) rotate(45deg);
+    background: var(--gold);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================================
+     CROSS-AXIS DIVIDER · gold hairline crossing between sections
+     ============================================================ */
+  .cross-rule {
+    position: relative;
+    height: 0;
+    z-index: 5;
+  }
+  .cross-rule::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -44px;
+    width: 1px;
+    height: 88px;
+    transform: translateX(-50%);
+    background: var(--hairline);
+  }
+  .cross-rule::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(420px, 60vw);
+    height: 1px;
+    transform: translate(-50%, -.5px);
+    background: var(--hairline);
+  }
+  .cross-rule .keystone {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--black);
+    border: 1px solid var(--gold);
+  }
+
+  /* ============================================================
+     SECTION SHELL
+     ============================================================ */
+  section.stone {
+    position: relative;
+    padding: clamp(5rem, 10vh, 8rem) 2rem;
+  }
+  .veil       { background: var(--panel); }
+  .veil-deep  { background: var(--panel-deep); }
+  .section-head {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 4.5rem;
+  }
+  .section-head .eyebrow { display: block; margin-bottom: 1.6rem; }
+  .section-head h2 {
+    font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  }
+  .section-head p {
+    margin-top: 1.4rem;
+    color: var(--ivory-dim);
+  }
+
+  /* ============================================================
+     THE COLONNADE · arched photos in a row
+     ============================================================ */
+  .colonnade {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.6rem, 3.5vw, 3rem);
+    align-items: end;
+  }
+  .arch-frame {
+    border: 1px solid var(--hairline);
+    border-radius: 999px 999px 0 0;
+    padding: 10px 10px 0;
+  }
+  .arch {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(.14) saturate(.96) brightness(.94);
+  }
+  .col-item .arch { aspect-ratio: 5 / 7; }
+  .col-item.tall .arch { aspect-ratio: 5 / 8.2; }
+  .plinth {
+    text-align: center;
+    padding: 1.6rem .6rem 0;
+  }
+  .plinth h3 {
+    font-family: var(--display);
+    font-size: .92rem;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .7rem;
+  }
+  .plinth p {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--ivory-dim);
+    max-width: 24em;
+    margin: 0 auto;
+  }
+  .colonnade-foot {
+    text-align: center;
+    margin-top: 4rem;
+  }
+  .text-link {
+    font-family: var(--ui);
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: .35rem;
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .text-link:hover { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }
+
+  /* ============================================================
+     HERITAGE · portrait arch beside the story
+     ============================================================ */
+  .heritage {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(280px, 400px) 1fr;
+    gap: clamp(3rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+  .heritage-figure { margin: 0 auto; width: 100%; max-width: 400px; }
+  .heritage-figure .arch { aspect-ratio: 4 / 5.6; }
+  .heritage-figure figcaption {
+    text-align: center;
+    font-family: var(--ui);
+    font-size: .68rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--ivory-faint);
+    padding-top: 1.3rem;
+  }
+  .heritage-copy .eyebrow { display: block; margin-bottom: 1.6rem; }
+  .heritage-copy h2 {
+    font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+    margin-bottom: 1.6rem;
+  }
+  .heritage-copy p {
+    color: var(--ivory-dim);
+    margin-bottom: 1.4rem;
+    max-width: 36em;
+  }
+  .inscription {
+    margin: 2.4rem 0;
+    padding: 2rem 2.2rem;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .inscription p {
+    font-family: var(--display);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-weight: 500;
+    letter-spacing: .06em;
+    line-height: 1.6;
+    color: var(--gold-bright);
+    margin: 0;
+  }
+  .inscription cite {
+    display: block;
+    font-family: var(--ui);
+    font-style: normal;
+    font-size: .68rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--ivory-faint);
+    margin-top: 1.1rem;
+  }
+
+  /* ============================================================
+     MEDIA BAND · a low horizontal chapel of sound
+     ============================================================ */
+  .media-band {
+    background: var(--panel-solid);
+    border-top: 1px solid var(--hairline-dim);
+    border-bottom: 1px solid var(--hairline-dim);
+  }
+  .media-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: clamp(3.5rem, 7vh, 5.5rem) 2rem;
+    display: grid;
+    grid-template-columns: 220px 1fr auto;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .media-arch { width: 100%; max-width: 220px; margin: 0 auto; }
+  .media-arch .arch { aspect-ratio: 4 / 5; }
+  .media-copy .eyebrow { display: block; margin-bottom: 1.1rem; }
+  .media-copy h2 {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin-bottom: .9rem;
+  }
+  .media-copy p {
+    color: var(--ivory-dim);
+    max-width: 32em;
+  }
+
+  /* ============================================================
+     VISIT · the hour, carved large
+     ============================================================ */
+  .visit { text-align: center; }
+  .visit .eyebrow { display: block; margin-bottom: 2rem; }
+  .visit-hour {
+    font-size: clamp(2.1rem, 6vw, 4.4rem);
+    margin-bottom: 1.8rem;
+  }
+  .visit .lede { margin: 0 auto 4rem; }
+  .visit-grid {
+    max-width: 1000px;
+    margin: 0 auto 4rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+  .visit-cell {
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .visit-cell h3 {
+    font-family: var(--ui);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .visit-cell p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ivory-dim);
+    max-width: 22em;
+    margin: 0 auto;
+  }
+  .visit-cell a {
+    color: var(--ivory);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .visit-cell a:hover { color: var(--gold-bright); border-bottom-color: var(--gold); }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .site-foot {
+    background: var(--panel-solid);
+    border-top: 1px solid var(--hairline-dim);
+    text-align: center;
+    padding: 4.5rem 2rem 3rem;
+  }
+  .foot-brand {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    margin-bottom: .6rem;
+  }
+  .foot-brand .gold { color: var(--gold); }
+  .foot-tag {
+    font-style: italic;
+    color: var(--ivory-dim);
+    margin-bottom: 2.6rem;
+  }
+  .foot-rule {
+    width: 1px;
+    height: 40px;
+    margin: 0 auto 2.6rem;
+    background: var(--hairline);
+  }
+  .foot-contact {
+    font-size: 1.02rem;
+    color: var(--ivory-dim);
+    line-height: 2;
+    margin-bottom: 2.6rem;
+  }
+  .foot-contact a {
+    color: var(--ivory);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .foot-contact a:hover { color: var(--gold-bright); border-bottom-color: var(--gold); }
+  .foot-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.8rem 2.4rem;
+    margin-bottom: 3rem;
+  }
+  .foot-nav a {
+    font-family: var(--ui);
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--ivory-faint);
+    text-decoration: none;
+    transition: color .25s ease;
+  }
+  .foot-nav a:hover { color: var(--gold-bright); }
+  .foot-fine {
+    font-family: var(--ui);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    color: var(--ivory-faint);
+    line-height: 2;
+  }
+
+  /* ============================================================
+     MOTION PREFERENCES
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-inner { animation: none; }
+    * { transition-duration: .01ms !important; }
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 960px) {
+    .media-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+      justify-items: center;
+    }
+    .media-copy p { margin: 0 auto; }
+  }
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .colonnade {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+      gap: 3.5rem;
+    }
+    .col-item.tall .arch,
+    .col-item .arch { aspect-ratio: 5 / 6.6; }
+    .heritage {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+      text-align: center;
+    }
+    .heritage-copy p { margin-left: auto; margin-right: auto; }
+    .visit-grid {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+    }
+  }
+  @media (max-width: 480px) {
+    .site-head-inner { padding: 1rem 1.2rem; }
+    section.stone { padding-left: 1.3rem; padding-right: 1.3rem; }
+    .btn { width: 100%; text-align: center; }
+    .btn-row { flex-direction: column; align-items: stretch; max-width: 320px; margin-left: auto; margin-right: auto; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="ground" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="brand" href="#">Church of the <span class="gold">Harvest</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Gatherings</a>
+      <a href="#">Visit</a>
+      <a href="#">Media</a>
+    </nav>
+    <a class="head-cta" href="#">Plan Your Visit</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Wayne City, Illinois · Sundays at 10:00 AM</span>
+      <h1 class="display">Come Home<br>to the <span class="gold">Harvest</span></h1>
+      <p class="lede">One church, one service, one long table. No pressure. Come as you are.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#">Plan Your Visit</a>
+        <a class="btn btn-line" href="#">Watch Sermons</a>
+      </div>
+      <div class="hero-ornament" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="cross-rule" aria-hidden="true"><span class="keystone"></span></div>
+
+  <!-- ================= THE COLONNADE ================= -->
+  <section class="stone veil-deep">
+    <div class="section-head">
+      <span class="eyebrow">Gatherings</span>
+      <h2 class="display">Open Doors, <span class="gold">Open Mornings</span></h2>
+      <p>The week at the Harvest is simple. We worship, we eat, and we learn to pray. Every door below is open to you.</p>
+    </div>
+    <div class="colonnade">
+      <div class="col-item">
+        <div class="arch-frame">
+          <div class="arch">
+            <img src="./assets/dinner.webp" alt="A long candle-lit dinner table set for a church meal">
+          </div>
+        </div>
+        <div class="plinth">
+          <h3>The Table</h3>
+          <p>Long dinners, warm light, and room for one more chair. Nobody eats alone here.</p>
+        </div>
+      </div>
+      <div class="col-item tall">
+        <div class="arch-frame">
+          <div class="arch">
+            <img src="./assets/worship.webp" alt="The congregation worshiping together in golden light">
+          </div>
+        </div>
+        <div class="plinth">
+          <h3>Sunday Worship</h3>
+          <p>Sundays at 10:00 AM. Unhurried singing, honest prayer, and a seat saved for you.</p>
+        </div>
+      </div>
+      <div class="col-item">
+        <div class="arch-frame">
+          <div class="arch">
+            <img src="./assets/group.webp" alt="A small group gathered in candlelight to pray">
+          </div>
+        </div>
+        <div class="plinth">
+          <h3>Prayer &amp; Groups</h3>
+          <p>Small midweek rooms where people learn to pray and learn to be known.</p>
+        </div>
+      </div>
+    </div>
+    <div class="colonnade-foot">
+      <a class="text-link" href="#">See All Gatherings</a>
+    </div>
+  </section>
+
+  <div class="cross-rule" aria-hidden="true"><span class="keystone"></span></div>
+
+  <!-- ================= HERITAGE ================= -->
+  <section class="stone veil">
+    <div class="heritage">
+      <figure class="heritage-figure">
+        <div class="arch-frame">
+          <div class="arch">
+            <img src="./assets/pastors.webp" alt="Portrait of Pastors Bill and Vicki Clark">
+          </div>
+        </div>
+        <figcaption>Bill &amp; Vicki Clark · Founding Pastors</figcaption>
+      </figure>
+      <div class="heritage-copy">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="display">Planted in 1989. <span class="gold">Still Growing.</span></h2>
+        <p>Bill and Vicki Clark planted Church of the Harvest in 1989 with a purpose plain enough to carve in stone: to teach people who they are in Christ and how to pray.</p>
+        <p>Thirty-seven years and counting, that purpose has not changed. The names in the pews have grown, the coffee has gotten better, and the welcome is the same one you would have found on the first Sunday.</p>
+        <blockquote class="inscription">
+          <p>"To teach people who they are in Christ and how to pray."</p>
+          <cite>The purpose, unchanged since 1989</cite>
+        </blockquote>
+        <a class="text-link" href="#">More About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEDIA BAND ================= -->
+  <section class="media-band">
+    <div class="media-inner">
+      <div class="media-arch">
+        <div class="arch-frame">
+          <div class="arch">
+            <img src="./assets/studio.webp" alt="A brass microphone in a quiet recording corner">
+          </div>
+        </div>
+      </div>
+      <div class="media-copy">
+        <span class="eyebrow">Media</span>
+        <h2 class="display">The Word, <span class="gold">Wherever You Are</span></h2>
+        <p>Every Sunday message is recorded and posted during the week. Catch up from the couch, the cab of the truck, or the kitchen table.</p>
+      </div>
+      <a class="btn btn-line" href="#">Watch Sermons</a>
+    </div>
+  </section>
+
+  <!-- ================= VISIT ================= -->
+  <section class="stone veil-deep visit">
+    <span class="eyebrow">Plan Your Visit</span>
+    <h2 class="display visit-hour">Sundays at <span class="gold">10:00 AM</span></h2>
+    <p class="lede">One service, no dress code, and the coffee is on early. The doors, and the mornings, are open to you.</p>
+    <div class="visit-grid">
+      <div class="visit-cell">
+        <h3>Where</h3>
+        <p>110 Industrial Drive<br>Wayne City, IL 62895</p>
+      </div>
+      <div class="visit-cell">
+        <h3>When</h3>
+        <p>Sundays at 10:00 AM<br>One service, every week</p>
+      </div>
+      <div class="visit-cell">
+        <h3>Questions</h3>
+        <p><a href="#">(618) 895-3229</a><br><a href="#">contactcoth@yahoo.com</a></p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="#">Plan Your Visit</a>
+      <a class="btn btn-line" href="#">Get Directions</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-foot">
+  <p class="foot-brand">Church of the <span class="gold">Harvest</span></p>
+  <p class="foot-tag">Come home to the harvest.</p>
+  <div class="foot-rule" aria-hidden="true"></div>
+  <p class="foot-contact">
+    110 Industrial Drive, Wayne City, IL 62895<br>
+    <a href="#">(618) 895-3229</a> · <a href="#">contactcoth@yahoo.com</a><br>
+    Sundays at 10:00 AM · One service
+  </p>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Gatherings</a>
+    <a href="#">Visit</a>
+    <a href="#">Media</a>
+  </nav>
+  <p class="foot-fine">
+    Planted in 1989 by Bill &amp; Vicki Clark. Thirty-seven years and counting.<br>
+    © Church of the Harvest, Wayne City, Illinois
+  </p>
+</footer>
+
+</body>
+</html>
