@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Church of the Harvest — Sundays 10:00 AM, Wayne City, Illinois</title>
 <meta name="description" content="Church of the Harvest, 110 Industrial Drive, Wayne City, Illinois. Sundays at 10:00 AM. Travel through one Sunday morning with us — from first light to the road home.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-italic.woff2" crossorigin>
 <style>
 /* ============================================================
    THE HARVEST PANORAMA — five pages on one horizon.
@@ -17,52 +17,103 @@
    pans with you and doves cross between the pages. Without
    JS the panels stack vertically: a plain, complete page.
    ============================================================ */
+/* ---- self-hosted type. Three variable faces plus one script, ~110 KB, and
+   zero third-party requests on the page. These files were captured by
+   watching what Chrome actually requests while rendering: Google hands a
+   `curl` or a `fetch()` a variation-stripped build that renders every weight
+   from 200 to 500 identically at 400. If they are ever refreshed, do it the
+   same way, and verify by measuring ink at two weights, not by eye. ---- */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/archivo.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url("assets/fonts/cormorant-italic.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url("assets/fonts/cormorant.woff2") format("woff2")}
+@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/pinyon.woff2") format("woff2")}
+
 :root{
-  --ink:#12100F; --ink-raise:#1C1917; --ink-soft:#262019; --ink-deep:#0E0C0B;
-  --gold:#C99943; --gold-lit:#E8C273; --bronze:#8A6642;
-  --linen:#F0E9DC; --linen-dim:#BBB0A0; --linen-faint:#877C6C;
-  --r-control:12px; --r-card:18px; --r-panel:24px;
+  /* ground and ink — the estate palette, under this build's names */
+  --ink:#120E09; --ink-raise:#1C1917; --ink-soft:#262019; --ink-deep:#0B0908;
+  --gold:#C9A96A; --gold-lit:#D8BC85; --bronze:#8A6D3E;
+  --parchment:#F2EAD9; --ivory:#E9DFCB;
+  --linen:#F2EAD9; --linen-dim:rgba(233,223,203,.82); --linen-faint:rgba(233,223,203,.62);
+  /* hairlines */
+  --hair-gold:rgba(201,169,106,.34); --hair-light:rgba(233,223,203,.16);
+  /* The dim floor. Ivory at .62 over the field measures 6.1:1 and passes AA;
+     .4 measures 3.18:1 and does not. Nothing readable sits below it. */
+  --dim:.62; --on-field:rgba(233,223,203,.82); --on-field-dim:rgba(233,223,203,.62);
+  --r-control:2px; --r-card:2px; --r-panel:2px;
   --serif:"Cormorant Garamond",Georgia,serif;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --sans:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --script:"Pinyon Script",cursive;
-  --ease:cubic-bezier(0.22,1,0.36,1);
+  /* five curves, each with one job. Quint, not expo. */
+  --e-out:cubic-bezier(.22,1,.36,1);      /* arrivals. ~90% of the site */
+  --e-in:cubic-bezier(.5,0,.75,0);        /* exits only, never an arrival */
+  --e-inout:cubic-bezier(.83,0,.17,1);    /* A to B, both ends on screen */
+  --e-micro:cubic-bezier(.33,1,.68,1);    /* under 40px, and colour */
+  --e-lin:linear;                         /* scroll-driven timelines only */
+  --ease:var(--e-out);
+  /* seven durations. There is no eighth. */
+  --t-tap:90ms; --t-micro:140ms; --t-ui:260ms; --t-panel:460ms;
+  --t-nav:520ms; --t-veil:700ms; --t-rise:820ms;
+  /* stagger. Duration must be 8x to 15x the step. */
+  --s-ui:55ms; --s-line:110ms; --s-word:45ms;
   --t:0;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{
-  background:var(--ink-deep);color:var(--linen);
-  font-family:var(--sans);font-size:1.0625rem;line-height:1.65;
+  background:var(--ink-deep);color:var(--on-field);
+  font-family:var(--sans);font-weight:300;font-size:1.0625rem;line-height:1.65;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:clip;
+  text-wrap:pretty;overflow-x:clip;
 }
+/* every time, date, phone and index sits on the lining figures */
+time,tel,.tnum,a[href^="tel:"]{font-variant-numeric:tabular-nums lining-nums}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold-lit);outline-offset:3px;border-radius:4px}
 
-h1,h2{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:.03em;text-transform:uppercase}
-h1{font-size:clamp(2rem,4.6vw,3.9rem)}
-h2{font-size:clamp(1.7rem,3.4vw,2.9rem)}
-em{font-style:italic;color:var(--gold-lit);text-transform:none}
+/* One heading scale sitewide. Archivo at 200 — display weight, not a
+   different family. There is no second scale. */
+h1,h2{font-family:var(--sans);font-weight:200;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;color:var(--parchment)}
+h1{font-size:clamp(38px,4.4vw,52px)}
+h2{font-size:clamp(38px,4.4vw,52px)}
+/* the voice: emphasis words inside headings are Cormorant italic */
+em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;color:var(--parchment);letter-spacing:0}
 .script{font-family:var(--script);font-size:clamp(1.7rem,3.2vw,2.6rem);color:var(--gold);line-height:1.2}
 
+/* ---- BUTTONS — three tiers, asymmetric hover: 140ms in, ~294ms out ---- */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:46px;padding:12px 24px;border-radius:999px;
-  font-family:var(--sans);font-size:.92rem;font-weight:500;
-  text-decoration:none;white-space:nowrap;cursor:pointer;border:0;
-  transition:filter .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease);
+  position:relative;display:inline-flex;align-items:center;gap:12px;
+  padding:15px 26px;border-radius:2px;
+  font-family:var(--sans);font-size:12px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  text-decoration:none;white-space:nowrap;cursor:pointer;
+  border:1px solid transparent;
+  transition:color calc(var(--t-micro)*2.1) var(--e-in),
+             border-color calc(var(--t-micro)*2.1) var(--e-in),
+             background-color calc(var(--t-micro)*2.1) var(--e-in);
+  -webkit-tap-highlight-color:transparent;
 }
-.btn-gold{background:linear-gradient(135deg,#E8C273,#C99943,#8A6642);color:#1A1408;font-weight:600;box-shadow:0 10px 30px rgba(201,153,67,.25)}
-.btn-gold:hover{filter:brightness(1.08)}
-.btn-ghost{
-  background:rgba(18,16,15,.4);color:var(--linen);
-  border:1px solid rgba(201,153,67,.4);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+.btn:hover,.btn:focus-visible{transition-duration:var(--t-micro);transition-timing-function:var(--e-out)}
+.btn:active{translate:0 1px;transition-duration:var(--t-tap)}
+/* primary: the plane stays put */
+.btn-gold{background:var(--gold);color:#1C1712;border-color:var(--gold)}
+.btn-gold:hover,.btn-gold:focus-visible{background:var(--gold-lit);border-color:var(--gold-lit)}
+/* secondary: a solid gold plane sweeps up behind the label and retracts out
+   the opposite edge on leaving, so the sweep is one continuous move */
+.btn-line{overflow:hidden;border-color:var(--hair-gold);color:var(--gold);background:transparent}
+.btn-line::before{
+  content:"";position:absolute;inset:0;z-index:0;background:var(--gold);
+  transform:scaleY(0);transform-origin:top;
+  transition:transform calc(var(--t-ui)*.6) var(--e-in);
 }
-.btn-ghost:hover{background:rgba(201,153,67,.16);border-color:rgba(201,153,67,.65)}
-.btn-sm{min-height:38px;padding:8px 16px;font-size:.82rem}
+.btn-line>*{position:relative;z-index:1}
+.btn-line:hover::before,.btn-line:focus-visible::before{
+  transform:scaleY(1);transform-origin:bottom;
+  transition:transform var(--t-ui) var(--e-out);
+}
+.btn-line:hover,.btn-line:focus-visible{color:#1C1712;border-color:var(--gold);transition-delay:80ms}
+.btn-sm{padding:11px 18px;font-size:11px}
 
 /* ================= ONE WORLD — a single hand-crafted panorama ================= */
 .world{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink-deep);pointer-events:none}
@@ -349,7 +400,7 @@ em{font-style:italic;color:var(--gold-lit);text-transform:none}
     <p class="lintel-text">
       Sunday 10:00 AM &nbsp;·&nbsp; <a href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">110 Industrial Drive, Wayne City, IL</a> &nbsp;·&nbsp; <a href="tel:+16188953229">(618) 895-3229</a>
     </p>
-    <a class="btn btn-ghost btn-sm" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">Directions</a>
+    <a class="btn btn-line btn-sm" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener"><span>Directions</span></a>
   </div>
   <div class="lintel-rule" aria-hidden="true">
     <svg viewBox="0 0 12 12"><path d="M6 0 L8 4 L12 6 L8 8 L6 12 L4 8 L0 6 L4 4 Z"/></svg>
@@ -389,8 +440,8 @@ em{font-style:italic;color:var(--gold-lit);text-transform:none}
       <h1 id="t-home" class="rv">Church of the Harvest</h1>
       <p class="lede rv">A church for everyone in Wayne City, Illinois — learning God's Word, praising the Lord, and enjoying great fellowship since 1989.</p>
       <div class="hour-actions rv" style="justify-content:center">
-        <button class="btn btn-gold" type="button" data-goto="p-visit">Plan Your Visit</button>
-        <button class="btn btn-ghost" type="button" data-goto="p-watch">This Week's Sermon</button>
+        <button class="btn btn-gold" type="button" data-goto="p-visit"><span>Plan Your Visit</span></button>
+        <button class="btn btn-line" type="button" data-goto="p-watch"><span>This Week's Sermon</span></button>
       </div>
       <div class="hints rv" aria-hidden="true">
         <button class="go-hint" type="button" data-goto="p-about">
@@ -434,7 +485,7 @@ em{font-style:italic;color:var(--gold-lit);text-transform:none}
         <p class="rv">Nondenominational since 1989. <strong>We believe the Lord paid the price for us to have life abundantly and to live in victory</strong> — taught straight from the Word, in plain language, by Pastor Laythan Musgrave.</p>
         <p class="rv">Every message goes up on our YouTube channel — hear one before you ever walk in.</p>
         <div class="hour-actions rv">
-          <a class="btn btn-gold" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="btn btn-gold" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener"><span>Watch on YouTube</span></a>
         </div>
       </div>
       <div>
@@ -459,8 +510,8 @@ em{font-style:italic;color:var(--gold-lit);text-transform:none}
           <li><strong>About an hour and a half</strong>, give or take. Jeans, boots, or a suit — nobody's keeping track.</li>
         </ul>
         <div class="hour-actions rv">
-          <a class="btn btn-gold" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">Get Directions</a>
-          <a class="btn btn-ghost" href="tel:+16188953229">Call (618) 895-3229</a>
+          <a class="btn btn-gold" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener"><span>Get Directions</span></a>
+          <a class="btn btn-line" href="tel:+16188953229"><span>Call (618) 895-3229</span></a>
         </div>
       </div>
       <div>
@@ -481,9 +532,9 @@ em{font-style:italic;color:var(--gold-lit);text-transform:none}
         <p class="rv">Special services, fellowship dinners, and everything in between land on our page first — follow along so you never miss a thing.</p>
         <p class="rv"><strong>Giving is never required to be here.</strong> For those who call Harvest home, the simplest ways are Venmo and PayPal.</p>
         <div class="hour-actions rv">
-          <a class="btn btn-gold" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Follow on Facebook</a>
-          <a class="btn btn-ghost" href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a>
-          <a class="btn btn-ghost" href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a>
+          <a class="btn btn-gold" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener"><span>Follow on Facebook</span></a>
+          <a class="btn btn-line" href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener"><span>Venmo</span></a>
+          <a class="btn btn-line" href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener"><span>PayPal</span></a>
         </div>
         <ul class="rv" style="margin-top:20px">
           <li><a href="tel:+16188953229"><strong>(618) 895-3229</strong></a> · <a href="mailto:Contactcoth@yahoo.com">Contactcoth@yahoo.com</a></li>
