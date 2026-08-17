@@ -161,64 +161,66 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 .lintel{
   position:fixed;top:0;left:0;right:0;z-index:50;
   padding:11px clamp(14px,4vw,40px) 9px;text-align:center;
-  background:linear-gradient(180deg,rgba(14,12,11,.82),rgba(14,12,11,0));
+  background:linear-gradient(180deg,rgba(11,9,8,.82),rgba(11,9,8,0));
   pointer-events:none;
 }
 .lintel a,.lintel .btn{pointer-events:auto}
 .lintel-inner{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}
 .lintel-text{
-  font-family:var(--sans);font-weight:600;font-size:clamp(.56rem,.9vw,.68rem);
-  letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lit);
-  text-shadow:0 1px 16px rgba(14,12,11,.95);
+  font-family:var(--sans);font-weight:500;font-size:clamp(.56rem,.9vw,.68rem);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  text-shadow:0 1px 16px rgba(11,9,8,.95);
 }
 .lintel-text a{text-decoration:none}
 .lintel-text a:hover{color:var(--linen)}
 .lintel-rule{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:7px;color:var(--gold)}
 .lintel-rule::before,.lintel-rule::after{content:"";height:1px;width:min(140px,16vw)}
-.lintel-rule::before{background:linear-gradient(90deg,rgba(201,153,67,0),rgba(201,153,67,.6))}
-.lintel-rule::after{background:linear-gradient(90deg,rgba(201,153,67,.6),rgba(201,153,67,0))}
+.lintel-rule::before,.lintel-rule::after{background:var(--hair-gold)}
 .lintel-rule svg{width:8px;height:8px;fill:currentColor}
 
 /* ================= THE DOCK — hand-finished, iOS-grade ================= */
+/* A solid plane, not a pane of glass: nothing else on this page is lit from
+   behind, and one frosted object would be the only manufactured thing in a
+   painted world. The single shadow stays, because unlike the estate's flat
+   black ground this dock has to separate itself from a bright sky. */
 .dock{
   position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;
   display:flex;align-items:stretch;gap:2px;
-  padding:7px;border-radius:30px;
-  background:rgba(16,14,13,.55);
-  border:1px solid rgba(201,153,67,.26);
-  backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);
-  box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(240,233,220,.07);
+  padding:7px;border-radius:14px;
+  background:rgba(19,15,10,.9);
+  border:1px solid var(--hair-gold);
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
 }
 .dock-pill{
   position:absolute;top:7px;bottom:7px;left:0;width:0;
-  border-radius:23px;
-  background:linear-gradient(180deg,rgba(232,194,115,.16),rgba(201,153,67,.1));
-  border:1px solid rgba(232,194,115,.3);
-  transition:left .45s cubic-bezier(.32,.72,0,1),width .45s cubic-bezier(.32,.72,0,1);
+  border-radius:10px;
+  background:rgba(201,169,106,.14);
+  border:1px solid var(--hair-gold);
+  transition:left var(--t-panel) var(--e-inout),width var(--t-panel) var(--e-inout);
   pointer-events:none;
 }
 .dock-sun{
   position:absolute;top:-3px;left:0;width:6px;height:6px;border-radius:50%;
-  background:var(--gold-lit);box-shadow:0 0 10px rgba(232,194,115,.9);
+  background:var(--gold);
   pointer-events:none;transition:left .2s linear;
 }
 .dock-it{
   position:relative;z-index:1;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  min-width:64px;min-height:52px;padding:7px 14px;border-radius:23px;
+  min-width:64px;min-height:52px;padding:7px 14px;border-radius:10px;
   background:none;border:0;cursor:pointer;font:inherit;
   color:var(--linen-faint);
-  transition:color .3s var(--ease),transform .18s cubic-bezier(.32,.72,0,1);
+  transition:color calc(var(--t-micro)*2.1) var(--e-in),transform var(--t-tap) var(--e-out);
   -webkit-tap-highlight-color:transparent;
 }
 .dock-it:active{transform:scale(.94)}
-.dock-it:hover{color:var(--linen)}
-.dock-it.now{color:var(--gold-lit)}
+.dock-it:hover{color:var(--linen);transition-duration:var(--t-micro);transition-timing-function:var(--e-out)}
+.dock-it.now{color:var(--gold)}
 .dock-it svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .dock-it span{
-  font-family:var(--sans);font-weight:600;font-size:.56rem;
-  letter-spacing:.08em;text-transform:uppercase;
+  font-family:var(--sans);font-weight:500;font-size:.58rem;
+  letter-spacing:.16em;text-transform:uppercase;
 }
 @media (max-width:520px){
   .dock{gap:0;padding:6px}
@@ -256,12 +258,39 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   padding:clamp(74px,10svh,104px) clamp(20px,5vw,72px) clamp(120px,20svh,190px);
   overflow-y:auto;overscroll-behavior-y:contain;
 }
-.hour-core{width:min(1060px,100%)}
-.hour-time{
-  font-family:var(--sans);font-weight:600;font-size:.66rem;letter-spacing:.26em;
-  text-transform:uppercase;color:var(--gold-lit);margin-bottom:12px;
-  text-shadow:0 1px 14px rgba(14,12,11,.8);
+.hour-core{width:min(1060px,100%);position:relative;z-index:1}
+.js .hour-core{margin-block:auto}
+/* ---- the page's own name, standing behind its words as a giant ghost, and
+   one painted object leaning in off the top corner. Both live in a clipped
+   layer of their own: the panel is its own scroll container, so an object
+   translated past its right edge would otherwise make the panel pan. ---- */
+.hour-deco{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.ph-ghost::before{content:attr(data-ghost)}
+.ph-ghost{
+  position:absolute;left:0;top:calc(clamp(74px,10svh,104px) - .18em);
+  padding:0 clamp(20px,4vw,56px);
+  font-family:var(--sans);font-weight:200;
+  font-size:clamp(96px,18vw,240px);line-height:.8;letter-spacing:-.045em;
+  color:rgba(242,234,217,.06);
+  user-select:none;white-space:nowrap;
 }
+.ph-obj{
+  position:absolute;right:0;top:0;
+  height:clamp(200px,26vh,340px);width:auto;object-fit:contain;
+  translate:17% -17%;rotate:13deg;opacity:.55;
+}
+@media (max-width:720px){
+  .ph-ghost{display:none}
+  .ph-obj{height:170px;opacity:.34;translate:28% -22%}
+}
+/* the eyebrow: gold, tracked, opened by the mark */
+.hour-time{
+  display:inline-flex;align-items:center;gap:11px;
+  font-family:var(--sans);font-weight:500;font-size:11.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:18px;
+  text-shadow:0 1px 14px rgba(11,9,8,.8);
+}
+.hour-time::before{content:"\2726";font-size:9px;opacity:.9}
 .hour h1,.hour h2{margin-bottom:16px;text-shadow:0 2px 30px rgba(14,12,11,.75);text-wrap:balance}
 .hour p{color:var(--linen-dim);text-shadow:0 1px 12px rgba(14,12,11,.7);max-width:56ch}
 .hour p + p{margin-top:.9em}
@@ -272,21 +301,23 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 .hour li strong{color:var(--linen);font-weight:500}
 .hour-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
 
+/* A photograph is a document: it is framed and it stays warm. Nothing on
+   this page glows, so the frame is a hairline and the lift is one shadow. */
 .float-img{
-  border-radius:var(--r-panel);overflow:hidden;
-  border:1px solid rgba(201,153,67,.26);
-  box-shadow:0 30px 80px rgba(0,0,0,.5);
+  border-radius:2px;overflow:hidden;
+  border:1px solid var(--hair-gold);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
   margin-block:20px;max-width:560px;
 }
+.float-img img,.float-img video{filter:sepia(.28) saturate(.94)}
 .float-img img,.float-img video{width:100%;height:auto}
-.float-img.arch{border-radius:999px 999px var(--r-card) var(--r-card);max-width:400px}
+.float-img.arch{border-radius:999px 999px 2px 2px;max-width:400px}
 .img-cap{
   position:relative;margin-top:-44px;margin-left:12px;display:inline-block;
-  padding:6px 11px;border-radius:var(--r-control);
-  background:rgba(18,16,15,.62);border:1px solid rgba(201,153,67,.2);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  font-family:var(--sans);font-weight:600;font-size:.56rem;
-  letter-spacing:.22em;text-transform:uppercase;color:rgba(232,194,115,.9);
+  padding:7px 12px;border-radius:2px;
+  background:rgba(11,9,8,.86);border:1px solid var(--hair-gold);
+  font-family:var(--sans);font-weight:500;font-size:.58rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
 }
 .lane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
 .lane > div{min-width:0}
@@ -298,20 +329,27 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   .hour p,.hour li{font-size:.95rem}
 }
 
-/* opening + closing panels */
+/* ---- HOME — the painting is the hero, so nothing is framed on top of it.
+   The type stands directly on the world, in the estate's own grammar:
+   the script line, the name at display weight, the purpose in the voice. -- */
 #p-home{text-align:center;align-items:center}
 #p-home .hour-core{display:flex;flex-direction:column;align-items:center}
+#p-home h1{
+  font-size:clamp(38px,6.4vw,88px);line-height:1.02;margin-bottom:0;
+  text-shadow:0 2px 30px rgba(11,9,8,.75);
+}
+#p-home .script{margin-bottom:2px}
+.t-sub{
+  display:block;margin-top:16px;
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(17px,1.6vw,22px);line-height:1.4;color:var(--parchment);
+  text-shadow:0 1px 4px rgba(11,9,8,.9),0 2px 22px rgba(11,9,8,.85);
+}
 #p-home .lede{
-  font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.7vw,1.3rem);
-  color:var(--linen);max-width:42ch;
-  text-shadow:0 1px 4px rgba(14,12,11,.9),0 2px 22px rgba(14,12,11,.85);
+  margin-top:20px;font-size:15.5px;line-height:1.62;
+  color:var(--on-field);max-width:44ch;
+  text-shadow:0 1px 4px rgba(11,9,8,.9),0 2px 22px rgba(11,9,8,.85);
 }
-.first-arch{
-  width:min(168px,40vw);border-radius:999px 999px var(--r-card) var(--r-card);
-  overflow:hidden;border:1px solid rgba(201,153,67,.34);
-  box-shadow:0 36px 90px rgba(0,0,0,.55);margin-bottom:20px;
-}
-.first-arch img,.first-arch video{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
 .go-hint{
   margin-top:26px;display:inline-flex;align-items:center;gap:10px;
   color:var(--linen-faint);font-family:var(--sans);font-size:.6rem;
@@ -434,12 +472,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   <!-- HOME — the center of the panorama (first in DOM for no-JS reading) -->
   <section class="hour" id="p-home" data-pos="0" aria-labelledby="t-home">
     <div class="hour-core">
-      <div class="first-arch rv" aria-hidden="true">
-        <video muted loop playsinline autoplay preload="none" poster="assets/hero-jesus.jpg" data-src="assets/hero-loop-1080.mp4"></video>
-      </div>
       <p class="script rv">Welcome home.</p>
       <h1 id="t-home" class="rv">Church of the Harvest</h1>
-      <p class="lede rv">A church for everyone in Wayne City, Illinois — learning God's Word, praising the Lord, and enjoying great fellowship since 1989.</p>
+      <p class="rv"><span class="t-sub">Who you are in Christ, and how to pray</span></p>
+      <p class="lede rv">A church for everyone in Wayne City, Illinois, learning God's Word, praising the Lord, and enjoying great fellowship since 1989.</p>
       <div class="hour-actions rv" style="justify-content:center">
         <button class="btn btn-gold" type="button" data-goto="p-visit"><span>Plan Your Visit</span></button>
         <button class="btn btn-line" type="button" data-goto="p-watch"><span>This Week's Sermon</span></button>
@@ -458,6 +494,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 
   <!-- OUR STORY — one step left of home -->
   <section class="hour" id="p-about" data-pos="-1" aria-labelledby="t-about">
+    <div class="hour-deco" aria-hidden="true">
+      <span class="ph-ghost" data-ghost="Story"></span>
+      <img class="ph-obj" src="assets/obj/o-book.webp" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="hour-core lane">
       <div>
         <figure class="float-img arch rv">
@@ -479,6 +519,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 
   <!-- WATCH — far left -->
   <section class="hour" id="p-watch" data-pos="-2" aria-labelledby="t-watch">
+    <div class="hour-deco" aria-hidden="true">
+      <span class="ph-ghost" data-ghost="Watch"></span>
+      <img class="ph-obj" src="assets/obj/o-horn.webp" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="hour-core lane">
       <div>
         <p class="hour-time rv" id="t-watch">Watch &amp; Listen</p>
@@ -500,6 +544,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 
   <!-- PLAN A VISIT — one step right of home -->
   <section class="hour" id="p-visit" data-pos="1" aria-labelledby="t-visit">
+    <div class="hour-deco" aria-hidden="true">
+      <span class="ph-ghost" data-ghost="Visit"></span>
+      <img class="ph-obj" src="assets/obj/o-door.webp" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="hour-core lane">
       <div>
         <p class="hour-time rv" id="t-visit">Plan Your Visit · Sundays 10:00 AM</p>
@@ -526,6 +574,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 
   <!-- STAY CONNECTED — far right -->
   <section class="hour" id="p-connect" data-pos="2" aria-labelledby="t-connect">
+    <div class="hour-deco" aria-hidden="true">
+      <span class="ph-ghost" data-ghost="Sunday"></span>
+      <img class="ph-obj" src="assets/obj/o-candle.webp" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="hour-core lane">
       <div>
         <p class="hour-time rv" id="t-connect">Stay Connected</p>
@@ -900,10 +952,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   panels[startIdx].classList.add('live');
   panels[startIdx].classList.add('seen');
 
-  window.addEventListener('load', function () {
-    var v = panels[HOME_IDX].querySelector('video');
-    if (v && !reduce && current === HOME_IDX) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(function(){}); }
-  });
 })();
 </script>
 </body>
