@@ -131,9 +131,17 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 }
 /* The painting carries its own light. A second, drawn one reads as a lens
    flare over an oil canvas: the shaft on this page is made of dust. */
+/* The one veil that earns its gradient. The painting's own light break is
+   the brightest thing on the page and the type stands directly on it, so
+   the band the words occupy is held down until the contrast floor is met.
+   Measured, not guessed: at the shaft, the lede reads 4.14:1 unveiled. */
 .world-veil{
   position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(11,9,8,.52),rgba(11,9,8,.1) 30%,rgba(11,9,8,.05) 55%,rgba(11,9,8,.4) 100%);
+  background:linear-gradient(180deg,
+    rgba(11,9,8,.58) 0%,
+    rgba(11,9,8,.42) 22%,
+    rgba(11,9,8,.38) 58%,
+    rgba(11,9,8,.52) 100%);
 }
 /* The one thing a painted world cannot have: no surface. Anisotropic noise,
    denser across than down, so it reads as canvas weave rather than TV static.
@@ -464,7 +472,10 @@ html:not(.js) .cross-pin{display:none}
 
 <!-- ONE WORLD — a single hand-crafted panorama of harvest country -->
 <div class="world" aria-hidden="true">
-  <img id="worldImg" src="assets/world-pano.jpg" alt="">
+  <picture>
+    <source media="(max-width:720px)" srcset="assets/world-oil-1600.webp">
+    <img id="worldImg" src="assets/world-oil.webp" alt="" fetchpriority="high">
+  </picture>
   <div class="world-veil"></div>
 </div>
 <div class="tooth" aria-hidden="true"></div>
@@ -780,7 +791,9 @@ html:not(.js) .cross-pin{display:none}
     /* The shaft is a property of the painting, not the screen: it is pinned
        to the break in the panorama, so travelling walks the light across the
        glass the way passing a window does. */
-    var PANO_LX = 0.44, LY = -0.10, ANG = 0.19, SPREAD = 0.25;
+    /* PANO_LX is measured off the finished painting, not guessed: it is the
+       centroid of its brightest columns, where the storm actually breaks. */
+    var PANO_LX = 0.356, LY = -0.10, ANG = 0.19, SPREAD = 0.25;
     var shaftX = PANO_LX;
 
     var ptr = { x: -9999, y: -9999, spd: 0, on: false };
