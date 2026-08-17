@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Church of the Harvest — Sundays 10:00 AM, Wayne City, Illinois</title>
+<!-- The authored HTML is the finished page. This class is what allows the
+     stylesheet to take things away in order to animate them back, so a
+     script failure, a crawler or Reader mode all get a complete document.
+     It must run before first paint, so it stays inline and stays here. -->
+<script>
+(function(){var d=document.documentElement;d.className+=' js';
+setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove('js');},1800);})();
+</script>
+<title>Church of the Harvest · Sundays 10:00 AM, Wayne City, Illinois</title>
 <meta name="description" content="Church of the Harvest, 110 Industrial Drive, Wayne City, Illinois. Sundays at 10:00 AM. Travel through one Sunday morning with us — from first light to the road home.">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo.woff2" crossorigin>
@@ -308,19 +316,12 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 .hints{display:flex;gap:clamp(22px,5vw,64px);justify-content:center;flex-wrap:wrap;margin-top:26px}
 .hints .go-hint{margin-top:0;cursor:pointer;background:none;border:0;pointer-events:auto}
 .hints .go-hint:hover{color:var(--gold-lit)}
-@media (prefers-reduced-motion:no-preference){
-  .go-hint svg.rev{animation:nudgeL 2.4s var(--ease) infinite}
-  @keyframes nudgeL{0%,100%{transform:translateX(0) scaleX(-1)}50%{transform:translateX(-7px) scaleX(-1)}}
-}
+/* The chevrons hold still. The dust is the only ambient system on the page,
+   and it is coupled to scroll; a second, looping one would compete with it. */
+.go-hint svg{transition:translate var(--t-ui) var(--e-out)}
 .go-hint svg.rev{transform:scaleX(-1)}
-@media (prefers-reduced-motion:no-preference){
-  .go-hint svg{animation:nudge 2.4s var(--ease) infinite}
-  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
-}
-#h-1210 ul{max-width:none}
-#h-1210 li{padding-left:0}
-#h-1210 li::before{display:none}
-#h-1210 .script{margin-top:24px}
+.hints .go-hint:hover svg{translate:5px}
+.hints .go-hint:hover svg.rev{translate:-5px}
 
 /* ================= THE FLOCK — free-floating world pieces =================
    Positioned in journey-space (data-x in vw across the whole 500vw travel),
@@ -349,11 +350,15 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   .fl.wide-only{display:none}
 }
 
-/* reveals inside the active panel */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.js .hour.live .rv{opacity:1;transform:none}
-.js .hour.live .rv:nth-child(2){transition-delay:.08s}
-.js .hour.live .rv:nth-child(3){transition-delay:.16s}
+/* ---- REVEAL — narrative motion: one-shot, triggered, never reversed.
+   Content arrives once and is then a document. A panel that has been
+   visited keeps its content; so does a visitor returning in the session. */
+.js .rv{
+  opacity:0;transform:translateY(18px);
+  transition:opacity var(--t-rise) var(--e-out),transform var(--t-rise) var(--e-out);
+  transition-delay:calc(min(var(--i,0),4) * var(--s-line));
+}
+.js .hour.seen .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .js .rv{opacity:1;transform:none;transition:none}
   .world img,.hedge-strip{transform:none !important}
@@ -556,11 +561,40 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 <script>
 (function () {
   'use strict';
+  var doc = document.documentElement;
   var track = document.getElementById('track');
-  if (!track || !('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('js');
+  /* No track, or a browser without the observer: take the class straight back
+     off rather than waiting on the head script's timeout, and let the page be
+     the plain vertical document it was authored as. */
+  if (!track || !('IntersectionObserver' in window)) { doc.classList.remove('js'); return; }
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia('(hover:none),(pointer:coarse)').matches;
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+
+  var COTH = window.COTH = { reduce: reduce, coarse: coarse };
+
+  /* Independent components share this one script. A throw inside the dust
+     field must not take the track down with it, so every block is called
+     through here and a failure is isolated and reported. */
+  function safe(name, fn) {
+    try { fn(); }
+    catch (e) { if (window.console && console.warn) console.warn('[coth] ' + name + ' failed:', e); }
+  }
+
+  /* The stylesheet has hidden every .rv on the strength of html.js. This is
+     what gives them back, so it is claimed before anything else can throw. */
+  COTH.revealed = true;
+
+  /* Narrative motion is one-shot. A panel that has been reached keeps its
+     content; a visitor returning in the same session gets the page whole. */
+  var SEEN_KEY = 'coth:seen:' + location.pathname;
+  var seenAll = false;
+  try { seenAll = !!window.sessionStorage.getItem(SEEN_KEY); } catch (e) {}
+  window.addEventListener('pagehide', function () {
+    try { window.sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+  });
 
   var HOURS = [
     { id:'p-watch',   time:'Watch',        label:'Sermons' },
@@ -618,6 +652,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
       placePill(idx);
       panels.forEach(function (pn, k) {
         pn.classList.toggle('live', k === idx);
+        if (k === idx) pn.classList.add('seen');   /* one-shot: never removed */
         $$('video', pn).forEach(function (v) {
           if (k === idx && !reduce) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(function(){}); }
           else v.pause();
@@ -655,6 +690,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   });
 
   /* ---- boot ---- */
+  /* Each reveal is told its place in its own panel, so a panel arrives as one
+     staggered mass rather than a queue. Capped at 4 by the stylesheet. */
+  panels.forEach(function (pn) {
+    $$('.rv', pn).forEach(function (el, i) { el.style.setProperty('--i', i); });
+  });
+  if (seenAll) panels.forEach(function (pn) { pn.classList.add('seen'); });
+
   window.addEventListener('resize', function () { placePill(Math.max(0, current)); render(); });
   var fromHash = location.hash.replace('#', '');
   var startIdx = HOURS.findIndex(function (h) { return h.id === fromHash; });
@@ -662,6 +704,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   track.scrollLeft = panels[startIdx].offsetLeft;
   render();
   panels[startIdx].classList.add('live');
+  panels[startIdx].classList.add('seen');
 
   window.addEventListener('load', function () {
     var v = panels[HOME_IDX].querySelector('video');
