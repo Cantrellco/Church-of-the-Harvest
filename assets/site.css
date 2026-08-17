@@ -564,10 +564,13 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 .card p{margin-top:14px;font-size:15.5px;line-height:1.64;color:var(--on-field-dim);max-width:52ch}
 .card .idx{display:block;margin-bottom:20px;font-size:11px;letter-spacing:.22em;color:var(--gold);opacity:.85}
 
-  width:100%;height:clamp(200px,26vw,300px);object-fit:cover;
-  filter:sepia(.62) saturate(.84) contrast(1.04);
-  scale:1.001;transition:scale 640ms var(--e-out);
-}
+/* There was a declaration block here with no selector in front of it, left
+   over from a card that carried an image; no page has used one for a while.
+   It was not harmless. A prelude with no `{` does not end at the stray `}`:
+   the parser keeps consuming until it finds a real block, so the next rule
+   in the file became this one's body and was thrown away with it. The rule
+   it ate was `.rows`, which is why every list on the site had lost its
+   list-style and its top hairline and had been showing browser numbering. */
 
 
 /* ======================================================================== */
