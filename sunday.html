@@ -126,22 +126,27 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 /* ================= ONE WORLD — a single hand-crafted panorama ================= */
 .world{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink-deep);pointer-events:none}
 .world img{
-  position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;
+  position:absolute;top:-4%;left:0;height:108%;width:auto;max-width:none;
   will-change:transform;
 }
-.world-glow{
-  position:absolute;inset:0;
-  background:radial-gradient(56% 44% at calc(20% + 60% * var(--t)) 42%,
-    rgba(232,194,115,calc(.05 + .08 * var(--t))),transparent 64%);
-}
+/* The painting carries its own light. A second, drawn one reads as a lens
+   flare over an oil canvas: the shaft on this page is made of dust. */
 .world-veil{
   position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(14,12,11,.52),rgba(14,12,11,.1) 30%,rgba(14,12,11,.05) 55%,rgba(14,12,11,.4) 100%);
+  background:linear-gradient(180deg,rgba(11,9,8,.52),rgba(11,9,8,.1) 30%,rgba(11,9,8,.05) 55%,rgba(11,9,8,.4) 100%);
 }
-.grainy{
-  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+/* The one thing a painted world cannot have: no surface. Anisotropic noise,
+   denser across than down, so it reads as canvas weave rather than TV static.
+   Static, rasterised once, never animated. */
+.tooth{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86 0.42' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:200px 200px;
 }
+/* THE FIELD — dust in the air of the painted world, not stars in a void.
+   It sits above the world and below the flock, so motes pass behind the
+   painted objects and show through their keyed transparency. */
+.field{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
 /* the foreground wheat hedge — the multiplane layer nearest the eye */
 .hedge{
   position:fixed;left:0;right:0;bottom:-4px;z-index:15;
@@ -370,11 +375,11 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 <!-- ONE WORLD — a single hand-crafted panorama of harvest country -->
 <div class="world" aria-hidden="true">
   <img id="worldImg" src="assets/world-pano.jpg" alt="">
-  <div class="world-glow"></div>
   <div class="world-veil"></div>
 </div>
-<div class="grainy" aria-hidden="true"></div>
-<div class="hedge" aria-hidden="true">
+<div class="tooth" aria-hidden="true"></div>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+<div class="hedge" aria-hidden="true" hidden
   <div class="hedge-strip" id="hedgeStrip">
     <img src="assets/orn-hedge.png" alt=""><img src="assets/orn-hedge.png" alt=""><img src="assets/orn-hedge.png" alt="">
   </div>
@@ -617,9 +622,193 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
     dockPill.style.width = it.offsetWidth + 'px';
   }
 
-  /* ---- the world moves with the track ---- */
+  /* =====================================================================
+     THE FIELD
+     Dust in the air of the painted world, not stars in a void: size
+     variance, a light direction, and settling rather than rising. Flat
+     rgba fills only, no gradient and no glow. It is the one ambient system
+     on the page, and it is coupled to travel rather than its own clock.
+
+     Everything the estate build derived vertically is turned on its side
+     here: depth parallax runs along the journey, and the disturbance a
+     move leaves behind is thrown perpendicular to it, which is up.
+     ================================================================== */
+  /* the world, and how far along it we are — both read by the field below */
   var worldImg = document.getElementById('worldImg');
   var hedgeStrip = document.getElementById('hedgeStrip');
+  var lastT = 0;
+
+  var stir = null, unstir = null, wander = function () { return 0; };
+  safe('field', function () {
+    var cv = document.getElementById('field');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+
+    var W = 0, H = 0, dpr = 1;
+    var dust = [];
+    var COUNT = window.innerWidth < 720 ? 110 : 190;
+
+    var GOLD = [201, 169, 106];
+    var IVORY = [242, 234, 217];
+    var AMBER = [176, 132, 72];
+
+    /* The shaft is a property of the painting, not the screen: it is pinned
+       to the break in the panorama, so travelling walks the light across the
+       glass the way passing a window does. */
+    var PANO_LX = 0.44, LY = -0.10, ANG = 0.19, SPREAD = 0.25;
+    var shaftX = PANO_LX;
+
+    var ptr = { x: -9999, y: -9999, spd: 0, on: false };
+
+    function litness(x, y) {
+      var nx = x / W, ny = y / H;
+      var dx = nx - shaftX, dy = ny - LY;
+      var perp = Math.abs(dx * Math.cos(ANG) - dy * Math.sin(ANG));
+      var u = perp / SPREAD;
+      return Math.exp(-u * u * 2.1) * (1 - 0.34 * ny);
+    }
+
+    function seed() {
+      dust.length = 0;
+      for (var i = 0; i < COUNT; i++) {
+        var roll = Math.random();
+        var settling = roll > 0.34;      /* two thirds settle, a third rides a thermal */
+        /* squared distribution: mostly near-invisible, a few catch the light */
+        var r = 0.35 + Math.pow(Math.random(), 2.4) * 2.9;
+        dust.push({
+          x: Math.random() * W, y: Math.random() * H, r: r,
+          /* depth, read off size: a big mote is a near mote, and near things
+             sweep past faster than far ones. This is the parallax. */
+          z: 0.16 + ((r - 0.35) / 2.9) * 0.84,
+          vx: (Math.random() - 0.5) * 0.10,
+          vy: settling ? (0.015 + Math.random() * 0.09) : -(0.02 + Math.random() * 0.07),
+          a: 0.14 + Math.random() * 0.30,
+          ph: Math.random() * 6.2832,
+          sw: 0.10 + Math.random() * 0.22,
+          hot: 0,
+          c: roll < 0.56 ? GOLD : (roll < 0.86 ? AMBER : IVORY)
+        });
+      }
+    }
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var box = cv.getBoundingClientRect();
+      W = Math.max(1, Math.round(box.width));
+      H = Math.max(1, Math.round(box.height));
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      COUNT = W < 720 ? 110 : 190;
+      seed();
+    }
+
+    function paint() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < dust.length; i++) {
+        var p = dust[i];
+        /* a mote is only as bright as the light reaching it */
+        var a = p.a * (0.09 + 0.91 * litness(p.x, p.y)) * (1 + p.hot * 1.7);
+        if (a < 0.012) continue;
+        if (a > 1) a = 1;
+        ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + a.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();                       /* flat fill, no shadowBlur, no glow */
+      }
+    }
+
+    var clock = 0;
+    var lastScroll = track.scrollLeft;
+    var swirl = 0;
+    var running = false;
+
+    /* the flock rides this same clock, so the world has one breath, not two */
+    wander = function (phase) { return Math.sin(clock + phase) * 3; };
+
+    function step() {
+      clock += 0.006;
+
+      var now = track.scrollLeft;
+      var dx = now - lastScroll;
+      lastScroll = now;
+      /* clamp so a jump to a panel does not fling the whole field at once */
+      if (dx > 260) dx = 260; else if (dx < -260) dx = -260;
+      /* the disturbance builds while you travel and settles when you stop */
+      swirl = swirl * 0.90 + dx * 0.10;
+
+      /* the light is fixed to the painting, so it crosses the glass as the
+         world pans behind the panels */
+      if (worldImg && worldImg.clientWidth > W) {
+        shaftX = (PANO_LX * worldImg.clientWidth - lastT * (worldImg.clientWidth - W)) / W;
+      }
+
+      ptr.spd *= 0.86;
+
+      for (var i = 0; i < dust.length; i++) {
+        var p = dust[i];
+        p.x -= dx * p.z * 0.34;                       /* parallax along the journey */
+        p.x += p.vx + Math.sin(clock + p.ph) * p.sw * 0.06;
+        p.y += p.vy - swirl * p.z * p.sw * 0.05;      /* the wake lifts, across travel */
+
+        p.hot *= 0.93;
+        if (ptr.on) {
+          var ax = p.x - ptr.x, ay = p.y - ptr.y;
+          var d2 = ax * ax + ay * ay;
+          if (d2 < 19600) {                     /* 140px */
+            var d = Math.sqrt(d2) || 1;
+            var f = 1 - d / 140;
+            var push = f * f * (0.5 + ptr.spd * 0.11) * p.z;
+            p.x += (ax / d) * push;
+            p.y += (ay / d) * push;
+            if (f > p.hot) p.hot = f * 0.85;
+          }
+        }
+
+        if (p.x < -6) p.x = W + 6; else if (p.x > W + 6) p.x = -6;
+        if (p.y < -6) p.y = H + 6; else if (p.y > H + 6) p.y = -6;
+      }
+      paint();
+      if (running) window.requestAnimationFrame(step);
+    }
+
+    function start() { if (!running && !reduce) { running = true; window.requestAnimationFrame(step); } }
+    function stop() { running = false; }
+
+    size();
+    if (reduce) paint(); else start();
+
+    /* a hidden tab has no air to move */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+
+    var rt = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(rt);
+      rt = window.setTimeout(function () { size(); if (reduce) paint(); }, 160);
+    });
+
+    stir = function (x, y, spd) {
+      ptr.x = x; ptr.y = y; ptr.on = true;
+      if (spd > ptr.spd) ptr.spd = spd > 26 ? 26 : spd;
+    };
+    unstir = function () { ptr.on = false; };
+    COTH.stir = stir; COTH.unstir = unstir;
+
+    /* the pointer stirs the air it passes through */
+    if (!coarse && !reduce) {
+      var px = 0, py = 0, seenPtr = false;
+      document.addEventListener('pointermove', function (e) {
+        var spd = seenPtr ? Math.abs(e.clientX - px) + Math.abs(e.clientY - py) : 0;
+        px = e.clientX; py = e.clientY; seenPtr = true;
+        stir(px, py, spd);
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () { unstir(); });
+    }
+  });
+
+  /* ---- the world moves with the track ---- */
   var flock = $$('.fl');
   var current = -1, ticking = false;
 
@@ -628,12 +817,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
     var max = track.scrollWidth - track.clientWidth;
     var x = track.scrollLeft;
     var t = max > 0 ? Math.min(1, Math.max(0, x / max)) : 0;
+    lastT = t;
     document.documentElement.style.setProperty('--t', t.toFixed(4));
 
     if (!reduce) {
       var wSpan = worldImg.clientWidth - window.innerWidth;
       if (wSpan > 0) worldImg.style.transform = 'translateX(' + (-t * wSpan).toFixed(1) + 'px)';
-      var hSpan = hedgeStrip.scrollWidth - window.innerWidth;
+      var hSpan = hedgeStrip ? hedgeStrip.scrollWidth - window.innerWidth : 0;
       if (hSpan > 0) hedgeStrip.style.transform = 'translateX(' + (-t * hSpan).toFixed(1) + 'px)';
       flock.forEach(function (o) {
         var vw = window.innerWidth / 100;
