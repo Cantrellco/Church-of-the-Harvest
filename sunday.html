@@ -336,22 +336,17 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 .flock-back{z-index:4}
 .flock-front{z-index:12}
 .fl{position:absolute;will-change:transform}
-.fl img{width:100%;height:auto;filter:drop-shadow(0 14px 34px rgba(14,12,11,.5))}
-.fl-dove{width:clamp(64px,7.5vw,124px)}
-.fl-dove.sm{width:clamp(44px,5vw,84px)}
-.fl-cloud{width:clamp(220px,30vw,480px);opacity:.92}
-.fl-cloud.sm{width:clamp(140px,18vw,280px);opacity:.85}
-.fl-sheaf{width:clamp(70px,8vw,130px)}
-@media (prefers-reduced-motion:no-preference){
-  .fl-dove img{animation:wingbob 3.2s ease-in-out infinite alternate}
-  @keyframes wingbob{from{transform:translateY(-7px) rotate(-1.5deg)}to{transform:translateY(8px) rotate(1.5deg)}}
-  .fl-cloud img{animation:cloudbreathe 14s ease-in-out infinite alternate}
-  @keyframes cloudbreathe{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
-  .fl-sheaf img{animation:sway 5s ease-in-out infinite alternate}
-  @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2.4deg)}}
-}
+/* Trimmed to their own bounding boxes, so their aspect ratios differ wildly.
+   Size by HEIGHT and let the width follow, or a wide sheaf reads as twice
+   the weight of a tall dove. */
+.fl img{height:100%;width:auto;max-width:none;transform:translateY(var(--w,0px))}
+.fl.flip img{transform:translateY(var(--w,0px)) scaleX(-1)}
+.fl-dove{height:clamp(56px,6.5vw,110px)}
+.fl-dove.sm{height:clamp(40px,4.5vw,76px)}
+.fl-wheat{height:clamp(120px,15vw,240px)}
+.fl.far{opacity:.55}
+.fl.flip img{transform:scaleX(-1)}
 @media (max-width:900px){
-  .fl-cloud{width:clamp(160px,42vw,300px)}
   .fl.wide-only{display:none}
 }
 
@@ -385,23 +380,19 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   </div>
 </div>
 
-<!-- THE FLOCK — pieces of the world, drifting free across the whole journey -->
+<!-- THE FLOCK — pieces of the world, drifting free across the whole journey.
+     Only things that belong in a landscape: doves and wheat. The lamp, the
+     key and the candle are marks in the margins of the pages, not weather. -->
 <div class="flock flock-back" aria-hidden="true">
-  <span class="fl fl-cloud"      data-x="30"  data-y="16" data-speed="0.55"><img src="assets/felt-cloud-big.png" alt=""></span>
-  <span class="fl fl-cloud sm"   data-x="120" data-y="30" data-speed="0.5"><img src="assets/felt-cloud-wisp.png" alt=""></span>
-  <span class="fl fl-cloud sm wide-only" data-x="205" data-y="12" data-speed="0.6"><img src="assets/felt-cloud-wisp.png" alt=""></span>
-  <span class="fl fl-cloud"      data-x="300" data-y="20" data-speed="0.52"><img src="assets/felt-cloud-big.png" alt=""></span>
-  <span class="fl fl-cloud sm"   data-x="400" data-y="26" data-speed="0.58"><img src="assets/felt-cloud-wisp.png" alt=""></span>
+  <span class="fl fl-dove sm far" data-x="62"  data-y="16" data-speed="0.72"><img src="assets/obj/o-dove.webp" alt=""></span>
+  <span class="fl fl-dove sm far" data-x="318" data-y="12" data-speed="0.68"><img src="assets/obj/o-dove.webp" alt=""></span>
 </div>
 <div class="flock flock-front" aria-hidden="true">
-  <span class="fl fl-dove"       data-x="55"  data-y="14" data-speed="1.25"><img src="assets/felt-dove-glide.png" alt=""></span>
-  <span class="fl fl-dove sm wide-only" data-x="95" data-y="30" data-speed="1.12"><img src="assets/felt-dove-bank.png" alt=""></span>
-  <span class="fl fl-dove sm"    data-x="175" data-y="10" data-speed="1.3"><img src="assets/felt-dove-bank.png" alt=""></span>
-  <span class="fl fl-dove"       data-x="255" data-y="18" data-speed="1.2"><img src="assets/felt-dove-glide.png" alt=""></span>
-  <span class="fl fl-dove sm"    data-x="345" data-y="8"  data-speed="1.28"><img src="assets/felt-dove-glide.png" alt=""></span>
-  <span class="fl fl-dove sm wide-only" data-x="425" data-y="24" data-speed="1.15"><img src="assets/felt-dove-bank.png" alt=""></span>
-  <span class="fl fl-sheaf"      data-x="88"  data-y="66" data-speed="1.34"><img src="assets/felt-sheaf.png" alt=""></span>
-  <span class="fl fl-sheaf wide-only" data-x="368" data-y="70" data-speed="1.38"><img src="assets/felt-sheaf.png" alt=""></span>
+  <span class="fl fl-dove"                data-x="96"  data-y="22" data-speed="1.25"><img src="assets/obj/o-dove.webp" alt=""></span>
+  <span class="fl fl-dove sm wide-only"   data-x="178" data-y="10" data-speed="1.30"><img src="assets/obj/o-dove.webp" alt=""></span>
+  <span class="fl fl-dove flip"           data-x="262" data-y="18" data-speed="1.20"><img src="assets/obj/o-dove.webp" alt=""></span>
+  <span class="fl fl-wheat"               data-x="88"  data-y="64" data-speed="1.34"><img src="assets/obj/o-wheat.webp" alt=""></span>
+  <span class="fl fl-wheat wide-only"     data-x="368" data-y="68" data-speed="1.38"><img src="assets/obj/o-wheat.webp" alt=""></span>
 </div>
 
 <!-- THE LINTEL -->
@@ -769,6 +760,12 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
         if (p.y < -6) p.y = H + 6; else if (p.y > H + 6) p.y = -6;
       }
       paint();
+      /* the pieces of the world breathe on the same clock as the air around
+         them, so nothing on the page is frozen while the dust drifts */
+      for (var k = 0; k < flock.length; k++) {
+        flock[k].firstElementChild.style.setProperty(
+          '--w', (Math.sin(clock * 1.7 + k * 1.3) * 3).toFixed(2) + 'px');
+      }
       if (running) window.requestAnimationFrame(step);
     }
 
@@ -825,10 +822,17 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
       if (wSpan > 0) worldImg.style.transform = 'translateX(' + (-t * wSpan).toFixed(1) + 'px)';
       var hSpan = hedgeStrip ? hedgeStrip.scrollWidth - window.innerWidth : 0;
       if (hSpan > 0) hedgeStrip.style.transform = 'translateX(' + (-t * hSpan).toFixed(1) + 'px)';
-      flock.forEach(function (o) {
+      /* Journey-space: each piece holds a position across the whole 500vw of
+         travel and moves at its own speed, so it crosses panel seams freely.
+         The rise and fall is welded to travel rather than looping on a clock
+         of its own: the dust is the only thing on this page that moves while
+         you are still, and it does the breathing for all of them. */
+      flock.forEach(function (o, i) {
         var vw = window.innerWidth / 100;
         var sx = parseFloat(o.dataset.x) * vw - x * parseFloat(o.dataset.speed);
-        o.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + (parseFloat(o.dataset.y) * window.innerHeight / 100).toFixed(1) + 'px)';
+        var sy = parseFloat(o.dataset.y) * window.innerHeight / 100
+               + Math.sin(t * 6.2832 * 1.5 + i) * 10;
+        o.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)';
       });
     }
 
