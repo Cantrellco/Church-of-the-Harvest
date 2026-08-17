@@ -163,7 +163,12 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   padding:11px clamp(14px,4vw,40px) 9px;text-align:center;
   background:linear-gradient(180deg,rgba(11,9,8,.82),rgba(11,9,8,0));
   pointer-events:none;
+  transition:opacity var(--t-ui) var(--e-out),translate var(--t-ui) var(--e-out);
 }
+/* A panel with more in it than fits scrolls its own content up under this
+   bar. Rather than thicken the veil until the type behind it is safe, the
+   bar leaves while a panel is being read and comes back at its top. */
+.lintel.away{opacity:0;translate:0 -100%;transition-timing-function:var(--e-in)}
 .lintel a,.lintel .btn{pointer-events:auto}
 .lintel-inner{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}
 .lintel-text{
@@ -254,9 +259,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
   flex:0 0 100vw;width:100vw;min-height:0;height:100%;
   max-width:none;margin:0;
   scroll-snap-align:center;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  /* A panel is its own scroll container. Centring its content with
+     justify-content would clip anything taller than the panel at the TOP,
+     out of reach of the scrollbar, so the content is top-anchored and the
+     centring is done with auto margins, which never go negative. */
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
   padding:clamp(74px,10svh,104px) clamp(20px,5vw,72px) clamp(120px,20svh,190px);
-  overflow-y:auto;overscroll-behavior-y:contain;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;
 }
 .hour-core{width:min(1060px,100%);position:relative;z-index:1}
 .js .hour-core{margin-block:auto}
@@ -386,6 +395,54 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
 .fl.flip img{transform:scaleX(-1)}
 @media (max-width:900px){
   .fl.wide-only{display:none}
+}
+
+/* ================= THE TURNING CROSS =================
+   The pin and the notes occupy the SAME grid cell, so they overlap. The notes
+   give the cell its height; the pin sticks inside it and stays centred while
+   the notes ride past. No JS drives the pinning — the panel is its own scroll
+   container, so the sticky position resolves against the panel. */
+.cross{width:min(1060px,100%);padding:clamp(40px,6vh,90px) 0}
+.cross-inner{display:grid;grid-template-columns:100%}
+.cross-pin,.cross-notes{grid-area:1 / 1}
+/* One panel tall, not one cell tall: a sticky box the height of its own
+   container has nothing to stick through. */
+.cross-pin{
+  position:sticky;top:0;height:100svh;
+  display:flex;align-items:center;justify-content:center;pointer-events:none;
+}
+/* The frames carry a real alpha channel: the background is genuinely
+   transparent, not painted to match the world. So the panorama, the tooth and
+   the dust all show through and around the cross.
+   Never put mix-blend-mode in here: position:sticky on .cross-pin creates a
+   stacking context, so it would isolate and silently do nothing. */
+.cross-holder{position:relative;width:min(38vw,420px);line-height:0;translate:0 -5vh}
+.cross-canvas{width:100%;height:auto;display:block}
+.cross-notes{
+  display:flex;flex-direction:column;position:relative;z-index:2;
+  /* trailing runway: without it the cell ends before the last note has
+     finished crossing, and the cross unpins early and slides away */
+  padding-bottom:30vh;
+}
+/* Viewport units, not percentages: .cross-notes is a flex column of
+   indefinite height, so a percentage min-height resolves to nothing and the
+   pin ends up with no travel to stick through. */
+.note{width:min(360px,42vw);min-height:72svh;display:flex;flex-direction:column;justify-content:center}
+.note.l{margin-right:auto}
+.note.r{margin-left:auto}
+.note h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:0}
+.note p{font-size:16.5px;line-height:1.68;color:var(--on-field);text-shadow:0 1px 12px rgba(11,9,8,.7)}
+.note-close{color:var(--parchment)}
+.note .btn{align-self:flex-start;margin-top:30px}
+.note .hour-time{align-self:flex-start}
+/* frame 00 is an opaque black square until the script keys it */
+html:not(.js) .cross-pin{display:none}
+@media (max-width:900px){
+  .cross-inner{display:block}
+  .cross-pin{position:static;height:auto;margin-bottom:clamp(30px,6vh,60px)}
+  .cross-holder{width:min(78vw,420px);margin:0 auto;translate:0}
+  .note{width:100%;min-height:0;padding:clamp(26px,5vh,48px) 0}
+  .cross-notes{padding-bottom:0}
 }
 
 /* ---- REVEAL — narrative motion: one-shot, triggered, never reversed.
@@ -531,6 +588,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
         <p class="rv">Every message goes up on our YouTube channel — hear one before you ever walk in.</p>
         <div class="hour-actions rv">
           <a class="btn btn-gold" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener"><span>Watch on YouTube</span></a>
+          <a class="btn btn-line" href="jesus.html"><span>The Final Hours</span></a>
         </div>
       </div>
       <div>
@@ -540,6 +598,30 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
         <span class="img-cap rv">Sundays · 10:00 AM</span>
       </div>
     </div>
+
+    <!-- THE FINAL HOURS — the cross turns as the notes ride past it -->
+    <section class="cross" aria-labelledby="cross-h">
+      <div class="cross-inner">
+        <div class="cross-pin" aria-hidden="true">
+          <div class="cross-holder" id="crossHolder" data-frames="32" data-src="assets/cross/f-">
+            <canvas class="cross-canvas" id="crossCanvas" width="520" height="520"></canvas>
+          </div>
+        </div>
+        <div class="cross-notes">
+          <article class="note l rv">
+            <p class="hour-time">The Passion</p>
+            <h2 id="cross-h">The night He was <em>betrayed</em></h2>
+          </article>
+          <article class="note r rv">
+            <p>Fifteen moments, from a borrowed upper room to an empty tomb, in paint and in the words written down at the time. Most of it was written down centuries before it happened.</p>
+          </article>
+          <article class="note l rv">
+            <p class="note-close">There is no church on Industrial Drive without it.</p>
+            <a class="btn btn-line" href="jesus.html"><span>Walk through it</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
   </section>
 
   <!-- PLAN A VISIT — one step right of home -->
@@ -904,6 +986,12 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
           else v.pause();
         });
       });
+      /* arriving at Watch is itself reason enough to fetch the turntable,
+         since a panel that never scrolls never trips the observer */
+      if (HOURS[idx].id === 'p-watch' && crossBegin) crossBegin();
+      /* a new page always opens at its top, so the bar comes back with it */
+      var lintel = document.querySelector('.lintel');
+      if (lintel) lintel.classList.toggle('away', panels[idx].scrollTop > 40);
       if (history.replaceState) history.replaceState(null, '', '#' + HOURS[idx].id);
     }
   }
@@ -911,9 +999,174 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;c
     if (!ticking) { ticking = true; requestAnimationFrame(render); }
   }, { passive: true });
 
+  /* =====================================================================
+     THE TURNING CROSS
+     Scroll position drives which frame of the turntable is drawn, so the
+     cross turns as the notes ride past and turns back on the way up.
+     Because the mapping is scroll to frame index rather than a clock, there
+     is no loop point to hide. Discrete frames rather than a scrubbed video:
+     seeking a video on every scroll event stutters, decoded images do not.
+
+     The scroll being read is the Watch panel's own, not the window's: on
+     this build every panel is its own vertical scroll container.
+     ================================================================== */
+  var crossBegin = null;
+  safe('cross', function () {
+    var holder = document.getElementById('crossHolder');
+    var canvas = document.getElementById('crossCanvas');
+    if (!holder || !canvas || !canvas.getContext) return;
+
+    var section = document.querySelector('.cross');
+    var pane = section && section.closest('.hour');
+    if (!section || !pane) return;
+
+    var COUNT = parseInt(holder.dataset.frames, 10) || 24;
+    var BASE = holder.dataset.src;
+    /* alpha must stay on: the frames are keyed transparent and the world, its
+       dust and its tooth all show through. clearRect before every draw or the
+       frames stack on top of each other. */
+    var ctx = canvas.getContext('2d');
+    var SIZE = canvas.width;
+
+    var frames = new Array(COUNT);
+    var loaded = 0;
+    var current = -1;
+
+    /* The frames ship OPAQUE on pure black, because a webp carrying an alpha
+       channel costs ~5x the bytes. So the key is done here instead, once per
+       frame at load: alpha = the brightest channel, gained up so the painted
+       subject goes solid and only its faint outer halo stays soft. */
+    function keyed(img) {
+      var c = document.createElement('canvas');
+      c.width = c.height = SIZE;
+      var cx = c.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, 0, 0, SIZE, SIZE);
+      var d = cx.getImageData(0, 0, SIZE, SIZE), p = d.data, i, m;
+      for (i = 0; i < p.length; i += 4) {
+        m = p[i] > p[i + 1] ? p[i] : p[i + 1];
+        if (p[i + 2] > m) m = p[i + 2];
+        m *= 3;
+        p[i + 3] = m > 255 ? 255 : m;
+      }
+      cx.putImageData(d, 0, 0);
+      return c;
+    }
+
+    function draw(i) {
+      if (i === current) return;
+      var f = frames[i];
+      if (!f) return;
+      current = i;
+      ctx.clearRect(0, 0, SIZE, SIZE);
+      ctx.drawImage(f, 0, 0, SIZE, SIZE);
+    }
+
+    /* how much rotation happens per unit of scroll. 1 spreads the full turn
+       across the whole pinned stretch, the slowest complete revolution
+       possible: any lower and the cross unpins mid-turn. */
+    var SPEED = 1;
+
+    function frameForScroll() {
+      var r = section.getBoundingClientRect();
+      var pr = pane.getBoundingClientRect();
+      var total = r.height - pane.clientHeight;
+      if (total <= 0) return 0;
+      var p = ((pr.top - r.top) / total) * SPEED;
+      p = p < 0 ? 0 : (p > 1 ? 1 : p);
+      return Math.min(COUNT - 1, Math.round(p * (COUNT - 1)));
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        draw(frameForScroll());
+      });
+    }
+
+    if (reduce) {
+      var one = new Image();
+      one.onload = function () { frames[0] = keyed(one); current = -1; draw(0); };
+      one.src = BASE + '00.webp';
+      return;
+    }
+
+    function load(idx) {
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = function () {
+        frames[idx] = keyed(img);
+        loaded++;
+        if (idx === 0) { current = -1; draw(0); }
+        if (loaded === COUNT) { current = -1; draw(frameForScroll()); }
+      };
+      img.onerror = function () { loaded++; };
+      img.src = BASE + (idx < 10 ? '0' + idx : idx) + '.webp';
+    }
+
+    /* THE FRAMES ARE NOT FETCHED ON PAGE LOAD.
+       Thirty-two frames is 1.15 MB, and the cross sits inside a panel two
+       stops from where the journey opens. Pulling all of it during the first
+       paint is the wrong trade for a rural congregation on a thin connection.
+       Frame 00 loads immediately, because it is what the canvas shows at
+       rest; the other thirty-one wait until the panel is close. */
+    load(0);
+    var started = false;
+    crossBegin = function () {
+      if (started) return;
+      started = true;
+      for (var i = 1; i < COUNT; i++) load(i);
+    };
+
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { crossBegin(); io.disconnect(); }
+    }, { root: pane, rootMargin: '200% 0px' });
+    io.observe(section);
+
+    pane.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  });
+
+  /* ---- the lintel steps aside while a panel is being read ---- */
+  safe('lintel', function () {
+    var lintel = document.querySelector('.lintel');
+    if (!lintel) return;
+    var pending = false;
+    panels.forEach(function (pn) {
+      pn.addEventListener('scroll', function () {
+        if (pending) return;
+        pending = true;
+        window.requestAnimationFrame(function () {
+          pending = false;
+          lintel.classList.toggle('away', pn.classList.contains('live') && pn.scrollTop > 40);
+        });
+      }, { passive: true });
+    });
+  });
+
   /* ---- desktop: vertical wheel travels the morning ---- */
+  /* A panel that is taller than the viewport gets the wheel first, or its own
+     content could never be reached. Only once it has run out of travel in the
+     direction being pushed, and the push has been held there briefly, does the
+     wheel go back to moving the morning sideways. The dwell is what stops a
+     single flick from tearing through a panel and out the far side. */
+  var edgeAt = 0;
   track.addEventListener('wheel', function (e) {
     if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;  // trackpad horizontal pans natively
+
+    var pane = e.target && e.target.closest ? e.target.closest('.hour') : null;
+    if (pane && pane.scrollHeight > pane.clientHeight + 1) {
+      var atTop = pane.scrollTop <= 0;
+      var atBot = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 1;
+      if ((e.deltaY > 0 && !atBot) || (e.deltaY < 0 && !atTop)) { edgeAt = 0; return; }
+      if (!edgeAt) edgeAt = Date.now();
+      if (Date.now() - edgeAt < 380) { e.preventDefault(); return; }
+    } else {
+      edgeAt = 0;
+    }
+
     e.preventDefault();
     track.scrollLeft += e.deltaY;
   }, { passive: false });
