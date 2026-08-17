@@ -51,68 +51,81 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <link rel="stylesheet" href="./assets/site.css">
 <style>
   /* =========================================================================
-     THE HERO
-     The frozen painterly hero is gone, and the note that used to lock this
-     block with it. What stands here now is the older site's own hero, which
-     is what Cody kept asking for: the cross footage, and one centred column
-     of type on top of it. The painting it replaced is not lost. It is still
-     the style key every painted object on this site was generated against.
+     THE HERO — FROZEN
+     Everything in this block is locked: the painterly storm, its type, its
+     layout. To change the home page, edit below </header>, never in here.
      ====================================================================== */
   .hero{position:relative;min-height:100vh;height:100vh;overflow:hidden;color:var(--parchment)}
   .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-  /* The footage sits exactly on top of its own poster frame, so the swap is
-     invisible and a blocked or reduced-motion video simply never arrives. */
-  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-  @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
-  /* Deeper than the painting needed: the sun breaking behind the cross is
-     brighter than any part of that canvas, and the title stands on it. */
-  .hero-veil{position:absolute;inset:0;background:rgba(12,10,8,.46)}
-  /* ---- THE HERO CARD ----
-     One centred column, the way the older site had it: the place and the year,
-     the name, a rule, the line about what happens here, and two ways in. The
-     footage is the only thing behind it, so nothing is boxed or tinted: the
-     type stands directly on the sky. */
-  .hero-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-  .hero-card{
-    position:relative;z-index:1;text-align:center;
-    padding:0 clamp(20px,5vw,40px);max-width:900px;
+  .hero-veil{position:absolute;inset:0;background:rgba(12,10,8,.30)}
+  .hero-inner{position:absolute;inset:0}
+  .hero-top{
+    position:absolute;top:0;left:0;right:0;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px clamp(20px,3vw,42px);font-size:14px;font-weight:400;letter-spacing:.02em;
   }
-  .hero-kicker{justify-content:center;margin-bottom:clamp(20px,3vh,30px)}
-  .hero-h1{
-    font-weight:200;font-size:clamp(40px,7.4vw,104px);line-height:1.02;
-    letter-spacing:-.028em;color:var(--parchment);
+  .hero-top .grp{display:flex;gap:clamp(14px,2.4vw,34px)}
+  .hero-top a:hover{color:var(--gold)}
+  .hero-mark{
+    position:absolute;left:50%;transform:translateX(-50%);
+    font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:400;
+    font-size:22px;letter-spacing:.34em;text-indent:.34em;
   }
-  .hero-h1 .serif{font-size:1.06em;letter-spacing:-.005em}
-  .hero-rule{
-    display:block;width:76px;height:1px;margin:clamp(26px,4vh,38px) auto;
-    background:var(--gold);
+  .hero-nav{
+    position:absolute;top:43.5%;left:0;right:0;
+    display:flex;justify-content:space-between;
+    padding:0 clamp(20px,3vw,44px);font-size:15px;font-weight:400;
   }
-  .hero-subline{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(18px,2vw,26px);line-height:1.45;color:var(--parchment);
-    max-width:26ch;margin:0 auto;
+  .hero-nav .grp{display:flex;gap:clamp(22px,3vw,56px)}
+  .hero-nav a{opacity:.92}
+  .hero-nav a:hover{color:var(--gold);opacity:1}
+  .hero-whisper{
+    position:absolute;top:21%;right:clamp(24px,9vw,150px);
+    text-align:right;font-size:16px;line-height:1.55;font-weight:300;
   }
-  .hero-actions{
-    display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
-    margin-top:clamp(32px,5vh,48px);
+  .hero-whisper .serif{font-size:1.15em}
+  .hero-title{
+    position:absolute;top:33%;left:0;right:0;text-align:center;
+    transform:translateY(-14%);
   }
-  /* the standing facts, held at the foot of the frame where the older site
-     kept them, so the two things a visitor actually needs are never scrolled */
-  .hero-credits{
-    position:absolute;left:0;right:0;bottom:0;z-index:1;
-    display:flex;justify-content:space-between;gap:16px;
-    padding:0 clamp(20px,3vw,42px) clamp(22px,3.4vh,34px);
-    font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--ivory);
+  .hero-title .t-serif{
+    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(58px,9.4vw,126px);line-height:.9;letter-spacing:-.01em;
   }
-  /* the answering desk sits fixed in the bottom right corner, so the right
-     hand credit has to end before it does */
-  @media (min-width:901px){
-    .hero-credits{padding-right:clamp(240px,20vw,300px)}
+  .hero-title .t-sans{
+    display:block;font-weight:200;letter-spacing:0;
+    font-size:clamp(42px,7vw,100px);line-height:1.04;margin-top:.02em;
   }
-  @media (max-width:720px){
-    .hero-credits{flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:10.5px;padding-bottom:clamp(74px,10vh,96px)}
-    .hero-subline{max-width:none}
+  .hero-title .t-sub{display:block;margin-top:26px;font-size:clamp(15px,1.4vw,19px);font-weight:300;letter-spacing:.04em}
+  .hero-name{
+    position:absolute;left:clamp(20px,3vw,42px);bottom:34px;
+    display:flex;align-items:baseline;gap:18px;
+  }
+  .hero-name .nm{font-weight:200;font-size:clamp(30px,4.4vw,58px);letter-spacing:-.01em;line-height:1}
+  .hero-name .nm .serif{font-size:1.08em}
+  .hero-name .yr{font-size:15px;font-weight:400;opacity:.85}
+  .hero-intro{
+    position:absolute;right:clamp(20px,3vw,42px);bottom:38px;
+    max-width:370px;font-size:15.5px;line-height:1.6;font-weight:300;text-align:left;
+  }
+  .hero-scroll{
+    position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;opacity:.85;
+  }
+  /* Every block in here is absolutely positioned and full-bleed, so they lie on
+     top of one another: the title's box alone is 266px tall and runs edge to
+     edge, straight across the nav row, and being later in the source it was
+     eating every click on it. The two nav rows are lifted above the type, and
+     are themselves transparent to the pointer except at the links, so nothing
+     here blankets anything else. Type stays selectable. */
+  .hero-top,.hero-nav{z-index:2;pointer-events:none}
+  .hero-top a,.hero-top .hero-mark,.hero-nav a{pointer-events:auto}
+  @media (max-width:980px){
+    .hero-nav,.hero-whisper{display:none}
+    .hero-intro{display:none}
+    .hero-scroll{display:none}
+    .hero-title{top:38%}
+    .hero-top .grp.left{display:none}
   }
 
   /* =========================================================================
@@ -171,7 +184,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     align-items:center;margin-top:clamp(34px,5vh,56px);
   }
   .collage-photo{grid-column:1 / 8;grid-row:1;position:relative;border:1px solid var(--hair-light)}
-  .collage-photo img{width:100%;height:clamp(280px,42vw,520px);object-fit:cover;filter:sepia(.5) saturate(.86) contrast(1.03)}
+  .collage-photo img{width:100%;height:clamp(280px,42vw,520px);object-fit:cover}
   /* top left, not bottom left: the floating photograph crosses the lower edge
      and was cutting the caption in half */
   .collage-photo figcaption{
@@ -195,7 +208,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .sig span{display:block;margin-top:4px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
   .collage-panel .btn{margin-top:26px}
   .collage-float{grid-column:2 / 6;grid-row:2;margin-top:clamp(-60px,-5vw,-30px);z-index:3;border:1px solid var(--hair-light)}
-  .collage-float img{width:100%;height:clamp(150px,17vw,230px);object-fit:cover;filter:sepia(.5) saturate(.86) contrast(1.03)}
+  .collage-float img{width:100%;height:clamp(190px,21vw,290px);object-fit:cover;object-position:center 30%}
   @media (max-width:900px){
     .collage{display:flex;flex-direction:column;gap:0}
     .collage-photo img{height:clamp(220px,46vw,300px)}
@@ -225,7 +238,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     border:1px solid var(--hair-light);margin-top:clamp(30px,4vh,46px);
   }
   .sermon-media{position:relative;overflow:hidden}
-  .sermon-media img{width:100%;height:100%;min-height:clamp(240px,30vw,400px);object-fit:cover;filter:sepia(.5) saturate(.86) contrast(1.03)}
+  .sermon-media img{width:100%;height:100%;min-height:clamp(240px,30vw,400px);object-fit:cover}
   .sermon-body{padding:clamp(26px,3.4vw,46px);display:flex;flex-direction:column;justify-content:center}
   .sermon-body h3{margin-top:18px;font-weight:200;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.018em;color:var(--parchment)}
   .sermon-body h3 .serif{font-size:1.07em}
@@ -262,7 +275,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
   }
   .mcard:hover,.mcard:focus-visible{border-color:var(--hair-gold);transition-duration:var(--t-micro)}
-  .mcard img{width:100%;height:clamp(180px,20vw,260px);object-fit:cover;filter:sepia(.5) saturate(.86) contrast(1.03)}
+  .mcard img{width:100%;height:clamp(180px,20vw,260px);object-fit:cover}
   .mcard-body{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:18px 20px 20px}
   .mcard h3{font-weight:200;font-size:clamp(19px,1.9vw,25px);letter-spacing:-.014em;color:var(--parchment)}
   .mcard p{margin-top:7px;font-size:13.5px;line-height:1.5;color:var(--on-field-dim)}
@@ -466,43 +479,52 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <div class="tooth" aria-hidden="true"></div>
 <canvas class="field" id="field" aria-hidden="true"></canvas>
 
-<!-- ============ THE HERO ============
-     The cross on the hill, with the sun behind it and the cloud moving. It
-     is the one moving image on the site and it is the first thing anybody
-     sees, which is the whole argument for it: a still painting says what
-     this place is about, a sky that is actually moving says it is still
-     happening. The painting it replaces is not lost; it is the style key
-     every painted object on the site was generated against.
-
-     The poster frame is a real still of the same footage, so there is no
-     flash of something else before it plays, and the video is not required:
-     kill it and the poster is the hero. ================================ -->
+<!-- ============ THE HERO — FROZEN ============ -->
 <header class="hero" id="home">
-  <img class="hero-img" src="./assets/hero-jesus.jpg" alt="A wooden cross on a grassy hill, the sun breaking behind it through moving cloud" fetchpriority="high">
-  <video class="hero-video" autoplay muted loop playsinline preload="none"
-         poster="./assets/hero-jesus.jpg" data-src="./assets/hero-loop-1080.mp4"
-         data-hd="./assets/hero-loop.mp4" aria-hidden="true"></video>
+  <img class="hero-img" src="./assets/painterly.webp" alt="Oil painting of a storm sky breaking into light over golden wheat fields, a small white church on the horizon">
   <div class="hero-veil"></div>
   <div class="hero-inner">
-    <div class="hero-card">
-      <p class="eyebrow hero-kicker">Wayne City, Illinois &middot; Est. 1989</p>
-      <h1 class="hero-h1">Church of the <span class="serif">Harvest</span></h1>
-      <span class="hero-rule" aria-hidden="true"></span>
-      <p class="hero-subline">learning God's Word, praising the Lord, enjoying great fellowship</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="visit.html">
-          <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-          <span class="arr" aria-hidden="true">&#8599;</span>
-        </a>
-        <a class="btn btn-line" href="media.html">
-          <span class="lbl"><i>This Week's Sermon</i><i aria-hidden="true">This Week's Sermon</i></span>
-        </a>
+
+    <div class="hero-top">
+      <nav class="grp left" aria-label="Quick links">
+        <a href="visit.html">Sundays 10:00 AM</a>
+        <a href="visit.html">Wayne City, IL</a>
+      </nav>
+      <span class="hero-mark">COTH</span>
+      <nav class="grp" aria-label="Contact links">
+        <a href="visit.html">Visit</a>
+        <a href="mailto:contactcoth@yahoo.com">Contact</a>
+      </nav>
+    </div>
+
+    <p class="hero-whisper"><span class="serif">Who you are</span> in Christ<br>and <span class="serif">how to pray</span></p>
+
+    <nav class="hero-nav" aria-label="Primary">
+      <div class="grp">
+        <a href="index.html">Home</a>
+        <a href="about.html">Beliefs</a>
+        <a href="visit.html">Visit</a>
       </div>
+      <div class="grp">
+        <a href="media.html">Media</a>
+        <a href="jesus.html">Jesus</a>
+      </div>
+    </nav>
+
+    <h1 class="hero-title">
+      <span class="t-serif">Come home</span>
+      <span class="t-sans">TO THE HARVEST</span>
+      <span class="t-sub">A church in the fields of Wayne City, Illinois</span>
+    </h1>
+
+    <div class="hero-name">
+      <span class="nm">Church of the <span class="serif">Harvest</span></span>
+      <span class="yr">1989</span>
     </div>
-    <div class="hero-credits">
-      <span>Sundays &middot; 10:00 AM</span>
-      <span>110 Industrial Drive &middot; Wayne City, IL</span>
-    </div>
+
+    <p class="hero-intro">We are a small church planted in 1989 to teach people who they are in Christ and how to pray. One service, one room, one long table. No pressure. Come as you are.</p>
+
+    <span class="hero-scroll">Scroll to Explore</span>
   </div>
 </header>
 
@@ -578,7 +600,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 
     <div class="collage">
       <figure class="collage-photo rv">
-        <img src="./assets/sanctuary.webp" alt="The room at Church of the Harvest, chairs turned toward the front under warm light" loading="lazy" width="1200" height="800">
+        <img src="./assets/p-road.webp" alt="An oil painting of a track running through wheat toward a small white church under a breaking sky" loading="lazy" width="1200" height="669">
         <figcaption>The room, before the doors open</figcaption>
       </figure>
 
@@ -593,7 +615,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       </div>
 
       <figure class="collage-float rv">
-        <img src="./assets/lobby.webp" alt="Coffee and conversation before the service" loading="lazy" width="900" height="700">
+        <img src="./assets/p-lantern.webp" alt="An oil painting of a lit hurricane lantern in the dark" loading="lazy" width="1200" height="1489">
       </figure>
     </div>
 
@@ -635,7 +657,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 
     <article class="sermon rv">
       <figure class="sermon-media">
-        <img src="./assets/worship.webp" alt="Teaching on a Sunday morning under warm light" loading="lazy" width="1200" height="800">
+        <img src="./assets/p-word.webp" alt="An oil painting of an open Bible on a table beneath a lit oil lamp" loading="lazy" width="1200" height="805">
       </figure>
       <div class="sermon-body">
         <span class="l-chip">Sunday teaching</span>
@@ -700,27 +722,27 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     </div>
     <div class="htrack" id="htrack">
       <a class="mcard" href="visit.html">
-        <img src="./assets/courtyard.webp" alt="The lot beside the doors at 110 Industrial Drive" loading="lazy" width="900" height="700">
+        <img src="./assets/p-road.webp" alt="An oil painting of the road in" loading="lazy" width="1200" height="669">
         <div class="mcard-body"><div><h3>Park</h3><p>The lot sits right beside the doors</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/lobby.webp" alt="Coffee on the way in" loading="lazy" width="900" height="700">
+        <img src="./assets/p-door.webp" alt="An oil painting of a church door standing open with the light on inside" loading="lazy" width="1200" height="669">
         <div class="mcard-body"><div><h3>Walk in</h3><p>Somebody says hello, the coffee is on</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/sanctuary.webp" alt="Rows of chairs, none of them reserved" loading="lazy" width="900" height="700">
+        <img src="./assets/p-worship.webp" alt="An oil painting of a congregation standing in a shaft of light" loading="lazy" width="1200" height="669">
         <div class="mcard-body"><div><h3>Sit anywhere</h3><p>No reserved seating, no wrong row</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/worship.webp" alt="Singing together on a Sunday morning" loading="lazy" width="900" height="700">
+        <img src="./assets/p-wheat.webp" alt="An oil painting of a bound sheaf of wheat" loading="lazy" width="1200" height="669">
         <div class="mcard-body"><div><h3>Songs, then Scripture</h3><p>About an hour, door to door</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/group.webp" alt="Praying together after the service" loading="lazy" width="900" height="700">
+        <img src="./assets/p-pray.webp" alt="An oil painting of men praying together around a candle" loading="lazy" width="1200" height="805">
         <div class="mcard-body"><div><h3>Prayer</h3><p>Out loud, in quiet, only if you want to</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/dinner.webp" alt="The long table on a fellowship day" loading="lazy" width="900" height="700">
+        <img src="./assets/p-table.webp" alt="An oil painting of a long table laid with candles and bread" loading="lazy" width="1200" height="669">
         <div class="mcard-body"><div><h3>Stay, or go</h3><p>People talk a while, and some days they eat</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
     </div>
@@ -1050,39 +1072,6 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-})();
-</script>
-
-<!-- ============ THE HERO FOOTAGE ============
-     Nothing about the hero depends on this. The poster frame is already the
-     picture, so the video is an upgrade applied on top of a page that is
-     finished without it: it is not fetched under reduced motion, not fetched
-     on a metered connection, and the larger cut is only reached for on a
-     wide screen. ======================================================= -->
-<script>
-(function(){
-  var v = document.querySelector('.hero-video');
-  if (!v) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var conn = navigator.connection || {};
-  if (reduce || conn.saveData) { v.remove(); return; }
-
-  v.src = v.dataset.src;
-  v.play().catch(function(){});
-
-  /* the 17 MB cut is worth it only on a screen big enough to show it, and
-     only once the small one is already playing, so the swap is seamless */
-  window.addEventListener('load', function () {
-    if (window.innerWidth < 1200 || !v.dataset.hd) return;
-    var hd = document.createElement('video');
-    hd.preload = 'auto'; hd.src = v.dataset.hd;
-    hd.addEventListener('canplaythrough', function () {
-      var at = v.currentTime;
-      v.src = v.dataset.hd;
-      v.currentTime = at;
-      v.play().catch(function(){});
-    }, { once: true });
-  });
 })();
 </script>
 
