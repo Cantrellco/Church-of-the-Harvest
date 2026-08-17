@@ -2,11 +2,12 @@
   "name": "church-of-the-harvest",
   "version": "1.0.0",
   "private": true,
-  "description": "Church of the Harvest — Wayne City, Illinois. Static site.",
+  "description": "Church of the Harvest \u2014 Wayne City, Illinois. Static site.",
   "scripts": {
     "dev": "browser-sync start --server --files \"*.html, assets/*\" --port 3000 --no-notify --no-open --startPath index.html",
     "start": "npm run dev",
-    "serve": "http-server -p 3000 -c-1"
+    "serve": "http-server -p 3000 -c-1",
+    "check": "node tools/check.mjs"
   },
   "devDependencies": {
     "browser-sync": "^3.0.2"

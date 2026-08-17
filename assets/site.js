@@ -226,18 +226,22 @@
   });
 
   /* =======================================================================
-     THE BAR
-     Interiors carry it from the first pixel and it hides on the way down,
-     returns on the way up. The home page holds it back entirely until its
-     hero has left, so nothing sits over the painting.
-     Requires 10px of accumulated delta before flipping, so a trackpad
-     twitch cannot make it flicker, and it never hides in the top 120px.
+     THE PLINTH
+     Present from the first pixel on every page, including over the painting,
+     and it hides on the way down and returns on the way up.
+
+     Three guards, and each one is a defect that would otherwise ship:
+       - it never arms in the top 120px, where it is in nobody's way;
+       - it needs 10px of accumulated travel in one direction, so a trackpad
+         twitch or a rubber-band cannot make it flicker;
+       - it never leaves while it holds the focus, because scrolling a focused
+         control off the screen strands a keyboard user, and it never leaves
+         under an open overlay, which would take the way out with it.
      ==================================================================== */
-  safe('bar', function () {
-    var bar = $('.bar');
+  safe('plinth', function () {
+    var bar = $('.plinth');
     if (!bar) return;
-    var hero = $('.hero');
-    var isStatic = bar.classList.contains('static');
+    var root = document.documentElement;
     var last = window.pageYOffset || 0;
     var acc = 0, ticking = false;
 
@@ -247,11 +251,10 @@
       var d = y - last;
       last = y;
 
-      if (!isStatic && hero) {
-        bar.classList.toggle('on', hero.getBoundingClientRect().bottom < 40);
-        return;
-      }
+      if (root.classList.contains('nav-on') || root.classList.contains('jump-on')) return;
       if (y < 120) { acc = 0; bar.classList.remove('hide'); return; }
+      if (bar.contains(document.activeElement)) { bar.classList.remove('hide'); return; }
+
       acc = (d > 0) === (acc > 0) ? acc + d : d;
       if (acc > 10) bar.classList.add('hide');
       else if (acc < -10) bar.classList.remove('hide');
@@ -259,7 +262,41 @@
     window.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(check); }
     }, { passive: true });
+    /* a plinth hidden by a scroll must come back the moment something inside
+       it is tabbed to, or the focus ring is somewhere off the top of the page */
+    bar.addEventListener('focusin', function () { bar.classList.remove('hide'); });
     check();
+  });
+
+  /* =======================================================================
+     THE STATUS LINE
+     One polite live region for the whole site. It is created once, empty, and
+     early: a live region that is inserted at the same moment as its message
+     is not reliably announced, which is the usual way this is got wrong.
+     ==================================================================== */
+  safe('status', function () {
+    var el = document.createElement('div');
+    el.className = 'status';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+    var t = null;
+
+    COTH.status = function (msg, ms) {
+      window.clearTimeout(t);
+      /* the same string written twice is not a DOM change, so it would not be
+         announced the second time. Clearing first and writing on the next
+         frame is what makes a repeated message audible. */
+      el.textContent = '';
+      window.requestAnimationFrame(function () { el.textContent = msg; });
+      el.classList.add('on');
+      t = window.setTimeout(function () {
+        el.classList.remove('on');
+        /* the text is left in place: clearing it would re-announce on the next
+           message only if the string happened to differ, and an empty region
+           read aloud is worse than a stale one nobody can see */
+      }, ms || 2600);
+    };
   });
 
   /* =======================================================================
@@ -289,6 +326,9 @@
       nav.classList.remove('closing');
       nav.classList.add('on');
       nav.removeAttribute('aria-hidden');
+      /* the dock and the plinth read this: neither of them is a second way to
+         do what the overlay is already doing */
+      document.documentElement.classList.add('nav-on');
       /* scrollbar-gutter keeps the 15px jump away; the fixed body keeps the
          page behind from scrolling under the overlay */
       document.documentElement.style.scrollbarGutter = 'stable';
@@ -302,6 +342,7 @@
       nav.classList.add('closing');
       nav.classList.remove('on');
       nav.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('nav-on');
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.width = '';
@@ -804,12 +845,16 @@
       if (!q) return;
       bubble('you', q.replace(/[<>]/g, ''), 'You asked: ');
       if (sug) sug.hidden = true;
-      var wait = bubble('wait', '<i></i><i></i><i></i>');
+      /* one hairline that draws across exactly the time the answer takes: a
+         determinate wait, and nothing on this site loops */
+      var ms = reduce ? 40 : 420;
+      var wait = bubble('wait', '<i></i>');
+      wait.style.setProperty('--wait', ms + 'ms');
       window.setTimeout(function () {
         wait.remove();
         var r = answer(q);
         bubble('them', '<span class="op">' + r.lead + '</span>' + r.a, 'Automated answer: ');
-      }, reduce ? 40 : 420);
+      }, ms);
     }
 
     function open() {
@@ -850,6 +895,361 @@
       });
     }
     if (sug) $$('button', sug).forEach(function (b) { b.addEventListener('click', function () { send(b.textContent.trim()); }); });
+  });
+
+  /* =======================================================================
+     THE FRAME
+     Every picture in a .fr frame has three states and no spinner: the canvas
+     weave while it is coming, the picture once it has come, and a written
+     sentence if it never does.
+
+     The image is never hidden to achieve this. The weave is painted BEHIND
+     it, so the loading state is simply what is visible until the browser
+     paints, and this block only takes the weave away afterwards. Nothing
+     here can fail and leave a page of blank frames.
+     ==================================================================== */
+  safe('frames', function () {
+    $$('.fr').forEach(function (fr) {
+      var img = $('img', fr);
+      if (!img) return;
+
+      function ok() { fr.classList.add('ok'); }
+      function err() {
+        fr.classList.add('err');
+        /* the alt text is already the one honest description of what is
+           missing, so it is what stands in the empty frame */
+        fr.setAttribute('data-note', img.getAttribute('alt') || 'This picture could not be loaded.');
+      }
+
+      /* A cached image is already complete before this line runs and will
+         never fire load again. Missing this is the usual reason a placeholder
+         sits there forever on a second visit. */
+      if (img.complete) { (img.naturalWidth > 0 ? ok : err)(); return; }
+      img.addEventListener('load', ok, { once: true });
+      img.addEventListener('error', err, { once: true });
+    });
+  });
+
+  /* =======================================================================
+     ARTICLE TOOLS — a link to one article, and one article on one sheet
+     A statement of faith gets quoted and handed to people, so each article
+     has to be addressable and printable on its own. Both controls are built
+     here rather than authored, because a control that does nothing without
+     script must not exist on a page where the script never ran.
+     ==================================================================== */
+  safe('artTools', function () {
+    var arts = $$('.art[id]');
+    if (!arts.length) return;
+    var MAC = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
+    var COPYKEY = MAC ? '⌘C' : 'Ctrl C';
+
+    function copy(text) {
+      /* The modern path needs a secure context, which a file:// preview and a
+         plain-http LAN preview are both not, so the fallback is not
+         theoretical. If neither works the URL is still put in the address bar
+         by the caller, which is the last honest option. */
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      return new Promise(function (res, rej) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        var done = false;
+        try { done = document.execCommand('copy'); } catch (e) { }
+        ta.parentNode.removeChild(ta);
+        done ? res() : rej(new Error('copy refused'));
+      });
+    }
+
+    arts.forEach(function (art) {
+      var body = art.querySelector('div');
+      if (!body || $('.art-tools', art)) return;
+      var num = $('.n', art);
+      var head = $('h3', art);
+      var name = (num ? num.textContent.trim() + ', ' : '') + (head ? head.textContent.trim() : art.id);
+
+      var tools = document.createElement('div');
+      tools.className = 'art-tools';
+      tools.innerHTML =
+        '<button class="art-tool link" type="button"><span class="gl" aria-hidden="true"></span>Copy link</button>' +
+        '<button class="art-tool print" type="button"><span class="gl" aria-hidden="true"></span>Print this one</button>';
+      body.appendChild(tools);
+
+      var lk = $('.art-tool.link', tools);
+      var pr = $('.art-tool.print', tools);
+      lk.setAttribute('aria-label', 'Copy a link to article ' + name);
+      pr.setAttribute('aria-label', 'Print article ' + name);
+
+      lk.addEventListener('click', function () {
+        var url = location.origin + location.pathname + '#' + art.id;
+        copy(url).then(function () {
+          if (COTH.status) COTH.status('Link copied');
+        }, function () {
+          /* the address bar now holds the exact link, so the instruction is
+             something a person can actually act on */
+          location.hash = art.id;
+          if (COTH.status) COTH.status('Press ' + COPYKEY + ' to copy the link', 4200);
+        });
+      });
+
+      pr.addEventListener('click', function () {
+        art.setAttribute('data-print', '');
+        document.body.classList.add('print-one');
+        var cleaned = false;
+        function cleanup() {
+          if (cleaned) return;
+          cleaned = true;
+          document.body.classList.remove('print-one');
+          art.removeAttribute('data-print');
+        }
+        /* afterprint is not fired everywhere, and window.print() blocks in
+           some browsers and returns at once in others, so all three paths
+           lead to the same idempotent cleanup */
+        window.addEventListener('afterprint', cleanup, { once: true });
+        window.setTimeout(cleanup, 5000);
+        window.print();
+        window.setTimeout(cleanup, 0);
+      });
+    });
+  });
+
+  /* =======================================================================
+     THE JUMP PANEL — every page, article and section, one keystroke away
+     A native <dialog>, so the top layer, the focus trap, Escape, the inert
+     background and focus restoration are the platform's rather than ours.
+     On top of that it is the same select-only combobox as the site's other
+     dropdown: DOM focus never leaves the text field and
+     aria-activedescendant moves, which is what lets a screen reader hear the
+     highlighted row without the field losing focus.
+
+     The index is written by hand and every href in it points at a real page
+     or a real id. npm run check fails the build if one of them does not.
+     ==================================================================== */
+  safe('jump', function () {
+    var opens = $$('[data-jump-open]');
+    if (!('showModal' in document.createElement('dialog'))) return;
+
+    var A = 'about.html', V = 'visit.html', M = 'media.html';
+    var INDEX = [
+      { t: 'Home', k: 'Page', href: 'index.html' },
+      { t: 'What we believe', k: 'Page', href: A },
+      { t: 'Plan your visit', k: 'Page', href: V },
+      { t: 'Media', k: 'Page', href: M },
+      { t: 'The Final Hours', k: 'Page', href: 'jesus.html' },
+
+      { t: 'Ask a question', k: 'Desk', act: 'ask' },
+
+      { t: 'The Scriptures', k: 'Article 01', href: A + '#a-1' },
+      { t: 'God', k: 'Article 02', href: A + '#a-2' },
+      { t: 'Jesus Christ', k: 'Article 03', href: A + '#a-3' },
+      { t: 'Salvation', k: 'Article 04', href: A + '#a-4' },
+      { t: 'Who you are in Christ', k: 'Article 05', href: A + '#a-5' },
+      { t: 'The Holy Spirit', k: 'Article 06', href: A + '#a-6' },
+      { t: 'Prayer', k: 'Article 07', href: A + '#a-7' },
+      { t: 'The Church', k: 'Article 08', href: A + '#a-8' },
+      { t: 'Baptism and the table', k: 'Article 09', href: A + '#a-9' },
+      { t: 'How we are meant to live', k: 'Article 10', href: A + '#a-10' },
+      { t: 'The harvest to come', k: 'Article 11', href: A + '#a-11' },
+
+      { t: 'The gospel in four sentences', k: 'Beliefs', href: A + '#gospel-h' },
+      { t: 'All eleven articles', k: 'Beliefs', href: A + '#articles' },
+      { t: 'Why this church exists', k: 'Beliefs', href: A + '#two-h' },
+      { t: 'Bill and Vicki Clark, 1989', k: 'Beliefs', href: A + '#found-h' },
+
+      { t: 'Your first Sunday, start to finish', k: 'Visit', href: V + '#arrive-h' },
+      { t: 'What actually happens', k: 'Visit', href: V + '#hour-h' },
+      { t: 'What it is actually like', k: 'Visit', href: V + '#strip-h' },
+      { t: 'The questions people ask', k: 'Visit', href: V + '#q-h' },
+      { t: 'Where we are, and who to call', k: 'Visit', href: V + '#here-h' },
+
+      { t: 'The Final Hours, the film', k: 'Media', href: M + '#feat-h' },
+      { t: 'The fifteen plates', k: 'Media', href: M + '#plate-h' },
+      { t: 'What gets taught', k: 'Media', href: M + '#teach-h' },
+      { t: 'Sunday recordings', k: 'Media', href: M + '#arch-h' },
+      { t: 'How to hear a message', k: 'Media', href: M + '#listen-h' },
+
+      { t: 'Sundays at 10:00 AM', k: 'Fact', href: V + '#hour-h' },
+      { t: '110 Industrial Drive, Wayne City', k: 'Fact', href: V + '#here-h' },
+      { t: '(618) 895-3229', k: 'Fact', href: 'tel:+16188953229' },
+      { t: 'contactcoth@yahoo.com', k: 'Fact', href: 'mailto:contactcoth@yahoo.com' }
+    ];
+
+    var MAC = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
+    var dlg = document.createElement('dialog');
+    dlg.className = 'jump';
+    dlg.setAttribute('aria-label', 'Find a page');
+    dlg.innerHTML =
+      '<div class="jump-in">' +
+        '<div class="jump-top">' +
+          '<span class="jump-mk" aria-hidden="true">✦</span>' +
+          '<input class="jump-q" type="text" role="combobox" aria-expanded="true" aria-controls="jump-list"' +
+          ' aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"' +
+          ' aria-label="Find a page, an article or a section"' +
+          ' placeholder="Find a page, an article or a section">' +
+          '<button class="jump-x" type="button">Close</button>' +
+        '</div>' +
+        '<ul class="jump-list" id="jump-list" role="listbox" aria-label="Results"></ul>' +
+        '<p class="jump-empty" hidden>Nothing on this site is called that. Everything the church has to say is on five pages, and if what you are after is not one of them, call <a href="tel:+16188953229">(618) 895-3229</a> and ask.</p>' +
+        '<p class="jump-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></p>' +
+      '</div>';
+    document.body.appendChild(dlg);
+
+    var q = $('.jump-q', dlg);
+    var list = $('.jump-list', dlg);
+    var none = $('.jump-empty', dlg);
+    var xBtn = $('.jump-x', dlg);
+    var rows = [], cursor = 0, hits = [];
+
+    /* the trigger only exists once this panel does */
+    opens.forEach(function (b) {
+      b.hidden = false;
+      var kbd = $('kbd', b);
+      if (kbd) kbd.textContent = MAC ? '⌘K' : 'Ctrl K';
+      b.addEventListener('click', function () { open(); });
+    });
+
+    function score(e, s) {
+      var t = e.t.toLowerCase(), k = e.k.toLowerCase();
+      var i = t.indexOf(s);
+      if (i === 0) return 4;
+      if (i > 0) return /[\s,]/.test(t.charAt(i - 1)) ? 3 : 2;
+      return k.indexOf(s) > -1 ? 1 : 0;
+    }
+
+    /* built with text nodes, never innerHTML: the query is typed by a person
+       and it is written back into the row as the highlighted range */
+    function label(text, s) {
+      var frag = document.createDocumentFragment();
+      var i = s ? text.toLowerCase().indexOf(s) : -1;
+      if (i < 0) { frag.appendChild(document.createTextNode(text)); return frag; }
+      frag.appendChild(document.createTextNode(text.slice(0, i)));
+      var mk = document.createElement('mark');
+      mk.textContent = text.slice(i, i + s.length);
+      frag.appendChild(mk);
+      frag.appendChild(document.createTextNode(text.slice(i + s.length)));
+      return frag;
+    }
+
+    function render() {
+      var s = q.value.trim().toLowerCase();
+      hits = (s ? INDEX.map(function (e) { return { e: e, s: score(e, s) }; })
+                       .filter(function (r) { return r.s > 0; })
+                       .sort(function (a, b) { return b.s - a.s; })
+                       .map(function (r) { return r.e; })
+                 : INDEX.slice(0, 6));
+      list.textContent = '';
+      rows = hits.map(function (e, i) {
+        var li = document.createElement('li');
+        li.className = 'jump-opt';
+        li.id = 'jump-o-' + i;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        var t = document.createElement('span');
+        t.className = 't';
+        t.appendChild(label(e.t, s));
+        var k = document.createElement('span');
+        k.className = 'k';
+        k.textContent = e.k;
+        li.appendChild(t);
+        li.appendChild(k);
+        li.addEventListener('click', function () { pick(i); });
+        li.addEventListener('pointerenter', function () { cursor = i; mark(); });
+        list.appendChild(li);
+        return li;
+      });
+      cursor = 0;
+      list.hidden = !hits.length;
+      none.hidden = !!hits.length;
+      mark();
+    }
+
+    function mark() {
+      rows.forEach(function (r, i) {
+        var on = i === cursor;
+        r.classList.toggle('cursor', on);
+        r.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (rows[cursor]) {
+        q.setAttribute('aria-activedescendant', rows[cursor].id);
+        rows[cursor].scrollIntoView({ block: 'nearest' });
+      } else {
+        q.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function pick(i) {
+      var e = hits[i];
+      if (!e) return;
+      close();
+      if (e.act === 'ask') {
+        /* the modal makes the rest of the document inert, so the desk cannot
+           be opened, and could not take focus, until this dialog has closed */
+        var opener = $('.ask-open');
+        window.setTimeout(function () {
+          if (opener) opener.click();
+          else if (COTH.status) COTH.status('The answering desk is not on this page');
+        }, reduce ? 20 : 320);
+        return;
+      }
+      /* one assignment covers all three cases: another page, an id on this
+         page, and a tel: or mailto: handoff */
+      location.href = e.href;
+    }
+
+    function open() {
+      if (dlg.open) return;
+      document.documentElement.classList.add('jump-on');
+      dlg.showModal();
+      q.value = '';
+      render();
+      /* the class lands one frame after showModal so the wipe has a state to
+         transition FROM; without the frame the panel is simply there */
+      window.requestAnimationFrame(function () { dlg.classList.add('on'); });
+      q.focus();
+    }
+
+    function close() {
+      if (!dlg.open) return;
+      dlg.classList.remove('on');
+      document.documentElement.classList.remove('jump-on');
+      /* the exit does not perform: it is the same 300ms every exit on this
+         site takes, and the dialog closes at the end of it */
+      window.setTimeout(function () { if (dlg.open) dlg.close(); }, reduce ? 0 : 300);
+    }
+
+    xBtn.addEventListener('click', close);
+    q.addEventListener('input', render);
+    /* clicking the ground outside the panel closes it, which is what the
+       backdrop looks like it should do */
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    /* Escape reaches the dialog's own cancel, which would close it instantly
+       and skip the wipe */
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+
+    q.addEventListener('keydown', function (e) {
+      var n = rows.length;
+      switch (e.key) {
+        case 'ArrowDown': e.preventDefault(); cursor = Math.min(n - 1, cursor + 1); mark(); break;
+        case 'ArrowUp': e.preventDefault(); cursor = Math.max(0, cursor - 1); mark(); break;
+        case 'Home': e.preventDefault(); cursor = 0; mark(); break;
+        case 'End': e.preventDefault(); cursor = n - 1; mark(); break;
+        case 'PageDown': e.preventDefault(); cursor = Math.min(n - 1, cursor + 8); mark(); break;
+        case 'PageUp': e.preventDefault(); cursor = Math.max(0, cursor - 8); mark(); break;
+        case 'Enter': e.preventDefault(); pick(cursor); break;
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var k = e.key === 'k' || e.key === 'K';
+      if (!k || e.shiftKey || e.altKey) return;
+      if (!(MAC ? e.metaKey : e.ctrlKey)) return;
+      e.preventDefault();
+      dlg.open ? close() : open();
+    });
+
+    COTH.jump = { open: open, close: close, index: INDEX };
   });
 
 })();

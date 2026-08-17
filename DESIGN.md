@@ -7,9 +7,18 @@ Wayne City, Illinois. Static site, five pages, no build step.
 ```
 npm install     # once
 npm run dev     # http://localhost:3000 with live reload
+npm run check   # the quality floor, measured
 ```
 
 Save any `.html` file or drop a file in `assets/` and the browser reloads itself.
+
+`npm run check` runs the properties this document claims: every internal
+reference and every jump-panel entry resolving, no gradients, no `backdrop-filter`,
+no blend mode outside `.foot-obj`, no em-dashes in visible copy, no banned
+typeface, no radius above 2px, alt text on every image, one `h1` a page, the
+chrome complete and marking the current page in all three navs, the failsafe wired,
+and the sitemap listing the five pages and nothing else. Sixteen checks, zero
+dependencies. Claims decay; this is what keeps them honest.
 
 ## The real facts (never invent alternatives)
 
@@ -29,6 +38,8 @@ Thirty-seven years as of 2026. No other numbers, dates, prices, or statistics ma
 ```
 index.html   about.html   visit.html   media.html   jesus.html    the site
 404.html                               not-found, in the site's own voice
+components.html                        every component and all of its states,
+                                       noindex, out of the nav and the sitemap
 assets/site.css                        every shared rule
 assets/site.js                         every shared behaviour
 assets/fonts/*.woff2                   3 self-hosted faces, 100 KB
@@ -39,9 +50,11 @@ assets/passion/w900/                   the same fifteen at carousel size
 assets/cross/f-00..31.webp             the turning cross turntable
 assets/favicon.svg                     gold ✦ on the field
 tools/og.html                          the share-card generator
+tools/check.mjs                        the quality floor, enforced
 sitemap.xml   robots.txt
 _retired/                              gatherings.html, out of the nav
 DESIGN.md                              this file
+COMPONENTS.md                          the architecture, the props, the JS API
 DOSSIER.md                             the 2026 research this build was set against
 ```
 
@@ -78,12 +91,26 @@ Two traps found by actually printing it rather than assuming:
 
 ## Accessibility
 
-Audited with axe-core against WCAG 2.0/2.1 A and AA plus best-practice. **About, Visit, Media and 404 report zero violations.** Two known exceptions, both reasoned:
+Audited with axe-core against WCAG 2.0/2.1 A and AA plus best-practice.
+**About, Visit, Media, 404 and components all report zero violations**, re-measured
+after the plinth, the dock, the jump panel and the article tools went in. Two known
+exceptions, both reasoned:
 
-- **`index.html`, 48 nodes.** The manifesto's word-by-word lit type sits at `opacity:.13` before its section is reached. Measured with the section centred, where a person actually reads it, the minimum is **0.639** and nothing is below the floor; under `prefers-reduced-motion` the words never dim at all. Any scroll-revealed text has this property and axe flags all of it.
+- **`index.html`, 9 nodes.** The manifesto's word-by-word lit type sits at `opacity:.13` before its section is reached. Measured with the section centred, where a person actually reads it, the minimum is **0.639** and nothing is below the floor; under `prefers-reduced-motion` the words never dim at all. Any scroll-revealed text has this property and axe flags all of it.
 - **`jesus.html`, 1 node.** The skip link, measured while parked off-screen. Gold on ink is 7.9:1 when visible.
 
-Fixed in this pass, and each one was real:
+Fixed in the plinth pass, and both were real:
+
+- **The home page skipped a heading level.** The two standing facts under the hero
+  were `<h3>` with no `<h2>` above them, so the first heading after the `h1` was a
+  level 3. They are the section's own headings and they are `<h2>` now. Nothing
+  visible changed; axe found it and it had been shipping.
+- **The answering desk's launcher was sitting on the hero's last line.** A fixed
+  object in the bottom right corner of every page cannot be discovered by a hero
+  that was laid out before it existed. The hero's intro now clears it, and the desk
+  clears the dock by `--dock-h`.
+
+Fixed in the earlier pass, and each one was real:
 
 - **No skip link existed at all.** Every page now opens with one, and it is the first focusable element, so a keyboard user is not walked through the whole masthead on each page. It parks off-screen by `translate`, never `display:none`, because a hidden element cannot take focus.
 - **The dim floor compounds, and that is easy to miss.** `.lstep` sits at `--dim` (.62) and its number and prose each carried their own alpha on top, rendering at .38 and .51 effective. Anything inside a dimmed container must use a **solid** colour. Audit for this whenever a component dims a whole block.
@@ -110,9 +137,21 @@ Each page carries only its own layout CSS inline. If a rule would be useful on a
 
 ## The four laws
 
-**1. The home hero is frozen.** On `index.html`, everything from `<!DOCTYPE html>` through the hero's closing `</header>` is locked: the painterly storm, its type, its layout, its CSS. Those rules stay inline in `index.html` precisely so the lock is literal. To edit the home page, work below `</header>`.
+**1. The home hero's painting is frozen.** The painterly storm, its type and its
+layout are locked, and their rules stay inline in `index.html` so the lock is
+literal. To edit the home page, work below the hero.
 
-The nav labels inside it are the one thing that has moved, and only to follow the site's page list. It is now `Home · Beliefs · Visit` and `Media · Jesus`.
+**Amended, 2026-08-17.** The hero's own two rows of links are gone, and this is
+the one change to it that was correct rather than tolerated. The plinth is on
+screen from the first pixel now, and a hero that repeated the whole primary nav
+across the middle of the painting was the same navigation twice in one viewport:
+two "Primary" landmarks for a screen reader, two tab stops for every destination,
+and a row of type laid across the one image on the site that was meant to carry
+the page. The hero is now `<div class="hero">` inside one `<header class="home-head">`
+that also holds the plinth, so the page has a single banner landmark with the nav
+in it, where a site nav belongs. The painting, the whisper, the title, the name,
+the intro and the scroll cue are untouched, and the hero's dead CSS came out with
+its markup.
 
 **2. One continuous field, no section separation.**
 
@@ -180,7 +219,16 @@ Scroll delta is clamped to ±260px so an anchor jump does not fling the field at
 --gold-label   #6E5530   12px gold on parchment (--gold-deep is 4.05:1 and fails)
 --ink          #1C1712
 --dim          .62       the floor for any real text on the field
+
+--plinth-h     60px      the nav plane's own height
+--plinth-top   clamp(10px,1.4vh,18px)   the gap that keeps it off the chrome
+--nav-space    --plinth-h + 2*--plinth-top   every scroll offset reads this
+--dock-h       0 above 999px, the dock + safe area below, 0 again in landscape
 ```
+
+**`--nav-space` is a token so that no call site adds the two up itself.** Every
+`scroll-margin-top`, the interior hero's top padding, the ghost word's offset, the
+beliefs index's sticky top and the lit spine's sticky top all read it.
 
 **The dim floor is a law.** Ivory at `.62` over the field measures 6.1:1 and passes AA; `.4` measures 3.18:1 and does not. The lit-spine steps used to sit at `.4`. Nothing readable may go below `.62`.
 
@@ -236,7 +284,58 @@ All of these live in `assets/site.css` and `assets/site.js`.
 
 **The interior page hero** (`.ph`) — the poster headers are gone. A page now opens with the field running from pixel zero, its own name standing behind the words as a giant ghost at `rgba(242,234,217,.05)`, and one painted object leaning in off the top-right corner at 13°. Structure: eyebrow → h1 → lead → an ornament rule broken by the ✦. Adapted from the interior heroes at fusioncoffeeshop.com, measured section by section; the ghost word and the corner object are theirs, the painted object and the palette are ours. It also fixes something the poster headers never could: there is no seam to dissolve, because there is no band.
 
-**The bar** — fixed, opaque `#130F0A` (translucent lets parchment type bleed through, and blur is banned as glassmorphism). Interiors carry it from the first pixel and it hides on scroll down / returns on scroll up, requiring 10px of accumulated delta and never arming above 120px. The home page holds it back entirely until the hero has left. Its bottom edge carries the read-progress rule, `animation-timeline: scroll(root block)`, zero JS.
+**The plinth** — the navigation, as an object standing in the field, and the one
+component on the site that argues with the browser. **It never touches the top of
+the window.** A bar at `top:0` belongs to the browser's chrome and borrows its
+authority; a framed plane held clear of every edge belongs to the room the site is
+built in. The gap is `--plinth-top` and it is never 0.
+
+Opaque `#130F0A` (translucent lets parchment type bleed through, and blur is
+banned as glassmorphism), a gold hairline frame, 2px corners. Its box is `.wrap`'s
+box, so the plane's edges land exactly on the column the page's text stands in at
+every width; the object quality comes from the gap above it, the closed frame and
+the rule along its bottom edge, not from being narrower than the words. It is
+present from the first pixel on every page including over the painting, hides on
+scroll down and returns on scroll up, requires 10px of accumulated travel, never
+arms above 120px, and **never leaves while it holds the focus or while an overlay
+is open**. The read-progress rule runs inside its bottom edge rather than under it,
+`animation-timeline: scroll(root block)`, zero JS.
+
+**The dock** — the same five destinations in thumb reach, and it exists exactly
+where the plinth's inline nav does not (under 1000px), so one of the two always
+carries the nav and neither ever lists it twice. Type only: this site has a drawn
+vocabulary already and a row of little icons would be a second one. The current
+page is a gold rule along the top edge of its own cell. `--dock-h` is 0 where it
+is absent, so the answering desk can stand off the bottom edge without knowing
+which layout it is in, and `env(safe-area-inset-bottom)` keeps it off a phone's
+home indicator.
+
+**The jump panel** — every page, article and section one keystroke away: `⌘K`,
+`Ctrl K`, or the `Find` control in the plinth. A native `<dialog>` (top layer,
+focus trap, Escape, inert background and focus restoration all the platform's),
+driven as the same select-only combobox as the dropdown. It has **no authored
+markup at all**: a scripted control must not exist in a document whose script
+never ran, which is also why `Find` is written `hidden` and unhidden by the script
+that builds the panel. Its index is hand written and `npm run check` fails if any
+entry points at a file or an id that does not exist.
+
+**The frame** (`.fr`) — every picture on the site hangs in one, and the frame is
+the state machine: the canvas weave while the picture is coming, the picture once
+it has come, and the picture's own `alt` text standing in the frame if it never
+does. **No spinner and no shimmering skeleton**, and the image is never hidden to
+achieve it: the weave is painted behind, so the loading state is simply what is
+visible until the browser paints and a script that never runs cannot produce a
+page of invisible photographs.
+
+**The status line** (`COTH.status`) — one polite live region for the whole site,
+for the things a click does that cannot be seen. Created once, empty, and early,
+because a live region inserted at the same moment as its message is not reliably
+announced.
+
+**Article tools** — a copy-link and a print-this-one on each of the eleven belief
+articles, built rather than authored. A statement of faith is quoted and handed to
+people, so each article is addressable and printable on its own. They rest at the
+dim floor and come to full inside the article being read.
 
 **The overlay menu** — a solid plane wipes down (`clip-path: inset(0 0 100% 0)` to `inset(0)`, 520ms), then the links rise on a 55ms stagger and the rule between each row draws from the left. The trigger is the **word** `Menu` with rules beside it, never an X glyph. Focus goes to **Close first**, not the first link, because someone who opened it by accident needs the exit. Exits do not perform: all delays 0, 300ms, `--e-in`.
 
@@ -264,7 +363,10 @@ Exactly one value is computed: the next Sunday, via `Intl.DateTimeFormat` in `Am
 
 **The reticle** (`.ret`) — **the native cursor is never hidden.** System pointer size, high-contrast pointers and pointer trails all matter for this audience, and a second visible pointer simply looks broken. So the companion is not a pointer: it is a highlight, and it only exists over a target. A 44px gold-hairline square, no fill, no blur, **no blend mode** (a difference blend over a warm oil painting inverts the sky every time the pointer crosses it). It scales to `.27` over ordinary links and to full with a label over `[data-cursor]`. Position is a frame-rate-independent lerp with a 60ms half-life, and **the rAF loop stops when the pointer settles**, because a permanently running one is a measurable battery cost.
 
-**Ask** — the answering desk. See below.
+**Ask** — the answering desk. See below. Its wait is one hairline drawing itself
+across the known length of the wait, which replaced three pulsing dots: this site
+allows no infinite animation anywhere, and a determinate indicator is the more
+honest thing when the wait has a known length.
 
 **The lit spine** — a position indicator, therefore scrubbed and therefore reversible. `animation-timeline: view()` with `animation-range: cover 18% cover 82%` where supported; the JS fallback must not bind when it is (`CSS.supports('animation-timeline','view()')`), or the two fight. Dim floor `.62`.
 
@@ -353,7 +455,27 @@ Verified in all three modes: script blocked, script throws, and normal. Re-test 
 
 390px with no horizontal scroll. Visible `:focus-visible` everywhere. `prefers-reduced-motion` degrades every animation to static **without hiding content** — the authored path, not a blanket `*{animation:none}`, which would freeze the veil half open. All text WCAG AA. Zero console errors.
 
-Measured on the current build: 5 pages, 270 internal references and 0 broken, 0 gradients, 0 em-dashes, 0 stray blend modes, 0 images without `alt`, one `h1` per page, all body sections `rgba(0,0,0,0)`, no horizontal scroll at 390px, nothing stuck hidden under reduced motion, and the whole site readable with `site.js` blocked.
+**`forced-colors: active`** is now handled, and it mattered most to the two new
+components: Windows high contrast throws away every colour the page chose, which
+here means every 1px `rgba()` hairline and every near-black plane, so the plinth
+and the dock would have dissolved into the page and stopped reading as objects.
+Both are given a system border, and every state carried only by gold (the current
+page) is given a second, colour-independent form.
+
+`npm run check` measures the static half of this floor, and it is 16 checks over
+the six pages plus the gallery: every internal reference and all 34 jump entries
+resolving, all 32 cross frames on disk, 0 gradients, 0 `backdrop-filter`, 0 stray
+blend modes, 0 em-dashes in visible copy, 0 banned typefaces, no radius above 2px,
+alt text everywhere, one `h1` a page, the chrome complete with the current page
+marked in all three navs, the failsafe wired on the four shared-system pages, and
+the sitemap clean.
+
+Verified in a browser, at 1440, 820 and 390: no horizontal scroll at any width, no
+console errors, axe clean as above, the plinth inset and returning correctly, the
+dock up under 1000px and gone under an open overlay, the palette's whole keyboard
+contract, the clipboard's three paths, the frame's three states, nothing stuck
+hidden under reduced motion, the veil not frozen half open, and every element
+visible with `site.js` blocked (with `Find` still hidden, no tools and no panel).
 
 ## The pages
 
@@ -397,6 +519,14 @@ hero · The Final Hours · the fifteen plates (carousel + act filter)
 ```
 
 Freshness, not volume. The carousel runs over content that genuinely exists and its filter is over real acts of a real sequence, not a year picker with one year in it. The archive is an honest empty state rather than a grid of placeholder rectangles.
+
+### 404 — deliberately without chrome
+
+`404.html` is the one page with no plinth and no dock, and that is a decision
+rather than an omission. Its copy says everything the church has to say is on one
+of the five pages **below**, and the five-way row it points at is the page's
+content. Adding the chrome would put the same five links on the screen twice, which
+is exactly the defect the hero's nav rows were removed for.
 
 ### Jesus — The Final Hours
 

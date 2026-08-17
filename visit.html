@@ -177,25 +177,37 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <div class="tooth" aria-hidden="true"></div>
 <canvas class="field" id="field" aria-hidden="true"></canvas>
 
-<header class="bar static" id="bar" role="banner">
-  <div class="bar-in">
-    <a class="bar-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
-    <nav class="bar-nav" aria-label="Primary">
+<!-- ============ THE PLINTH ============
+     The navigation, as an object standing in the field: inset on every side so
+     it never touches the browser's own chrome, an opaque ink plane, a gold
+     hairline frame, and the read-progress rule welded to the document's scroll
+     along the inside of its bottom edge. See THE PLINTH in assets/site.css.
+     Under 1000px its five destinations move to the dock, in thumb reach.
+     ================================================================== -->
+<header class="plinth" id="plinth" role="banner">
+  <div class="plinth-in">
+    <a class="plinth-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
+    <nav class="plinth-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">Beliefs</a>
       <a href="visit.html" aria-current="page">Visit</a>
       <a href="media.html">Media</a>
       <a href="jesus.html">Jesus</a>
     </nav>
-    <a class="btn btn-line bar-cta" href="tel:+16188953229">
-      <span class="lbl"><i>(618) 895-3229</i><i aria-hidden="true">(618) 895-3229</i></span>
-    </a>
-    <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
-      <span class="rules" aria-hidden="true"><i></i><i></i></span>
-      <span>Menu</span>
-    </button>
+    <div class="plinth-end">
+      <button class="find" type="button" data-jump-open hidden aria-label="Find a page, an article or a section">
+        <span>Find</span><kbd aria-hidden="true">&#8984;K</kbd>
+      </button>
+      <a class="btn btn-line plinth-cta" href="tel:+16188953229">
+        <span class="lbl"><i>(618) 895-3229</i><i aria-hidden="true">(618) 895-3229</i></span>
+      </a>
+      <button class="plinth-menu" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+    </div>
+    <span class="plinth-rule" aria-hidden="true"></span>
   </div>
-  <span class="bar-rule" aria-hidden="true"></span>
 </header>
 
 <!-- ============ THE HERO ============ -->
@@ -509,11 +521,26 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   </div>
 </footer>
 
+<!-- ============ THE DOCK ============
+     The same five destinations, in thumb reach, wherever the plinth is too
+     narrow to hold them. Type only: this site already has a drawn vocabulary
+     and a row of little icons would be a second one.
+     ================================================================== -->
+<nav class="dock" aria-label="Pages">
+  <div class="dock-in">
+    <a href="index.html">Home</a>
+    <a href="about.html">Beliefs</a>
+    <a href="visit.html" aria-current="page">Visit</a>
+    <a href="media.html">Media</a>
+    <a href="jesus.html">Jesus</a>
+  </div>
+</nav>
+
 <div class="nav" id="nav">
   <div class="nav-top">
-    <div class="bar-in">
-      <a class="bar-mark" href="index.html">COTH</a>
-      <button class="bar-burger" type="button" data-nav-close>
+    <div class="nav-in">
+      <a class="nav-mark" href="index.html">COTH</a>
+      <button class="nav-close" type="button" data-nav-close>
         <span>Close</span>
         <span class="rules" aria-hidden="true"><i></i><i></i></span>
       </button>

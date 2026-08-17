@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function(){var d=document.documentElement;d.className+=' js';
+setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove('js');},1800);})();
+</script>
+<title>Components · Church of the Harvest</title>
+<meta name="description" content="Every component in the Church of the Harvest system, with its contract, its props and all of its states.">
+<!-- This page is for whoever maintains the site. It is deliberately not in the
+     nav, not in the sitemap, and not indexed. npm run check enforces all three. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120E09">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
+<style>
+  /* ---------------------------------------------------------------------
+     Gallery-only layout. Nothing in here belongs on the site itself, and the
+     monospace stack is the one typeface outside the site's three: code has to
+     align, and this page is read by a developer rather than a visitor.
+     ------------------------------------------------------------------ */
+  .gal{padding:clamp(40px,6vh,72px) 0;border-top:1px solid var(--hair-light)}
+  .gal:first-of-type{border-top:0}
+  .gal-h{display:flex;align-items:baseline;gap:18px;margin-bottom:8px}
+  .gal-h h2{font-size:clamp(26px,3vw,38px);font-weight:200;letter-spacing:-.018em;color:var(--parchment)}
+  .gal-h .cl{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
+    color:var(--gold);opacity:.9;
+  }
+  .gal-note{max-width:74ch;font-size:15.5px;line-height:1.64;color:var(--on-field-dim);margin-bottom:clamp(24px,3vh,34px)}
+  .gal-note b{color:var(--ivory);font-weight:400}
+
+  /* a specimen stands on the field like everything else: hairline frame, no
+     chequerboard, no card shadow */
+  .demo{
+    display:flex;flex-wrap:wrap;gap:clamp(16px,2.4vw,30px);align-items:flex-end;
+    padding:clamp(22px,3vw,34px);border:1px solid var(--hair-light);border-radius:2px;
+  }
+  .demo.col{flex-direction:column;align-items:stretch}
+  .demo.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start}
+  .lab{
+    display:block;margin-bottom:12px;
+    font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.85;
+  }
+  .spec{
+    margin-top:18px;padding:18px 20px;overflow-x:auto;
+    border:1px solid var(--hair-light);border-left:1px solid var(--hair-gold);border-radius:2px;
+    background-color:rgba(0,0,0,.22);
+  }
+  .spec pre{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12.5px;line-height:1.7;color:var(--ivory);white-space:pre;
+  }
+  .spec pre b{color:var(--gold);font-weight:400}
+  .props{width:100%;border-collapse:collapse;margin-top:20px}
+  .props caption{
+    text-align:left;padding-bottom:12px;
+    font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.85;
+  }
+  .props th,.props td{
+    text-align:left;vertical-align:top;padding:11px 16px 11px 0;
+    border-bottom:1px solid var(--hair-light);font-size:14.5px;line-height:1.55;
+  }
+  .props th{font-weight:500;color:var(--parchment);white-space:nowrap}
+  .props td{color:var(--on-field-dim)}
+  .props td:first-child,.props th:first-child{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--gold);
+  }
+  .props th:first-child{color:var(--parchment)}
+  .props tr:last-child th,.props tr:last-child td{border-bottom:0}
+
+  .sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;width:100%}
+  .sw div{border:1px solid var(--hair-light);border-radius:2px;padding:14px}
+  .sw i{display:block;height:46px;border-radius:1px;margin-bottom:12px}
+  .sw b{display:block;font-size:13px;font-weight:400;color:var(--parchment)}
+  .sw span{
+    display:block;margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11.5px;color:var(--on-field-dim);
+  }
+  .fr-demo{height:190px}
+  .toc{columns:2;column-gap:40px;max-width:760px}
+  .toc a{display:block;padding:7px 0;font-size:15px;color:var(--on-field-dim)}
+  .toc a:hover{color:var(--gold)}
+  @media (max-width:620px){.toc{columns:1}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="tooth" aria-hidden="true"></div>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+
+<!-- The plinth and the dock on this page are not illustrations of themselves:
+     they are the live components, running the same CSS the site runs. Nothing
+     carries aria-current, because this page is not one of the five. -->
+<header class="plinth" id="plinth" role="banner">
+  <div class="plinth-in">
+    <a class="plinth-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
+    <nav class="plinth-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">Beliefs</a>
+      <a href="visit.html">Visit</a>
+      <a href="media.html">Media</a>
+      <a href="jesus.html">Jesus</a>
+    </nav>
+    <div class="plinth-end">
+      <button class="find" type="button" data-jump-open hidden aria-label="Find a page, an article or a section">
+        <span>Find</span><kbd aria-hidden="true">&#8984;K</kbd>
+      </button>
+      <button class="plinth-menu" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+    </div>
+    <span class="plinth-rule" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="ph" aria-label="Page introduction">
+  <span class="ph-ghost" data-ghost="System" aria-hidden="true"></span>
+  <img class="ph-obj" src="./assets/obj/o-key.webp" alt="" width="680" height="680">
+  <div class="wrap ph-in">
+    <p class="eyebrow">The System</p>
+    <h1>Every component,<br>and all of its <span class="serif">states</span></h1>
+    <p class="lead">Each entry below is the live component, not a picture of one, followed by the markup it expects and the props it reads. If a component behaves differently here than on a page, this page is the bug.</p>
+    <div class="orn" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>
+  </div>
+</section>
+
+<section class="l-sec" aria-labelledby="toc-h">
+  <div class="wrap">
+    <h2 class="l-h2" id="toc-h" style="font-size:clamp(22px,2vw,26px);margin-bottom:20px">Contents</h2>
+    <nav class="toc" aria-labelledby="toc-h">
+      <a href="#tokens">Tokens</a>
+      <a href="#plinth-c">The plinth</a>
+      <a href="#dock-c">The dock</a>
+      <a href="#jump-c">The jump panel</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#frame">The frame, and its three states</a>
+      <a href="#rows">Lists</a>
+      <a href="#empty">The empty state</a>
+      <a href="#acc">The accordion</a>
+      <a href="#drop">The dropdown</a>
+      <a href="#status">The status line</a>
+      <a href="#tools">Article tools</a>
+      <a href="#obj">The painted object</a>
+      <a href="#api">The JS API</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap">
+
+<!-- ================================================================ TOKENS -->
+<section class="gal" id="tokens">
+  <div class="gal-h"><h2>Tokens</h2><span class="cl">:root</span></div>
+  <p class="gal-note">Nothing may be invented at a call site. Five curves, seven durations, three staggers, one heading scale, one dim floor. <b>The dim floor is a law:</b> ivory at <code>.62</code> over the field measures 6.1:1 and passes AA, and <code>.4</code> measures 3.18:1 and does not.</p>
+  <div class="demo col">
+    <div>
+      <span class="lab">Ground and ink</span>
+      <div class="sw">
+        <div><i style="background:#120E09;border:1px solid var(--hair-light)"></i><b>Field</b><span>--black #120E09</span></div>
+        <div><i style="background:#F2EAD9"></i><b>Parchment</b><span>--parchment 16.1:1</span></div>
+        <div><i style="background:#E9DFCB"></i><b>Ivory</b><span>--ivory 14.6:1</span></div>
+        <div><i style="background:#C9A96A"></i><b>Gold</b><span>--gold 8.6:1</span></div>
+        <div><i style="background:#8A6D3E"></i><b>Gold, deep</b><span>--gold-deep, on parchment</span></div>
+        <div><i style="background:#6E5530"></i><b>Gold, label</b><span>--gold-label, 12px on parchment</span></div>
+      </div>
+    </div>
+  </div>
+  <table class="props">
+    <caption>The nav's geometry, which every scroll offset on the site reads</caption>
+    <tbody>
+      <tr><th scope="row">--plinth-h</th><td>60px. The plane's own height.</td></tr>
+      <tr><th scope="row">--plinth-top</th><td><code>clamp(10px,1.4vh,18px)</code>. The gap that keeps it off the browser's chrome. Never 0.</td></tr>
+      <tr><th scope="row">--nav-space</th><td><code>--plinth-h + 2 &times; --plinth-top</code>. Every <code>scroll-margin-top</code> and sticky offset uses this, so no call site adds the two up itself.</td></tr>
+      <tr><th scope="row">--dock-h</th><td>0 above 999px, the dock's height plus the safe-area inset below it, and 0 again in landscape under 480px tall. Anything anchored to the bottom of the viewport subtracts it and does not need to know which layout it is in.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================ PLINTH -->
+<section class="gal" id="plinth-c">
+  <div class="gal-h"><h2>The plinth</h2><span class="cl">.plinth</span></div>
+  <p class="gal-note">The navigation, as an object standing in the field. <b>It never touches the top of the window,</b> and that single inset is the whole component: a bar at <code>top:0</code> belongs to the browser's chrome and borrows its authority, and a framed plane held clear of every edge belongs to the room the site is built in. Its box is <code>.wrap</code>'s box, so the plane's edges land exactly on the column the page's text stands in. It is at the top of this page, and it is the specimen.</p>
+  <div class="spec"><pre>&lt;header class="<b>plinth</b>" id="plinth" role="banner"&gt;
+  &lt;div class="<b>plinth-in</b>"&gt;
+    &lt;a class="<b>plinth-mark</b>" href="index.html" aria-label="…, home"&gt;COTH&lt;/a&gt;
+    &lt;nav class="<b>plinth-nav</b>" aria-label="Primary"&gt;
+      &lt;a href="visit.html" <b>aria-current="page"</b>&gt;Visit&lt;/a&gt;   … five of these
+    &lt;/nav&gt;
+    &lt;div class="<b>plinth-end</b>"&gt;
+      &lt;button class="<b>find</b>" data-jump-open <b>hidden</b>&gt;…&lt;/button&gt;
+      &lt;a class="btn btn-line <b>plinth-cta</b>" href="visit.html"&gt;…&lt;/a&gt;
+      &lt;button class="<b>plinth-menu</b>" data-nav-open&gt;…&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;span class="<b>plinth-rule</b>" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</pre></div>
+  <table class="props">
+    <caption>Props and states</caption>
+    <tbody>
+      <tr><th scope="row">aria-current="page"</th><td>On the link for the page you are on. Sets gold type and draws the underline in full. Required on all three navs: plinth, dock and overlay menu.</td></tr>
+      <tr><th scope="row">.hide</th><td>Set by <code>site.js</code> on the way down and removed on the way up. It needs 10px of accumulated travel in one direction, never arms in the top 120px, and never leaves while it holds the focus or while an overlay is open.</td></tr>
+      <tr><th scope="row">.plinth-rule</th><td>The read-progress rule, <code>animation-timeline: scroll(root block)</code>, zero JS, inside the frame rather than under it.</td></tr>
+      <tr><th scope="row">.find[hidden]</th><td>Authored hidden. <code>site.js</code> unhides it only once the panel it opens exists, so a page whose script never ran has no control that does nothing.</td></tr>
+      <tr><th scope="row">.plinth-cta</th><td>Appears at 1180px and up. One per page, and it is the page's own call: Visit's is the phone number.</td></tr>
+      <tr><th scope="row">view-transition-name</th><td><code>plinth</code>, with no animation on either side, so it is continuous across a navigation instead of blinking out and back.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================== DOCK -->
+<section class="gal" id="dock-c">
+  <div class="gal-h"><h2>The dock</h2><span class="cl">.dock</span></div>
+  <p class="gal-note">The same five destinations, in thumb reach. It exists <b>exactly where <code>.plinth-nav</code> does not</b>, which is under 1000px, so one of the two always carries the nav and neither ever lists it twice. Type only: this site already has a drawn vocabulary and a row of little icons would be a second one. Narrow this window under 1000px and it comes up from the bottom of the screen.</p>
+  <div class="spec"><pre>&lt;nav class="<b>dock</b>" aria-label="Pages"&gt;
+  &lt;div class="<b>dock-in</b>"&gt;
+    &lt;a href="index.html" <b>aria-current="page"</b>&gt;Home&lt;/a&gt;   … five of these
+  &lt;/div&gt;
+&lt;/nav&gt;</pre></div>
+  <table class="props">
+    <caption>Props and states</caption>
+    <tbody>
+      <tr><th scope="row">aria-current="page"</th><td>Gold type, and a gold rule drawn along the top edge of that cell: the site's rule-over-a-dim-rule, turned ninety degrees.</td></tr>
+      <tr><th scope="row">html.nav-on</th><td>Set by the overlay menu. The dock leaves rather than sitting on top of the thing that replaced it.</td></tr>
+      <tr><th scope="row">html.jump-on</th><td>The same, for the jump panel.</td></tr>
+      <tr><th scope="row">env(safe-area-inset-bottom)</th><td>In its padding, so it clears the home indicator on a phone instead of sitting under it.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================== JUMP -->
+<section class="gal" id="jump-c">
+  <div class="gal-h"><h2>The jump panel</h2><span class="cl">.jump</span></div>
+  <p class="gal-note">Every page, article and section, one keystroke away: <b>&#8984;K</b> or <b>Ctrl K</b>, or the Find control in the plinth. A native <code>&lt;dialog&gt;</code>, so the top layer, the focus trap, Escape, the inert background and focus restoration are the platform's rather than ours. On top of that it is the same select-only combobox as the dropdown below: DOM focus never leaves the field and <code>aria-activedescendant</code> moves.</p>
+  <div class="demo">
+    <button class="btn btn-line" type="button" onclick="window.COTH&amp;&amp;COTH.jump&amp;&amp;COTH.jump.open()">
+      <span class="lbl"><i>Open the panel</i><i aria-hidden="true">Open the panel</i></span>
+    </button>
+    <span style="font-size:14px;color:var(--on-field-dim)">Or press &#8984;K anywhere on this page.</span>
+  </div>
+  <table class="props">
+    <caption>Contract</caption>
+    <tbody>
+      <tr><th scope="row">Markup</th><td>None. <code>site.js</code> builds the whole panel, because a scripted control must not exist in a document whose script never ran. The only authored part is <code>[data-jump-open]</code>, and that is <code>hidden</code>.</td></tr>
+      <tr><th scope="row">The index</th><td>Hand written in <code>site.js</code>: five pages, the eleven articles, nineteen sections, four standing facts and one action. <code>npm run check</code> fails if any entry points at a file or an id that does not exist.</td></tr>
+      <tr><th scope="row">Scoring</th><td>A match at the start of a title outranks a match at the start of a word, which outranks a match inside one, which outranks a match on the kind label alone. The matched letters are marked in gold with <code>&lt;mark&gt;</code>, built from text nodes so a typed query can never become markup.</td></tr>
+      <tr><th scope="row">Keys</th><td>&#8593; &#8595; Home End PageUp PageDown Enter Escape. Clicking the ground outside closes it.</td></tr>
+      <tr><th scope="row">Empty</th><td>A sentence in the church's voice and the phone number. The list stands down rather than showing an empty box.</td></tr>
+      <tr><th scope="row">COTH.jump</th><td><code>{ open(), close(), index }</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- =============================================================== BUTTONS -->
+<section class="gal" id="buttons">
+  <div class="gal-h"><h2>Buttons</h2><span class="cl">.btn-gold .btn-line .go</span></div>
+  <p class="gal-note">Three tiers with three different hovers, so hover is <b>hierarchical rather than uniform</b>. Every hover is asymmetric: 140ms in, 294ms out, implemented by putting the leave on the base rule and the enter on the state rule. That asymmetry is most of why an expensive site feels responsive without feeling twitchy, and it costs nothing.</p>
+  <div class="demo">
+    <div>
+      <span class="lab">Primary, one per page</span>
+      <a class="btn btn-gold" href="#buttons"><span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span><span class="arr" aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div>
+      <span class="lab">Secondary</span>
+      <a class="btn btn-line" href="#buttons"><span class="lbl"><i>Read the beliefs</i><i aria-hidden="true">Read the beliefs</i></span></a>
+    </div>
+    <div>
+      <span class="lab">Tertiary</span>
+      <a class="go" href="#buttons">Come and ask <span class="arr" aria-hidden="true">&#8599;</span></a>
+    </div>
+  </div>
+  <div class="spec"><pre>&lt;a class="btn <b>btn-gold</b>" href="visit.html"&gt;
+  &lt;span class="<b>lbl</b>"&gt;&lt;i&gt;Plan Your Visit&lt;/i&gt;&lt;i <b>aria-hidden="true"</b>&gt;Plan Your Visit&lt;/i&gt;&lt;/span&gt;
+  &lt;span class="<b>arr</b>" aria-hidden="true"&gt;&#8599;&lt;/span&gt;
+&lt;/a&gt;</pre></div>
+  <table class="props">
+    <caption>Why the label is written twice</caption>
+    <tbody>
+      <tr><th scope="row">.lbl &gt; i + i</th><td>The label rolls: two stacked copies in one clipped box, the incoming 30ms behind so the exit leads. The second copy is <code>aria-hidden</code>, so the accessible name is still said once. Under reduced motion the second copy is <code>display:none</code>.</td></tr>
+      <tr><th scope="row">.btn-line</th><td>A solid gold plane sweeps up from <code>transform-origin:bottom</code> and retracts out of the <em>opposite</em> edge on leaving, so it is one continuous move rather than a rewind.</td></tr>
+      <tr><th scope="row">.btn-ink</th><td>The same, with the polarity flipped, for the parchment footer.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================= FRAME -->
+<section class="gal" id="frame">
+  <div class="gal-h"><h2>The frame</h2><span class="cl">.fr</span></div>
+  <p class="gal-note">Every picture on the site hangs in a frame, and the frame is the state machine. There is no spinner and no shimmering skeleton: an empty frame shows the canvas weave, which is what a primed canvas with no paint on it actually looks like and is already the site's own texture. <b>The image is never hidden to achieve this.</b> The weave is painted behind it, so the loading state is simply what is visible until the browser paints, and a script that never runs cannot leave a page of invisible photographs.</p>
+  <div class="demo grid3">
+    <div>
+      <span class="lab">Waiting</span>
+      <div class="fr fr-demo"></div>
+      <p style="margin-top:12px;font-size:14px;line-height:1.55;color:var(--on-field-dim)">The weave, at <code>opacity .055</code>. No spinner: this site has no preloader and nothing that spins.</p>
+    </div>
+    <div>
+      <span class="lab">Painted</span>
+      <div class="fr"><img src="./assets/p-door.webp" alt="An oil painting of a church door standing open with the light on inside" width="1200" height="669" style="height:190px;width:100%;object-fit:cover"></div>
+      <p style="margin-top:12px;font-size:14px;line-height:1.55;color:var(--on-field-dim)"><code>.ok</code> is added on <code>load</code>, and the weave stops costing a paint.</p>
+    </div>
+    <div>
+      <span class="lab">Never arrived</span>
+      <!-- the src is set by script on purpose: npm run check follows every
+           reference in the markup, and this one is meant to 404 -->
+      <div class="fr fr-demo"><img data-demo-404="./assets/no-such-painting.webp" alt="An oil painting that was moved or never delivered" width="1200" height="669" style="height:190px;width:100%;object-fit:cover"></div>
+      <p style="margin-top:12px;font-size:14px;line-height:1.55;color:var(--on-field-dim)"><code>.err</code>, and the note in the frame is the picture's own <code>alt</code> text, which is the one honest description of what is missing.</p>
+    </div>
+  </div>
+  <table class="props">
+    <caption>Contract</caption>
+    <tbody>
+      <tr><th scope="row">.fr</th><td>Wraps one <code>&lt;img&gt;</code>. The image must carry <code>width</code> and <code>height</code> so the box is reserved and a failure cannot collapse it.</td></tr>
+      <tr><th scope="row">.ok / .err</th><td>Added by <code>site.js</code>. A cached image is already <code>complete</code> before the script runs and never fires <code>load</code> again, which is the usual reason a placeholder sits there forever on a second visit; that case is handled explicitly.</td></tr>
+      <tr><th scope="row">data-note</th><td>Written by the script from <code>alt</code>. Rendered through <code>::after</code>, so there is no text node for a contrast checker to trip over.</td></tr>
+      <tr><th scope="row">Not for veils</th><td>A <code>.veil</code> covers its image with a parchment plane and lifts it. The two state machines would fight, so a veiled image is not framed.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================== ROWS -->
+<section class="gal" id="rows">
+  <div class="gal-h"><h2>Lists</h2><span class="cl">.rows .row</span></div>
+  <p class="gal-note">The site's most-used component: <code>[index 44px][title 1fr][meta auto]</code>, 64px minimum, and <b>no row background at any time</b>. Hover does three things at once: the title travels 10px, the index goes gold, and a gold rule draws over the dim one. It scales from three entries to two hundred without a redesign.</p>
+  <ol class="rows" style="max-width:900px">
+    <li class="row"><a href="about.html#a-5"><span class="n">01</span><span class="t">Who you are <span class="serif">in Christ</span></span><span class="m">2 Corinthians 5:17</span></a></li>
+    <li class="row"><a href="about.html#a-7"><span class="n">02</span><span class="t">How to <span class="serif">pray</span></span><span class="m">Luke 11:1-4</span></a></li>
+    <li class="row"><a href="about.html#a-11"><span class="n">03</span><span class="t">The <span class="serif">harvest</span>, and the few</span><span class="m">Matthew 9:37</span></a></li>
+  </ol>
+  <div class="spec"><pre>&lt;ol class="<b>rows</b>"&gt;
+  &lt;li class="<b>row</b>"&gt;&lt;a href="…"&gt;
+    &lt;span class="<b>n</b>"&gt;01&lt;/span&gt;&lt;span class="<b>t</b>"&gt;Title&lt;/span&gt;&lt;span class="<b>m</b>"&gt;Meta&lt;/span&gt;
+  &lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;   <b>&#8594;</b> under 640px the meta drops to a second line under the title</pre></div>
+</section>
+
+<!-- ================================================================= EMPTY -->
+<section class="gal" id="empty">
+  <div class="gal-h"><h2>The empty state</h2><span class="cl">.empty</span></div>
+  <p class="gal-note">A painted object at low weight, a real sentence in the church's voice, and <b>exactly one thing to do</b>. <code>min-block-size:22rem</code>, so switching states never jolts the page. An empty state must not perform: the mark's rule draws once and then nothing.</p>
+  <div class="empty in" style="border:1px solid var(--hair-light);border-radius:2px">
+    <img class="obj" src="./assets/obj/o-chair.webp" alt="" loading="lazy" width="556" height="680">
+    <span class="mk" aria-hidden="true"></span>
+    <h3>The archive is <span class="serif">just beginning</span></h3>
+    <p>Sunday mornings are not posted here yet. Until they are, the honest answer is that the teaching happens in the room at ten o'clock, and you are welcome in it.</p>
+    <a class="go" href="visit.html">Come on Sunday instead <span class="arr" aria-hidden="true">&#8599;</span></a>
+  </div>
+</section>
+
+<!-- ============================================================= ACCORDION -->
+<section class="gal" id="acc">
+  <div class="gal-h"><h2>The accordion</h2><span class="cl">.acc details</span></div>
+  <p class="gal-note">Native <code>&lt;details&gt;</code>, so keyboard, semantics and find-in-page expansion are free. <code>grid-template-rows: 0fr &#8594; 1fr</code> animates to a real height with no measured value. The marker is a hairline plus whose upright rotates to become a minus: one continuous move, no asset. <b>Never on the beliefs page:</b> collapsed doctrine is unsearchable, unlinkable, unprintable, and reads as concealment on the one page where a visitor is checking whether anything is hidden.</p>
+  <div class="acc" style="max-width:840px">
+    <details>
+      <summary><span class="q">What time does it start?</span><span class="ico" aria-hidden="true"></span></summary>
+      <div class="body"><div><p>Ten o'clock on a Sunday morning, one service, about an hour. The doors are open well before that and the coffee is on.</p></div></div>
+    </details>
+    <details>
+      <summary><span class="q">What should I wear?</span><span class="ico" aria-hidden="true"></span></summary>
+      <div class="body"><div><p>Whatever you already own. Some wear a tie, most do not, and nobody is counting.</p></div></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================== DROPDOWN -->
+<section class="gal" id="drop">
+  <div class="gal-h"><h2>The dropdown</h2><span class="cl">.drop</span></div>
+  <p class="gal-note">A W3C select-only combobox. DOM focus never enters the listbox; <code>aria-activedescendant</code> moves instead. Full keyboard, including PageUp and PageDown, Home and End, Alt+Arrow, and a 500ms type-ahead buffer. <b><code>option.scrollIntoView({block:'nearest'})</code> on every change</b> is the step everyone skips and the one zoom users need. The active row is a 1px gold bar in the gutter, never a checkmark glyph and never a filled row.</p>
+  <div class="demo">
+    <div class="drop" id="demo-drop">
+      <button class="drop-btn" type="button" aria-labelledby="demo-lab">
+        <span><span class="lab" id="demo-lab">Show</span><span class="val">All fifteen</span></span>
+        <span class="cv" aria-hidden="true"></span>
+      </button>
+      <div class="drop-panel">
+        <ul>
+          <li><button class="drop-opt" type="button" data-value="all" aria-selected="true">All fifteen</button></li>
+          <li><button class="drop-opt" type="button" data-value="upper">The upper room</button></li>
+          <li><button class="drop-opt" type="button" data-value="night">The garden, and the night</button></li>
+          <li><button class="drop-opt" type="button" data-value="dawn">The first day</button></li>
+        </ul>
+      </div>
+    </div>
+    <p id="demo-picked" role="status" style="font-size:14px;color:var(--on-field-dim)">The pick event will report here.</p>
+  </div>
+  <table class="props">
+    <caption>API</caption>
+    <tbody>
+      <tr><th scope="row">data-value</th><td>On each <code>.drop-opt</code>. Carried in the event.</td></tr>
+      <tr><th scope="row">pick</th><td>A bubbling <code>CustomEvent</code> on <code>.drop</code>: <code>detail = { value, index, label }</code>.</td></tr>
+      <tr><th scope="row">Setting it from script</th><td>Click the option element. The component's own handler updates the label, the selection and fires the event, so nothing outside has to know how it works inside.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================ STATUS -->
+<section class="gal" id="status">
+  <div class="gal-h"><h2>The status line</h2><span class="cl">COTH.status()</span></div>
+  <p class="gal-note">One polite live region for the whole site, for the things a click does that cannot be seen. It is created once, empty, and early: <b>a live region inserted at the same moment as its message is not reliably announced</b>, which is the usual way this is got wrong. It never carries an action and it leaves on its own.</p>
+  <div class="demo">
+    <button class="btn btn-line" type="button" onclick="window.COTH&amp;&amp;COTH.status&amp;&amp;COTH.status('Link copied')">
+      <span class="lbl"><i>Fire it</i><i aria-hidden="true">Fire it</i></span>
+    </button>
+    <span style="font-size:14px;color:var(--on-field-dim)"><code>COTH.status(message, ms)</code>. The same string twice is cleared and rewritten a frame later, or the second one would not be announced.</span>
+  </div>
+</section>
+
+<!-- ================================================================= TOOLS -->
+<section class="gal" id="tools">
+  <div class="gal-h"><h2>Article tools</h2><span class="cl">.art-tools</span></div>
+  <p class="gal-note">A statement of faith gets quoted and handed to people, so each of the eleven articles is addressable and printable on its own. Both controls are built by <code>site.js</code> rather than authored. They rest at the dim floor and come up to full inside the article you are reading: <b>quiet is not the same as unreadable</b>, so they sit at <code>.62</code> and never below it.</p>
+  <ol class="arts-list" style="list-style:none;border-top:1px solid var(--hair-light);max-width:900px">
+    <li class="art" id="demo-art" style="display:grid;grid-template-columns:58px 1fr;gap:clamp(18px,2.4vw,34px);padding:clamp(30px,4.4vh,50px) 0;border-bottom:1px solid var(--hair-light)">
+      <span class="mark" aria-hidden="true"><img src="./assets/obj/o-door.webp" alt="" loading="lazy" width="451" height="680" style="height:clamp(38px,3.6vw,50px);width:auto;object-fit:contain;opacity:.42"></span>
+      <div>
+        <span class="n" style="display:block;margin-bottom:12px;font-size:11px;letter-spacing:.22em;color:var(--gold);opacity:.8">04</span>
+        <h3 style="font-size:clamp(24px,2.6vw,34px);font-weight:200;letter-spacing:-.014em;line-height:1.14;color:var(--parchment)">Salvation</h3>
+        <p style="margin-top:16px;max-width:62ch;font-size:16.5px;line-height:1.68;color:var(--on-field)">The tools below are the live ones. Copy uses <code>navigator.clipboard</code> where the context is secure and a hidden textarea where it is not; if both refuse, it puts the link in the address bar and says which keys to press.</p>
+        <span class="ref" style="display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.86">Romans 3:23</span>
+      </div>
+    </li>
+  </ol>
+  <table class="props">
+    <caption>Printing one article</caption>
+    <tbody>
+      <tr><th scope="row">body.print-one</th><td>Set on the click, with <code>data-print</code> on the chosen article. The print stylesheet hides every other section and every other article, and keeps the footer, because a sheet that leaves the building with no address on it is no use to anybody.</td></tr>
+      <tr><th scope="row">Cleanup</th><td><code>afterprint</code>, plus immediately after <code>print()</code> returns, plus a 5s backstop. <code>afterprint</code> is not fired everywhere and <code>print()</code> blocks in some browsers and returns at once in others, so all three paths lead to the same idempotent cleanup.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- =================================================== THE PAINTED OBJECT -->
+<section class="gal" id="obj">
+  <div class="gal-h"><h2>The painted object</h2><span class="cl">.obj</span></div>
+  <p class="gal-note">Eighteen oil-painted objects, keyed to real transparency so the field's dust drifts behind and through them. They are trimmed to their own bounding boxes, so their aspect ratios differ wildly: <b>anywhere several appear together they must be sized by height with <code>object-fit:contain</code>, never by width.</b> Matching widths makes a tall lantern read as half the weight of a wide open book, and knocks every heading beneath them off a shared baseline.</p>
+  <div class="demo">
+    <div>
+      <span class="lab">Sized by height &#10003;</span>
+      <div style="display:flex;gap:26px;align-items:flex-end">
+        <img class="obj" src="./assets/obj/o-lamp.webp" alt="" width="680" height="678" style="height:84px;width:auto">
+        <img class="obj" src="./assets/obj/o-book.webp" alt="" width="680" height="473" style="height:84px;width:auto">
+        <img class="obj" src="./assets/obj/o-wheat.webp" alt="" width="613" height="680" style="height:84px;width:auto">
+      </div>
+    </div>
+    <div>
+      <span class="lab">Sized by width &#10007;</span>
+      <div style="display:flex;gap:26px;align-items:flex-end">
+        <img class="obj" src="./assets/obj/o-lamp.webp" alt="" width="680" height="678" style="width:84px;height:auto">
+        <img class="obj" src="./assets/obj/o-book.webp" alt="" width="680" height="473" style="width:84px;height:auto">
+        <img class="obj" src="./assets/obj/o-wheat.webp" alt="" width="613" height="680" style="width:84px;height:auto">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== API -->
+<section class="gal" id="api">
+  <div class="gal-h"><h2>The JS API</h2><span class="cl">window.COTH</span></div>
+  <p class="gal-note">Twelve independent components share one file. Every block looks for its own markup and does nothing if it is not there, so a page only pays for what it uses, and every one of them is called through <code>safe(name, fn)</code>: <b>a throw inside the carousel must not take the reveal observer down with it.</b> The reveal block runs first and on its own, because the stylesheet has hidden every <code>.rv</code> on the strength of <code>html.js</code> and that block is what gives them back.</p>
+  <table class="props">
+    <caption>What is public</caption>
+    <tbody>
+      <tr><th scope="row">COTH.revealed</th><td><code>true</code> once the reveal observer is bound. The inline head script watches for it and takes <code>html.js</code> back off after 1800ms if it never appears, which is what makes a failed script load a complete document rather than a blank one.</td></tr>
+      <tr><th scope="row">COTH.status(msg, ms)</th><td>Announce and show one line. Default 2600ms.</td></tr>
+      <tr><th scope="row">COTH.jump</th><td><code>{ open(), close(), index }</code></td></tr>
+      <tr><th scope="row">COTH.stir(x, y, speed)</th><td>Push and brighten the field's dust at a point. Called from the reticle's own loop whether or not anything is drawn, which is why the reticle is not a decal.</td></tr>
+      <tr><th scope="row">COTH.unstir()</th><td>Let it settle.</td></tr>
+      <tr><th scope="row">COTH.reduce / .coarse</th><td>The two media queries every component reads.</td></tr>
+    </tbody>
+  </table>
+  <div class="spec"><pre>npm run dev     <b>&#8594;</b> localhost:3000, live reload
+npm run check   <b>&#8594;</b> the quality floor: references, the jump index, the hard bans,
+                  alt text, heading levels, the failsafe, the sitemap</pre></div>
+</section>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <h2 class="foot-h">This page</h2>
+        <ul>
+          <li>Not in the nav</li>
+          <li>Not in the sitemap</li>
+          <li>noindex, and checked</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">The contract</h2>
+        <ul>
+          <li>DESIGN.md, the laws</li>
+          <li>COMPONENTS.md, the API</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">The site</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">What We Believe</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Church of the Harvest, Wayne City, Illinois</span>
+      <span>The system, as built</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Pages">
+  <div class="dock-in">
+    <a href="index.html">Home</a>
+    <a href="about.html">Beliefs</a>
+    <a href="visit.html">Visit</a>
+    <a href="media.html">Media</a>
+    <a href="jesus.html">Jesus</a>
+  </div>
+</nav>
+
+<div class="nav" id="nav">
+  <div class="nav-top">
+    <div class="nav-in">
+      <a class="nav-mark" href="index.html">COTH</a>
+      <button class="nav-close" type="button" data-nav-close aria-label="Close menu">
+        <span>Close</span>
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-body">
+    <div class="nav-grid">
+      <nav aria-label="All pages">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="n">01</span><span class="w"><b>Home</b><em>Home</em></span></a></li>
+          <li><a href="about.html"><span class="n">02</span><span class="w"><b>Beliefs</b><em>Beliefs</em></span></a></li>
+          <li><a href="visit.html"><span class="n">03</span><span class="w"><b>Visit</b><em>Visit</em></span></a></li>
+          <li><a href="media.html"><span class="n">04</span><span class="w"><b>Media</b><em>Media</em></span></a></li>
+          <li><a href="jesus.html"><span class="n">05</span><span class="w"><b>Jesus</b><em>Jesus</em></span></a></li>
+        </ul>
+      </nav>
+      <div class="nav-side">
+        <div>
+          <h2 class="foot-h">Sunday</h2>
+          <p>10:00 AM, one service<br>110 Industrial Drive<br>Wayne City, Illinois 62895</p>
+        </div>
+        <img class="nav-obj" src="./assets/obj/o-key.webp" alt="" loading="lazy" width="680" height="680">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ret" aria-hidden="true"><i></i><b></b></div>
+
+<script>
+(function(){
+  /* the deliberate 404 in the frame gallery. It is set from here rather than
+     authored, because npm run check follows every reference in the markup and
+     this one is supposed to fail. */
+  var broken = document.querySelector('[data-demo-404]');
+  if (broken) broken.src = broken.getAttribute('data-demo-404');
+
+  var drop = document.getElementById('demo-drop');
+  var out  = document.getElementById('demo-picked');
+  if (drop && out) drop.addEventListener('pick', function(e){
+    out.textContent = 'pick: value "' + e.detail.value + '", index ' + e.detail.index + ', label "' + e.detail.label + '".';
+  });
+})();
+</script>
+<script src="./assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

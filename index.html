@@ -59,26 +59,11 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
   .hero-veil{position:absolute;inset:0;background:rgba(12,10,8,.30)}
   .hero-inner{position:absolute;inset:0}
-  .hero-top{
-    position:absolute;top:0;left:0;right:0;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:26px clamp(20px,3vw,42px);font-size:14px;font-weight:400;letter-spacing:.02em;
-  }
-  .hero-top .grp{display:flex;gap:clamp(14px,2.4vw,34px)}
-  .hero-top a:hover{color:var(--gold)}
-  .hero-mark{
-    position:absolute;left:50%;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:400;
-    font-size:22px;letter-spacing:.34em;text-indent:.34em;
-  }
-  .hero-nav{
-    position:absolute;top:43.5%;left:0;right:0;
-    display:flex;justify-content:space-between;
-    padding:0 clamp(20px,3vw,44px);font-size:15px;font-weight:400;
-  }
-  .hero-nav .grp{display:flex;gap:clamp(22px,3vw,56px)}
-  .hero-nav a{opacity:.92}
-  .hero-nav a:hover{color:var(--gold);opacity:1}
+  /* The two rows of links that used to sit in here, one across the top and one
+     across the middle of the painting, are gone with their markup: the plinth
+     carries the navigation now and it is on screen from the first pixel. Their
+     rules are removed rather than left dead, so the next person reading this
+     block is not looking for elements that no longer exist. */
   .hero-whisper{
     position:absolute;top:21%;right:clamp(24px,9vw,150px);
     text-align:right;font-size:16px;line-height:1.55;font-weight:300;
@@ -104,28 +89,21 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .hero-name .nm{font-weight:200;font-size:clamp(30px,4.4vw,58px);letter-spacing:-.01em;line-height:1}
   .hero-name .nm .serif{font-size:1.08em}
   .hero-name .yr{font-size:15px;font-weight:400;opacity:.85}
+  /* clear of the answering desk's launcher, which is a fixed object in the
+     bottom right corner of every page and was cutting the last line in half */
   .hero-intro{
-    position:absolute;right:clamp(20px,3vw,42px);bottom:38px;
+    position:absolute;right:clamp(20px,3vw,42px);bottom:104px;
     max-width:370px;font-size:15.5px;line-height:1.6;font-weight:300;text-align:left;
   }
   .hero-scroll{
     position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
     font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;opacity:.85;
   }
-  /* Every block in here is absolutely positioned and full-bleed, so they lie on
-     top of one another: the title's box alone is 266px tall and runs edge to
-     edge, straight across the nav row, and being later in the source it was
-     eating every click on it. The two nav rows are lifted above the type, and
-     are themselves transparent to the pointer except at the links, so nothing
-     here blankets anything else. Type stays selectable. */
-  .hero-top,.hero-nav{z-index:2;pointer-events:none}
-  .hero-top a,.hero-top .hero-mark,.hero-nav a{pointer-events:auto}
   @media (max-width:980px){
-    .hero-nav,.hero-whisper{display:none}
+    .hero-whisper{display:none}
     .hero-intro{display:none}
     .hero-scroll{display:none}
     .hero-title{top:38%}
-    .hero-top .grp.left{display:none}
   }
 
   /* =========================================================================
@@ -151,7 +129,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     width:1px;background:var(--hair-light);
   }
   .band-it .obj{height:clamp(56px,6vw,78px);width:auto;margin:0 auto 20px;opacity:.72}
-  .band-it h3{font-weight:200;font-size:clamp(22px,2.2vw,29px);letter-spacing:-.014em;color:var(--parchment)}
+  .band-it h2{font-weight:200;font-size:clamp(22px,2.2vw,29px);letter-spacing:-.014em;color:var(--parchment)}
   .band-it p{margin-top:10px;font-size:15.5px;line-height:1.6;color:var(--on-field-dim)}
   @media (max-width:680px){
     .band{grid-template-columns:1fr;gap:0}
@@ -479,37 +457,55 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <div class="tooth" aria-hidden="true"></div>
 <canvas class="field" id="field" aria-hidden="true"></canvas>
 
-<!-- ============ THE HERO — FROZEN ============ -->
-<header class="hero" id="home">
+<!-- ============ THE MASTHEAD ============
+     One banner landmark holding both halves of it: the plinth, which is the
+     navigation, and the painting, which is the page's opening argument.
+
+     The hero's own two rows of links are deliberately gone. The plinth is
+     present from the first pixel now, and a hero that repeats the whole
+     primary nav across the middle of the painting is the same navigation
+     twice in one viewport: two "Primary" landmarks for a screen reader, two
+     tab stops for every destination, and a row of type laid across the one
+     image on the site that was meant to carry the page. The painting, its
+     type and its layout are untouched.
+     ================================================================== -->
+<header class="home-head">
+
+<!-- ---- the plinth: an object standing in the field, never welded to the
+     top of the window. See THE PLINTH in assets/site.css. ---- -->
+<div class="plinth" id="plinth">
+  <div class="plinth-in">
+    <a class="plinth-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
+    <nav class="plinth-nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">Beliefs</a>
+      <a href="visit.html">Visit</a>
+      <a href="media.html">Media</a>
+      <a href="jesus.html">Jesus</a>
+    </nav>
+    <div class="plinth-end">
+      <button class="find" type="button" data-jump-open hidden aria-label="Find a page, an article or a section">
+        <span>Find</span><kbd aria-hidden="true">&#8984;K</kbd>
+      </button>
+      <a class="btn btn-line plinth-cta" href="visit.html">
+        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
+      </a>
+      <button class="plinth-menu" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+    </div>
+    <span class="plinth-rule" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- ---- THE HERO — the painting, frozen ---- -->
+<div class="hero" id="home">
   <img class="hero-img" src="./assets/painterly.webp" alt="Oil painting of a storm sky breaking into light over golden wheat fields, a small white church on the horizon">
   <div class="hero-veil"></div>
   <div class="hero-inner">
 
-    <div class="hero-top">
-      <nav class="grp left" aria-label="Quick links">
-        <a href="visit.html">Sundays 10:00 AM</a>
-        <a href="visit.html">Wayne City, IL</a>
-      </nav>
-      <span class="hero-mark">COTH</span>
-      <nav class="grp" aria-label="Contact links">
-        <a href="visit.html">Visit</a>
-        <a href="mailto:contactcoth@yahoo.com">Contact</a>
-      </nav>
-    </div>
-
     <p class="hero-whisper"><span class="serif">Who you are</span> in Christ<br>and <span class="serif">how to pray</span></p>
-
-    <nav class="hero-nav" aria-label="Primary">
-      <div class="grp">
-        <a href="index.html">Home</a>
-        <a href="about.html">Beliefs</a>
-        <a href="visit.html">Visit</a>
-      </div>
-      <div class="grp">
-        <a href="media.html">Media</a>
-        <a href="jesus.html">Jesus</a>
-      </div>
-    </nav>
 
     <h1 class="hero-title">
       <span class="t-serif">Come home</span>
@@ -526,29 +522,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 
     <span class="hero-scroll">Scroll to Explore</span>
   </div>
-</header>
-
-<!-- ============ THE BAR (drops in once the hero has gone) ============ -->
-<div class="bar" id="bar" role="navigation" aria-label="Site">
-  <div class="bar-in">
-    <a class="bar-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
-    <div class="bar-nav">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="about.html">Beliefs</a>
-      <a href="visit.html">Visit</a>
-      <a href="media.html">Media</a>
-      <a href="jesus.html">Jesus</a>
-    </div>
-    <a class="btn btn-line bar-cta" href="visit.html">
-      <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-    </a>
-    <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
-      <span class="rules" aria-hidden="true"><i></i><i></i></span>
-      <span>Menu</span>
-    </button>
-  </div>
-  <span class="bar-rule" aria-hidden="true"></span>
 </div>
+
+</header>
 
 <main id="main">
 
@@ -562,12 +538,12 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     <div class="band rvs">
       <div class="band-it">
         <img class="obj" src="./assets/obj/o-bell.webp" alt="" loading="lazy" width="680" height="680">
-        <h3>Sundays 10 AM</h3>
+        <h2>Sundays 10 AM</h2>
         <p>One service, one family, all welcome.</p>
       </div>
       <div class="band-it">
         <img class="obj" src="./assets/obj/o-chair.webp" alt="" loading="lazy" width="680" height="680">
-        <h3>Kids Welcome</h3>
+        <h2>Kids Welcome</h2>
         <p>Bring the whole family, wiggles and all.</p>
       </div>
     </div>
@@ -599,7 +575,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     </div>
 
     <div class="collage">
-      <figure class="collage-photo rv">
+      <figure class="collage-photo fr rv">
         <img src="./assets/p-road.webp" alt="An oil painting of a track running through wheat toward a small white church under a breaking sky" loading="lazy" width="1200" height="669">
         <figcaption>The room, before the doors open</figcaption>
       </figure>
@@ -614,7 +590,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
         </a>
       </div>
 
-      <figure class="collage-float rv">
+      <figure class="collage-float fr rv">
         <img src="./assets/p-lantern.webp" alt="An oil painting of a lit hurricane lantern in the dark" loading="lazy" width="1200" height="1489">
       </figure>
     </div>
@@ -656,7 +632,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     </div>
 
     <article class="sermon rv">
-      <figure class="sermon-media">
+      <figure class="sermon-media fr">
         <img src="./assets/p-word.webp" alt="An oil painting of an open Bible on a table beneath a lit oil lamp" loading="lazy" width="1200" height="805">
       </figure>
       <div class="sermon-body">
@@ -722,27 +698,27 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     </div>
     <div class="htrack" id="htrack">
       <a class="mcard" href="visit.html">
-        <img src="./assets/p-road.webp" alt="An oil painting of the road in" loading="lazy" width="1200" height="669">
+        <div class="fr"><img src="./assets/p-road.webp" alt="An oil painting of the road in" loading="lazy" width="1200" height="669"></div>
         <div class="mcard-body"><div><h3>Park</h3><p>The lot sits right beside the doors</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/p-door.webp" alt="An oil painting of a church door standing open with the light on inside" loading="lazy" width="1200" height="669">
+        <div class="fr"><img src="./assets/p-door.webp" alt="An oil painting of a church door standing open with the light on inside" loading="lazy" width="1200" height="669"></div>
         <div class="mcard-body"><div><h3>Walk in</h3><p>Somebody says hello, the coffee is on</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/p-worship.webp" alt="An oil painting of a congregation standing in a shaft of light" loading="lazy" width="1200" height="669">
+        <div class="fr"><img src="./assets/p-worship.webp" alt="An oil painting of a congregation standing in a shaft of light" loading="lazy" width="1200" height="669"></div>
         <div class="mcard-body"><div><h3>Sit anywhere</h3><p>No reserved seating, no wrong row</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/p-wheat.webp" alt="An oil painting of a bound sheaf of wheat" loading="lazy" width="1200" height="669">
+        <div class="fr"><img src="./assets/p-wheat.webp" alt="An oil painting of a bound sheaf of wheat" loading="lazy" width="1200" height="669"></div>
         <div class="mcard-body"><div><h3>Songs, then Scripture</h3><p>About an hour, door to door</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/p-pray.webp" alt="An oil painting of men praying together around a candle" loading="lazy" width="1200" height="805">
+        <div class="fr"><img src="./assets/p-pray.webp" alt="An oil painting of men praying together around a candle" loading="lazy" width="1200" height="805"></div>
         <div class="mcard-body"><div><h3>Prayer</h3><p>Out loud, in quiet, only if you want to</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
       <a class="mcard" href="visit.html">
-        <img src="./assets/p-table.webp" alt="An oil painting of a long table laid with candles and bread" loading="lazy" width="1200" height="669">
+        <div class="fr"><img src="./assets/p-table.webp" alt="An oil painting of a long table laid with candles and bread" loading="lazy" width="1200" height="669"></div>
         <div class="mcard-body"><div><h3>Stay, or go</h3><p>People talk a while, and some days they eat</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
       </a>
     </div>
@@ -870,11 +846,26 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 </footer>
 
 <!-- ============ SITE CHROME ============ -->
+<!-- ============ THE DOCK ============
+     The same five destinations, in thumb reach, wherever the plinth is too
+     narrow to hold them. Type only: this site already has a drawn vocabulary
+     and a row of little icons would be a second one.
+     ================================================================== -->
+<nav class="dock" aria-label="Pages">
+  <div class="dock-in">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">Beliefs</a>
+    <a href="visit.html">Visit</a>
+    <a href="media.html">Media</a>
+    <a href="jesus.html">Jesus</a>
+  </div>
+</nav>
+
 <div class="nav" id="nav">
   <div class="nav-top">
-    <div class="bar-in">
-      <a class="bar-mark" href="index.html">COTH</a>
-      <button class="bar-burger" type="button" data-nav-close aria-label="Close menu">
+    <div class="nav-in">
+      <a class="nav-mark" href="index.html">COTH</a>
+      <button class="nav-close" type="button" data-nav-close aria-label="Close menu">
         <span>Close</span>
         <span class="rules" aria-hidden="true"><i></i><i></i></span>
       </button>
