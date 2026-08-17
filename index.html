@@ -51,9 +51,12 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <link rel="stylesheet" href="./assets/site.css">
 <style>
   /* =========================================================================
-     THE HERO — FROZEN
-     Everything in this block is locked: the painterly storm, its type, its
-     layout. To change the home page, edit below </header>, never in here.
+     THE HERO
+     The frozen painterly hero is gone, and the note that used to lock this
+     block with it. What stands here now is the older site's own hero, which
+     is what Cody kept asking for: the cross footage, and one centred column
+     of type on top of it. The painting it replaced is not lost. It is still
+     the style key every painted object on this site was generated against.
      ====================================================================== */
   .hero{position:relative;min-height:100vh;height:100vh;overflow:hidden;color:var(--parchment)}
   .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
@@ -64,95 +67,214 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   /* Deeper than the painting needed: the sun breaking behind the cross is
      brighter than any part of that canvas, and the title stands on it. */
   .hero-veil{position:absolute;inset:0;background:rgba(12,10,8,.46)}
-  .hero-inner{position:absolute;inset:0}
-  .hero-top{
-    position:absolute;top:0;left:0;right:0;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:26px clamp(20px,3vw,42px);font-size:14px;font-weight:400;letter-spacing:.02em;
+  /* ---- THE HERO CARD ----
+     One centred column, the way the older site had it: the place and the year,
+     the name, a rule, the line about what happens here, and two ways in. The
+     footage is the only thing behind it, so nothing is boxed or tinted: the
+     type stands directly on the sky. */
+  .hero-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .hero-card{
+    position:relative;z-index:1;text-align:center;
+    padding:0 clamp(20px,5vw,40px);max-width:900px;
   }
-  .hero-top .grp{display:flex;gap:clamp(14px,2.4vw,34px)}
-  .hero-top a:hover{color:var(--gold)}
-  .hero-mark{
-    position:absolute;left:50%;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:400;
-    font-size:22px;letter-spacing:.34em;text-indent:.34em;
+  .hero-kicker{justify-content:center;margin-bottom:clamp(20px,3vh,30px)}
+  .hero-h1{
+    font-weight:200;font-size:clamp(40px,7.4vw,104px);line-height:1.02;
+    letter-spacing:-.028em;color:var(--parchment);
   }
-  .hero-nav{
-    position:absolute;top:43.5%;left:0;right:0;
-    display:flex;justify-content:space-between;
-    padding:0 clamp(20px,3vw,44px);font-size:15px;font-weight:400;
+  .hero-h1 .serif{font-size:1.06em;letter-spacing:-.005em}
+  .hero-rule{
+    display:block;width:76px;height:1px;margin:clamp(26px,4vh,38px) auto;
+    background:var(--gold);
   }
-  .hero-nav .grp{display:flex;gap:clamp(22px,3vw,56px)}
-  .hero-nav a{opacity:.92}
-  .hero-nav a:hover{color:var(--gold);opacity:1}
-  .hero-whisper{
-    position:absolute;top:21%;right:clamp(24px,9vw,150px);
-    text-align:right;font-size:16px;line-height:1.55;font-weight:300;
+  .hero-subline{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(18px,2vw,26px);line-height:1.45;color:var(--parchment);
+    max-width:26ch;margin:0 auto;
   }
-  .hero-whisper .serif{font-size:1.15em}
-  .hero-title{
-    position:absolute;top:33%;left:0;right:0;text-align:center;
-    transform:translateY(-14%);
+  .hero-actions{
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+    margin-top:clamp(32px,5vh,48px);
   }
-  .hero-title .t-serif{
-    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(58px,9.4vw,126px);line-height:.9;letter-spacing:-.01em;
+  /* the standing facts, held at the foot of the frame where the older site
+     kept them, so the two things a visitor actually needs are never scrolled */
+  .hero-credits{
+    position:absolute;left:0;right:0;bottom:0;z-index:1;
+    display:flex;justify-content:space-between;gap:16px;
+    padding:0 clamp(20px,3vw,42px) clamp(22px,3.4vh,34px);
+    font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ivory);
   }
-  .hero-title .t-sans{
-    display:block;font-weight:200;letter-spacing:0;
-    font-size:clamp(42px,7vw,100px);line-height:1.04;margin-top:.02em;
+  /* the answering desk sits fixed in the bottom right corner, so the right
+     hand credit has to end before it does */
+  @media (min-width:901px){
+    .hero-credits{padding-right:clamp(240px,20vw,300px)}
   }
-  .hero-title .t-sub{display:block;margin-top:26px;font-size:clamp(15px,1.4vw,19px);font-weight:300;letter-spacing:.04em}
-  .hero-name{
-    position:absolute;left:clamp(20px,3vw,42px);bottom:34px;
-    display:flex;align-items:baseline;gap:18px;
-  }
-  .hero-name .nm{font-weight:200;font-size:clamp(30px,4.4vw,58px);letter-spacing:-.01em;line-height:1}
-  .hero-name .nm .serif{font-size:1.08em}
-  .hero-name .yr{font-size:15px;font-weight:400;opacity:.85}
-  .hero-intro{
-    position:absolute;right:clamp(20px,3vw,42px);bottom:38px;
-    max-width:370px;font-size:15.5px;line-height:1.6;font-weight:300;text-align:left;
-  }
-  .hero-scroll{
-    position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;opacity:.85;
-  }
-  /* Every block in here is absolutely positioned and full-bleed, so they lie on
-     top of one another: the title's box alone is 266px tall and runs edge to
-     edge, straight across the nav row, and being later in the source it was
-     eating every click on it. The two nav rows are lifted above the type, and
-     are themselves transparent to the pointer except at the links, so nothing
-     here blankets anything else. Type stays selectable. */
-  .hero-top,.hero-nav{z-index:2;pointer-events:none}
-  .hero-top a,.hero-top .hero-mark,.hero-nav a{pointer-events:auto}
-  @media (max-width:980px){
-    .hero-nav,.hero-whisper{display:none}
-    .hero-intro{display:none}
-    .hero-scroll{display:none}
-    .hero-title{top:38%}
-    .hero-top .grp.left{display:none}
+  @media (max-width:720px){
+    .hero-credits{flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:10.5px;padding-bottom:clamp(74px,10vh,96px)}
+    .hero-subline{max-width:none}
   }
 
   /* =========================================================================
      THE BODY
-     Six sections and then the footer. The home page is a lobby: it answers
-     who we are, when to come, what we keep doing, and who this is all about,
-     and then it gets out of the way. Every other fact lives on the page that
-     owns it.
+     The older site's running order, in this site's paint: the two standing
+     facts, the three lines, the story, the teaching, what is coming up, one
+     Sunday morning end to end, the cross, and the invitation. Nothing here
+     is a band of its own colour and nothing carries an edge; every section
+     stands on the same continuous field.
      ====================================================================== */
 
-  /* ---- the manifesto: one screen, one sentence ---- */
+  /* ---- the two standing facts ---- */
+  .band-sec{padding:clamp(56px,7vh,88px) 0}
+  .band{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:clamp(28px,5vw,80px);text-align:center;
+  }
+  .band-it{position:relative;padding:clamp(24px,3vh,34px) clamp(12px,2vw,26px)}
+  /* one hairline between them, and none around them: this is a divider, not
+     a pair of boxes */
+  .band-it+.band-it::before{
+    content:"";position:absolute;left:calc(clamp(28px,5vw,80px) / -2);top:8%;bottom:8%;
+    width:1px;background:var(--hair-light);
+  }
+  .band-it .obj{height:clamp(56px,6vw,78px);width:auto;margin:0 auto 20px;opacity:.72}
+  .band-it h3{font-weight:200;font-size:clamp(22px,2.2vw,29px);letter-spacing:-.014em;color:var(--parchment)}
+  .band-it p{margin-top:10px;font-size:15.5px;line-height:1.6;color:var(--on-field-dim)}
+  @media (max-width:680px){
+    .band{grid-template-columns:1fr;gap:0}
+    .band-it+.band-it::before{left:12%;right:12%;top:0;bottom:auto;width:auto;height:1px}
+  }
+
+  /* ---- the manifesto: three lines, a word at a time ---- */
   .l-manifesto{
     display:flex;align-items:center;justify-content:center;
     padding:clamp(88px,12vh,150px) clamp(20px,6vw,80px);
   }
+  .mani{text-align:center;max-width:min(900px,92vw)}
+  .mani-line{
+    color:var(--parchment);font-weight:200;
+    font-size:clamp(30px,5.4vw,68px);line-height:1.18;letter-spacing:-.02em;
+  }
+  .mani-line .serif{font-size:1.08em}
   .l-statement{
     max-width:min(760px,92vw);text-align:center;color:var(--parchment);
     font-weight:200;font-size:clamp(23px,3.1vw,40px);line-height:1.34;letter-spacing:-.012em;
   }
   .l-statement .serif{font-size:1.08em}
   .lw{display:inline-block;opacity:.13;transform:translateY(10px);will-change:opacity,transform}
+
+  /* ---- the collage: a photograph, a panel laid over it, and a second
+     photograph floating clear of both. Overlap on the grid, stack on a
+     phone. Hairlines, never shadows. ---- */
+  .collage{
+    display:grid;grid-template-columns:repeat(12,1fr);
+    align-items:center;margin-top:clamp(34px,5vh,56px);
+  }
+  .collage-photo{grid-column:1 / 8;grid-row:1;position:relative;border:1px solid var(--hair-light)}
+  .collage-photo img{width:100%;height:clamp(280px,42vw,520px);object-fit:cover;filter:sepia(.5) saturate(.86) contrast(1.03)}
+  /* top left, not bottom left: the floating photograph crosses the lower edge
+     and was cutting the caption in half */
+  .collage-photo figcaption{
+    position:absolute;left:0;top:0;padding:9px 13px;
+    background:rgba(11,9,8,.86);border-bottom:1px solid var(--hair-gold);border-right:1px solid var(--hair-gold);
+    font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  }
+  .collage-panel{
+    grid-column:7 / 13;grid-row:1;position:relative;z-index:2;
+    background:var(--black);border:1px solid var(--hair-gold);
+    padding:clamp(26px,3.4vw,44px);
+  }
+  .collage-panel p{font-size:15.5px;line-height:1.66;color:var(--on-field-dim)}
+  .collage-panel p+p{margin-top:1em}
+  .seal{
+    display:block;margin-bottom:22px;
+    font-size:10.5px !important;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold) !important;
+  }
+  .sig{margin-top:24px;color:var(--parchment) !important;font-size:17px !important}
+  .sig span{display:block;margin-top:4px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .collage-panel .btn{margin-top:26px}
+  .collage-float{grid-column:2 / 6;grid-row:2;margin-top:clamp(-60px,-5vw,-30px);z-index:3;border:1px solid var(--hair-light)}
+  .collage-float img{width:100%;height:clamp(150px,17vw,230px);object-fit:cover;filter:sepia(.5) saturate(.86) contrast(1.03)}
+  @media (max-width:900px){
+    .collage{display:flex;flex-direction:column;gap:0}
+    .collage-photo img{height:clamp(220px,46vw,300px)}
+    .collage-panel{margin:-24px clamp(0px,3vw,20px) 0}
+    .collage-float{display:none}
+  }
+
+  /* ---- the stat band ---- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--hair-light);
+  }
+  .stats > div{padding:clamp(24px,3vh,34px) clamp(10px,1.6vw,22px);text-align:center;position:relative}
+  .stats > div + div::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--hair-light)}
+  .stats dt{font-weight:200;font-size:clamp(30px,3.6vw,50px);letter-spacing:-.02em;color:var(--parchment);font-variant-numeric:tabular-nums lining-nums}
+  .stats dd{margin-top:9px;font-size:12.5px;line-height:1.45;color:var(--on-field-dim)}
+  @media (max-width:720px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stats > div:nth-child(3)::before,.stats > div:nth-child(2)::before{}
+    .stats > div:nth-child(odd)::before{display:none}
+    .stats > div:nth-child(n+3){border-top:1px solid var(--hair-light)}
+  }
+
+  /* ---- the sermon card ---- */
+  .sermon{
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    border:1px solid var(--hair-light);margin-top:clamp(30px,4vh,46px);
+  }
+  .sermon-media{position:relative;overflow:hidden}
+  .sermon-media img{width:100%;height:100%;min-height:clamp(240px,30vw,400px);object-fit:cover;filter:sepia(.5) saturate(.86) contrast(1.03)}
+  .sermon-body{padding:clamp(26px,3.4vw,46px);display:flex;flex-direction:column;justify-content:center}
+  .sermon-body h3{margin-top:18px;font-weight:200;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.018em;color:var(--parchment)}
+  .sermon-body h3 .serif{font-size:1.07em}
+  .sermon-meta{margin-top:14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .sermon-body > p:last-of-type{margin-top:16px;font-size:15.5px;line-height:1.64;color:var(--on-field-dim)}
+  .sermon-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:clamp(24px,3vh,32px)}
+  @media (max-width:860px){.sermon{grid-template-columns:1fr}}
+
+  /* ---- coming up ---- */
+  .l-open.split{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;max-width:none}
+  .rows-note{margin-top:22px;font-size:14.5px;line-height:1.6;color:var(--on-field-dim);max-width:56ch}
+
+  .fin-meta{
+    margin-top:clamp(26px,3.4vh,38px);
+    font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ---- one Sunday morning: the pinned horizontal run ----
+     The older site pinned this and pushed the track sideways as the page
+     scrolled. Same idea, but the sideways travel is scrubbed off the pin's
+     own progress rather than a library, and below 900px it is simply a
+     swipeable rail, because a pinned hijack on a phone is a trap. ---- */
+  .hwrap{position:relative}
+  .hpin{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:clamp(40px,6vh,80px) 0}
+  .htrack{
+    display:flex;gap:clamp(16px,2vw,28px);
+    padding:clamp(28px,4vh,48px) clamp(20px,4vw,56px) 0;
+    will-change:transform;
+  }
+  .mcard{
+    flex:0 0 clamp(240px,26vw,360px);text-decoration:none;
+    border:1px solid var(--hair-light);
+    transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
+  }
+  .mcard:hover,.mcard:focus-visible{border-color:var(--hair-gold);transition-duration:var(--t-micro)}
+  .mcard img{width:100%;height:clamp(180px,20vw,260px);object-fit:cover;filter:sepia(.5) saturate(.86) contrast(1.03)}
+  .mcard-body{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:18px 20px 20px}
+  .mcard h3{font-weight:200;font-size:clamp(19px,1.9vw,25px);letter-spacing:-.014em;color:var(--parchment)}
+  .mcard p{margin-top:7px;font-size:13.5px;line-height:1.5;color:var(--on-field-dim)}
+  .mcard .arr{font-size:14px;color:var(--gold);transition:translate 220ms var(--e-out)}
+  .mcard:hover .arr,.mcard:focus-visible .arr{translate:4px -4px}
+  @media (max-width:900px){
+    .hwrap{height:auto !important}
+    .hpin{position:static;min-height:0}
+    .htrack{overflow-x:auto;scroll-snap-type:x proximity;transform:none !important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .htrack::-webkit-scrollbar{display:none}
+    .mcard{flex-basis:78vw;scroll-snap-align:center}
+  }
 
   /* ---- the beat: type standing where a picture used to hang ---- */
   /* ---- a saying and a mark beside it ----
@@ -362,47 +484,25 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
          data-hd="./assets/hero-loop.mp4" aria-hidden="true"></video>
   <div class="hero-veil"></div>
   <div class="hero-inner">
-
-    <div class="hero-top">
-      <nav class="grp left" aria-label="Quick links">
-        <a href="visit.html">Sundays 10:00 AM</a>
-        <a href="visit.html">Wayne City, IL</a>
-      </nav>
-      <span class="hero-mark">COTH</span>
-      <nav class="grp" aria-label="Contact links">
-        <a href="visit.html">Visit</a>
-        <a href="mailto:contactcoth@yahoo.com">Contact</a>
-      </nav>
-    </div>
-
-    <p class="hero-whisper"><span class="serif">Who you are</span> in Christ<br>and <span class="serif">how to pray</span></p>
-
-    <nav class="hero-nav" aria-label="Primary">
-      <div class="grp">
-        <a href="index.html">Home</a>
-        <a href="about.html">Beliefs</a>
-        <a href="visit.html">Visit</a>
+    <div class="hero-card">
+      <p class="eyebrow hero-kicker">Wayne City, Illinois &middot; Est. 1989</p>
+      <h1 class="hero-h1">Church of the <span class="serif">Harvest</span></h1>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <p class="hero-subline">learning God's Word, praising the Lord, enjoying great fellowship</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="visit.html">
+          <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
+          <span class="arr" aria-hidden="true">&#8599;</span>
+        </a>
+        <a class="btn btn-line" href="media.html">
+          <span class="lbl"><i>This Week's Sermon</i><i aria-hidden="true">This Week's Sermon</i></span>
+        </a>
       </div>
-      <div class="grp">
-        <a href="media.html">Media</a>
-        <a href="jesus.html">Jesus</a>
-      </div>
-    </nav>
-
-    <h1 class="hero-title">
-      <span class="t-serif">Come home</span>
-      <span class="t-sans">TO THE HARVEST</span>
-      <span class="t-sub">A church in the fields of Wayne City, Illinois</span>
-    </h1>
-
-    <div class="hero-name">
-      <span class="nm">Church of the <span class="serif">Harvest</span></span>
-      <span class="yr">1989</span>
     </div>
-
-    <p class="hero-intro">We are a small church planted in 1989 to teach people who they are in Christ and how to pray. One service, one room, one long table. No pressure. Come as you are.</p>
-
-    <span class="hero-scroll">Scroll to Explore</span>
+    <div class="hero-credits">
+      <span>Sundays &middot; 10:00 AM</span>
+      <span>110 Industrial Drive &middot; Wayne City, IL</span>
+    </div>
   </div>
 </header>
 
@@ -430,98 +530,87 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 
 <main id="main">
 
-<!-- ============ 1. THE MANIFESTO ============ -->
-<section class="l-manifesto" aria-label="Who we are">
-  <p class="l-statement" data-lit>Thirty-seven years on one road, in one room, teaching the same two things: <span class="serif">who you are in Christ,</span> and <span class="serif">how to pray.</span> Come and see whether it is true.</p>
-</section>
-
-<!-- ============ 2. THE STANDING PANEL ============
-     A dashboard on a church site is not KPIs. There is no funnel and no
-     uptime, and fabricating stat tiles would import the one visual language
-     that reads as untrustworthy. The honest version of "the state of things
-     at a glance" is: when is the next one, what time, where, and who to call.
-     It is information, so it is present at first paint and never animates in.
-     Only one value is computed, and the HTML under it is already true if the
-     script never runs. ==================================================== -->
-<section class="l-sec panel-sec" aria-labelledby="glance-h">
+<!-- ============ 1. THE TWO STANDING FACTS ============
+     The older site opened on these and it was right to: the first two things
+     anybody wants are when it starts and whether the children are welcome.
+     Marks rather than line icons, because this site already has a drawn
+     vocabulary and a second one would be a second voice. =============== -->
+<section class="l-sec band-sec" aria-label="When we meet">
   <div class="wrap">
-    <h2 class="vh" id="glance-h">The next gathering</h2>
-    <dl class="panel">
-      <div>
-        <dt>Next Gathering</dt>
-        <dd><time data-next-sunday>Sunday</time><small>One service, every week</small></dd>
+    <div class="band rvs">
+      <div class="band-it">
+        <img class="obj" src="./assets/obj/o-bell.webp" alt="" loading="lazy" width="680" height="680">
+        <h3>Sundays 10 AM</h3>
+        <p>One service, one family, all welcome.</p>
       </div>
-      <div>
-        <dt>It Begins</dt>
-        <dd>10:00 AM<small>About an hour, door to door</small></dd>
+      <div class="band-it">
+        <img class="obj" src="./assets/obj/o-chair.webp" alt="" loading="lazy" width="680" height="680">
+        <h3>Kids Welcome</h3>
+        <p>Bring the whole family, wiggles and all.</p>
       </div>
-      <div>
-        <dt>Where</dt>
-        <dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Church%20of%20the%20Harvest%2C%20110%20Industrial%20Drive%2C%20Wayne%20City%2C%20IL%2062895" target="_blank" rel="noopener">110 Industrial Drive</a><small>Wayne City, Illinois 62895</small></dd>
-      </div>
-      <div>
-        <dt>Ask Anything</dt>
-        <dd><a href="tel:+16188953229">(618) 895-3229</a><small>A real person answers</small></dd>
-      </div>
-    </dl>
-
-    <div class="glance-cta rv">
-      <p>Nothing about the morning is a surprise. It is all written down before you come.</p>
-      <a class="btn btn-gold" href="visit.html">
-        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-        <span class="arr" aria-hidden="true">&#8599;</span>
-      </a>
     </div>
   </div>
 </section>
 
-<!-- ============ 3. THE STORY ============
-     Four dates, and every one of them is documented. There is no "35+ years"
-     tile and no founder portrait, because a round number nobody counted and a
-     face nobody photographed are the two easiest things on a church site to
-     invent. The list component carries it: the same one the beliefs index and
-     the sermon archive use. ============================================= -->
-<section class="l-sec" aria-labelledby="story-h">
+<!-- ============ 2. THE MANIFESTO ============
+     Three lines, the way the older site said them, arriving a word at a time
+     as the section crosses. It is one element on one page, which is the whole
+     budget for this kind of motion. ================================== -->
+<section class="l-manifesto" aria-label="Learn God's Word. Praise the Lord. Enjoy great fellowship.">
+  <div class="mani">
+    <p class="mani-line" data-lit>Learn God's <span class="serif">Word.</span></p>
+    <p class="mani-line" data-lit>Praise the <span class="serif">Lord.</span></p>
+    <p class="mani-line" data-lit>Enjoy great <span class="serif">fellowship.</span></p>
+  </div>
+</section>
+
+<!-- ============ 3. OUR STORY ============
+     The older site's collage: the building at golden hour, the panel of type
+     laid over it, and a second photograph floating clear of both. Rebuilt on
+     hairlines instead of shadows, and the seal is drawn rather than set in a
+     rotating ring, because nothing on this site spins. ================ -->
+<section class="l-sec" aria-labelledby="h-story">
   <div class="wrap">
     <div class="l-open left rv">
-      <span class="l-chip">Since 1989</span>
-      <h2 class="l-h2" id="story-h">One road, and the people who <span class="serif">stayed on it</span></h2>
-      <p>Thirty-seven years in Wayne City. It was started by people who went away to learn how to teach it and then came back, and it is still one service in one room.</p>
+      <span class="l-chip">Our story</span>
+      <h2 class="l-h2" id="h-story">Real hope, in a real <span class="serif">God</span></h2>
     </div>
-    <ol class="rows rvs">
-      <li class="row">
-        <div class="inner">
-          <span class="n">1987</span>
-          <span class="t">Bill and Vicki Clark finish at <span class="serif">Rhema</span>, in Tulsa</span>
-          <span class="m">Bible Training Center</span>
-        </div>
-      </li>
-      <li class="row">
-        <div class="inner">
-          <span class="n">1989</span>
-          <span class="t">They come home and plant <span class="serif">Church of the Harvest</span></span>
-          <span class="m">Wayne City, Illinois</span>
-        </div>
-      </li>
-      <li class="row">
-        <div class="inner">
-          <span class="n">2019</span>
-          <span class="t">Laythan and Kristin Musgrave become <span class="serif">pastors</span></span>
-          <span class="m">The same two things taught</span>
-        </div>
-      </li>
-      <li class="row">
-        <div class="inner">
-          <span class="n">Now</span>
-          <span class="t">One service, ten o'clock, every <span class="serif">Sunday</span></span>
-          <span class="m">110 Industrial Drive</span>
-        </div>
-      </li>
-    </ol>
+
+    <div class="collage">
+      <figure class="collage-photo rv">
+        <img src="./assets/sanctuary.webp" alt="The room at Church of the Harvest, chairs turned toward the front under warm light" loading="lazy" width="1200" height="800">
+        <figcaption>The room, before the doors open</figcaption>
+      </figure>
+
+      <div class="collage-panel rv">
+        <p class="seal" aria-hidden="true">Est. 1989 &middot; All Welcome &middot; Wayne City, IL</p>
+        <p>Church of the Harvest has been teaching people who they are in Christ, and how to pray, since 1989, when Bill and Vicki Clark came home to Wayne City to start a church. We believe the Lord paid the price for us to have life abundantly, and to live in victory.</p>
+        <p>Nobody will single you out. Nobody will ask you for money. Come with questions, doubts, a complicated history. That is most of us, honestly.</p>
+        <p class="sig">Laythan &amp; Kristin Musgrave<span>Pastors, since 2019</span></p>
+        <a class="btn btn-line" href="about.html">
+          <span class="lbl"><i>What We Believe</i><i aria-hidden="true">What We Believe</i></span>
+        </a>
+      </div>
+
+      <figure class="collage-float rv">
+        <img src="./assets/lobby.webp" alt="Coffee and conversation before the service" loading="lazy" width="900" height="700">
+      </figure>
+    </div>
+
+    <!-- The older site ran a stat band here with "35+ Years" in it. The number
+         is 37, and it is the only one of the four that was ever approximate. -->
+    <dl class="stats rvs">
+      <div><dt>1989</dt><dd>Established</dd></div>
+      <div><dt>37</dt><dd>Years in Wayne City</dd></div>
+      <div><dt>2019</dt><dd>The Musgraves became pastors</dd></div>
+      <div><dt>10 AM</dt><dd>Sunday worship</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ============ 4. THE BEAT (the church's namesake verse) ============ -->
+<!-- ============ 4. THE BEAT (the church's namesake verse) ============
+     Where the older site put an ornamental rule, one line of the verse the
+     church is named out of. It divides the same two sections. ========= -->
 <section class="l-beat" aria-label="The harvest">
   <div class="wrap">
     <div class="beat rv">
@@ -532,117 +621,112 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   </div>
 </section>
 
-<!-- ============ 4. THREE THINGS WE KEEP DOING ============ -->
-<section class="l-cases-head">
+<!-- ============ 5. THIS WEEK'S TEACHING ============
+     The older site's sermon card, media on one side and the words on the
+     other. No title over it and no play button on a still: this church
+     publishes to a YouTube channel and there is no player here to press, so
+     the card says the true thing and hands over the link. ============= -->
+<section class="l-sec" aria-labelledby="h-sermon">
   <div class="wrap">
-    <div class="l-open rv">
-      <span class="l-chip">The Rhythm</span>
-      <h2 class="l-h2">Three things we <span class="serif">keep doing</span></h2>
+    <div class="l-open left rv">
+      <span class="l-chip">This week's teaching</span>
+      <h2 class="l-h2" id="h-sermon">Hear one before you <span class="serif">ever walk in</span></h2>
     </div>
-  </div>
-</section>
 
-<div class="cases">
-
-  <section class="case" aria-label="Gather: Sunday worship">
-    <span class="case-word" data-dir="ltr" aria-hidden="true">GATHER</span>
-    <div class="case-card rv">
-      <div class="case-frame">
-        <img src="./assets/worship.webp" alt="Hands raised in warm light during Sunday worship" loading="lazy" width="1200" height="800">
-      </div>
-      <div class="case-meta">
-        <span class="nm">Sunday <span class="serif">Worship</span></span>
-        <span class="chips">
-          <span class="chip">Songs</span><span class="chip">Scripture</span><span class="chip">About An Hour</span>
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <section class="case" aria-label="Pray: prayer together">
-    <span class="case-word" data-dir="rtl" aria-hidden="true">PRAY</span>
-    <div class="case-card rv">
-      <div class="case-frame">
-        <img src="./assets/group.webp" alt="A circle of people praying together" loading="lazy" width="1200" height="800">
-      </div>
-      <div class="case-meta">
-        <span class="nm">Prayer <span class="serif">Together</span></span>
-        <span class="chips">
-          <span class="chip">Out Loud</span><span class="chip">In Quiet</span><span class="chip">Every Week</span>
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <section class="case" aria-label="Eat: the long table">
-    <span class="case-word" data-dir="ltr" aria-hidden="true">EAT</span>
-    <div class="case-card rv">
-      <div class="case-frame">
-        <img src="./assets/dinner.webp" alt="A long fellowship dinner table set in warm light" loading="lazy" width="1200" height="800">
-      </div>
-      <div class="case-meta">
-        <span class="nm">The Long <span class="serif">Table</span></span>
-        <span class="chips">
-          <span class="chip">Fellowship Dinners</span><span class="chip">All Welcome</span>
-        </span>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<!-- ============ 5. HEAR ONE BEFORE YOU COME ============
-     No sermon title, no series art, no date. This church publishes to a
-     YouTube channel and nothing else is documented, so the block says the one
-     true thing and hands over the link rather than dressing an empty archive
-     in the furniture of a full one. ==================================== -->
-<section class="l-sec" aria-labelledby="hear-h">
-  <div class="wrap">
-    <div class="two">
-      <div class="two-say rv">
-        <span class="l-chip">Sermons</span>
-        <h2 class="l-h2" id="hear-h">Hear one before you <span class="serif">ever walk in</span></h2>
-        <p>Every message goes up on the church's YouTube channel. Taught straight from the Word, in plain language, by Pastor Laythan Musgrave. If you want to know what a Sunday sounds like, it is all there, and none of it costs anything.</p>
-        <div class="two-ctas">
+    <article class="sermon rv">
+      <figure class="sermon-media">
+        <img src="./assets/worship.webp" alt="Teaching on a Sunday morning under warm light" loading="lazy" width="1200" height="800">
+      </figure>
+      <div class="sermon-body">
+        <span class="l-chip">Sunday teaching</span>
+        <h3>The latest <span class="serif">message</span></h3>
+        <p class="sermon-meta">Pastor Laythan Musgrave &middot; New messages every week</p>
+        <p>Missed a Sunday? Every message goes up on the church's YouTube channel: taught straight from the Word, in plain language, on who you are in Christ, how to pray, and how to live in victory.</p>
+        <div class="sermon-actions">
           <a class="btn btn-gold" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">
             <span class="lbl"><i>Watch On YouTube</i><i aria-hidden="true">Watch On YouTube</i></span>
             <span class="arr" aria-hidden="true">&#8599;</span>
           </a>
           <a class="btn btn-line" href="media.html">
-            <span class="lbl"><i>The Media Page</i><i aria-hidden="true">The Media Page</i></span>
+            <span class="lbl"><i>More Ways To Watch</i><i aria-hidden="true">More Ways To Watch</i></span>
           </a>
         </div>
       </div>
-      <div class="two-mark rv" aria-hidden="true">
-        <img class="obj" src="./assets/obj/o-horn.webp" alt="" loading="lazy" width="680" height="644">
+    </article>
+  </div>
+</section>
+
+<!-- ============ 6. COMING UP ============
+     One entry, honestly. There is one weekly service and no published
+     calendar, so the section says so and points at the page where the
+     church actually posts. ========================================== -->
+<section class="l-sec" aria-labelledby="h-events">
+  <div class="wrap">
+    <div class="l-open left split rv">
+      <div>
+        <span class="l-chip">Coming up</span>
+        <h2 class="l-h2" id="h-events">What's <span class="serif">ahead</span></h2>
       </div>
+      <a class="go" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">The calendar lives on Facebook <span class="arr" aria-hidden="true">&#8599;</span></a>
+    </div>
+
+    <ol class="rows rvs">
+      <li class="row">
+        <div class="inner">
+          <span class="n">Sun</span>
+          <span class="t">Sunday <span class="serif">Worship</span></span>
+          <span class="m">10:00 AM &middot; 110 Industrial Drive</span>
+        </div>
+      </li>
+    </ol>
+    <p class="rows-note rv">Special services and fellowship dinners are announced on the church's Facebook page first. Nothing else is on a fixed schedule.</p>
+  </div>
+</section>
+
+<!-- ============ 7. ONE SUNDAY MORNING ============
+     The older site pinned a horizontal gallery here and called it Our
+     Ministries, with five cards: Kids, Youth, Worship, Groups and Outreach.
+     Four of those five are not published anywhere by this church, so the
+     layout is kept and the contents are replaced with the thing that is
+     documented: the order of a Sunday, start to finish, which is exactly
+     what the visit page walks through. ============================== -->
+<section class="hwrap" aria-labelledby="h-sun">
+  <div class="hpin">
+    <div class="wrap">
+      <div class="l-open left">
+        <span class="l-chip">One Sunday morning</span>
+        <h2 class="l-h2" id="h-sun">All of it, before you <span class="serif">get here</span></h2>
+      </div>
+    </div>
+    <div class="htrack" id="htrack">
+      <a class="mcard" href="visit.html">
+        <img src="./assets/courtyard.webp" alt="The lot beside the doors at 110 Industrial Drive" loading="lazy" width="900" height="700">
+        <div class="mcard-body"><div><h3>Park</h3><p>The lot sits right beside the doors</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
+      </a>
+      <a class="mcard" href="visit.html">
+        <img src="./assets/lobby.webp" alt="Coffee on the way in" loading="lazy" width="900" height="700">
+        <div class="mcard-body"><div><h3>Walk in</h3><p>Somebody says hello, the coffee is on</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
+      </a>
+      <a class="mcard" href="visit.html">
+        <img src="./assets/sanctuary.webp" alt="Rows of chairs, none of them reserved" loading="lazy" width="900" height="700">
+        <div class="mcard-body"><div><h3>Sit anywhere</h3><p>No reserved seating, no wrong row</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
+      </a>
+      <a class="mcard" href="visit.html">
+        <img src="./assets/worship.webp" alt="Singing together on a Sunday morning" loading="lazy" width="900" height="700">
+        <div class="mcard-body"><div><h3>Songs, then Scripture</h3><p>About an hour, door to door</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
+      </a>
+      <a class="mcard" href="visit.html">
+        <img src="./assets/group.webp" alt="Praying together after the service" loading="lazy" width="900" height="700">
+        <div class="mcard-body"><div><h3>Prayer</h3><p>Out loud, in quiet, only if you want to</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
+      </a>
+      <a class="mcard" href="visit.html">
+        <img src="./assets/dinner.webp" alt="The long table on a fellowship day" loading="lazy" width="900" height="700">
+        <div class="mcard-body"><div><h3>Stay, or go</h3><p>People talk a while, and some days they eat</p></div><span class="arr" aria-hidden="true">&#8599;</span></div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ============ 6. THE CHILDREN'S DEPARTMENT ============
-     The only other ministry this church actually publishes. Named as what it
-     is called rather than expanded into a programme grid of youth, worship,
-     groups and outreach: four things nobody has said exist. ============ -->
-<section class="l-sec" aria-labelledby="kids-h">
-  <div class="wrap">
-    <div class="two flip">
-      <div class="two-say rv">
-        <span class="l-chip">Children</span>
-        <h2 class="l-h2" id="kids-h">Bring them. <span class="serif">Wiggles and all</span></h2>
-        <p>There is an active Children's Department, and nobody minds noise in the room either way. Ask about the little ones when you arrive and somebody will walk you down.</p>
-        <div class="two-ctas">
-          <a class="btn btn-line" href="visit.html">
-            <span class="lbl"><i>What A Sunday Is Like</i><i aria-hidden="true">What A Sunday Is Like</i></span>
-          </a>
-        </div>
-      </div>
-      <div class="two-mark rv" aria-hidden="true">
-        <img class="obj" src="./assets/obj/o-chair.webp" alt="" loading="lazy" width="680" height="680">
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ 7. THE FINAL HOURS · the turning cross ============ -->
 <section class="cross" aria-labelledby="cross-h" data-cursor="Scroll to turn">
@@ -706,6 +790,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
         <span class="lbl"><i>Watch Sermons</i><i aria-hidden="true">Watch Sermons</i></span>
       </a>
     </div>
+    <!-- the older site closed on the standing facts, and closing on them is
+         right: it is the last thing read before the footer -->
+    <p class="fin-meta">Sundays 10:00 AM &middot; 110 Industrial Drive, Wayne City, Illinois</p>
   </div>
 </section>
 
@@ -996,6 +1083,58 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       v.play().catch(function(){});
     }, { once: true });
   });
+})();
+</script>
+
+<!-- ============ THE PINNED SUNDAY RUN ============
+     The section is made tall, the inner pin sticks for its whole height, and
+     the track is pushed sideways by exactly the distance it overflows. That
+     makes the sideways travel a Device motion: welded to the scrollbar, and
+     reversible, so scrolling back up returns it exactly. It is off entirely
+     below 900px, where the rail is a native swipe instead, and off under
+     reduced motion, where the rail is also just a rail. ================= -->
+<script>
+(function(){
+  var wrap  = document.querySelector('.hwrap');
+  var track = document.getElementById('htrack');
+  if (!wrap || !track) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = window.matchMedia('(max-width:900px)');
+  var travel = 0;
+
+  function measure(){
+    if (reduce || narrow.matches){ wrap.style.height = ''; track.style.transform = ''; travel = 0; return; }
+    travel = Math.max(0, track.scrollWidth - window.innerWidth);
+    /* one viewport to read the heading, plus the distance the rail has to
+       cover: any shorter and the last card is still moving as it unpins */
+    wrap.style.height = (window.innerHeight + travel) + 'px';
+    draw();
+  }
+
+  function draw(){
+    if (!travel) return;
+    var r = wrap.getBoundingClientRect();
+    var p = -r.top / (r.height - window.innerHeight);
+    p = p < 0 ? 0 : (p > 1 ? 1 : p);
+    track.style.transform = 'translate3d(' + (-p * travel).toFixed(1) + 'px,0,0)';
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){ ticking = false; draw(); });
+  }, { passive:true });
+
+  var rt = null;
+  window.addEventListener('resize', function(){
+    window.clearTimeout(rt); rt = window.setTimeout(measure, 160);
+  });
+  if (narrow.addEventListener) narrow.addEventListener('change', measure);
+
+  measure();
+  window.addEventListener('load', measure);   /* the images decide the width */
 })();
 </script>
 

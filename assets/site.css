@@ -111,7 +111,14 @@ body{
   font-weight:300;
   font-optical-sizing:auto;
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  /* clip, not hidden. `overflow-x:hidden` here computes overflow-y to `auto`,
+     which makes the body a scroll container, and `position:sticky` inside a
+     scroll container sticks to THAT box rather than the viewport. The body's
+     box does not scroll, the window does, so every sticky element on the site
+     was silently unpinning: the turning cross, the beliefs index, the lit
+     spine, the pinned Sunday run. `clip` does the same clipping without
+     creating a scroll container. */
+  overflow-x:clip;
 }
 /* height:auto is load-bearing: every image carries intrinsic width/height
    attributes to reserve its box, and without this the HTML height wins over
