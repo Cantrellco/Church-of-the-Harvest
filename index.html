@@ -1,2591 +1,1223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Church of the Harvest — Wayne City, Illinois</title>
-<meta name="description" content="Church of the Harvest is a church for everyone in Wayne City, Illinois. Learn God's Word, praise the Lord, and enjoy great fellowship. Sundays 10:00 AM at 110 Industrial Drive.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The authored HTML is the finished page. This class is what allows the
+     stylesheet to take things away in order to animate them back, so a
+     script failure, a crawler or Reader mode all get a complete document.
+     It must run before first paint, so it stays inline and stays here. -->
+<script>
+(function(){var d=document.documentElement;d.className+=' js';
+setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove('js');},1800);})();
+</script>
+<title>Church of the Harvest · Sundays 10:00 AM, Wayne City, Illinois</title>
+<meta name="description" content="Church of the Harvest, 110 Industrial Drive, Wayne City, Illinois. Sundays at 10:00 AM. Travel through one Sunday morning with us, from first light to the road home.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-italic.woff2" crossorigin>
 <style>
 /* ============================================================
-   CHURCH OF THE HARVEST — dark, warm, cinematic
-   Playfair Display + Inter · charcoal / cream / cedar / olive
-   Views: Home · About · Events · Visit · Media
+   THE HARVEST PANORAMA — five pages on one horizon.
+   Home sits in the middle of a continuous painted world;
+   Watch and Our Story lie to the left, Plan a Visit and
+   Stay Connected to the right. Travel either way — the sky
+   pans with you and doves cross between the pages. Without
+   JS the panels stack vertically: a plain, complete page.
    ============================================================ */
+/* ---- self-hosted type. Three variable faces plus one script, ~110 KB, and
+   zero third-party requests on the page. These files were captured by
+   watching what Chrome actually requests while rendering: Google hands a
+   `curl` or a `fetch()` a variation-stripped build that renders every weight
+   from 200 to 500 identically at 400. If they are ever refreshed, do it the
+   same way, and verify by measuring ink at two weights, not by eye. ---- */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/archivo.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url("assets/fonts/cormorant-italic.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url("assets/fonts/cormorant.woff2") format("woff2")}
+@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/pinyon.woff2") format("woff2")}
 
 :root{
-  /* HarvestPalette — matched to The Harvest iOS app.
-     Renaissance pigments: candlelit ink canvas, antique gold, parchment. */
-  --bg:#12100F;           /* ink — warm near-black canvas */
-  --bg-raise:#1C1917;     /* inkRaised — elevated surfaces */
-  --bg-soft:#262019;      /* inkSoft — cards on dark */
-  --bg-deep:#0E0C0B;      /* the floor the heavens melt into */
-  --night:#1C2230;        /* deep navy accent surface */
-  --cream:#F2EAD9;        /* parchment */
-  --cream-dim:#E7DCC4;    /* parchmentDeep */
-  --ink:#2B2419;          /* inkOnParchment */
-  --ink-dim:#5C503B;      /* quillOnParchment */
-  --text:#F0E9DC;         /* linen */
-  --text-dim:#BBB0A0;     /* linenDim */
-  --text-faint:#877C6C;   /* linenFaint */
-  --cedar:#C99943;        /* antique gold — THE accent */
-  --cedar-bright:#E8C273; /* lit gold */
-  --bronze:#8A6642;       /* gold spoken as text on parchment */
-  --sage:#8FA882;         /* highlight ink — growth */
-  --olive:#C99943;        /* primary button = gold, ink text */
-  --olive-bright:#E8C273;
-  --rust:#A45A3D;         /* terracotta */
-  --pine:#333824;         /* deep forest-olive */
-  --line:rgba(201,153,67,.16);
-  --line-strong:rgba(201,153,67,.34);
-  --gold-grad:linear-gradient(135deg,#E8C273,#C99943,#8A6642);
-  --hairline:linear-gradient(135deg,rgba(201,153,67,.55),rgba(201,153,67,.12),rgba(201,153,67,.4));
-  /* HarvestRadius — every rounded rect picks from these four */
-  --r-control:12px;
-  --r-card:18px;
-  --r-panel:24px;
-  --r-hero:28px;
-  --radius:18px;
-  --radius-sm:12px;
-  --ease:cubic-bezier(0.22,1,0.36,1);
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  /* ground and ink — the estate palette, under this build's names */
+  --ink:#120E09; --ink-raise:#1C1917; --ink-soft:#262019; --ink-deep:#0B0908;
+  --gold:#C9A96A; --gold-lit:#D8BC85; --bronze:#8A6D3E;
+  --parchment:#F2EAD9; --ivory:#E9DFCB;
+  --linen:#F2EAD9; --linen-dim:rgba(233,223,203,.82); --linen-faint:rgba(233,223,203,.62);
+  /* hairlines */
+  --hair-gold:rgba(201,169,106,.34); --hair-light:rgba(233,223,203,.16);
+  /* The dim floor. Ivory at .62 over the field measures 6.1:1 and passes AA;
+     .4 measures 3.18:1 and does not. Nothing readable sits below it. */
+  --dim:.62; --on-field:rgba(233,223,203,.82); --on-field-dim:rgba(233,223,203,.62);
+  --r-control:2px; --r-card:2px; --r-panel:2px;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --script:"Pinyon Script",cursive;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --container:1200px;
-  --shadow:0 24px 60px rgba(0,0,0,.4);
-  --shadow-deep:0 34px 90px rgba(0,0,0,.55);
-  --shadow-light:0 18px 44px rgba(43,36,25,.12);
+  /* five curves, each with one job. Quint, not expo. */
+  --e-out:cubic-bezier(.22,1,.36,1);      /* arrivals. ~90% of the site */
+  --e-in:cubic-bezier(.5,0,.75,0);        /* exits only, never an arrival */
+  --e-inout:cubic-bezier(.83,0,.17,1);    /* A to B, both ends on screen */
+  --e-micro:cubic-bezier(.33,1,.68,1);    /* under 40px, and colour */
+  --e-lin:linear;                         /* scroll-driven timelines only */
+  --ease:var(--e-out);
+  /* seven durations. There is no eighth. */
+  --t-tap:90ms; --t-micro:140ms; --t-ui:260ms; --t-panel:460ms;
+  --t-nav:520ms; --t-veil:700ms; --t-rise:820ms;
+  /* stagger. Duration must be 8x to 15x the step. */
+  --s-ui:55ms; --s-line:110ms; --s-word:45ms;
+  --t:0;
 }
-
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--sans);
-  font-size:1.0625rem;
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
+  background:var(--ink-deep);color:var(--on-field);
+  font-family:var(--sans);font-weight:300;font-size:1.0625rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  text-wrap:pretty;overflow-x:clip;
 }
-body.no-scroll{overflow:hidden}
-img{display:block;max-width:100%}
-svg{display:block}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--cedar);color:var(--ink)}
-:focus-visible{outline:2px solid var(--cedar);outline-offset:3px;border-radius:3px}
-.light :focus-visible{outline-color:var(--cedar)}
+/* every time, date, phone and index sits on the lining figures */
+time,tel,.tnum,a[href^="tel:"]{font-variant-numeric:tabular-nums lining-nums}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-lit);outline-offset:3px;border-radius:4px}
 
-.skip-link{
-  position:fixed;top:12px;left:12px;z-index:300;
-  background:var(--cream);color:var(--ink);
-  padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:500;
-  transform:translateY(-70px);opacity:0;pointer-events:none;
-  transition:transform .3s var(--ease),opacity .3s var(--ease);
-}
-.skip-link:focus{transform:none;opacity:1;pointer-events:auto}
+/* One heading scale sitewide. Archivo at 200 — display weight, not a
+   different family. There is no second scale. */
+h1,h2{font-family:var(--sans);font-weight:200;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;color:var(--parchment)}
+h1{font-size:clamp(38px,4.4vw,52px)}
+h2{font-size:clamp(38px,4.4vw,52px)}
+/* the voice: emphasis words inside headings are Cormorant italic */
+em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.07em;color:var(--parchment);letter-spacing:0}
+.script{font-family:var(--script);font-size:clamp(1.7rem,3.2vw,2.6rem);color:var(--gold);line-height:1.2}
 
-.visually-hidden{
-  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+/* ---- BUTTONS — three tiers, asymmetric hover: 140ms in, ~294ms out ---- */
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:12px;
+  padding:15px 26px;border-radius:2px;
+  font-family:var(--sans);font-size:12px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  text-decoration:none;white-space:nowrap;cursor:pointer;
+  border:1px solid transparent;
+  transition:color calc(var(--t-micro)*2.1) var(--e-in),
+             border-color calc(var(--t-micro)*2.1) var(--e-in),
+             background-color calc(var(--t-micro)*2.1) var(--e-in);
+  -webkit-tap-highlight-color:transparent;
 }
+.btn:hover,.btn:focus-visible{transition-duration:var(--t-micro);transition-timing-function:var(--e-out)}
+.btn:active{translate:0 1px;transition-duration:var(--t-tap)}
+/* primary: the plane stays put */
+.btn-gold{background:var(--gold);color:#1C1712;border-color:var(--gold)}
+.btn-gold:hover,.btn-gold:focus-visible{background:var(--gold-lit);border-color:var(--gold-lit)}
+/* secondary: a solid gold plane sweeps up behind the label and retracts out
+   the opposite edge on leaving, so the sweep is one continuous move */
+.btn-line{overflow:hidden;border-color:var(--hair-gold);color:var(--gold);background:transparent}
+.btn-line::before{
+  content:"";position:absolute;inset:0;z-index:0;background:var(--gold);
+  transform:scaleY(0);transform-origin:top;
+  transition:transform calc(var(--t-ui)*.6) var(--e-in);
+}
+.btn-line>*{position:relative;z-index:1}
+.btn-line:hover::before,.btn-line:focus-visible::before{
+  transform:scaleY(1);transform-origin:bottom;
+  transition:transform var(--t-ui) var(--e-out);
+}
+.btn-line:hover,.btn-line:focus-visible{color:#1C1712;border-color:var(--gold);transition-delay:80ms}
+.btn-sm{padding:11px 18px;font-size:11px}
 
-/* Filmic grain */
-.grain{
-  position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.032;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size:240px 240px;
-}
-
-.container{width:min(var(--container),92vw);margin-inline:auto}
-.section{padding-block:clamp(88px,11vw,168px)}
-.light{background:var(--cream);color:var(--ink)}
-
-/* Light sections float as rounded sheets on the dark canvas — never full-bleed bands */
-.section.light{
-  width:min(1380px,96vw);margin-inline:auto;
-  border-radius:clamp(24px,3vw,44px);
-  padding-inline:clamp(8px,2vw,40px);
-  margin-block:clamp(10px,1.5vw,22px);
-  box-shadow:0 30px 80px rgba(0,0,0,.35);
-}
-
-/* ---------- Blanket-stripe pattern band ---------- */
-.pattern-band{
-  height:30px;
-  border-top:1px solid rgba(201,153,67,.35);
-  border-bottom:1px solid rgba(201,153,67,.35);
-  background-color:var(--bg-deep);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath d='M0 14 L7 7 L14 14 L7 21 Z' fill='%23A34D33'/%3E%3Cpath d='M14 14 L21 7 L28 14 L21 21 Z' fill='%23D89B5A'/%3E%3Cpath d='M28 14 L35 7 L42 14 L35 21 Z' fill='%234A5A43'/%3E%3Cpath d='M42 14 L49 7 L56 14 L49 21 Z' fill='%23D89B5A'/%3E%3Cpath d='M7 3 h42 v1.5 h-42 z M7 23.5 h42 v1.5 h-42 z' fill='%23543F2C'/%3E%3C/svg%3E");
-  background-repeat:repeat-x;background-position:center;background-size:56px 28px;
-}
-
-/* ---------- Manifesto (full-screen pinned scene) ---------- */
-.manifesto{
-  position:relative;overflow:hidden;
-  min-height:100svh;display:flex;align-items:center;
-  padding-block:clamp(80px,12vh,140px);
-}
-.mani-glow{
-  position:absolute;inset:-30%;pointer-events:none;
-  background:radial-gradient(38% 30% at 62% 42%,rgba(201,153,67,.16),transparent 70%);
-  animation:maniDrift 26s var(--ease) infinite alternate;
-}
-@keyframes maniDrift{
-  from{transform:translate3d(-3%,-2%,0)}
-  to{transform:translate3d(3%,3%,0)}
-}
-.mani-line{
-  font-family:var(--serif);font-weight:500;
-  font-size:clamp(3rem,8.6vw,7.6rem);line-height:1.06;max-width:none;
-}
-.mani-line em{font-style:italic;color:var(--cedar)}
-.mani-line .w{display:inline-block;margin-right:.24em}
-.mani-line .w:last-child{margin-right:0}
-.mani-line + .mani-line{margin-top:.3em}
-
-/* ---------- Horizontal ministries flow ---------- */
-.hwrap{overflow:hidden}
-.hpin{
-  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-  gap:clamp(28px,5vh,52px);padding-block:48px;
-}
-.htrack{
-  display:flex;gap:clamp(16px,2vw,28px);width:max-content;
-  padding-inline:max(4vw,calc((100vw - var(--container)) / 2));
+/* ================= ONE WORLD — a single hand-crafted panorama ================= */
+.world{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink-deep);pointer-events:none}
+.world img{
+  position:absolute;top:-4%;left:0;height:108%;width:auto;max-width:none;
   will-change:transform;
 }
-.htrack .ministry-card{width:clamp(280px,26vw,400px);aspect-ratio:4/5;flex:none}
-@media (max-width:899px){
-  .hpin{min-height:0;display:block;padding-block:0}
-  .hpin > .container{margin-bottom:28px}
-  .htrack{
-    width:auto;overflow-x:auto;padding-bottom:16px;
-    -webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;
-  }
-  .htrack .ministry-card{scroll-snap-align:start;width:min(76vw,340px)}
+/* The painting carries its own light. A second, drawn one reads as a lens
+   flare over an oil canvas: the shaft on this page is made of dust. */
+/* The one veil that earns its gradient. The painting's own light break is
+   the brightest thing on the page and the type stands directly on it, so
+   the band the words occupy is held down until the contrast floor is met.
+   Measured, not guessed: at the shaft, the lede reads 4.14:1 unveiled. */
+.world-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,
+    rgba(11,9,8,.58) 0%,
+    rgba(11,9,8,.42) 22%,
+    rgba(11,9,8,.38) 58%,
+    rgba(11,9,8,.52) 100%);
+}
+/* The one thing a painted world cannot have: no surface. Anisotropic noise,
+   denser across than down, so it reads as canvas weave rather than TV static.
+   Static, rasterised once, never animated. */
+.tooth{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86 0.42' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:200px 200px;
+}
+/* THE FIELD — dust in the air of the painted world, not stars in a void.
+   It sits above the world and below the flock, so motes pass behind the
+   painted objects and show through their keyed transparency. */
+.field{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+/* the foreground wheat hedge — the multiplane layer nearest the eye */
+.hedge{
+  position:fixed;left:0;right:0;bottom:-4px;z-index:15;
+  height:clamp(74px,13svh,150px);pointer-events:none;overflow:hidden;
+}
+.hedge-strip{position:absolute;bottom:0;left:0;height:100%;display:flex;will-change:transform;
+  filter:drop-shadow(0 -8px 26px rgba(14,12,11,.5))}
+.hedge-strip img{height:100%;width:auto;max-width:none}
+.hedge-strip img:nth-child(2){transform:scaleX(-1)}
+
+/* ================= THE LINTEL ================= */
+.lintel{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  padding:11px clamp(14px,4vw,40px) 9px;text-align:center;
+  background:linear-gradient(180deg,rgba(11,9,8,.82),rgba(11,9,8,0));
+  pointer-events:none;
+  transition:opacity var(--t-ui) var(--e-out),translate var(--t-ui) var(--e-out);
+}
+/* A panel with more in it than fits scrolls its own content up under this
+   bar. Rather than thicken the veil until the type behind it is safe, the
+   bar leaves while a panel is being read and comes back at its top. */
+.lintel.away{opacity:0;translate:0 -100%;transition-timing-function:var(--e-in)}
+.lintel a,.lintel .btn{pointer-events:auto}
+.lintel-inner{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}
+.lintel-text{
+  font-family:var(--sans);font-weight:500;font-size:clamp(.56rem,.9vw,.68rem);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  text-shadow:0 1px 16px rgba(11,9,8,.95);
+}
+.lintel-text a{text-decoration:none}
+.lintel-text a:hover{color:var(--linen)}
+.lintel-rule{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:7px;color:var(--gold)}
+.lintel-rule::before,.lintel-rule::after{content:"";height:1px;width:min(140px,16vw)}
+.lintel-rule::before,.lintel-rule::after{background:var(--hair-gold)}
+.lintel-rule svg{width:8px;height:8px;fill:currentColor}
+
+/* ================= THE DOCK — hand-finished, iOS-grade ================= */
+/* A solid plane, not a pane of glass: nothing else on this page is lit from
+   behind, and one frosted object would be the only manufactured thing in a
+   painted world. The single shadow stays, because unlike the estate's flat
+   black ground this dock has to separate itself from a bright sky. */
+.dock{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;
+  display:flex;align-items:stretch;gap:2px;
+  padding:7px;border-radius:14px;
+  background:rgba(19,15,10,.9);
+  border:1px solid var(--hair-gold);
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+.dock-pill{
+  position:absolute;top:7px;bottom:7px;left:0;width:0;
+  border-radius:10px;
+  background:rgba(201,169,106,.14);
+  border:1px solid var(--hair-gold);
+  transition:left var(--t-panel) var(--e-inout),width var(--t-panel) var(--e-inout);
+  pointer-events:none;
+}
+.dock-sun{
+  position:absolute;top:-3px;left:0;width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+  pointer-events:none;transition:left .2s linear;
+}
+.dock-it{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-width:64px;min-height:52px;padding:7px 14px;border-radius:10px;
+  background:none;border:0;cursor:pointer;font:inherit;
+  color:var(--linen-faint);
+  transition:color calc(var(--t-micro)*2.1) var(--e-in),transform var(--t-tap) var(--e-out);
+  -webkit-tap-highlight-color:transparent;
+}
+.dock-it:active{transform:scale(.94)}
+.dock-it:hover{color:var(--linen);transition-duration:var(--t-micro);transition-timing-function:var(--e-out)}
+.dock-it.now{color:var(--gold)}
+.dock-it svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dock-it span{
+  font-family:var(--sans);font-weight:500;font-size:.58rem;
+  letter-spacing:.16em;text-transform:uppercase;
+}
+@media (max-width:520px){
+  .dock{gap:0;padding:6px}
+  .dock-it{min-width:56px;padding:6px 8px}
 }
 
-/* ---------- Kinetic type strip ---------- */
-
-/* ---------- Type (Cormorant runs small — scaled up, elegant weight) ---------- */
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:.005em}
-h1,h2{font-weight:300;text-transform:uppercase;line-height:.95;letter-spacing:.035em}
-h1 em,h2 em{text-transform:none;letter-spacing:.01em}
-h1{font-size:clamp(3.4rem,8.6vw,7.6rem)}
-h2{font-size:clamp(2.7rem,5.8vw,4.9rem)}
-h3{font-size:clamp(1.4rem,2.5vw,1.95rem);line-height:1.22}
-h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--cedar)}
-h1:focus,h1:focus-visible{outline:none}
-p{max-width:66ch}
-.lede{font-size:clamp(1.08rem,1.5vw,1.25rem);line-height:1.65;color:var(--text-dim)}
-.light .lede{color:var(--ink-dim)}
-.muted{color:var(--text-dim)}
-.light .muted{color:var(--ink-dim)}
-
-.eyebrow{
-  display:block;
-  font-family:var(--sans);
-  font-weight:600;font-size:.7rem;line-height:1.6;
-  letter-spacing:.26em;text-transform:uppercase;
-  color:var(--cedar-bright);margin-bottom:16px;
-}
-.light .eyebrow{color:var(--bronze)}
-.eyebrow::before{content:none}
-.eyebrow.no-rule::before{content:none}
-
-.sec-head{margin-bottom:clamp(40px,6vw,72px)}
-.sec-head h2::after{
-  content:"";display:block;width:56px;height:1px;margin-top:22px;
-  background:linear-gradient(90deg,rgba(201,153,67,.75),rgba(201,153,67,.1));
-}
-.sec-head.center h2::after{margin-inline:auto}
-.light .sec-head h2::after{background:linear-gradient(90deg,rgba(138,102,66,.7),rgba(138,102,66,.08))}
-.sec-head p.sub{margin-top:12px;color:var(--text-dim);font-size:1.05rem}
-.light .sec-head p.sub{color:var(--ink-dim)}
-.sec-head.center{text-align:center}
-.sec-head.center .eyebrow{justify-content:center}
-.sec-head.center h2,.sec-head.center p.sub{margin-inline:auto}
-.sec-head.split-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-
-/* ---------- Buttons (flat matte brass — pinboard style) ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:48px;padding:14px 26px;border-radius:999px;
-  font-weight:500;font-size:.95rem;letter-spacing:.01em;text-transform:none;
-  white-space:nowrap;
-  transition:background .3s var(--ease),border-color .3s var(--ease);
-}
-.btn .arrow{transition:transform .3s var(--ease)}
-.btn:hover .arrow{transform:translateX(4px)}
-.btn-solid{
-  background:var(--gold-grad);color:#1A1408;font-weight:600;
-  box-shadow:0 8px 26px rgba(201,153,67,.22);
-}
-.btn-solid:hover{filter:brightness(1.07)}
-.btn-ghost{
-  background:rgba(240,233,220,.05);color:var(--text);
-  border:1px solid rgba(201,153,67,.34);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-}
-.btn-ghost:hover{background:rgba(201,153,67,.12);border-color:rgba(201,153,67,.6)}
-.light .btn-ghost{color:var(--ink);border-color:rgba(34,31,26,.3)}
-.light .btn-ghost:hover{border-color:var(--cedar);background:rgba(126,74,52,.07)}
-.btn-sm{min-height:44px;padding:9px 20px;font-size:.85rem}
-
-.link{
-  position:relative;display:inline-flex;align-items:center;gap:8px;
-  font-weight:500;font-size:.95rem;color:var(--cedar);
-  padding:10px 2px;margin:-10px -2px;
-}
-.light .link{color:var(--cedar)}
-.link::after{
-  content:"";position:absolute;left:2px;right:2px;bottom:6px;height:1px;
-  background:var(--cedar);transform:scaleX(0);transform-origin:left;
-  transition:transform .4s var(--ease);
-}
-.link:hover::after,.link:focus-visible::after{transform:scaleX(1)}
-.link .arrow{transition:transform .3s var(--ease)}
-.link:hover .arrow{transform:translateX(4px)}
-
-/* ---------- Header ---------- */
-.site-header{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  border-bottom:1px solid transparent;
-  transition:background .4s var(--ease),border-color .4s var(--ease);
-}
-.site-header.scrolled{
-  background:rgba(19,17,16,.82);
-  -webkit-backdrop-filter:blur(16px) saturate(1.1);
-  backdrop-filter:blur(16px) saturate(1.1);
-  border-bottom-color:var(--line);
-}
-.header-inner{
-  width:min(1360px,94vw);margin-inline:auto;
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-  padding-block:16px;transition:padding .4s var(--ease);
-}
-.site-header.scrolled .header-inner{padding-block:11px}
-.brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);min-height:44px}
-.brand-mark{width:40px;height:40px;flex:none;color:var(--cedar);transition:color .3s var(--ease)}
-.brand:hover .brand-mark{color:var(--cream)}
-.brand-name{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;line-height:1.5}
-.primary-nav{display:flex;align-items:center;gap:4px}
-.nav-link{
-  position:relative;padding:10px 14px;font-size:.74rem;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;
-  color:var(--text);opacity:.75;transition:opacity .3s var(--ease);
-}
-.nav-link:hover{opacity:1}
-.nav-link::after{
-  content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;
-  background:var(--cedar);transform:scaleX(0);transform-origin:left;
-  transition:transform .4s var(--ease);
-}
-.nav-link:hover::after{transform:scaleX(1)}
-.nav-link.is-active{opacity:1}
-.nav-link.is-active::after{transform:scaleX(1)}
-.nav-cta{margin-left:10px}
-
-.menu-btn{
-  display:none;position:relative;z-index:160;
-  width:48px;height:48px;border-radius:50%;
-  align-items:center;justify-content:center;
-}
-.menu-btn span{
-  position:absolute;left:13px;width:22px;height:1.5px;background:var(--text);
-  transition:transform .4s var(--ease);
-}
-.menu-btn span:nth-child(1){transform:translateY(-4px)}
-.menu-btn span:nth-child(2){transform:translateY(4px)}
-.menu-btn.open span:nth-child(1){transform:rotate(45deg)}
-.menu-btn.open span:nth-child(2){transform:rotate(-45deg)}
-
-.mobile-menu{
-  position:fixed;inset:0;z-index:150;
-  background:rgba(19,17,16,.97);
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+/* ================= THE JOURNEY — a sideways morning ================= */
+/* Base (no JS): plain vertical document. */
+.hour{
+  position:relative;min-height:70svh;
   display:flex;flex-direction:column;justify-content:center;
-  padding:96px 9vw 64px;
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .4s var(--ease),visibility 0s linear .4s;
+  padding:clamp(80px,12svh,120px) clamp(22px,6vw,72px);
+  max-width:1100px;margin-inline:auto;
 }
-.mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s var(--ease)}
-.m-link{
-  font-family:var(--serif);font-weight:500;
-  font-size:clamp(2.1rem,8.5vw,3.2rem);line-height:1.35;
-  color:var(--text);width:fit-content;padding:4px 0;
-  opacity:0;transform:translateY(20px);
-  transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s var(--ease);
+/* JS: the same sections become panels on a horizontal track. */
+.js .track{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-wrap:nowrap;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
 }
-.m-link:hover,.m-link.is-active{color:var(--cedar)}
-.mobile-menu.open .m-link{opacity:1;transform:none}
-.mobile-menu.open .m-link:nth-child(1){transition-delay:.06s}
-.mobile-menu.open .m-link:nth-child(2){transition-delay:.12s}
-.mobile-menu.open .m-link:nth-child(3){transition-delay:.18s}
-.mobile-menu.open .m-link:nth-child(4){transition-delay:.24s}
-.mobile-menu.open .m-link:nth-child(5){transition-delay:.3s}
-.m-meta{
-  margin-top:44px;font-size:.85rem;color:var(--text-dim);line-height:2;
-  opacity:0;transition:opacity .5s var(--ease) .38s;
+.js .track::-webkit-scrollbar{display:none}
+.js .hour[data-pos="-2"]{order:-2}
+.js .hour[data-pos="-1"]{order:-1}
+.js .hour[data-pos="1"]{order:1}
+.js .hour[data-pos="2"]{order:2}
+.js .hour{
+  flex:0 0 100vw;width:100vw;min-height:0;height:100%;
+  max-width:none;margin:0;
+  scroll-snap-align:center;
+  /* A panel is its own scroll container. Centring its content with
+     justify-content would clip anything taller than the panel at the TOP,
+     out of reach of the scrollbar, so the content is top-anchored and the
+     centring is done with auto margins, which never go negative. */
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+  padding:clamp(74px,10svh,104px) clamp(20px,5vw,72px) clamp(120px,20svh,190px);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;
 }
-.mobile-menu.open .m-meta{opacity:1}
-
-/* ---------- Views & motion ---------- */
-.view{display:none;position:relative}
-.view.active{display:block}
-
-/* ---------- Signature: scroll-drawn grain line (home) ---------- */
-.grain-line{
-  position:absolute;inset:0;width:100%;height:100%;
-  z-index:0;pointer-events:none;overflow:visible;
-}
-.grain-line path{
-  fill:none;stroke:var(--cedar);stroke-linecap:round;
-  vector-effect:non-scaling-stroke;
-}
-.grain-line .stem{stroke-width:1.5;opacity:.5}
-.grain-line .awn{stroke-width:1.2;opacity:.45}
-@media (max-width:980px){.grain-line{display:none}}
-.view.enter{opacity:0;transform:translateY(16px)}
-.view.enter-active{opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.view.exit{opacity:0;transition:opacity .25s ease}
-
-[data-reveal]{
-  opacity:0;transform:translateY(22px);
-  transition:opacity .8s var(--ease),transform .8s var(--ease);
-  transition-delay:var(--d,0s);
-}
-[data-reveal].revealed{opacity:1;transform:none}
-
-/* ---------- Photography ---------- */
-.photo{
-  position:relative;overflow:hidden;border-radius:var(--radius);
-  background:var(--bg-raise);box-shadow:var(--shadow);
-}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(19,17,16,0) 55%,rgba(19,17,16,.38) 100%);
-}
-/* Film-slate captions — a chip inside the frame, like a credit */
-.photo-cap{
-  position:absolute;left:14px;bottom:14px;right:auto;z-index:3;
-  padding:7px 12px;border-radius:var(--r-control);
-  background:rgba(18,16,15,.6);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(201,153,67,.18);
-  font-family:var(--sans);
-  font-size:.6rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
-  color:rgba(232,194,115,.92);
-}
-
-/* ---------- Hero ---------- */
-/* Cathedral Light — the title card. One shot, one type block. */
-.hero{position:relative;min-height:100svh;min-height:640px;overflow:hidden;background:var(--bg-deep)}
-.hero-film{position:absolute;inset:0;z-index:0}
-.hero-film img,.hero-film video{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:50% 38%;
-}
-.hero-scrim-top{
-  position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(19,17,16,.55),transparent 22%);
-}
-.hero-tint{
-  position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:rgba(13,11,9,1);opacity:.25;
-}
-.hero-scrim-seat{
-  position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,transparent 45%,rgba(19,17,16,.86) 92%,#131110 100%);
-}
-.hero-card{
-  position:absolute;z-index:3;left:0;right:0;margin-inline:auto;
-  bottom:clamp(96px,14svh,150px);
-  width:min(92vw,880px);text-align:center;
-}
-.hero-card{text-shadow:0 2px 26px rgba(13,11,9,.6)}
-.hero-kicker{color:var(--cedar);margin-bottom:18px}
-.hero-card h1{
-  font-size:clamp(2.35rem,6.4vw,5.6rem);
-  letter-spacing:clamp(.06em,.5vw,.14em);line-height:1.02;
-  text-wrap:balance;color:var(--text);
-}
-.hero-rule{
-  display:block;width:64px;height:1px;margin:22px auto;
-  background:rgba(201,153,67,.55);
-  transform-origin:center;
-}
-.hero-subline{
-  font-family:var(--serif);font-style:italic;font-weight:400;
-  font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.5;
-  color:rgba(240,233,220,.88);margin-bottom:30px;
-}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.hero-times-mobile{
-  display:none;margin-top:22px;
-  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(240,233,220,.65);
-}
-.hero-credits{
-  position:absolute;z-index:3;bottom:26px;left:0;right:0;
+.hour-core{width:min(1060px,100%);position:relative;z-index:1}
+.js .hour-core{margin-block:auto}
+/* ---- the page's own name, standing behind its words as a giant ghost, and
+   one painted object leaning in off the top corner. Both live in a clipped
+   layer of their own: the panel is its own scroll container, so an object
+   translated past its right edge would otherwise make the panel pan. ---- */
+.hour-deco{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.ph-ghost::before{content:attr(data-ghost)}
+.ph-ghost{
+  position:absolute;left:0;top:calc(clamp(74px,10svh,104px) - .18em);
   padding:0 clamp(20px,4vw,56px);
-  display:flex;justify-content:space-between;gap:16px;
-  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(240,233,220,.6);
+  font-family:var(--sans);font-weight:200;
+  font-size:clamp(96px,18vw,240px);line-height:.8;letter-spacing:-.045em;
+  color:rgba(242,234,217,.06);
+  user-select:none;white-space:nowrap;
 }
-@media (max-width:640px){
-  .hero-film img,.hero-film video{object-position:50% 30%}
-  .hero-credits{display:none}
-  .hero-times-mobile{display:block}
-  .hero-card{bottom:calc(48px + env(safe-area-inset-bottom))}
-  .hero-actions .btn{flex:1;min-width:200px}
+.ph-obj{
+  position:absolute;right:0;top:0;
+  height:clamp(200px,26vh,340px);width:auto;object-fit:contain;
+  translate:17% -17%;rotate:13deg;opacity:.55;
+}
+@media (max-width:720px){
+  .ph-ghost{display:none}
+  .ph-obj{height:170px;opacity:.34;translate:28% -22%}
+}
+/* the eyebrow: gold, tracked, opened by the mark */
+.hour-time{
+  display:inline-flex;align-items:center;gap:11px;
+  font-family:var(--sans);font-weight:500;font-size:11.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:18px;
+  text-shadow:0 1px 14px rgba(11,9,8,.8);
+}
+.hour-time::before{content:"\2726";font-size:9px;opacity:.9}
+.hour h1,.hour h2{margin-bottom:16px;text-shadow:0 2px 30px rgba(14,12,11,.75);text-wrap:balance}
+.hour p{color:var(--linen-dim);text-shadow:0 1px 12px rgba(14,12,11,.7);max-width:56ch}
+.hour p + p{margin-top:.9em}
+.hour p strong{color:var(--linen);font-weight:500}
+.hour ul{list-style:none;margin-top:14px;display:grid;gap:9px;max-width:56ch}
+.hour li{position:relative;padding-left:19px;color:var(--linen-dim);text-shadow:0 1px 12px rgba(14,12,11,.7)}
+.hour li::before{content:"";position:absolute;left:0;top:.64em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.hour li strong{color:var(--linen);font-weight:500}
+.hour-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
+
+/* A photograph is a document: it is framed and it stays warm. Nothing on
+   this page glows, so the frame is a hairline and the lift is one shadow. */
+.float-img{
+  border-radius:2px;overflow:hidden;
+  border:1px solid var(--hair-gold);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  margin-block:20px;max-width:560px;
+}
+.float-img img,.float-img video{filter:sepia(.28) saturate(.94)}
+.float-img img,.float-img video{width:100%;height:auto}
+.float-img.arch{border-radius:999px 999px 2px 2px;max-width:400px}
+.img-cap{
+  position:relative;margin-top:-44px;margin-left:12px;display:inline-block;
+  padding:7px 12px;border-radius:2px;
+  background:rgba(11,9,8,.86);border:1px solid var(--hair-gold);
+  font-family:var(--sans);font-weight:500;font-size:.58rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.lane > div{min-width:0}
+@media (max-width:900px), (max-height:700px){
+  .lane{grid-template-columns:1fr;gap:10px}
+  .float-img{margin-inline:auto;max-width:min(440px,86vw)}
+  .float-img img,.float-img video{max-height:30svh;object-fit:cover}
+  .hour h1,.hour h2{font-size:clamp(1.5rem,6vw,2.2rem)}
+  .hour p,.hour li{font-size:.95rem}
 }
 
-/* Sub-page heroes — chapter cards: same grammar as the home title card */
-.page-hero{
-  position:relative;overflow:hidden;
-  min-height:72svh;background:var(--bg-deep);
+/* ---- HOME — the painting is the hero, so nothing is framed on top of it.
+   The type stands directly on the world, in the estate's own grammar:
+   the script line, the name at display weight, the purpose in the voice. -- */
+#p-home{text-align:center;align-items:center}
+#p-home .hour-core{display:flex;flex-direction:column;align-items:center}
+#p-home h1{
+  font-size:clamp(38px,6.4vw,88px);line-height:1.02;margin-bottom:0;
+  text-shadow:0 2px 30px rgba(11,9,8,.75);
 }
-.page-hero .hero-media{
-  position:absolute;inset:0;left:0;right:0;top:0;bottom:0;
-  width:auto;height:auto;margin:0;opacity:1;
-  -webkit-mask-image:none;mask-image:none;
+#p-home .script{margin-bottom:2px}
+.t-sub{
+  display:block;margin-top:16px;
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(17px,1.6vw,22px);line-height:1.4;color:var(--parchment);
+  text-shadow:0 1px 4px rgba(11,9,8,.9),0 2px 22px rgba(11,9,8,.85);
 }
-.page-hero .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.page-hero .hero-scrim{
-  position:absolute;inset:0;z-index:1;
-  background:
-    linear-gradient(180deg,rgba(19,17,16,.55),transparent 22%),
-    linear-gradient(0deg,rgba(13,11,9,.3),rgba(13,11,9,.3)),
-    linear-gradient(180deg,transparent 42%,rgba(19,17,16,.88) 92%,#131110 100%);
+#p-home .lede{
+  margin-top:20px;font-size:15.5px;line-height:1.62;
+  color:var(--on-field);max-width:44ch;
+  text-shadow:0 1px 4px rgba(11,9,8,.9),0 2px 22px rgba(11,9,8,.85);
 }
-.page-hero .hero-content{
-  position:absolute;z-index:3;left:0;right:0;margin-inline:auto;
-  bottom:clamp(64px,10svh,104px);
-  width:min(92vw,860px);
-  display:block;text-align:center;padding-block:0;
+.go-hint{
+  margin-top:26px;display:inline-flex;align-items:center;gap:10px;
+  color:var(--linen-faint);font-family:var(--sans);font-size:.6rem;
+  font-weight:600;letter-spacing:.24em;text-transform:uppercase;
 }
-.page-hero .hero-content{text-shadow:0 2px 26px rgba(13,11,9,.7)}
-.page-hero .eyebrow{color:var(--cedar);margin-bottom:16px}
-.page-hero h1{
-  max-width:none;font-size:clamp(2rem,5vw,4.2rem);
-  letter-spacing:clamp(.05em,.4vw,.11em);line-height:1.04;text-wrap:balance;
-}
-.page-hero .lede{
-  margin:22px auto 0;max-width:52ch;
-  font-family:var(--serif);font-style:italic;
-  font-size:clamp(1.02rem,1.5vw,1.28rem);color:rgba(240,233,220,.86);
-}
-.page-hero .hero-rule{margin:20px auto}
-.hero-credits.page-credits{color:rgba(240,233,220,.55)}
-@media (max-width:640px){
-  .page-hero{min-height:66svh}
-  .page-hero .hero-media img{object-position:50% 36%}
-  .page-hero .hero-content{bottom:clamp(48px,7svh,72px)}
-}
+.go-hint svg{width:22px;height:14px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round}
+.hints{display:flex;gap:clamp(22px,5vw,64px);justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hints .go-hint{margin-top:0;cursor:pointer;background:none;border:0;pointer-events:auto}
+.hints .go-hint:hover{color:var(--gold-lit)}
+/* The chevrons hold still. The dust is the only ambient system on the page,
+   and it is coupled to scroll; a second, looping one would compete with it. */
+.go-hint svg{transition:translate var(--t-ui) var(--e-out)}
+.go-hint svg.rev{transform:scaleX(-1)}
+.hints .go-hint:hover svg{translate:5px}
+.hints .go-hint:hover svg.rev{translate:-5px}
 
-/* The heavens — dawn glow at the crown, faint stars, melting into ink.
-   Ported from HeavensDark / HeavenlyBackground in the app. */
-.heavens{
-  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-}
-.heavens::before{
-  content:"";position:absolute;inset:0;
-  background-image:url("assets/heavens-dark.jpg");
-  background-size:cover;background-position:50% 0;
-  opacity:.17;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.3) 38%,transparent 68%);
-  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.3) 38%,transparent 68%);
-}
-.heavens::after{
-  content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(180deg,rgba(18,16,15,.28),rgba(18,16,15,.68) 70%,#12100F 100%),
-    radial-gradient(60% 34% at 50% 0%,rgba(232,194,115,.09),transparent 70%),
-    radial-gradient(1px 1px at 12% 18%,rgba(240,233,220,.22),transparent),
-    radial-gradient(1px 1px at 28% 9%,rgba(240,233,220,.16),transparent),
-    radial-gradient(1.2px 1.2px at 43% 24%,rgba(240,233,220,.2),transparent),
-    radial-gradient(1px 1px at 61% 12%,rgba(240,233,220,.14),transparent),
-    radial-gradient(1.4px 1.4px at 74% 27%,rgba(240,233,220,.18),transparent),
-    radial-gradient(1px 1px at 88% 15%,rgba(240,233,220,.2),transparent),
-    radial-gradient(1px 1px at 35% 38%,rgba(240,233,220,.1),transparent),
-    radial-gradient(1px 1px at 67% 44%,rgba(240,233,220,.1),transparent);
-}
-
-.mission-grid{
-  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
-  gap:clamp(32px,5vw,80px);align-items:center;
-}
-.arch-frame{
-  margin:0;position:relative;overflow:hidden;
-  border-radius:999px 999px var(--r-card) var(--r-card);
-  border:1px solid rgba(201,153,67,.28);
-  box-shadow:0 30px 80px rgba(0,0,0,.35);
-  aspect-ratio:3/4;
-}
-.arch-frame img{width:100%;height:100%;object-fit:cover;display:block}
-.script-line{
-  margin-top:26px;font-family:var(--script);
-  font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.3;
-  color:var(--bronze);
-}
-.light .script-line{color:var(--bronze)}
-@media (max-width:820px){
-  .mission-grid{grid-template-columns:1fr}
-  .arch-frame{max-width:420px;margin-inline:auto}
-}
-
-/* Arch motif — the renaissance doorway from the app's ArchShape */
-.arch{border-radius:999px 999px var(--r-card) var(--r-card);overflow:hidden}
-
-/* Film grain — ties every frame on the site to the hero */
-.frame-grain{
-  position:absolute;inset:0;z-index:2;pointer-events:none;
-  opacity:.06;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.photo .frame-grain{opacity:.05}
-.photo::after,.player-frame::after,.thumb::after,.ministry-card::after{
-  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-  opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ---------- Cards ---------- */
-.card{
-  background:var(--bg-raise);border:1px solid var(--line);
-  border-radius:var(--r-card);
-  transition:border-color .35s var(--ease),transform .5s var(--ease);
-}
-.card:hover{border-color:var(--line-strong);transform:translateY(-3px)}
-.light .card{background:#FBF8F1;border-color:rgba(34,31,26,.1);box-shadow:none}
-.light .card:hover{border-color:rgba(126,74,52,.35)}
-
-/* ---------- Home: story collage (overlapping layers) ---------- */
-.collage{position:relative;display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
-.collage-photo{grid-column:5 / 13;grid-row:1;aspect-ratio:16/11}
-.collage-panel{
-  grid-column:1 / 7;grid-row:1;z-index:2;
-  border-radius:clamp(20px,2vw,32px);
-  padding:clamp(28px,3.5vw,56px);
-  box-shadow:0 30px 80px rgba(0,0,0,.5);
-}
-.collage-float{
-  position:absolute;left:34%;bottom:-84px;z-index:3;
-  width:clamp(200px,24vw,320px);aspect-ratio:4/3;
-}
-.collage-room{padding-bottom:clamp(96px,12vw,160px)}
+/* ================= THE FLOCK — free-floating world pieces =================
+   Positioned in journey-space (data-x in vw across the whole 500vw travel),
+   each with its own speed. They live in fixed layers, so they can never be
+   clipped by a panel seam — and they drift on their own even at rest. */
+.flock{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flock-back{z-index:4}
+.flock-front{z-index:12}
+.fl{position:absolute;will-change:transform}
+/* Trimmed to their own bounding boxes, so their aspect ratios differ wildly.
+   Size by HEIGHT and let the width follow, or a wide sheaf reads as twice
+   the weight of a tall dove. */
+.fl img{height:100%;width:auto;max-width:none;transform:translateY(var(--w,0px))}
+.fl.flip img{transform:translateY(var(--w,0px)) scaleX(-1)}
+.fl-dove{height:clamp(56px,6.5vw,110px)}
+.fl-dove.sm{height:clamp(40px,4.5vw,76px)}
+.fl-wheat{height:clamp(120px,15vw,240px)}
+.fl.far{opacity:.55}
+.fl.flip img{transform:scaleX(-1)}
 @media (max-width:900px){
-  .collage{display:block}
-  .collage-photo{margin-bottom:-56px}
-  .collage-panel{position:relative;margin-inline:3vw}
-  .collage-float{display:none}
-  .collage-room{padding-bottom:clamp(72px,10vw,120px)}
+  .fl.wide-only{display:none}
 }
 
-/* ---------- Home: story split (legacy) ---------- */
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,84px);align-items:center}
-.story-grid .photo{aspect-ratio:4/3}
-.story-body p{margin-bottom:1.3em}
-.story-sig{
-  margin-top:8px;font-family:var(--script);font-style:normal;
-  font-size:1.9rem;line-height:1.15;color:var(--cedar);
-  transform:rotate(-2deg);transform-origin:left bottom;
+/* ================= THE TURNING CROSS =================
+   The pin and the notes occupy the SAME grid cell, so they overlap. The notes
+   give the cell its height; the pin sticks inside it and stays centred while
+   the notes ride past. No JS drives the pinning — the panel is its own scroll
+   container, so the sticky position resolves against the panel. */
+.cross{width:min(1060px,100%);padding:clamp(40px,6vh,90px) 0}
+.cross-inner{display:grid;grid-template-columns:100%}
+.cross-pin,.cross-notes{grid-area:1 / 1}
+/* One panel tall, not one cell tall: a sticky box the height of its own
+   container has nothing to stick through. */
+.cross-pin{
+  position:sticky;top:0;height:100svh;
+  display:flex;align-items:center;justify-content:center;pointer-events:none;
 }
-.story-sig span{
-  display:block;margin-top:6px;transform:rotate(2deg);
-  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);
+/* The frames carry a real alpha channel: the background is genuinely
+   transparent, not painted to match the world. So the panorama, the tooth and
+   the dust all show through and around the cross.
+   Never put mix-blend-mode in here: position:sticky on .cross-pin creates a
+   stacking context, so it would isolate and silently do nothing. */
+.cross-holder{position:relative;width:min(38vw,420px);line-height:0;translate:0 -5vh}
+.cross-canvas{width:100%;height:auto;display:block}
+.cross-notes{
+  display:flex;flex-direction:column;position:relative;z-index:2;
+  /* trailing runway: without it the cell ends before the last note has
+     finished crossing, and the cross unpins early and slides away */
+  padding-bottom:30vh;
 }
-
-/* Hand-drawn underline on the hero accent word */
-.hand-accent{position:relative;display:inline-block}
-.hand-underline{
-  position:absolute;left:-2%;bottom:-.06em;width:104%;height:.2em;
-  overflow:visible;pointer-events:none;
-}
-.hand-underline path{
-  fill:none;stroke:var(--cedar);stroke-width:3;stroke-linecap:round;
-  vector-effect:non-scaling-stroke;opacity:.9;
-}
-
-/* ---------- Sermon feature ---------- */
-.sermon-card{
-  display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;
-  background:var(--bg-raise);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow-deep);
-}
-.sermon-media{position:relative;min-height:420px}
-.sermon-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sermon-media::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(19,17,16,0) 60%,rgba(14,24,29,.85) 100%);
-}
-.sermon-body{padding:clamp(32px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center}
-.sermon-series{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cedar);margin-bottom:16px}
-.sermon-body h3{font-size:clamp(1.9rem,3.2vw,2.7rem);margin-bottom:14px}
-.sermon-meta{font-size:.88rem;color:var(--text-dim);margin-bottom:18px}
-.sermon-body>p{color:var(--text-dim);margin-bottom:28px}
-.sermon-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
-
-.play-btn{
-  position:absolute;top:50%;left:50%;z-index:3;transform:translate(-50%,-50%);
-  width:76px;height:76px;border-radius:50%;
-  background:rgba(240,233,220,.94);color:var(--ink);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 16px 44px rgba(0,0,0,.45);
-  transition:transform .3s var(--ease),background .3s var(--ease);
-}
-.play-btn:hover{transform:translate(-50%,-50%) scale(1.04);background:var(--cream)}
-.play-btn svg{margin-left:4px}
-
-/* ---------- Events list (date blocks, mockup style) ---------- */
-.event-list{display:grid;gap:16px}
-.event-item{
-  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
-  gap:clamp(18px,3vw,32px);padding:clamp(20px,2.6vw,28px) clamp(20px,2.6vw,32px);
-}
-.date-block{
-  width:72px;height:72px;flex:none;border-radius:var(--radius-sm);
-  background:var(--bg-deep);border:1px solid var(--line-strong);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:var(--text);
-}
-.light .date-block{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-.date-block .mo{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cedar)}
-.date-block .dy{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.15}
-.event-item h3{font-size:clamp(1.15rem,1.9vw,1.45rem);margin-bottom:4px}
-.event-item .ev-meta{font-size:.88rem;color:var(--text-dim)}
-.light .event-item .ev-meta{color:var(--ink-dim)}
-.event-item .ev-desc{font-size:.95rem;color:var(--text-dim);margin-top:8px;max-width:56ch}
-.light .event-item .ev-desc{color:var(--ink-dim)}
-
-/* ---------- Ministries photo grid ---------- */
-.ministry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:clamp(16px,2vw,24px)}
-.ministry-card{
-  position:relative;display:block;overflow:hidden;border-radius:var(--radius);
-  aspect-ratio:4/5;box-shadow:var(--shadow);
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
-}
-.ministry-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-deep)}
-.ministry-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.ministry-card:hover img{transform:scale(1.04)}
-.ministry-card::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(19,17,16,.05) 40%,rgba(19,17,16,.86) 100%);
-}
-.ministry-body{
-  position:absolute;left:22px;right:22px;bottom:20px;z-index:2;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
-}
-.ministry-body h3{font-size:clamp(1.25rem,1.9vw,1.6rem);margin-bottom:2px}
-.ministry-body p{font-size:.85rem;color:rgba(240,233,220,.78)}
-.ministry-arrow{
-  flex:none;width:40px;height:40px;border-radius:50%;
-  border:1px solid rgba(240,233,220,.4);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--cream);transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
-}
-.ministry-card:hover .ministry-arrow{background:var(--cedar);border-color:var(--cedar);transform:translateX(3px)}
-
-/* ---------- Visit info rows ---------- */
-.info-rows{display:grid;gap:2px;border-radius:var(--radius);overflow:hidden}
-.info-row{
-  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
-  background:var(--bg-raise);padding:20px 24px;
-}
-.light .info-row{background:#FBF8F1}
-.info-ic{
-  width:40px;height:40px;flex:none;border-radius:50%;
-  border:1px solid var(--line-strong);color:var(--cedar);
-  display:flex;align-items:center;justify-content:center;
-}
-.light .info-ic{border-color:rgba(34,31,26,.18);color:var(--cedar)}
-.info-row h3{font-family:var(--sans);font-weight:600;font-size:.98rem;margin-bottom:2px}
-.info-row p{font-size:.92rem;color:var(--text-dim)}
-.light .info-row p{color:var(--ink-dim)}
-
-.visit-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(32px,4.5vw,72px);align-items:center}
-.visit-grid .photo{aspect-ratio:4/5}
-
-/* ---------- Steps ---------- */
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,36px)}
-.step{border-top:1px solid var(--line-strong);padding-top:22px}
-.light .step{border-top-color:rgba(34,31,26,.2)}
-.step .step-no{
-  font-family:var(--serif);font-style:italic;font-size:1.05rem;
-  color:var(--cedar);margin-bottom:12px;display:block;
-}
-.light .step .step-no{color:var(--cedar)}
-.step h3{margin-bottom:10px}
-.step p{font-size:.98rem;color:var(--text-dim)}
-.light .step p{color:var(--ink-dim)}
-
-/* ---------- Accordion ---------- */
-.acc{border-bottom:1px solid var(--line-strong)}
-.light .acc{border-bottom-color:rgba(34,31,26,.16)}
-.acc-item{border-top:1px solid var(--line-strong)}
-.light .acc-item{border-top-color:rgba(34,31,26,.16)}
-.acc-btn{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:22px;
-  padding:24px 4px;text-align:left;min-height:64px;
-}
-.acc-q{
-  font-family:var(--serif);font-weight:500;
-  font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.3;
-  transition:color .25s var(--ease);
-}
-.acc-btn:hover .acc-q{color:var(--cedar)}
-.light .acc-btn:hover .acc-q{color:var(--cedar)}
-.acc-icon{flex:none;position:relative;width:16px;height:16px;transition:transform .45s var(--ease)}
-.acc-icon::before,.acc-icon::after{content:"";position:absolute;background:var(--cedar)}
-.light .acc-icon::before,.light .acc-icon::after{background:var(--cedar)}
-.acc-icon::before{left:0;right:0;top:7.25px;height:1.5px}
-.acc-icon::after{top:0;bottom:0;left:7.25px;width:1.5px}
-.acc-item.open .acc-icon{transform:rotate(45deg)}
-.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
-.acc-panel-inner{overflow:hidden;visibility:hidden;transition:visibility .45s}
-.acc-item.open .acc-panel{grid-template-rows:1fr}
-.acc-item.open .acc-panel-inner{visibility:visible}
-.acc-panel p{padding:0 4px 26px;max-width:64ch;color:var(--text-dim);font-size:1.02rem}
-.light .acc-panel p{color:var(--ink-dim)}
-
-/* ---------- Timeline ---------- */
-.tl-row{
-  display:grid;grid-template-columns:minmax(120px,200px) 1fr;
-  gap:clamp(24px,5vw,64px);padding:clamp(36px,4.5vw,56px) 0;
-  border-top:1px solid var(--line);
-}
-.tl-row:last-child{border-bottom:1px solid var(--line)}
-.tl-year{
-  font-family:var(--serif);font-weight:500;line-height:.95;
-  font-size:clamp(2.6rem,5.6vw,4.4rem);color:var(--cedar);
-}
-.tl-row:nth-child(even) .tl-year{color:rgba(201,153,67,.45)}
-.tl-body h3{margin-bottom:10px}
-.tl-body p{color:var(--text-dim);max-width:58ch}
-
-/* ---------- Pastors ---------- */
-.pastor-grid{display:grid;grid-template-columns:38fr 27fr 35fr;gap:clamp(22px,3vw,36px);align-items:start}
-@media (min-width:901px){
-  .pastor-grid > :nth-child(2){transform:translateY(64px)}
-  .pastor-grid > :nth-child(3){transform:translateY(28px)}
-  .pastor-grid{padding-bottom:64px}
-}
-.pastor-card .photo{aspect-ratio:4/5;margin-bottom:22px}
-.pastor-card h3{margin-bottom:4px}
-.pastor-role{
-  font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--cedar);margin-bottom:12px;
-}
-.light .pastor-role{color:var(--cedar)}
-.pastor-card p{font-size:.95rem;color:var(--text-dim)}
-.light .pastor-card p{color:var(--ink-dim)}
-
-/* ---------- Mission ---------- */
-.mission-statement{
-  font-family:var(--serif);font-weight:500;line-height:1.22;
-  font-size:clamp(1.9rem,4.4vw,3.3rem);max-width:24ch;
-  margin-bottom:clamp(40px,5vw,64px);
-}
-.vision-block{border-left:1px solid var(--cedar);padding-left:clamp(24px,3vw,44px);max-width:62ch}
-.vision-block p{color:var(--text-dim);font-size:1.08rem;line-height:1.75}
-.light .vision-block{border-left-color:var(--cedar)}
-.light .vision-block p{color:var(--ink-dim)}
-
-/* ---------- Media ---------- */
-.player-card{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow-deep)}
-.player-frame{position:relative;aspect-ratio:16/9;min-height:300px}
-.player-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.player-frame::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(19,17,16,.1) 40%,rgba(19,17,16,.7) 100%);
-}
-.player-duration{
-  position:absolute;right:18px;bottom:16px;z-index:3;
-  background:rgba(19,17,16,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  color:var(--text);font-size:.8rem;font-weight:500;
-  padding:6px 12px;border-radius:999px;
-}
-.player-info{
-  background:var(--bg-raise);border-top:1px solid var(--line);
-  padding:clamp(24px,3vw,40px);
-  display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;
-}
-.player-info h3{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:6px}
-.player-info .meta{font-size:.88rem;color:var(--text-dim)}
-
-.sermon-grid{display:grid;grid-template-columns:42fr 28fr 30fr;gap:clamp(18px,2.4vw,28px);align-items:start}
-@media (min-width:901px){
-  .sermon-grid > :nth-child(2){transform:translateY(52px)}
-  .sermon-grid > :nth-child(3){transform:translateY(20px)}
-  .sermon-grid{padding-bottom:52px}
-}
-.sermon-tile{overflow:hidden}
-.sermon-tile .thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
-.sermon-tile .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.sermon-tile:hover .thumb img{transform:scale(1.05)}
-.sermon-tile .thumb::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(19,17,16,0) 55%,rgba(19,17,16,.55) 100%);
-}
-.mini-play{
-  position:absolute;right:14px;bottom:14px;z-index:3;
-  width:44px;height:44px;border-radius:50%;
-  background:rgba(240,233,220,.92);color:var(--ink);
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .3s var(--ease);
-}
-.sermon-tile:hover .mini-play{transform:scale(1.05)}
-.sermon-tile-body{padding:20px 24px 24px}
-.sermon-tile-body .series{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cedar);margin-bottom:8px}
-.light .sermon-tile-body .series{color:var(--cedar)}
-.sermon-tile-body h3{font-size:1.25rem;margin-bottom:4px}
-.sermon-tile-body .meta{font-size:.84rem;color:var(--ink-dim)}
-
-.podcast-card{
-  display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,3.5vw,56px);
-  align-items:center;padding:clamp(28px,4vw,52px);
-}
-.podcast-art{
-  width:clamp(110px,13vw,160px);aspect-ratio:1;border-radius:var(--radius-sm);
-  overflow:hidden;box-shadow:var(--shadow);position:relative;
-}
-.podcast-art img{width:100%;height:100%;object-fit:cover}
-.podcast-body h3{margin-bottom:10px}
-.podcast-body p{color:var(--text-dim);font-size:.98rem;max-width:48ch}
-.podcast-platforms{display:flex;flex-direction:column;gap:12px}
-
-.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}
-.ig-tile{
-  position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--radius-sm);
-  box-shadow:var(--shadow-light);
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
-}
-.ig-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.ig-tile:hover{transform:translateY(-4px)}
-.ig-tile:hover img{transform:scale(1.05)}
-
-/* ---------- CTA band ---------- */
-.cta-band{position:relative;overflow:hidden}
-.cta-media{position:absolute;inset:0}
-.cta-media img{width:100%;height:100%;object-fit:cover}
-.cta-media::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(19,17,16,.82),rgba(19,17,16,.62))
-}
-.cta-band{background:var(--bg-deep)}
-.cta-inner{
-  position:relative;z-index:2;text-align:left;
-  padding-block:clamp(72px,9vw,120px);
-  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
-  gap:clamp(32px,5vw,72px);align-items:center;
-}
-.cta-inner h2{max-width:19ch;margin-bottom:18px;font-size:clamp(2.1rem,4.6vw,3.6rem)}
-.cta-inner .lede{margin-bottom:38px;max-width:42ch;color:rgba(240,233,220,.82)}
-.cta-art{margin:0;position:relative}
-.cta-cap{
-  position:absolute;left:8%;bottom:6%;
-  padding:7px 12px;border-radius:var(--r-control);
-  background:rgba(18,16,15,.6);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(201,153,67,.18);
-  font-family:var(--sans);
-  font-size:.58rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
-  color:rgba(232,194,115,.9);
-}
-.cta-note{
-  margin-top:14px;font-family:var(--script);
-  font-size:1.5rem;color:rgba(201,153,67,.8);transform:rotate(-2deg);
-  transform-origin:left center;
-}
-@media (max-width:900px){.cta-cap{left:4%;bottom:4%}}
-.cta-art img{
-  width:100%;height:auto;display:block;
-  -webkit-mask-image:radial-gradient(ellipse 76% 76% at 50% 48%,#000 55%,transparent 98%);
-  mask-image:radial-gradient(ellipse 76% 76% at 50% 48%,#000 55%,transparent 98%);
-}
+/* Viewport units, not percentages: .cross-notes is a flex column of
+   indefinite height, so a percentage min-height resolves to nothing and the
+   pin ends up with no travel to stick through. */
+.note{width:min(360px,42vw);min-height:72svh;display:flex;flex-direction:column;justify-content:center}
+.note.l{margin-right:auto}
+.note.r{margin-left:auto}
+.note h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:0}
+.note p{font-size:16.5px;line-height:1.68;color:var(--on-field);text-shadow:0 1px 12px rgba(11,9,8,.7)}
+.note-close{color:var(--parchment)}
+.note .btn{align-self:flex-start;margin-top:30px}
+.note .hour-time{align-self:flex-start}
+/* frame 00 is an opaque black square until the script keys it */
+html:not(.js) .cross-pin{display:none}
 @media (max-width:900px){
-  .cta-inner{display:block}
-  .cta-art{margin-top:40px;max-width:560px}
-}
-.cta-meta{margin-top:26px;font-size:.86rem;color:rgba(240,233,220,.7)}
-
-/* ---------- Forms ---------- */
-.form-grid{display:grid;gap:22px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.field label{
-  display:block;font-size:.78rem;font-weight:600;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--text-dim);margin-bottom:10px;
-}
-.field input,.field textarea{
-  width:100%;background:var(--bg-raise);color:var(--text);
-  border:1px solid var(--line-strong);border-radius:var(--radius-sm);
-  padding:15px 18px;font:inherit;font-size:1rem;
-  transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
-}
-.field input:focus,.field textarea:focus{
-  outline:none;border-color:var(--cedar);
-  box-shadow:0 0 0 3px rgba(201,153,67,.18);
-}
-.field textarea{min-height:150px;resize:vertical}
-.form-success{
-  margin-top:4px;padding:16px 20px;border-radius:var(--radius-sm);
-  border:1px solid rgba(201,153,67,.4);background:rgba(201,153,67,.1);
-  font-size:.95rem;
-}
-.form-success:empty{padding:0;border-width:0}
-.light .field label{color:var(--ink-dim)}
-.light .field input,.light .field textarea{background:#FBF8F1;color:var(--ink);border-color:rgba(34,31,26,.2)}
-.light .field input:focus,.light .field textarea:focus{border-color:var(--cedar);box-shadow:0 0 0 3px rgba(126,74,52,.15)}
-.light .form-success{border-color:rgba(126,74,52,.45);background:rgba(126,74,52,.08)}
-
-/* ---------- Contact split ---------- */
-.contact-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,5vw,80px)}
-.contact-aside p{color:var(--text-dim);margin-bottom:24px}
-.contact-lines{list-style:none;font-size:.95rem;line-height:2.2;color:var(--text-dim)}
-.contact-lines strong{color:var(--text);font-weight:500}
-
-/* ---------- Footer ---------- */
-.end-credits{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(18px,3vw,38px);
-  padding:clamp(30px,4vw,48px) 0;margin-bottom:8px;
-  border-top:1px solid rgba(201,153,67,.16);
-  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(240,233,220,.55);text-align:center;
-}
-.site-footer{background:var(--bg-deep);border-top:1px solid var(--line);padding-block:clamp(60px,8vw,88px) 36px}
-.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:clamp(32px,4vw,64px);margin-bottom:56px}
-.footer-mission{
-  font-family:var(--serif);font-size:1.35rem;line-height:1.5;
-  max-width:24ch;margin-top:22px;
-}
-.footer-head{font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:18px}
-.footer-list{list-style:none}
-.footer-list li{margin-bottom:4px}
-.footer-list a{
-  display:inline-block;position:relative;font-size:.95rem;color:var(--text-dim);
-  padding:6px 0;transition:color .3s var(--ease);
-}
-.footer-list a:hover{color:var(--text)}
-.footer-times{font-size:.95rem;color:var(--text-dim);line-height:1.9}
-.footer-times strong{color:var(--text);font-weight:500}
-.footer-bottom{
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
-  padding-top:30px;border-top:1px solid var(--line);
-  font-size:.82rem;color:var(--text-dim);
+  .cross-inner{display:block}
+  .cross-pin{position:static;height:auto;margin-bottom:clamp(30px,6vh,60px)}
+  .cross-holder{width:min(78vw,420px);margin:0 auto;translate:0}
+  .note{width:100%;min-height:0;padding:clamp(26px,5vh,48px) 0}
+  .cross-notes{padding-bottom:0}
 }
 
-/* ---------- Toast ---------- */
-.toast{
-  position:fixed;left:50%;bottom:28px;z-index:250;
-  transform:translate(-50%,20px);opacity:0;pointer-events:none;
-  background:var(--cream);color:var(--ink);
-  max-width:min(460px,88vw);padding:14px 22px;border-radius:var(--radius-sm);
-  font-size:.92rem;line-height:1.5;
-  box-shadow:0 20px 50px rgba(0,0,0,.45);
-  transition:transform .35s var(--ease),opacity .35s var(--ease);
+/* ---- REVEAL — narrative motion: one-shot, triggered, never reversed.
+   Content arrives once and is then a document. A panel that has been
+   visited keeps its content; so does a visitor returning in the session. */
+.js .rv{
+  opacity:0;transform:translateY(18px);
+  transition:opacity var(--t-rise) var(--e-out),transform var(--t-rise) var(--e-out);
+  transition-delay:calc(min(var(--i,0),4) * var(--s-line));
 }
-.toast.show{transform:translate(-50%,0);opacity:1}
-
-/* ============================================================
-   UNIFIED DARK WORLD — former cream sheets become raised
-   charcoal panels; these overrides come last and win.
-   ============================================================ */
-/* Panels: flat dark-jungle surfaces with a thin brass hairline */
-.light{
-  background:var(--bg-raise);
-  color:var(--text);
-}
-.section.light{
-  border-radius:14px;
-  box-shadow:inset 0 1px 0 rgba(201,153,67,.22),0 26px 64px rgba(0,0,0,.45);
-  border:1px solid rgba(201,153,67,.12);
-}
-.light .eyebrow{color:var(--cedar)}
-.light .lede,.light .muted,.light .sec-head p.sub{color:var(--text-dim)}
-.light .btn-ghost{color:var(--text);border-color:var(--line-strong)}
-.light .btn-ghost:hover{border-color:var(--cedar);background:rgba(201,153,67,.08)}
-.light .btn-solid{box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.light .card{background:#2A2723;border-color:var(--line);box-shadow:var(--shadow)}
-.light .card:hover{border-color:rgba(201,153,67,.3);box-shadow:var(--shadow-deep)}
-.light .event-item .ev-meta,.light .event-item .ev-desc{color:var(--text-dim)}
-.light .date-block{background:var(--bg-deep);border-color:var(--line-strong);color:var(--text)}
-.light .link{color:var(--cedar)}
-.light .acc{border-bottom-color:var(--line-strong)}
-.light .acc-item{border-top-color:var(--line-strong)}
-.light .acc-btn:hover .acc-q{color:var(--cedar)}
-.light .acc-icon::before,.light .acc-icon::after{background:var(--cedar)}
-.light .acc-panel p{color:var(--text-dim)}
-.light .pastor-role{color:var(--cedar)}
-.light .pastor-card p{color:var(--text-dim)}
-.light .step{border-top-color:var(--line-strong)}
-.light .step .step-no{color:var(--cedar)}
-.light .step p{color:var(--text-dim)}
-.light .info-row{background:#2A2723}
-.light .info-ic{border-color:var(--line-strong);color:var(--cedar)}
-.light .info-row p{color:var(--text-dim)}
-.light .field label{color:var(--text-dim)}
-.light .field input,.light .field textarea{background:var(--bg-deep);color:var(--text);border-color:var(--line-strong)}
-.light .field input:focus,.light .field textarea:focus{border-color:var(--cedar);box-shadow:0 0 0 3px rgba(201,153,67,.16)}
-.light .form-success{border-color:rgba(201,153,67,.4);background:rgba(201,153,67,.08);color:var(--text)}
-.light .sermon-tile-body .series{color:var(--cedar)}
-.light .sermon-tile-body .meta{color:var(--text-dim)}
-.light .vision-block{border-left-color:var(--cedar)}
-.light .vision-block p{color:var(--text-dim)}
-.light :focus-visible{outline-color:var(--cedar)}
-.light .contact-lines{color:var(--text-dim)}
-.light .contact-lines strong{color:var(--text)}
-.light .contact-aside p{color:var(--text-dim)}
-.light .story-sig{color:var(--cedar)}
-.light .story-sig span{color:var(--text-dim)}
-.collage-panel.light{
-  position:relative;
-  background:var(--bg-raise);
-  border:1px solid rgba(201,153,67,.18);
-  box-shadow:inset 0 1px 0 rgba(201,153,67,.26),0 26px 64px rgba(0,0,0,.5);
-}
-
-/* ---------- Icon feature band (thin-line icons, hairline dividers) ---------- */
-.feature-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.feature-band .container{display:grid;grid-template-columns:repeat(2,1fr)}
-.feature{padding:clamp(30px,3.6vw,48px) clamp(14px,2vw,32px);text-align:center;position:relative}
-.feature + .feature::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:var(--line)}
-.feature svg{width:34px;height:34px;margin:0 auto 14px;color:var(--cedar)}
-.feature h3{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;margin-bottom:8px;line-height:1.6}
-.feature p{font-size:.88rem;color:var(--text-dim);max-width:24ch;margin-inline:auto}
-@media (max-width:900px){
-  .feature-band .container{grid-template-columns:1fr 1fr}
-  .feature + .feature::before{display:none}
-}
-
-/* ---------- Stat band ---------- */
-.stat-band{
-  background:var(--bg-raise);border:1px solid rgba(201,153,67,.14);
-  border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(201,153,67,.2),0 22px 56px rgba(0,0,0,.4);
-}
-.stat{padding:clamp(24px,2.8vw,38px) 12px;text-align:center;position:relative}
-.stat + .stat::before{content:"";position:absolute;left:0;top:26%;bottom:26%;width:1px;background:var(--line)}
-.stat .n{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.2vw,3rem);color:var(--cedar);line-height:1.05}
-.stat .l{font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--text-dim);margin-top:8px}
-@media (max-width:640px){.stat-band{grid-template-columns:1fr 1fr}}
-
-/* ---------- Ornament rule — ✦ — ---------- */
-/* GoldFlourish — •———◆———• , the app's chapter break */
-.orn-rule{
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  color:var(--cedar);padding-block:clamp(14px,2vw,28px);
-}
-.orn-rule::before,.orn-rule::after{
-  content:"";height:1px;width:min(120px,16vw);
-  position:relative;
-}
-.orn-rule::before{background:linear-gradient(90deg,rgba(201,153,67,.12),rgba(201,153,67,.7))}
-.orn-rule::after{background:linear-gradient(90deg,rgba(201,153,67,.7),rgba(201,153,67,.12))}
-.orn-rule svg{
-  width:10px;height:10px;
-  fill:url(#goldGrad);
-}
-.orn-bud{
-  width:3px;height:3px;border-radius:50%;
-  background:rgba(201,153,67,.65);flex:none;
-}
-
-/* ---------- Rotating stamp badge ---------- */
-.badge-rot{
-  position:absolute;right:-28px;top:-28px;width:112px;height:112px;z-index:4;
-  color:var(--cedar);animation:spinSlow 28s linear infinite;
-}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-@media (max-width:900px){.badge-rot{display:none}}
-@media (prefers-reduced-motion: reduce){.badge-rot{animation:none}}
-
-/* ---------- Opening title ---------- */
-.intro{
-  position:fixed;inset:0;z-index:260;
-  background:var(--bg-deep);
-  display:flex;align-items:center;justify-content:center;
-}
-.intro-inner{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.intro-inner svg{width:64px;height:64px;color:var(--cedar)}
-.intro-name{
-  font-family:var(--serif);font-weight:500;max-width:none;
-  font-size:clamp(1.2rem,3vw,1.8rem);letter-spacing:.14em;text-transform:uppercase;
-}
-.intro-sub{font-size:.7rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim);max-width:none}
-
-/* ---------- Route wipe ---------- */
-.wipe{
-  position:fixed;left:0;right:0;top:-2%;bottom:-2%;z-index:240;pointer-events:none;
-  background:linear-gradient(180deg,var(--cedar) 0%,var(--bg-deep) 12%);
-  transform:translateY(103%);
-}
-
-/* ---------- Living media (video loops over their stills) ---------- */
-.hero-video,.cta-media video{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-}
-@media (prefers-reduced-motion: reduce){
-  .hero-video,.cta-media video,.intro,.wipe{display:none}
-}
-
-/* ---------- Footer end-scene ---------- */
-.footer-end{
-  font-family:var(--serif);font-weight:500;line-height:1.05;
-  font-size:clamp(2.6rem,6.5vw,5.4rem);max-width:none;
-  margin-bottom:clamp(44px,6vw,80px);
-}
-.footer-end em{font-style:italic;color:var(--cedar)}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1024px){
-  .ministry-grid{grid-template-columns:1fr 1fr}
-  .pastor-grid,.sermon-grid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:900px){
-  .primary-nav,.nav-cta{display:none}
-  .menu-btn{display:flex}
-  .story-grid,.visit-grid,.contact-split{grid-template-columns:1fr}
-  .sermon-card{grid-template-columns:1fr}
-  .sermon-media{min-height:300px}
-  .steps-grid{grid-template-columns:1fr}
-  .podcast-card{grid-template-columns:1fr}
-  .podcast-platforms{flex-direction:row;flex-wrap:wrap}
-  .tl-row{grid-template-columns:minmax(96px,140px) 1fr}
-  .visit-grid .photo{max-width:520px}
-  .event-item{grid-template-columns:auto 1fr;grid-template-rows:auto auto}
-  .event-item .btn{grid-column:1 / -1;justify-self:start}
-}
-@media (max-width:640px){
-  body{font-size:1rem}
-  .pastor-grid,.sermon-grid,.ministry-grid{grid-template-columns:1fr}
-  .ministry-card{aspect-ratio:4/3}
-  .form-row{grid-template-columns:1fr}
-  .ig-grid{grid-template-columns:1fr 1fr}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
-  .tl-row{grid-template-columns:1fr;gap:12px}
-  .hero-actions .btn{flex:1;min-width:200px}
-}
-@media (max-width:420px){
-  .footer-grid{grid-template-columns:1fr}
-}
-
-/* ---------- Reduced motion ---------- */
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.01ms !important;
-  }
-  [data-reveal]{opacity:1 !important;transform:none !important}
-  .view.enter{opacity:1;transform:none}
-  .page-hero .hero-media{top:0;bottom:0}
-  .card:hover,.ministry-card:hover,.ig-tile:hover{transform:none}
-  .mani-glow{animation:none}
-  .hpin{min-height:0;display:block;padding-block:0}
-  .htrack{width:auto;overflow-x:auto;flex-wrap:wrap}
-  html{scroll-behavior:auto}
+.js .hour.seen .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .world img,.hedge-strip{transform:none !important}
 }
 </style>
-<noscript><style>.view{display:block !important}.mobile-menu,.menu-btn{display:none !important}</style></noscript>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-  <defs>
-    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E8C273"/><stop offset="55%" stop-color="#C99943"/><stop offset="100%" stop-color="#8A6642"/>
-    </linearGradient>
-  </defs>
-</svg>
-<div class="intro" aria-hidden="true">
-  <div class="intro-inner">
-    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-      <circle cx="20" cy="20" r="18.5"/>
-      <path d="M20 31 V12"/>
-      <path d="M20 15 C16.5 14.5 14.5 12 14.5 8.5 C18 9 20 11.5 20 15 Z"/>
-      <path d="M20 15 C23.5 14.5 25.5 12 25.5 8.5 C22 9 20 11.5 20 15 Z"/>
-      <path d="M20 21 C16.5 20.5 14.5 18 14.5 14.5 C18 15 20 17.5 20 21 Z"/>
-      <path d="M20 21 C23.5 20.5 25.5 18 25.5 14.5 C22 15 20 17.5 20 21 Z"/>
-      <path d="M20 27 C16.5 26.5 14.5 24 14.5 20.5 C18 21 20 23.5 20 27 Z"/>
-      <path d="M20 27 C23.5 26.5 25.5 24 25.5 20.5 C22 21 20 23.5 20 27 Z"/>
-    </svg>
-    <p class="intro-name">Church of the Harvest</p>
-    <p class="intro-sub">Wayne City, Illinois · Est. 1989</p>
+
+<!-- ONE WORLD — a single hand-crafted panorama of harvest country -->
+<div class="world" aria-hidden="true">
+  <picture>
+    <source media="(max-width:720px)" srcset="assets/world-oil-1600.webp">
+    <img id="worldImg" src="assets/world-oil.webp" alt="" fetchpriority="high">
+  </picture>
+  <div class="world-veil"></div>
+</div>
+<div class="tooth" aria-hidden="true"></div>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+<div class="hedge" aria-hidden="true" hidden
+  <div class="hedge-strip" id="hedgeStrip">
+    <img src="assets/orn-hedge.png" alt=""><img src="assets/orn-hedge.png" alt=""><img src="assets/orn-hedge.png" alt="">
   </div>
 </div>
-<div class="wipe" aria-hidden="true"></div>
-<a class="skip-link" href="#main" id="skip-link">Skip to content</a>
 
-<!-- ================= HEADER ================= -->
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="#/" aria-label="Church of the Harvest — home">
-      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-        <circle cx="20" cy="20" r="18.5"/>
-        <path d="M20 31 V12"/>
-        <path d="M20 15 C16.5 14.5 14.5 12 14.5 8.5 C18 9 20 11.5 20 15 Z"/>
-        <path d="M20 15 C23.5 14.5 25.5 12 25.5 8.5 C22 9 20 11.5 20 15 Z"/>
-        <path d="M20 21 C16.5 20.5 14.5 18 14.5 14.5 C18 15 20 17.5 20 21 Z"/>
-        <path d="M20 21 C23.5 20.5 25.5 18 25.5 14.5 C22 15 20 17.5 20 21 Z"/>
-        <path d="M20 27 C16.5 26.5 14.5 24 14.5 20.5 C18 21 20 23.5 20 27 Z"/>
-        <path d="M20 27 C23.5 26.5 25.5 24 25.5 20.5 C22 21 20 23.5 20 27 Z"/>
-      </svg>
-      <span class="brand-name">Church of<br>the Harvest</span>
-    </a>
-    <nav class="primary-nav" aria-label="Primary">
-      <a class="nav-link" href="#/" data-view="home">Home</a>
-      <a class="nav-link" href="#/about" data-view="about">About</a>
-      <a class="nav-link" href="#/events" data-view="events">Events</a>
-      <a class="nav-link" href="#/visit" data-view="visit">Visit</a>
-      <a class="nav-link" href="#/media" data-view="media">Watch</a>
-    </nav>
-    <a class="btn btn-solid btn-sm nav-cta" href="#/visit">Plan Your Visit <span class="arrow" aria-hidden="true">→</span></a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span>
-    </button>
+<!-- THE FLOCK — pieces of the world, drifting free across the whole journey.
+     Only things that belong in a landscape: doves and wheat. The lamp, the
+     key and the candle are marks in the margins of the pages, not weather. -->
+<div class="flock flock-back" aria-hidden="true">
+  <span class="fl fl-dove sm far" data-x="62"  data-y="16" data-speed="0.72"><img src="assets/obj/o-dove.webp" alt=""></span>
+  <span class="fl fl-dove sm far" data-x="318" data-y="12" data-speed="0.68"><img src="assets/obj/o-dove.webp" alt=""></span>
+</div>
+<div class="flock flock-front" aria-hidden="true">
+  <span class="fl fl-dove"                data-x="96"  data-y="22" data-speed="1.25"><img src="assets/obj/o-dove.webp" alt=""></span>
+  <span class="fl fl-dove sm wide-only"   data-x="178" data-y="10" data-speed="1.30"><img src="assets/obj/o-dove.webp" alt=""></span>
+  <span class="fl fl-dove flip"           data-x="262" data-y="18" data-speed="1.20"><img src="assets/obj/o-dove.webp" alt=""></span>
+  <span class="fl fl-wheat"               data-x="88"  data-y="64" data-speed="1.34"><img src="assets/obj/o-wheat.webp" alt=""></span>
+  <span class="fl fl-wheat wide-only"     data-x="368" data-y="68" data-speed="1.38"><img src="assets/obj/o-wheat.webp" alt=""></span>
+</div>
+
+<!-- THE LINTEL -->
+<header class="lintel">
+  <div class="lintel-inner">
+    <p class="lintel-text">
+      Sunday 10:00 AM &nbsp;·&nbsp; <a href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener">110 Industrial Drive, Wayne City, IL</a> &nbsp;·&nbsp; <a href="tel:+16188953229">(618) 895-3229</a>
+    </p>
+    <a class="btn btn-line btn-sm" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener"><span>Directions</span></a>
+  </div>
+  <div class="lintel-rule" aria-hidden="true">
+    <svg viewBox="0 0 12 12"><path d="M6 0 L8 4 L12 6 L8 8 L6 12 L4 8 L0 6 L4 4 Z"/></svg>
   </div>
 </header>
 
-<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-  <a class="m-link" href="#/" data-view="home">Home</a>
-  <a class="m-link" href="#/about" data-view="about">About</a>
-  <a class="m-link" href="#/events" data-view="events">Events</a>
-  <a class="m-link" href="#/visit" data-view="visit">Visit</a>
-  <a class="m-link" href="#/media" data-view="media">Watch</a>
-  <p class="m-meta">
-    Sundays 10:00 AM<br>
-    110 Industrial Drive, Wayne City, Illinois
-  </p>
+<!-- THE DOCK -->
+<nav class="dock" id="dock" aria-label="Pages">
+  <span class="dock-pill" id="dockPill"></span>
+  <span class="dock-sun" id="dockSun"></span>
+  <button class="dock-it" type="button" data-goto="p-watch" aria-label="Watch and listen">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8 L15.4 12 L10 15.2 Z"/></svg><span>Watch</span>
+  </button>
+  <button class="dock-it" type="button" data-goto="p-about" aria-label="Our story">
+    <svg viewBox="0 0 24 24"><path d="M12 5.6 C10.4 4.2 8 3.8 5.4 4.2 V18.4 C8 18 10.4 18.4 12 19.8 C13.6 18.4 16 18 18.6 18.4 V4.2 C16 3.8 13.6 4.2 12 5.6 Z M12 5.6 V19.8"/></svg><span>Story</span>
+  </button>
+  <button class="dock-it" type="button" data-goto="p-home" aria-label="Home">
+    <svg viewBox="0 0 24 24"><path d="M4.4 11.2 L12 4.6 L19.6 11.2 M6.4 9.6 V19 H17.6 V9.6 M12 4.6 V2.6 M10.8 3.4 H13.2"/></svg><span>Home</span>
+  </button>
+  <button class="dock-it" type="button" data-goto="p-visit" aria-label="Plan a visit">
+    <svg viewBox="0 0 24 24"><path d="M12 21 C12 21 5.4 14.8 5.4 9.8 A6.6 6.6 0 0 1 18.6 9.8 C18.6 14.8 12 21 12 21 Z"/><circle cx="12" cy="9.8" r="2.4"/></svg><span>Visit</span>
+  </button>
+  <button class="dock-it" type="button" data-goto="p-connect" aria-label="Stay connected">
+    <svg viewBox="0 0 24 24"><path d="M4.6 6.8 H19.4 V16 H12.8 L9 19.2 V16 H4.6 Z"/><path d="M12 9.4 C11.3 8 9 8.2 9 10 C9 11.4 10.8 12.4 12 13.4 C13.2 12.4 15 11.4 15 10 C15 8.2 12.7 8 12 9.4 Z"/></svg><span>Connect</span>
+  </button>
 </nav>
 
-<div id="smooth-wrapper">
-<div id="smooth-content">
-<main id="main" tabindex="-1">
+<main class="track" id="track">
 
-<!-- ============================================================
-     VIEW: HOME
-     ============================================================ -->
-<section class="view" id="view-home" aria-label="Home">
-
-  <!-- Signature: one grain stalk, drawn down the whole page as you scroll -->
-  <svg class="grain-line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
-    <path class="stem" d="M 18 118 C 30 180 70 200 74 258 S 30 340 26 402 S 78 480 76 558 S 50 640 50 702 S 48 840 50 980"/>
-    <path class="awn" data-at="0.26" d="M 74 256 q 3 -4 7 -5"/>
-    <path class="awn" data-at="0.27" d="M 74 258 q -3 -4 -7 -5"/>
-    <path class="awn" data-at="0.42" d="M 26 400 q 3 -4 7 -5"/>
-    <path class="awn" data-at="0.43" d="M 26 402 q -3 -4 -7 -5"/>
-    <path class="awn" data-at="0.57" d="M 76 556 q 3 -4 7 -5"/>
-    <path class="awn" data-at="0.58" d="M 76 558 q -3 -4 -7 -5"/>
-    <path class="awn" data-at="0.72" d="M 50 700 q 3 -4 7 -5"/>
-    <path class="awn" data-at="0.73" d="M 50 702 q -3 -4 -7 -5"/>
-  </svg>
-
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-film" aria-hidden="true">
-      <img src="assets/hero-jesus.jpg" alt="" fetchpriority="high">
-      <video class="hero-video" muted loop playsinline autoplay preload="none" poster="assets/hero-jesus.jpg" src="assets/hero-loop-1080.mp4" data-hd="assets/hero-loop.mp4"></video>
-    </div>
-    <div class="hero-scrim-top" aria-hidden="true"></div>
-    <div class="hero-tint" aria-hidden="true"></div>
-    <div class="hero-scrim-seat" aria-hidden="true"></div>
-    <div class="frame-grain" aria-hidden="true"></div>
-    <div class="hero-card">
-      <p class="eyebrow no-rule hero-kicker">Wayne City, Illinois · Est. 1989</p>
-      <h1 tabindex="-1">Church of the Harvest</h1>
-      <span class="hero-rule" aria-hidden="true"></span>
-      <p class="hero-subline">learning God's Word, praising the Lord, enjoying great fellowship</p>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#/visit">Plan Your Visit <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#/media">
-          <svg width="11" height="13" viewBox="0 0 11 13" fill="currentColor" aria-hidden="true"><path d="M0 0 L11 6.5 L0 13 Z"/></svg>
-          This Week's Sermon
-        </a>
+  <!-- HOME — the center of the panorama (first in DOM for no-JS reading) -->
+  <section class="hour" id="p-home" data-pos="0" aria-labelledby="t-home">
+    <div class="hour-core">
+      <p class="script rv">Welcome home.</p>
+      <h1 id="t-home" class="rv">Church of the Harvest</h1>
+      <p class="rv"><span class="t-sub">Who you are in Christ, and how to pray</span></p>
+      <p class="lede rv">A church for everyone in Wayne City, Illinois, learning God's Word, praising the Lord, and enjoying great fellowship since 1989.</p>
+      <div class="hour-actions rv" style="justify-content:center">
+        <button class="btn btn-gold" type="button" data-goto="p-visit"><span>Plan Your Visit</span></button>
+        <button class="btn btn-line" type="button" data-goto="p-watch"><span>This Week's Sermon</span></button>
       </div>
-      <p class="hero-times-mobile">Sundays 10:00 AM · Wayne City, IL</p>
-    </div>
-    <div class="hero-credits" aria-hidden="false">
-      <span>Sundays · 10:00 AM</span>
-      <span>110 Industrial Drive · Wayne City, IL</span>
-    </div>
-  </div>
-
-  <!-- Feature band -->
-  <div class="feature-band" data-reveal>
-    <div class="container">
-      <div class="feature">
-        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="13"/><path d="M17 9.5 V17 L22 20"/></svg>
-        <h3>Sundays 10 AM</h3>
-        <p>One service, one family — all welcome.</p>
-      </div>
-      <div class="feature">
-        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="12" r="4.5"/><path d="M8.5 27 a8.5 8.5 0 0 1 17 0"/></svg>
-        <h3>Kids Welcome</h3>
-        <p>Bring the whole family — wiggles and all.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Manifesto — builds as you scroll -->
-  <section class="manifesto" aria-label="Learn God's Word. Praise the Lord. Enjoy great fellowship.">
-    <div class="heavens" aria-hidden="true"></div>
-    <div class="mani-glow" aria-hidden="true"></div>
-    <div class="container">
-      <p class="mani-line"><span class="w">Learn</span> <span class="w">God's</span> <em class="w">Word.</em></p>
-      <p class="mani-line"><span class="w">Praise</span> <span class="w">the</span> <em class="w">Lord.</em></p>
-      <p class="mani-line"><span class="w">Enjoy</span> <span class="w">great</span> <em class="w">fellowship.</em></p>
-    </div>
-  </section>
-
-  <!-- Our Story — layered collage -->
-  <section class="section collage-room" aria-labelledby="h-story">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">Our story</p>
-        <h2 id="h-story">Real hope, in a real <em>God</em>.</h2>
-      </div>
-      <div class="collage">
-        <figure class="photo collage-photo" data-inner data-speed="0.96">
-          <img src="assets/building.jpg" alt="Church of the Harvest building at golden hour — concrete facade with a tall slender cross" loading="lazy">
-          <figcaption class="photo-cap">110 Industrial Drive · Golden hour</figcaption>
-        </figure>
-        <div class="light collage-panel" data-lag="0.12" data-reveal>
-          <svg class="badge-rot" viewBox="0 0 112 112" aria-hidden="true">
-            <defs><path id="badge-circ" d="M56,56 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-            <circle cx="56" cy="56" r="31" fill="none" stroke="currentColor" stroke-width="1"/>
-            <text font-size="9.5" letter-spacing="2.6" fill="currentColor" font-family="Inter, sans-serif" font-weight="600">
-              <textPath href="#badge-circ">EST. 1989 · ALL WELCOME · WAYNE CITY, IL ·&#160;</textPath>
-            </text>
-          </svg>
-          <p>Church of the Harvest has been teaching people who they are in Christ — and how to pray — since 1989, when Bill &amp; Vicki Clark came home to Wayne City to start a church. We believe the Lord paid the price for us to have life abundantly, and to live in victory.</p>
-          <p style="margin-top:1em">Nobody will single you out. Nobody will ask you for money. Come with questions, doubts, a complicated history — that's most of us, honestly.</p>
-          <p class="story-sig" style="margin-top:22px">Laythan &amp; Kristin Musgrave<span>Pastors</span></p>
-          <div style="margin-top:28px">
-            <a class="btn btn-ghost" href="#/about">Our Story &amp; Values <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <figure class="photo collage-float" data-speed="1.1">
-          <img src="assets/lobby.jpg" alt="Coffee and conversation in The Commons" loading="lazy">
-        </figure>
-      </div>
-      <div class="stat-band" style="margin-top:clamp(56px,8vw,110px)" data-reveal>
-        <div class="stat"><p class="n">1989</p><p class="l">Established</p></div>
-        <div class="stat"><p class="n">35+</p><p class="l">Years in Wayne City</p></div>
-        <div class="stat"><p class="n">2019</p><p class="l">The Musgraves became pastors</p></div>
-        <div class="stat"><p class="n">10 AM</p><p class="l">Sunday worship</p></div>
+      <div class="hints rv" aria-hidden="true">
+        <button class="go-hint" type="button" data-goto="p-about">
+          <svg viewBox="0 0 22 14" class="rev"><path d="M2 7 h16 M13.5 2.6 L18.4 7 L13.5 11.4"/></svg>
+          Our story
+        </button>
+        <button class="go-hint" type="button" data-goto="p-visit">Plan a visit
+          <svg viewBox="0 0 22 14"><path d="M2 7 h16 M13.5 2.6 L18.4 7 L13.5 11.4"/></svg>
+        </button>
       </div>
     </div>
   </section>
 
-  <div class="orn-rule" aria-hidden="true"><span class="orn-bud"></span><svg viewBox="0 0 12 12"><path d="M6 0 L8 4 L12 6 L8 8 L6 12 L4 8 L0 6 L4 4 Z"/></svg><span class="orn-bud"></span></div>
-
-  <!-- Current Sermon -->
-  <section class="section" aria-labelledby="h-sermon">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">This week's teaching</p>
-        <h2 id="h-sermon">This week's <em>teaching</em>.</h2>
-      </div>
-      <article class="sermon-card" data-rise>
-        <div class="sermon-media">
-          <img src="assets/sermon.jpg" alt="Teaching under warm stage light" loading="lazy">
-          <button class="play-btn" data-play aria-label="Play sermon: Planted by Water">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M0 0 L20 12 L0 24 Z"/></svg>
-          </button>
-        </div>
-        <div class="sermon-body">
-          <p class="sermon-series">Sunday Teaching</p>
-          <h3>The latest <em>message</em></h3>
-          <p class="sermon-meta">Pastor Laythan Musgrave · New messages every week</p>
-          <p>Missed a Sunday? Every message is on our YouTube channel — teaching straight from the Word on who you are in Christ, how to pray, and how to live in victory.</p>
-          <div class="sermon-actions">
-            <a class="btn btn-ghost" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">Watch on YouTube <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="link" href="#/media">More ways to watch <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </article>
+  <!-- OUR STORY — one step left of home -->
+  <section class="hour" id="p-about" data-pos="-1" aria-labelledby="t-about">
+    <div class="hour-deco" aria-hidden="true">
+      <span class="ph-ghost" data-ghost="Story"></span>
+      <img class="ph-obj" src="assets/obj/o-book.webp" alt="" loading="lazy" decoding="async">
     </div>
-  </section>
-
-  <!-- Upcoming Events -->
-  <section class="section light" aria-labelledby="h-events">
-    <div class="container">
-      <div class="sec-head split-head" data-reveal>
-        <div>
-          <p class="eyebrow">Coming up</p>
-          <h2 id="h-events">What's <em>ahead</em>.</h2>
-        </div>
-        <a class="link" href="#/events">View calendar <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="event-list" data-reveal-group>
-        <article class="card event-item" data-reveal>
-          <p class="date-block"><span class="mo">Sun</span><span class="dy">10a</span></p>
-          <div>
-            <h3>Sunday Worship</h3>
-            <p class="ev-meta">Every Sunday, 10:00 AM · 110 Industrial Drive</p>
-          </div>
-          <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Follow on Facebook <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Our Ministries — pinned horizontal flow -->
-  <section class="hwrap" aria-labelledby="h-min">
-    <div class="hpin">
-      <div class="container">
-        <div class="sec-head" style="margin-bottom:0">
-          <p class="eyebrow">Our ministries</p>
-          <h2 id="h-min">Real people. Real growth. Real <em>impact</em>.</h2>
-        </div>
-      </div>
-      <div class="htrack">
-        <a class="ministry-card" href="#/visit">
-          <img src="assets/kids.jpg" alt="Harvest Kids — children doing crafts in warm morning light" loading="lazy">
-          <div class="ministry-body">
-            <div><h3>Kids</h3><p>Little ones are part of the family</p></div>
-            <span class="ministry-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-        <a class="ministry-card" href="#/events">
-          <img src="assets/bonfire.jpg" alt="Youth and young adults around a bonfire at night" loading="lazy">
-          <div class="ministry-body">
-            <div><h3>Youth</h3><p>Invest in the next generation</p></div>
-            <span class="ministry-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-        <a class="ministry-card" href="#/media">
-          <img src="assets/worship-team.jpg" alt="Worship team silhouetted in warm amber stage light" loading="lazy">
-          <div class="ministry-body">
-            <div><h3>Worship</h3><p>Encounter God together</p></div>
-            <span class="ministry-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-        <a class="ministry-card" href="#/visit">
-          <img src="assets/lobby.jpg" alt="People talking over coffee in the warm church lobby" loading="lazy">
-          <div class="ministry-body">
-            <div><h3>Groups</h3><p>Build lasting relationships</p></div>
-            <span class="ministry-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-        <a class="ministry-card" href="#/events">
-          <img src="assets/wheat.jpg" alt="Golden wheat at sunset — the harvest we're named for" loading="lazy">
-          <div class="ministry-body">
-            <div><h3>Outreach</h3><p>Make a difference in Wayne City</p></div>
-            <span class="ministry-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA band -->
-  <section class="cta-band" aria-labelledby="h-cta">
-    <div class="heavens" aria-hidden="true"></div>
-    <div class="container cta-inner">
-      <div class="cta-copy">
-        <p class="eyebrow no-rule" data-reveal>Plan Your Visit</p>
-        <h2 id="h-cta" data-reveal style="--d:.08s">This Sunday, we'll save you a <em>seat</em>.</h2>
-        <p class="lede" data-reveal style="--d:.16s">Seventy-five unhurried minutes. Good coffee. No pressure. We'd love to meet you.</p>
-        <div data-reveal style="--d:.24s">
-          <a class="btn btn-solid" href="#/visit">Plan Your Visit <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <p class="cta-meta" data-reveal style="--d:.3s">Sundays 10:00 AM · 110 Industrial Drive, Wayne City, Illinois</p>
-        <p class="cta-note" aria-hidden="true">come see it for yourself</p>
-      </div>
-      <figure class="cta-art" data-reveal style="--d:.14s">
-        <img src="assets/kingdom-diorama.jpg" alt="A felt miniature of the Kingdom — a dove descending over the cross on the hill, wheat fields, a stream, and a doorway glowing with light" loading="lazy">
-        <figcaption class="cta-cap">A felt miniature of the Kingdom · MMXXVI</figcaption>
-      </figure>
-    </div>
-  </section>
-
-</section>
-
-<!-- ============================================================
-     VIEW: ABOUT
-     ============================================================ -->
-<section class="view" id="view-about" aria-label="About">
-
-  <div class="page-hero">
-    <div class="hero-media" data-parallax>
-      <img src="assets/hero-about.jpg" alt="The empty tomb at dawn — the stone rolled away, light pouring out" loading="lazy">
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="frame-grain" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="eyebrow" data-reveal>02 — Our Story</p>
-      <h1 tabindex="-1" data-reveal style="--d:.08s">Thirty-seven years of small, faithful <em>things</em>.</h1>
-      <span class="hero-rule" data-reveal style="--d:.12s" aria-hidden="true"></span>
-      <p class="lede" data-reveal style="--d:.16s">Church of the Harvest began in 1989, when two Rhema graduates came home to Wayne City to start a church. Thirty-seven years later, it still feels like home.</p>
-    </div>
-    <div class="hero-credits page-credits"><span>Founded 1989 · Bill &amp; Vicki Clark</span><span>Pastors since 2019 · The Musgraves</span></div></div>
-
-  <!-- Timeline -->
-  <section class="section" aria-labelledby="a-tl">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">How We Got Here</p>
-        <h2 id="a-tl">From fourteen people to <em>family</em>.</h2>
-      </div>
+    <div class="hour-core lane">
       <div>
-        <div class="tl-row" data-reveal>
-          <p class="tl-year" aria-hidden="true">1987</p>
-          <div class="tl-body">
-            <h3><span class="visually-hidden">1987 — </span>Rhema Bible Training Center</h3>
-            <p>Bill and Vicki Clark graduated from Rhema Bible Training Center in Tulsa, Oklahoma — carrying a conviction that God's people should know who they are in Christ, and how to pray.</p>
-          </div>
-        </div>
-        <div class="tl-row" data-reveal>
-          <p class="tl-year" aria-hidden="true">1989</p>
-          <div class="tl-body">
-            <h3><span class="visually-hidden">1989 — </span>Coming home to Wayne City</h3>
-            <p>The Clarks came back to their hometown and founded Church of the Harvest — a place to learn God's Word, praise the Lord, and enjoy great fellowship.</p>
-          </div>
-        </div>
-        <div class="tl-row" data-reveal>
-          <p class="tl-year" aria-hidden="true">2019</p>
-          <div class="tl-body">
-            <h3><span class="visually-hidden">2019 — </span>A new generation</h3>
-            <p>After thirty years, Pastors Bill and Vicki handed the work to Laythan and Kristin Musgrave — same church, same message, a new generation carrying it forward.</p>
-          </div>
-        </div>
-        <div class="tl-row" data-reveal>
-          <p class="tl-year" aria-hidden="true">Now</p>
-          <div class="tl-body">
-            <h3><span class="visually-hidden">Today — </span>Still learning, still praising</h3>
-            <p>Every Sunday at 10, Wayne City gathers at 110 Industrial Drive to learn God's Word and worship. We hope you'll wander in too.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mission & vision -->
-  <section class="section light" aria-labelledby="a-mission">
-    <div class="container">
-      <div class="mission-grid">
-        <figure class="arch-frame" data-reveal>
+        <figure class="float-img arch rv">
           <img src="assets/arch-heavens.jpg" alt="A painting of the road home under breaking light, framed in a stone arch" loading="lazy">
         </figure>
-        <div>
-          <p class="eyebrow" data-reveal>Why We Exist</p>
-          <h2 class="mission-statement" id="a-mission" data-reveal style="--d:.08s">Teaching who you are in Christ — and how to <em>pray</em>.</h2>
-          <div class="vision-block" data-reveal style="--d:.16s">
-            <p>We believe the Lord paid the price for us to have life abundantly and to live in victory. So we gather to learn God's Word, praise the Lord, and enjoy great fellowship — and everything on our calendar exists to serve that. Anything that doesn't, we cut.</p>
-          </div>
-          <p class="script-line" data-reveal style="--d:.24s">Grow closer. Walk in love. Live His plan.</p>
-        </div>
+      </div>
+      <div>
+        <p class="hour-time rv" id="t-about">Our Story · Est. 1989</p>
+        <h2 class="rv">Thirty-seven years of small, faithful <em>things</em></h2>
+        <ul class="rv">
+          <li><strong>1987.</strong> Bill and Vicki Clark graduate from Rhema Bible Training Center in Tulsa.</li>
+          <li><strong>1989.</strong> They come home to Wayne City and start Church of the Harvest.</li>
+          <li><strong>2019.</strong> Laythan and Kristin Musgrave become pastors, carrying the same message forward.</li>
+        </ul>
+        <p class="rv">A small church in a small town that believes the Word works.</p>
       </div>
     </div>
   </section>
 
-  <!-- Beliefs -->
-  <section class="section" aria-labelledby="a-beliefs">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">What We Believe</p>
-        <h2 id="a-beliefs">Old truths, held <em>plainly</em>.</h2>
-      </div>
-      <div class="acc" data-reveal>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="belief-1"><span class="acc-q">The Bible</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="belief-1" role="region" aria-label="The Bible">
-            <div class="acc-panel-inner"><p>We believe the Bible is God's word — trustworthy, alive, and the final authority for what we believe and how we live. We read it plainly, teach it slowly, and try to obey it even when it's inconvenient.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="belief-2"><span class="acc-q">God</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="belief-2" role="region" aria-label="God">
-            <div class="acc-panel-inner"><p>We believe in one God in three persons — Father, Son, and Holy Spirit. Not a formula to memorize, but a relationship at the center of everything: God has always been love, shared.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="belief-3"><span class="acc-q">Jesus</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="belief-3" role="region" aria-label="Jesus">
-            <div class="acc-panel-inner"><p>We believe Jesus is God's Son — fully God, fully human. He lived the life we couldn't, died the death we deserved, and rose so that death doesn't get the last word. Everything at Harvest hangs on that.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="belief-4"><span class="acc-q">Grace</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="belief-4" role="region" aria-label="Grace">
-            <div class="acc-panel-inner"><p>We believe you can't earn your way to God — not with religion, effort, or a cleaned-up record. Salvation is a gift, received by faith. This is why nobody at Harvest should ever feel like they're auditioning.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="belief-5"><span class="acc-q">The Church</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="belief-5" role="region" aria-label="The Church">
-            <div class="acc-panel-inner"><p>We believe the church is people, not a place — a family bound together by the gospel and sent to serve its city. Belonging here means being known, not just attending.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="belief-6"><span class="acc-q">Baptism &amp; Communion</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="belief-6" role="region" aria-label="Baptism and Communion">
-            <div class="acc-panel-inner"><p>We practice believer's baptism — going public about a private faith — and we take communion together on the first Sunday of every month. Both are signs pointing to the same grace.</p></div>
-          </div>
+  <!-- WATCH — far left -->
+  <section class="hour" id="p-watch" data-pos="-2" aria-labelledby="t-watch">
+    <div class="hour-deco" aria-hidden="true">
+      <span class="ph-ghost" data-ghost="Watch"></span>
+      <img class="ph-obj" src="assets/obj/o-horn.webp" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="hour-core lane">
+      <div>
+        <p class="hour-time rv" id="t-watch">Watch &amp; Listen</p>
+        <h2 class="rv">Who you are in Christ, and how to <em>pray</em></h2>
+        <p class="rv">Nondenominational since 1989. <strong>We believe the Lord paid the price for us to have life abundantly and to live in victory,</strong> taught straight from the Word, in plain language, by Pastor Laythan Musgrave.</p>
+        <p class="rv">Every message goes up on our YouTube channel. Hear one before you ever walk in.</p>
+        <div class="hour-actions rv">
+          <a class="btn btn-gold" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener"><span>Watch on YouTube</span></a>
+          <a class="btn btn-line" href="jesus.html"><span>The Final Hours</span></a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Pastors -->
-  <section class="section light" aria-labelledby="a-pastors">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">Our Pastors</p>
-        <h2 id="a-pastors">The people who'll learn your <em>name</em>.</h2>
-      </div>
-      <div class="pastor-grid" data-reveal-group>
-        <article class="pastor-card" data-reveal>
-          <h3>Laythan &amp; Kristin Musgrave</h3>
-          <p class="pastor-role">Pastors · Since 2019</p>
-          <p>Pastors Laythan and Kristin have led Church of the Harvest since 2019, carrying forward the same message the church was founded on: teaching people who they are in Christ and how to pray — believing the Lord paid the price for us to have life abundantly and to live in victory.</p>
-        </article>
-        <article class="pastor-card" data-reveal>
-          <h3>Bill &amp; Vicki Clark</h3>
-          <p class="pastor-role">Founding Pastors · 1989 – 2019</p>
-          <p>After graduating from Rhema Bible Training Center in Tulsa in 1987, Bill and Vicki came home to Wayne City and founded Church of the Harvest in 1989 — then spent thirty years pastoring it with steadiness and love.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-</section>
-
-<!-- ============================================================
-     VIEW: EVENTS
-     ============================================================ -->
-<section class="view" id="view-events" aria-label="Events">
-
-  <div class="page-hero">
-    <div class="hero-media" data-parallax>
-      <img src="assets/hero-events.jpg" alt="The communion table — broken bread and the cup in candlelight" loading="lazy">
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="frame-grain" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="eyebrow" data-reveal>03 — Gatherings</p>
-      <h1 tabindex="-1" data-reveal style="--d:.08s">What's <em>ahead</em>.</h1>
-      <span class="hero-rule" data-reveal style="--d:.12s" aria-hidden="true"></span>
-      <p class="lede" data-reveal style="--d:.16s">The heartbeat here is simple: Sunday morning, all together, every week. Everything else lands on our Facebook page first.</p>
-    </div>
-    <div class="hero-credits page-credits"><span>Sundays · 10:00 AM</span><span>Wayne City, Illinois</span></div></div>
-
-  <!-- Featured -->
-  <section class="section" aria-labelledby="e-featured">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">Every Sunday · 10:00 AM</p>
-        <h2 id="e-featured">Sunday <em>worship</em></h2>
-      </div>
-      <article class="sermon-card" data-reveal>
-        <div class="sermon-media">
-          <img src="assets/worship-team.jpg" alt="Worship in warm amber light" loading="lazy">
-        </div>
-        <div class="sermon-body">
-          <p class="sermon-series">The heartbeat of the week</p>
-          <h3>All together, every <em>week</em></h3>
-          <p class="sermon-meta">Sundays · 10:00 AM · 110 Industrial Drive, Wayne City</p>
-          <p>We gather to learn God's Word, praise the Lord, and enjoy great fellowship. No dress code, no pressure — just come as you are, and come back next week.</p>
-          <div class="sermon-actions">
-            <a class="btn btn-ghost" href="#/visit">Plan Your Visit <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Calendar -->
-  <section class="section light" aria-labelledby="e-cal">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">What's Coming Up</p>
-        <h2 id="e-cal">The calendar lives on <em>Facebook</em>.</h2>
-      </div>
-      <div class="event-list" data-reveal-group>
-        <article class="card event-item" data-reveal>
-          <p class="date-block"><span class="mo">Follow</span><span class="dy">FB</span></p>
-          <div>
-            <h3>Follow along</h3>
-            <p class="ev-meta">facebook.com/wccoth</p>
-            <p class="ev-desc">Special services, fellowship dinners, and everything in between get posted to our Facebook page first. Follow along so you never miss a thing.</p>
-          </div>
-          <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Open Facebook <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-        <article class="card event-item" data-reveal>
-          <p class="date-block"><span class="mo">Call</span><span class="dy">618</span></p>
-          <div>
-            <h3>Or just ask</h3>
-            <p class="ev-meta">(618) 895-3229 · Contactcoth@yahoo.com</p>
-            <p class="ev-desc">Wondering what's happening this month? Call or write — a real person will answer, and they'll be glad you asked.</p>
-          </div>
-          <a class="btn btn-ghost btn-sm" href="mailto:Contactcoth@yahoo.com?subject=What%27s%20coming%20up%3F">Email Us <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Rhythms -->
-</section>
-
-<!-- ============================================================
-     VIEW: VISIT
-     ============================================================ -->
-<section class="view" id="view-visit" aria-label="Plan your visit">
-
-  <div class="page-hero">
-    <div class="hero-media" data-parallax>
-      <img src="assets/hero-visit.jpg" alt="The aisle leading to the glowing cross — warm light through the haze" loading="lazy">
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="frame-grain" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="eyebrow" data-reveal>04 — Plan a Visit</p>
-      <h1 tabindex="-1" data-reveal style="--d:.08s">No pressure. Just come as you <em>are</em>.</h1>
-      <span class="hero-rule" data-reveal style="--d:.12s" aria-hidden="true"></span>
-      <p class="lede" data-reveal style="--d:.16s">First visits can feel like a lot. Here's everything we'd tell a friend — including the parts churches usually forget to mention.</p>
-    </div>
-    <div class="hero-credits page-credits"><span>Sundays · 10:00 AM</span><span>110 Industrial Drive · Wayne City, IL</span></div></div>
-
-  <!-- The essentials -->
-  <section class="section light" aria-labelledby="v-info">
-    <div class="container">
-      <div class="visit-grid">
-        <figure class="photo" data-inner data-reveal>
-          <img src="assets/building.jpg" alt="The west entrance at 110 Industrial Drive, where the lot team will wave you in" loading="lazy">
-          <figcaption class="photo-cap">110 Industrial Drive · Sunday morning</figcaption>
+      <div>
+        <figure class="float-img rv">
+          <video muted loop playsinline preload="none" poster="assets/worship-team.jpg" data-src="assets/worship-loop.mp4"></video>
         </figure>
-        <div>
-          <div class="sec-head" data-reveal>
-            <p class="eyebrow">The Essentials</p>
-            <h2 id="v-info">Everything you actually need to <em>know</em>.</h2>
-          </div>
-          <div class="info-rows" data-reveal-group>
-            <div class="info-row" data-reveal>
-              <span class="info-ic" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 5.5 V10 L13 12"/></svg>
-              </span>
-              <div><h3>Service times</h3><p>Sundays at 10:00 AM — one service, one family. Come a few minutes early for coffee and a good seat.</p></div>
-            </div>
-            <div class="info-row" data-reveal>
-              <span class="info-ic" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 18 C10 18 4 12.4 4 8 a6 6 0 0 1 12 0 c0 4.4 -6 10 -6 10 Z"/><circle cx="10" cy="8" r="2.2"/></svg>
-              </span>
-              <div><h3>110 Industrial Drive, Wayne City, IL 62895</h3><p>Easy to find, easy to park. Doors open well before the service — or call us at (618) 895-3229 and we'll help with directions.</p></div>
-            </div>
-            <div class="info-row" data-reveal>
-              <span class="info-ic" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12 L4.5 7 a2 2 0 0 1 1.9 -1.4 h7.2 a2 2 0 0 1 1.9 1.4 L17 12 M3 12 h14 v4 h-2.4 v-1.6 H5.4 V16 H3 Z"/></svg>
-              </span>
-              <div><h3>Free parking</h3><p>There's room right out front — no meters, no hunting for a spot. Come a few minutes early and you'll park close.</p></div>
-            </div>
-            <div class="info-row" data-reveal>
-              <span class="info-ic" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="6.5" r="3"/><path d="M4.5 17 a5.5 5.5 0 0 1 11 0"/></svg>
-              </span>
-              <div><h3>Kids are welcome</h3><p>Bring the whole family — kids are part of the family here, wiggles and all. Ask us about what's available for little ones when you arrive.</p></div>
-            </div>
-          </div>
-          <div style="margin-top:28px" data-reveal>
-            <a class="btn btn-ghost" href="mailto:Contactcoth@yahoo.com?subject=Directions%20%2F%20first%20visit">Get Directions <span class="arrow" aria-hidden="true">→</span></a>
+        <span class="img-cap rv">Sundays · 10:00 AM</span>
+      </div>
+    </div>
+
+    <!-- THE FINAL HOURS — the cross turns as the notes ride past it -->
+    <section class="cross" aria-labelledby="cross-h">
+      <div class="cross-inner">
+        <div class="cross-pin" aria-hidden="true">
+          <div class="cross-holder" id="crossHolder" data-frames="32" data-src="assets/cross/f-">
+            <canvas class="cross-canvas" id="crossCanvas" width="520" height="520"></canvas>
           </div>
         </div>
+        <div class="cross-notes">
+          <article class="note l rv">
+            <p class="hour-time">The Passion</p>
+            <h2 id="cross-h">The night He was <em>betrayed</em></h2>
+          </article>
+          <article class="note r rv">
+            <p>Fifteen moments, from a borrowed upper room to an empty tomb, in paint and in the words written down at the time. Most of it was written down centuries before it happened.</p>
+          </article>
+          <article class="note l rv">
+            <p class="note-close">There is no church on Industrial Drive without it.</p>
+            <a class="btn btn-line" href="jesus.html"><span>Walk through it</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- PLAN A VISIT — one step right of home -->
+  <section class="hour" id="p-visit" data-pos="1" aria-labelledby="t-visit">
+    <div class="hour-deco" aria-hidden="true">
+      <span class="ph-ghost" data-ghost="Visit"></span>
+      <img class="ph-obj" src="assets/obj/o-door.webp" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="hour-core lane">
+      <div>
+        <p class="hour-time rv" id="t-visit">Plan Your Visit · Sundays 10:00 AM</p>
+        <h2 class="rv">No pressure. Just come as you <em>are</em></h2>
+        <ul class="rv">
+          <li><strong>You won't be singled out.</strong> No standing up, no name tag.</li>
+          <li><strong>Kids are welcome,</strong> wiggles and all. Ask about little ones when you arrive.</li>
+          <li><strong>Park anywhere.</strong> Nobody saves spots. Sit anywhere too. The back row is fine.</li>
+          <li><strong>About an hour and a half,</strong> give or take. Jeans, boots, or a suit. Nobody's keeping track.</li>
+        </ul>
+        <div class="hour-actions rv">
+          <a class="btn btn-gold" href="https://maps.google.com/?q=110+Industrial+Drive,+Wayne+City,+IL+62895" target="_blank" rel="noopener"><span>Get Directions</span></a>
+          <a class="btn btn-line" href="tel:+16188953229"><span>Call (618) 895-3229</span></a>
+        </div>
+      </div>
+      <div>
+        <figure class="float-img rv">
+          <img src="assets/gravel-lot-dawn.jpg" alt="The church at first light, seen from across the gravel lot" loading="lazy">
+        </figure>
+        <span class="img-cap rv">110 Industrial Drive · First light</span>
       </div>
     </div>
   </section>
 
-  <!-- What to expect -->
-  <section class="section" aria-labelledby="v-expect">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">What to Expect</p>
-        <h2 id="v-expect">Seventy-five minutes, start to <em>finish</em>.</h2>
+  <!-- STAY CONNECTED — far right -->
+  <section class="hour" id="p-connect" data-pos="2" aria-labelledby="t-connect">
+    <div class="hour-deco" aria-hidden="true">
+      <span class="ph-ghost" data-ghost="Sunday"></span>
+      <img class="ph-obj" src="assets/obj/o-candle.webp" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="hour-core lane">
+      <div>
+        <p class="hour-time rv" id="t-connect">Stay Connected</p>
+        <h2 class="rv">The calendar lives on <em>Facebook</em></h2>
+        <p class="rv">Special services, fellowship dinners, and everything in between land on our page first. Follow along so you never miss a thing.</p>
+        <p class="rv"><strong>Giving is never required to be here.</strong> For those who call Harvest home, the simplest ways are Venmo and PayPal.</p>
+        <div class="hour-actions rv">
+          <a class="btn btn-gold" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener"><span>Follow on Facebook</span></a>
+          <a class="btn btn-line" href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener"><span>Venmo</span></a>
+          <a class="btn btn-line" href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener"><span>PayPal</span></a>
+        </div>
+        <ul class="rv" style="margin-top:20px">
+          <li><a href="tel:+16188953229"><strong>(618) 895-3229</strong></a> · <a href="mailto:Contactcoth@yahoo.com">Contactcoth@yahoo.com</a></li>
+          <li><strong>110 Industrial Drive</strong>, Wayne City, Illinois 62895</li>
+        </ul>
+        <p class="script rv">See you Sunday.</p>
       </div>
-      <div class="steps-grid" data-reveal-group>
-        <div class="step" data-reveal>
-          <span class="step-no">01 — Arrive</span>
-          <h3>Coffee first</h3>
-          <p>Come 10–15 minutes early. Grab coffee in The Commons — it's free and it's genuinely good. Kids check in at the Kids desk on your way through.</p>
-        </div>
-        <div class="step" data-reveal>
-          <span class="step-no">02 — Worship</span>
-          <h3>Sing, then Scripture</h3>
-          <p>We sing for about twenty-five minutes — some new songs, some old ones. Then teaching straight from the Bible, plainspoken. The whole service runs about 75 minutes.</p>
-        </div>
-        <div class="step" data-reveal>
-          <span class="step-no">03 — Connect</span>
-          <h3>Only if you want to</h3>
-          <p>Nobody will make you stand up or wear a name tag. Want to say hi? Stop by the Welcome table. Rather slip out quietly? That's genuinely fine. Come back next week.</p>
-        </div>
+      <div>
+        <figure class="float-img rv">
+          <img src="assets/bonfire.jpg" alt="Fellowship around a fire after dark" loading="lazy">
+        </figure>
+        <span class="img-cap rv">Fellowship · facebook.com/wccoth</span>
       </div>
     </div>
   </section>
-
-  <!-- Kids -->
-  <!-- FAQ -->
-  <section class="section" aria-labelledby="v-faq">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">Honest Answers</p>
-        <h2 id="v-faq">The questions everyone <em>actually</em> has.</h2>
-      </div>
-      <div class="acc" data-reveal>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="faq-1"><span class="acc-q">What should I wear?</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="faq-1" role="region" aria-label="What should I wear?">
-            <div class="acc-panel-inner"><p>Whatever's comfortable. On any given Sunday you'll see jeans, boots, sundresses, and the occasional suit. Nobody's keeping track — least of all us.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="faq-2"><span class="acc-q">Where do I park?</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="faq-2" role="region" aria-label="Where do I park?">
-            <div class="acc-panel-inner"><p>In our free lot at 110 Industrial Drive. Plenty of room, close to the doors — and if you get turned around, call (618) 895-3229 and we'll talk you in.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="faq-3"><span class="acc-q">What about my kids?</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="faq-3" role="region" aria-label="What about my kids?">
-            <div class="acc-panel-inner"><p>Kids are always welcome in the service with you, wiggles and all — and we'd love to tell you what's available for little ones when you visit. Just ask anyone when you arrive.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="faq-4"><span class="acc-q">How long is the service?</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="faq-4" role="region" aria-label="How long is the service?">
-            <div class="acc-panel-inner"><p>Long enough to sing, hear the Word, and pray — short enough to beat the lunch rush. We're not in a hurry, but we won't keep you all day either.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="faq-5"><span class="acc-q">Do I have to give money?</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="faq-5" role="region" aria-label="Do I have to give money?">
-            <div class="acc-panel-inner"><p>No. The offering is for people who call Harvest home. As our guest, we'd honestly rather you keep your wallet in your pocket. Really.</p></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 style="display:contents"><button class="acc-btn" aria-expanded="false" aria-controls="faq-6"><span class="acc-q">How do I actually meet people?</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-          <div class="acc-panel" id="faq-6" role="region" aria-label="How do I actually meet people?">
-            <div class="acc-panel-inner"><p>Just come say hello — this is a church where fellowship is half the point. Stick around after the service; somebody will find you. And Kristin will remember your name by week two. Consider yourself warned.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="section light" aria-labelledby="v-contact">
-    <div class="container">
-      <div class="contact-split">
-        <div class="contact-aside">
-          <div class="sec-head" data-reveal>
-            <p class="eyebrow">Say Hello</p>
-            <h2 id="v-contact">Ask us <em>anything</em>.</h2>
-          </div>
-          <p data-reveal>Have a question we didn't answer? Wondering about kids, parking, or what a Sunday is like? Write to us — or just call (618) 895-3229.</p>
-          <ul class="contact-lines" data-reveal>
-            <li><strong>Contactcoth@yahoo.com</strong></li>
-            <li>(972) 555-0114 · office Tue–Fri, 9–4</li>
-            <li>110 Industrial Drive, Wayne City, IL 62895</li>
-          </ul>
-        </div>
-        <form class="contact-form form-grid" data-reveal style="--d:.12s">
-          <div class="form-row">
-            <div class="field">
-              <label for="cf-name">Name</label>
-              <input id="cf-name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="cf-email">Email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="cf-msg">Message</label>
-            <textarea id="cf-msg" name="message" required></textarea>
-          </div>
-          <div>
-            <button class="btn btn-ghost" type="submit">Send It Over <span class="arrow" aria-hidden="true">→</span></button>
-          </div>
-          <p class="form-success" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-</section>
-
-<!-- ============================================================
-     VIEW: MEDIA
-     ============================================================ -->
-<section class="view" id="view-media" aria-label="Media">
-
-  <div class="page-hero">
-    <div class="hero-media" data-parallax>
-      <img src="assets/hero-media.jpg" alt="An open Bible under warm lamplight" loading="lazy">
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="frame-grain" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="eyebrow" data-reveal>05 — Watch &amp; Listen</p>
-      <h1 tabindex="-1" data-reveal style="--d:.08s">Catch up. Be encouraged. Stay <em>connected</em>.</h1>
-      <span class="hero-rule" data-reveal style="--d:.12s" aria-hidden="true"></span>
-      <p class="lede" data-reveal style="--d:.16s">Missed a Sunday, or replaying one that landed? Our messages live on YouTube, and life around Harvest lives on Facebook. Both are one tap away.</p>
-    </div>
-    <div class="hero-credits page-credits"><span>New messages weekly</span><span>YouTube · Facebook</span></div></div>
-
-  <!-- Featured player -->
-  <section class="section media-youtube" aria-labelledby="m-latest">
-    <div class="container">
-      <div class="sec-head split-head" data-reveal>
-        <div>
-          <p class="eyebrow">Latest Sermon</p>
-          <h2 id="m-latest">This week's <em>teaching</em>.</h2>
-        </div>
-        <p class="muted" style="font-size:.9rem">New messages on our YouTube channel every week</p>
-      </div>
-      <article class="player-card" data-reveal>
-        <a class="player-frame" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener" aria-label="Watch sermons on our YouTube channel">
-          <img src="assets/sermon.jpg" alt="Teaching under warm stage light" loading="lazy">
-          <span class="play-btn" aria-hidden="true">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M0 0 L20 12 L0 24 Z"/></svg>
-          </span>
-        </a>
-        <div class="player-info">
-          <div>
-            <p class="sermon-series">Sunday Teaching</p>
-            <h3>Watch the latest <em>message</em></h3>
-            <p class="meta">Pastor Laythan Musgrave · youtube.com/@churchoftheharvesttoday4667</p>
-          </div>
-          <a class="link" href="#/visit">Join us in person <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Recent sermons -->
-  <section class="section light" aria-labelledby="m-recent">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">Recent Messages</p>
-        <h2 id="m-recent">Catch up on our <em>channel</em>.</h2>
-      </div>
-      <div class="sermon-grid" data-reveal-group>
-        <a class="card sermon-tile" data-reveal href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">
-          <div class="thumb">
-            <img src="assets/worship-team.jpg" alt="Worship under amber light" loading="lazy">
-            <span class="mini-play" aria-hidden="true">
-              <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M0 0 L10 6 L0 12 Z"/></svg>
-            </span>
-          </div>
-          <div class="sermon-tile-body">
-            <p class="series">On YouTube</p>
-            <h3>Sunday messages</h3>
-            <p class="meta">Teaching from Pastor Laythan, week by week</p>
-          </div>
-        </a>
-        <a class="card sermon-tile" data-reveal href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">
-          <div class="thumb">
-            <img src="assets/wheat.jpg" alt="Golden wheat at sunset" loading="lazy">
-            <span class="mini-play" aria-hidden="true">
-              <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M0 0 L10 6 L0 12 Z"/></svg>
-            </span>
-          </div>
-          <div class="sermon-tile-body">
-            <p class="series">On YouTube</p>
-            <h3>Worship &amp; special services</h3>
-            <p class="meta">The moments worth replaying</p>
-          </div>
-        </a>
-        <a class="card sermon-tile" data-reveal href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">
-          <div class="thumb">
-            <img src="assets/lobby.jpg" alt="Fellowship over coffee" loading="lazy">
-            <span class="mini-play" aria-hidden="true">
-              <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M0 0 L10 6 L0 12 Z"/></svg>
-            </span>
-          </div>
-          <div class="sermon-tile-body">
-            <p class="series">On Facebook</p>
-            <h3>Life around Harvest</h3>
-            <p class="meta">Announcements, photos, and fellowship</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Podcast -->
-  <section class="section media-podcast" aria-labelledby="m-podcast">
-    <div class="container">
-      <article class="card podcast-card" data-reveal>
-        <div class="podcast-art" aria-hidden="true">
-          <img src="assets/wheat.jpg" alt="" loading="lazy">
-        </div>
-        <div class="podcast-body">
-          <p class="eyebrow no-rule" style="margin-bottom:10px">Giving</p>
-          <h3 id="m-podcast">Partner with the <em>work</em>.</h3>
-          <p style="margin-top:10px">Giving is for the folks who call Harvest home — as our guest, keep your wallet in your pocket. For everyone else, the easiest ways are Venmo and PayPal.</p>
-        </div>
-        <div class="podcast-platforms">
-          <a class="btn btn-ghost" href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a>
-          <a class="btn btn-ghost" href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Instagram -->
-  <section class="section light media-instagram" aria-labelledby="m-ig">
-    <div class="container">
-      <div class="sec-head split-head" data-reveal>
-        <div>
-          <p class="eyebrow">Facebook · @wccoth</p>
-          <h2 id="m-ig">Life around <em>here</em>.</h2>
-        </div>
-        <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Follow along <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="ig-grid" data-reveal-group>
-        <div class="ig-tile" data-reveal><img src="assets/hero-worship.jpg" alt="Sunday worship, from the back row" loading="lazy"></div>
-        <div class="ig-tile" data-reveal><img src="assets/kids.jpg" alt="Little ones at the craft table" loading="lazy"></div>
-        <div class="ig-tile" data-reveal><img src="assets/baptism.jpg" alt="Baptism Sunday — up from the water" loading="lazy"></div>
-        <div class="ig-tile" data-reveal><img src="assets/lobby.jpg" alt="Fellowship over coffee" loading="lazy"></div>
-        <div class="ig-tile" data-reveal><img src="assets/bonfire.jpg" alt="Bonfire night" loading="lazy"></div>
-        <div class="ig-tile" data-reveal><img src="assets/wheat.jpg" alt="Golden hour outside town" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-</section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-  <div class="container">
-    <p class="footer-end">See you <em>Sunday</em>.</p>
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="#/" aria-label="Church of the Harvest — home">
-          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-            <circle cx="20" cy="20" r="18.5"/>
-            <path d="M20 31 V12"/>
-            <path d="M20 15 C16.5 14.5 14.5 12 14.5 8.5 C18 9 20 11.5 20 15 Z"/>
-            <path d="M20 15 C23.5 14.5 25.5 12 25.5 8.5 C22 9 20 11.5 20 15 Z"/>
-            <path d="M20 21 C16.5 20.5 14.5 18 14.5 14.5 C18 15 20 17.5 20 21 Z"/>
-            <path d="M20 21 C23.5 20.5 25.5 18 25.5 14.5 C22 15 20 17.5 20 21 Z"/>
-            <path d="M20 27 C16.5 26.5 14.5 24 14.5 20.5 C18 21 20 23.5 20 27 Z"/>
-            <path d="M20 27 C23.5 26.5 25.5 24 25.5 20.5 C22 21 20 23.5 20 27 Z"/>
-          </svg>
-          <span class="brand-name">Church of<br>the Harvest</span>
-        </a>
-        <p class="footer-mission">Learning God’s Word, praising the Lord, and enjoying great fellowship â since 1989.</p>
-      </div>
-      <div>
-        <h2 class="footer-head">Pages</h2>
-        <ul class="footer-list">
-          <li><a href="#/" data-view="home">Home</a></li>
-          <li><a href="#/about" data-view="about">About</a></li>
-          <li><a href="#/events" data-view="events">Events</a></li>
-          <li><a href="#/visit" data-view="visit">Plan Your Visit</a></li>
-          <li><a href="#/media" data-view="media">Watch</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="footer-head">Connect</h2>
-        <ul class="footer-list">
-          <li><a href="mailto:Contactcoth@yahoo.com">Contactcoth@yahoo.com</a></li>
-          <li><a href="tel:+16188953229">(618) 895-3229</a></li>
-          <li><a href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">YouTube</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="footer-head">Gather</h2>
-        <p class="footer-times">
-          <strong>Sundays</strong> · 10:00 AM<br><br>
-          110 Industrial Drive<br>
-          Wayne City, Illinois 62895
-        </p>
-      </div>
-    </div>
-    <div class="end-credits">
-      <span>Church of the Harvest</span>
-      <span>110 Industrial Drive · Wayne City, Illinois 62895</span>
-      <span>(618) 895-3229</span>
-      <span>Sundays · 10:00 AM</span>
-      <span>Est. 1989</span>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Church of the Harvest. All welcome — we mean it.</span>
-    </div>
-  </div>
-</footer>
-</div><!-- /smooth-content -->
-</div><!-- /smooth-wrapper -->
-
-<div class="toast" role="status" aria-live="polite"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
 <script>
 (function () {
   'use strict';
+  var doc = document.documentElement;
+  var track = document.getElementById('track');
+  /* No track, or a browser without the observer: take the class straight back
+     off rather than waiting on the head script's timeout, and let the page be
+     the plain vertical document it was authored as. */
+  if (!track || !('IntersectionObserver' in window)) { doc.classList.remove('js'); return; }
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
-  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia('(hover:none),(pointer:coarse)').matches;
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
 
-  /* ---------- Router ---------- */
-  var VIEWS = ['home', 'about', 'events', 'visit', 'media'];
-  var TITLES = {
-    home: 'Church of the Harvest — Wayne City, Illinois',
-    about: 'Our Story — Church of the Harvest',
-    events: 'Events — Church of the Harvest',
-    visit: 'Plan Your Visit — Church of the Harvest',
-    media: 'Media — Church of the Harvest'
-  };
-  var current = null;
-  var transitioning = false;
+  var COTH = window.COTH = { reduce: reduce, coarse: coarse };
 
-  function routeFromHash() {
-    var h = location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
-    return VIEWS.indexOf(h) !== -1 ? h : 'home';
+  /* Independent components share this one script. A throw inside the dust
+     field must not take the track down with it, so every block is called
+     through here and a failure is isolated and reported. */
+  function safe(name, fn) {
+    try { fn(); }
+    catch (e) { if (window.console && console.warn) console.warn('[coth] ' + name + ' failed:', e); }
   }
 
-  function setActiveNav(name) {
-    $$('.nav-link, .m-link, .footer-list a').forEach(function (a) {
-      var view = a.getAttribute('data-view');
-      if (!view) return;
-      var is = view === name;
-      a.classList.toggle('is-active', is);
-      if (is) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
-    });
+  /* The stylesheet has hidden every .rv on the strength of html.js. This is
+     what gives them back, so it is claimed before anything else can throw. */
+  COTH.revealed = true;
+
+  /* Narrative motion is one-shot. A panel that has been reached keeps its
+     content; a visitor returning in the same session gets the page whole. */
+  var SEEN_KEY = 'coth:seen:' + location.pathname;
+  var seenAll = false;
+  try { seenAll = !!window.sessionStorage.getItem(SEEN_KEY); } catch (e) {}
+  window.addEventListener('pagehide', function () {
+    try { window.sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+  });
+
+  var HOURS = [
+    { id:'p-watch',   time:'Watch',        label:'Sermons' },
+    { id:'p-about',   time:'Our Story',    label:'Since 1989' },
+    { id:'p-home',    time:'Home',         label:'Church of the Harvest' },
+    { id:'p-visit',   time:'Plan a Visit', label:'Sundays 10 AM' },
+    { id:'p-connect', time:'Connect',      label:'Facebook · Giving' }
+  ];
+  var HOME_IDX = 2;
+  var panels = HOURS.map(function (h) { return document.getElementById(h.id); });
+  /* ---- the dock ---- */
+  var dock = document.getElementById('dock');
+  var dockPill = document.getElementById('dockPill');
+  var dockSun = document.getElementById('dockSun');
+  var dockItems = $$('.dock-it', dock);
+  function placePill(i) {
+    var it = dockItems[i];
+    if (!it) return;
+    dockPill.style.left = it.offsetLeft + 'px';
+    dockPill.style.width = it.offsetWidth + 'px';
   }
 
-  function revealVisible(scope) {
-    $$('[data-reveal]:not(.revealed)', scope).forEach(function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
-        el.classList.add('revealed');
-        if (io) io.unobserve(el);
-      }
-    });
-  }
+  /* =====================================================================
+     THE FIELD
+     Dust in the air of the painted world, not stars in a void: size
+     variance, a light direction, and settling rather than rising. Flat
+     rgba fills only, no gradient and no glow. It is the one ambient system
+     on the page, and it is coupled to travel rather than its own clock.
 
-  function show(name, instant) {
-    if (name === current) return;
-    if (transitioning) return; // swap() re-checks the hash when it finishes
-    var next = document.getElementById('view-' + name);
-    if (!next) return;
-    var prev = current ? document.getElementById('view-' + current) : null;
-    var animate = !instant && !reduceMotion.matches && prev;
-    current = name;
-    transitioning = true;
-    document.title = TITLES[name];
-    setActiveNav(name);
-    closeMenu();
+     Everything the estate build derived vertically is turned on its side
+     here: depth parallax runs along the journey, and the disturbance a
+     move leaves behind is thrown perpendicular to it, which is up.
+     ================================================================== */
+  /* the world, and how far along it we are — both read by the field below */
+  var worldImg = document.getElementById('worldImg');
+  var hedgeStrip = document.getElementById('hedgeStrip');
+  var lastT = 0;
 
-    function swapCore() {
-      if (prev) prev.classList.remove('active', 'exit');
-      next.classList.add('active');
-      if (smoother) { smoother.scrollTop(0); } else { window.scrollTo(0, 0); }
-      onScrollFrame();
-      if (window.ScrollTrigger && gsapReady) ScrollTrigger.refresh();
-      revealVisible(next);
-      if (!instant) {
-        var h1 = next.querySelector('h1');
-        if (h1) h1.focus({ preventScroll: true });
-      }
+  var stir = null, unstir = null, wander = function () { return 0; };
+  safe('field', function () {
+    var cv = document.getElementById('field');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+
+    var W = 0, H = 0, dpr = 1;
+    var dust = [];
+    var COUNT = window.innerWidth < 720 ? 110 : 190;
+
+    var GOLD = [201, 169, 106];
+    var IVORY = [242, 234, 217];
+    var AMBER = [176, 132, 72];
+
+    /* The shaft is a property of the painting, not the screen: it is pinned
+       to the break in the panorama, so travelling walks the light across the
+       glass the way passing a window does. */
+    /* PANO_LX is measured off the finished painting, not guessed: it is the
+       centroid of its brightest columns, where the storm actually breaks. */
+    var PANO_LX = 0.356, LY = -0.10, ANG = 0.19, SPREAD = 0.25;
+    var shaftX = PANO_LX;
+
+    var ptr = { x: -9999, y: -9999, spd: 0, on: false };
+
+    function litness(x, y) {
+      var nx = x / W, ny = y / H;
+      var dx = nx - shaftX, dy = ny - LY;
+      var perp = Math.abs(dx * Math.cos(ANG) - dy * Math.sin(ANG));
+      var u = perp / SPREAD;
+      return Math.exp(-u * u * 2.1) * (1 - 0.34 * ny);
     }
-    function finish() {
-      transitioning = false;
-      var want = routeFromHash();
-      if (want !== current) show(want);
-    }
 
-    var wipeEl = document.querySelector('.wipe');
-    if (animate && gsapReady && wipeEl) {
-      // Cinematic wipe: cedar-edged panel sweeps up, page changes beneath it
-      gsap.timeline({ onComplete: finish })
-        .set(wipeEl, { yPercent: 103 })
-        .to(wipeEl, { yPercent: 0, duration: 0.42, ease: 'power3.in' })
-        .add(swapCore)
-        .to(wipeEl, { yPercent: -103, duration: 0.6, ease: 'power3.out' }, '+=0.08')
-        .set(wipeEl, { yPercent: 103 });
-    } else if (animate) {
-      prev.classList.add('exit');
-      setTimeout(function () {
-        swapCore();
-        next.classList.add('enter');
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            next.classList.add('enter-active');
-            setTimeout(function () {
-              next.classList.remove('enter', 'enter-active');
-              finish();
-            }, 450);
-          });
+    function seed() {
+      dust.length = 0;
+      for (var i = 0; i < COUNT; i++) {
+        var roll = Math.random();
+        var settling = roll > 0.34;      /* two thirds settle, a third rides a thermal */
+        /* squared distribution: mostly near-invisible, a few catch the light */
+        var r = 0.35 + Math.pow(Math.random(), 2.4) * 2.9;
+        dust.push({
+          x: Math.random() * W, y: Math.random() * H, r: r,
+          /* depth, read off size: a big mote is a near mote, and near things
+             sweep past faster than far ones. This is the parallax. */
+          z: 0.16 + ((r - 0.35) / 2.9) * 0.84,
+          vx: (Math.random() - 0.5) * 0.10,
+          vy: settling ? (0.015 + Math.random() * 0.09) : -(0.02 + Math.random() * 0.07),
+          a: 0.14 + Math.random() * 0.30,
+          ph: Math.random() * 6.2832,
+          sw: 0.10 + Math.random() * 0.22,
+          hot: 0,
+          c: roll < 0.56 ? GOLD : (roll < 0.86 ? AMBER : IVORY)
         });
-      }, 250);
-    } else {
-      swapCore();
-      finish();
-    }
-  }
-
-  window.addEventListener('hashchange', function () {
-    if (location.hash && location.hash !== '#' && location.hash.charAt(1) !== '/') return;
-    show(routeFromHash());
-  });
-
-  /* ---------- Skip link ---------- */
-  var skip = document.getElementById('skip-link');
-  var main = document.getElementById('main');
-  if (skip && main) {
-    skip.addEventListener('click', function (e) {
-      e.preventDefault();
-      main.focus({ preventScroll: false });
-      main.scrollIntoView();
-    });
-  }
-
-  /* ---------- Scroll reveals ---------- */
-  $$('[data-reveal-group]').forEach(function (group) {
-    $$('[data-reveal]', group).forEach(function (el, i) {
-      if (!el.style.getPropertyValue('--d')) {
-        el.style.setProperty('--d', (i * 0.08).toFixed(2) + 's');
       }
+    }
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var box = cv.getBoundingClientRect();
+      W = Math.max(1, Math.round(box.width));
+      H = Math.max(1, Math.round(box.height));
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      COUNT = W < 720 ? 110 : 190;
+      seed();
+    }
+
+    function paint() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < dust.length; i++) {
+        var p = dust[i];
+        /* a mote is only as bright as the light reaching it */
+        var a = p.a * (0.09 + 0.91 * litness(p.x, p.y)) * (1 + p.hot * 1.7);
+        if (a < 0.012) continue;
+        if (a > 1) a = 1;
+        ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + a.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();                       /* flat fill, no shadowBlur, no glow */
+      }
+    }
+
+    var clock = 0;
+    var lastScroll = track.scrollLeft;
+    var swirl = 0;
+    var running = false;
+
+    /* the flock rides this same clock, so the world has one breath, not two */
+    wander = function (phase) { return Math.sin(clock + phase) * 3; };
+
+    function step() {
+      clock += 0.006;
+
+      var now = track.scrollLeft;
+      var dx = now - lastScroll;
+      lastScroll = now;
+      /* clamp so a jump to a panel does not fling the whole field at once */
+      if (dx > 260) dx = 260; else if (dx < -260) dx = -260;
+      /* the disturbance builds while you travel and settles when you stop */
+      swirl = swirl * 0.90 + dx * 0.10;
+
+      /* the light is fixed to the painting, so it crosses the glass as the
+         world pans behind the panels */
+      if (worldImg && worldImg.clientWidth > W) {
+        shaftX = (PANO_LX * worldImg.clientWidth - lastT * (worldImg.clientWidth - W)) / W;
+      }
+
+      ptr.spd *= 0.86;
+
+      for (var i = 0; i < dust.length; i++) {
+        var p = dust[i];
+        p.x -= dx * p.z * 0.34;                       /* parallax along the journey */
+        p.x += p.vx + Math.sin(clock + p.ph) * p.sw * 0.06;
+        p.y += p.vy - swirl * p.z * p.sw * 0.05;      /* the wake lifts, across travel */
+
+        p.hot *= 0.93;
+        if (ptr.on) {
+          var ax = p.x - ptr.x, ay = p.y - ptr.y;
+          var d2 = ax * ax + ay * ay;
+          if (d2 < 19600) {                     /* 140px */
+            var d = Math.sqrt(d2) || 1;
+            var f = 1 - d / 140;
+            var push = f * f * (0.5 + ptr.spd * 0.11) * p.z;
+            p.x += (ax / d) * push;
+            p.y += (ay / d) * push;
+            if (f > p.hot) p.hot = f * 0.85;
+          }
+        }
+
+        if (p.x < -6) p.x = W + 6; else if (p.x > W + 6) p.x = -6;
+        if (p.y < -6) p.y = H + 6; else if (p.y > H + 6) p.y = -6;
+      }
+      paint();
+      /* the pieces of the world breathe on the same clock as the air around
+         them, so nothing on the page is frozen while the dust drifts */
+      for (var k = 0; k < flock.length; k++) {
+        flock[k].firstElementChild.style.setProperty(
+          '--w', (Math.sin(clock * 1.7 + k * 1.3) * 3).toFixed(2) + 'px');
+      }
+      if (running) window.requestAnimationFrame(step);
+    }
+
+    function start() { if (!running && !reduce) { running = true; window.requestAnimationFrame(step); } }
+    function stop() { running = false; }
+
+    size();
+    if (reduce) paint(); else start();
+
+    /* a hidden tab has no air to move */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
     });
+
+    var rt = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(rt);
+      rt = window.setTimeout(function () { size(); if (reduce) paint(); }, 160);
+    });
+
+    stir = function (x, y, spd) {
+      ptr.x = x; ptr.y = y; ptr.on = true;
+      if (spd > ptr.spd) ptr.spd = spd > 26 ? 26 : spd;
+    };
+    unstir = function () { ptr.on = false; };
+    COTH.stir = stir; COTH.unstir = unstir;
+
+    /* the pointer stirs the air it passes through */
+    if (!coarse && !reduce) {
+      var px = 0, py = 0, seenPtr = false;
+      document.addEventListener('pointermove', function (e) {
+        var spd = seenPtr ? Math.abs(e.clientX - px) + Math.abs(e.clientY - py) : 0;
+        px = e.clientX; py = e.clientY; seenPtr = true;
+        stir(px, py, spd);
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () { unstir(); });
+    }
   });
 
-  var io = null;
-  if ('IntersectionObserver' in window) {
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -3% 0px' });
-    $$('[data-reveal]').forEach(function (el) { io.observe(el); });
-  } else {
-    $$('[data-reveal]').forEach(function (el) { el.classList.add('revealed'); });
-  }
+  /* ---- the world moves with the track ---- */
+  var flock = $$('.fl');
+  var current = -1, ticking = false;
 
-  /* ---------- Header state ---------- */
-  var header = $('.site-header');
-  var ticking = false;
-  function onScrollFrame() {
-    header.classList.toggle('scrolled', window.scrollY > 40);
-  }
-  window.addEventListener('scroll', function () {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(function () { onScrollFrame(); ticking = false; });
+  function render() {
+    ticking = false;
+    var max = track.scrollWidth - track.clientWidth;
+    var x = track.scrollLeft;
+    var t = max > 0 ? Math.min(1, Math.max(0, x / max)) : 0;
+    lastT = t;
+    document.documentElement.style.setProperty('--t', t.toFixed(4));
+
+    if (!reduce) {
+      var wSpan = worldImg.clientWidth - window.innerWidth;
+      if (wSpan > 0) worldImg.style.transform = 'translateX(' + (-t * wSpan).toFixed(1) + 'px)';
+      var hSpan = hedgeStrip ? hedgeStrip.scrollWidth - window.innerWidth : 0;
+      if (hSpan > 0) hedgeStrip.style.transform = 'translateX(' + (-t * hSpan).toFixed(1) + 'px)';
+      /* Journey-space: each piece holds a position across the whole 500vw of
+         travel and moves at its own speed, so it crosses panel seams freely.
+         The rise and fall is welded to travel rather than looping on a clock
+         of its own: the dust is the only thing on this page that moves while
+         you are still, and it does the breathing for all of them. */
+      flock.forEach(function (o, i) {
+        var vw = window.innerWidth / 100;
+        var sx = parseFloat(o.dataset.x) * vw - x * parseFloat(o.dataset.speed);
+        var sy = parseFloat(o.dataset.y) * window.innerHeight / 100
+               + Math.sin(t * 6.2832 * 1.5 + i) * 10;
+        o.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)';
+      });
     }
+
+    dockSun.style.left = (10 + t * (dock.clientWidth - 26)).toFixed(1) + 'px';
+
+    var mid = x + track.clientWidth / 2, idx = 0;
+    panels.forEach(function (pn, i) { if (pn.offsetLeft <= mid) idx = i; });
+    if (idx !== current) {
+      current = idx;
+      dockItems.forEach(function (b, k) { b.classList.toggle('now', k === idx); });
+      placePill(idx);
+      panels.forEach(function (pn, k) {
+        pn.classList.toggle('live', k === idx);
+        if (k === idx) pn.classList.add('seen');   /* one-shot: never removed */
+        $$('video', pn).forEach(function (v) {
+          if (k === idx && !reduce) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(function(){}); }
+          else v.pause();
+        });
+      });
+      /* arriving at Watch is itself reason enough to fetch the turntable,
+         since a panel that never scrolls never trips the observer */
+      if (HOURS[idx].id === 'p-watch' && crossBegin) crossBegin();
+      /* a new page always opens at its top, so the bar comes back with it */
+      var lintel = document.querySelector('.lintel');
+      if (lintel) lintel.classList.toggle('away', panels[idx].scrollTop > 40);
+      if (history.replaceState) history.replaceState(null, '', '#' + HOURS[idx].id);
+    }
+  }
+  track.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(render); }
   }, { passive: true });
 
-  /* ---------- Scroll choreography (GSAP ScrollTrigger) ---------- */
-  var gsapReady = typeof window.gsap !== 'undefined' &&
-                  typeof window.ScrollTrigger !== 'undefined' &&
-                  !reduceMotion.matches;
-  var smoother = null;
-  if (gsapReady) {
-    gsap.registerPlugin(ScrollTrigger);
+  /* =====================================================================
+     THE TURNING CROSS
+     Scroll position drives which frame of the turntable is drawn, so the
+     cross turns as the notes ride past and turns back on the way up.
+     Because the mapping is scroll to frame index rather than a clock, there
+     is no loop point to hide. Discrete frames rather than a scrubbed video:
+     seeking a video on every scroll event stutters, decoded images do not.
 
-    // Buttery glide + native data-speed / data-lag depth effects
-    if (typeof window.ScrollSmoother !== 'undefined') {
-      gsap.registerPlugin(ScrollSmoother);
-      smoother = ScrollSmoother.create({
-        wrapper: '#smooth-wrapper',
-        content: '#smooth-content',
-        smooth: 1.15,
-        effects: true
+     The scroll being read is the Watch panel's own, not the window's: on
+     this build every panel is its own vertical scroll container.
+     ================================================================== */
+  var crossBegin = null;
+  safe('cross', function () {
+    var holder = document.getElementById('crossHolder');
+    var canvas = document.getElementById('crossCanvas');
+    if (!holder || !canvas || !canvas.getContext) return;
+
+    var section = document.querySelector('.cross');
+    var pane = section && section.closest('.hour');
+    if (!section || !pane) return;
+
+    var COUNT = parseInt(holder.dataset.frames, 10) || 24;
+    var BASE = holder.dataset.src;
+    /* alpha must stay on: the frames are keyed transparent and the world, its
+       dust and its tooth all show through. clearRect before every draw or the
+       frames stack on top of each other. */
+    var ctx = canvas.getContext('2d');
+    var SIZE = canvas.width;
+
+    var frames = new Array(COUNT);
+    var loaded = 0;
+    var current = -1;
+
+    /* The frames ship OPAQUE on pure black, because a webp carrying an alpha
+       channel costs ~5x the bytes. So the key is done here instead, once per
+       frame at load: alpha = the brightest channel, gained up so the painted
+       subject goes solid and only its faint outer halo stays soft. */
+    function keyed(img) {
+      var c = document.createElement('canvas');
+      c.width = c.height = SIZE;
+      var cx = c.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, 0, 0, SIZE, SIZE);
+      var d = cx.getImageData(0, 0, SIZE, SIZE), p = d.data, i, m;
+      for (i = 0; i < p.length; i += 4) {
+        m = p[i] > p[i + 1] ? p[i] : p[i + 1];
+        if (p[i + 2] > m) m = p[i + 2];
+        m *= 3;
+        p[i + 3] = m > 255 ? 255 : m;
+      }
+      cx.putImageData(d, 0, 0);
+      return c;
+    }
+
+    function draw(i) {
+      if (i === current) return;
+      var f = frames[i];
+      if (!f) return;
+      current = i;
+      ctx.clearRect(0, 0, SIZE, SIZE);
+      ctx.drawImage(f, 0, 0, SIZE, SIZE);
+    }
+
+    /* how much rotation happens per unit of scroll. 1 spreads the full turn
+       across the whole pinned stretch, the slowest complete revolution
+       possible: any lower and the cross unpins mid-turn. */
+    var SPEED = 1;
+
+    function frameForScroll() {
+      var r = section.getBoundingClientRect();
+      var pr = pane.getBoundingClientRect();
+      var total = r.height - pane.clientHeight;
+      if (total <= 0) return 0;
+      var p = ((pr.top - r.top) / total) * SPEED;
+      p = p < 0 ? 0 : (p > 1 ? 1 : p);
+      return Math.min(COUNT - 1, Math.round(p * (COUNT - 1)));
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        draw(frameForScroll());
       });
     }
 
-    // Signature grain line — inks itself down the home page with scroll
-    (function () {
-      var line = $('#view-home .grain-line');
-      if (!line || window.innerWidth < 981) return;
-      var stem = line.querySelector('.stem');
-      var awns = $$('.awn', line);
-      var L = stem.getTotalLength();
-      gsap.set(stem, { strokeDasharray: L, strokeDashoffset: L });
-      gsap.set(awns, { opacity: 0 });
-      var lineTl = gsap.timeline({
-        scrollTrigger: { trigger: '#view-home', start: 'top top', end: 'bottom bottom', scrub: 1 }
-      });
-      lineTl.to(stem, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0);
-      awns.forEach(function (a) {
-        lineTl.to(a, { opacity: 0.45, duration: 0.04 }, parseFloat(a.getAttribute('data-at')) || 0.5);
-      });
-    })();
+    if (reduce) {
+      var one = new Image();
+      one.onload = function () { frames[0] = keyed(one); current = -1; draw(0); };
+      one.src = BASE + '00.webp';
+      return;
+    }
 
-    // Sub-page heroes: slow drift + scale as they leave
-    $$('.page-hero .hero-media').forEach(function (media) {
-      var hero = media.closest('.page-hero');
-      gsap.fromTo(media, { y: 0, scale: 1.06 }, {
-        y: 110, scale: 1.16, ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
-      });
-    });
-    $$('.page-hero .hero-content').forEach(function (c) {
-      gsap.to(c, {
-        yPercent: -30, opacity: 0, ease: 'none',
-        scrollTrigger: { trigger: c.closest('.page-hero'), start: 'top top', end: 'bottom 30%', scrub: true }
-      });
-    });
+    function load(idx) {
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = function () {
+        frames[idx] = keyed(img);
+        loaded++;
+        if (idx === 0) { current = -1; draw(0); }
+        if (loaded === COUNT) { current = -1; draw(frameForScroll()); }
+      };
+      img.onerror = function () { loaded++; };
+      img.src = BASE + (idx < 10 ? '0' + idx : idx) + '.webp';
+    }
 
-    var mmScenes = gsap.matchMedia();
+    /* THE FRAMES ARE NOT FETCHED ON PAGE LOAD.
+       Thirty-two frames is 1.15 MB, and the cross sits inside a panel two
+       stops from where the journey opens. Pulling all of it during the first
+       paint is the wrong trade for a rural congregation on a thin connection.
+       Frame 00 loads immediately, because it is what the canvas shows at
+       rest; the other thirty-one wait until the panel is close. */
+    load(0);
+    var started = false;
+    crossBegin = function () {
+      if (started) return;
+      started = true;
+      for (var i = 1; i < COUNT; i++) load(i);
+    };
 
-    // Desktop: held scenes — pinned hero, full-screen manifesto build
-    // The shot dims as you leave it — no pin, restrained grandeur (all widths)
-    (function () {
-      var homeHero = $('#view-home .hero');
-      if (!homeHero) return;
-      gsap.timeline({
-        scrollTrigger: { trigger: homeHero, start: 'top top', end: 'bottom top', scrub: 0.8 }
-      })
-        .to($('.hero-film', homeHero), { yPercent: 12, scale: 1.06, ease: 'none' }, 0)
-        .to($('.hero-tint', homeHero), { opacity: 0.55, ease: 'none' }, 0)
-        .to($('.hero-card', homeHero), { yPercent: -40, ease: 'none', duration: 0.7 }, 0)
-        .to($('.hero-card', homeHero), { opacity: 0, ease: 'none', duration: 0.7 }, 0)
-        .to($('.hero-credits', homeHero), { opacity: 0, ease: 'none', duration: 0.35 }, 0);
-    })();
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { crossBegin(); io.disconnect(); }
+    }, { root: pane, rootMargin: '200% 0px' });
+    io.observe(section);
 
-    mmScenes.add('(min-width: 768px)', function () {
-      var mani = $('.manifesto');
-      if (mani) {
-        var lines = $$('.mani-line', mani);
-        var mtl = gsap.timeline({
-          scrollTrigger: { trigger: mani, start: 'top top', end: '+=190%', pin: true, scrub: 1 }
+    pane.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  });
+
+  /* ---- the lintel steps aside while a panel is being read ---- */
+  safe('lintel', function () {
+    var lintel = document.querySelector('.lintel');
+    if (!lintel) return;
+    var pending = false;
+    panels.forEach(function (pn) {
+      pn.addEventListener('scroll', function () {
+        if (pending) return;
+        pending = true;
+        window.requestAnimationFrame(function () {
+          pending = false;
+          lintel.classList.toggle('away', pn.classList.contains('live') && pn.scrollTop > 40);
         });
-        lines.forEach(function (line, i) {
-          var words = $$('.w', line);
-          gsap.set(words, { opacity: 0.06, y: 46 });
-          mtl.to(words, { opacity: 1, y: 0, ease: 'none', duration: 1, stagger: 0.28 }, i * 1.05);
-        });
-        mtl.to({}, { duration: 0.55 }); // hold the finished thought
-      }
+      }, { passive: true });
     });
-
-    // Small screens: same story without pinning
-    mmScenes.add('(max-width: 767px)', function () {
-      $$('.mani-line').forEach(function (line) {
-        gsap.fromTo($$('.w', line), { opacity: 0.08, y: 34 }, {
-          opacity: 1, y: 0, ease: 'none', stagger: 0.12,
-          scrollTrigger: { trigger: line, start: 'top 92%', end: 'top 48%', scrub: true }
-        });
-      });
-    });
-
-    // Depth: photos drift inside their frames
-    $$('.photo[data-inner] img').forEach(function (img) {
-      gsap.fromTo(img, { yPercent: -6, scale: 1.13 }, {
-        yPercent: 6, scale: 1.13, ease: 'none',
-        scrollTrigger: { trigger: img.closest('.photo'), start: 'top bottom', end: 'bottom top', scrub: true }
-      });
-    });
-
-    // Feature cards rise and settle
-    $$('[data-rise]').forEach(function (el) {
-      gsap.fromTo(el, { y: 70, scale: 0.955 }, {
-        y: 0, scale: 1, ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 45%', scrub: true }
-      });
-    });
-
-    // Ambient warmth — the charcoal deepens toward cedar as you descend
-    gsap.to('body', {
-      backgroundColor: '#1D1714', ease: 'none',
-      scrollTrigger: { trigger: '#smooth-content', start: 'top top', end: 'max', scrub: true, invalidateOnRefresh: true }
-    });
-
-    // CTA diorama settles from a gentle zoom
-    $$('.cta-art img').forEach(function (media) {
-      gsap.fromTo(media, { scale: 1.08, y: 24 }, {
-        scale: 1, y: 0, ease: 'none',
-        scrollTrigger: { trigger: media.closest('.cta-band'), start: 'top bottom', end: 'center center', scrub: true }
-      });
-    });
-
-    // Photos develop from a mask as they enter
-    $$('.photo, .player-frame, .ministry-card').forEach(function (el) {
-      gsap.fromTo(el, { clipPath: 'inset(12% 9% 12% 9% round 18px)' }, {
-        clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.15, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-      });
-    });
-
-    // Footer end-scene rises once
-    $$('.footer-end').forEach(function (el) {
-      gsap.from(el, {
-        y: 64, opacity: 0, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true }
-      });
-    });
-
-    // Ministries: pinned horizontal gallery (desktop only)
-    var mm = gsap.matchMedia();
-    mm.add('(min-width: 900px)', function () {
-      var track = $('.htrack');
-      var wrap = $('.hwrap');
-      if (!track || !wrap) return;
-      gsap.to(track, {
-        x: function () { return -Math.max(0, track.scrollWidth - window.innerWidth + 48); },
-        ease: 'none',
-        scrollTrigger: {
-          trigger: wrap, start: 'top top',
-          end: function () { return '+=' + Math.max(600, track.scrollWidth - window.innerWidth + 48); },
-          pin: true, scrub: 1, invalidateOnRefresh: true
-        }
-      });
-    });
-
-    window.addEventListener('load', function () {
-      ScrollTrigger.refresh();
-      // Upgrade the hero film to 4K60 on wide screens without data saver
-      var v = document.querySelector('#view-home .hero-video');
-      if (v && v.dataset.hd && window.matchMedia('(min-width: 1200px)').matches &&
-          !(navigator.connection && navigator.connection.saveData)) {
-        var t = v.currentTime || 0;
-        v.src = v.dataset.hd;
-        v.currentTime = t;
-        v.play().catch(function () {});
-      }
-    });
-  }
-
-  /* ---------- Mobile menu (inert background while open) ---------- */
-  var menuBtn = $('.menu-btn');
-  var overlay = $('.mobile-menu');
-  var footer = $('.site-footer');
-
-  function setBackgroundInert(on) {
-    [main, footer].forEach(function (el) {
-      if (!el) return;
-      if (on) { el.setAttribute('inert', ''); } else { el.removeAttribute('inert'); }
-    });
-  }
-  function openMenu() {
-    overlay.classList.add('open');
-    menuBtn.classList.add('open');
-    menuBtn.setAttribute('aria-expanded', 'true');
-    menuBtn.setAttribute('aria-label', 'Close menu');
-    document.body.classList.add('no-scroll');
-    setBackgroundInert(true);
-    if (smoother) smoother.paused(true);
-  }
-  function closeMenu() {
-    if (!overlay.classList.contains('open')) return;
-    overlay.classList.remove('open');
-    menuBtn.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Open menu');
-    document.body.classList.remove('no-scroll');
-    setBackgroundInert(false);
-    if (smoother) smoother.paused(false);
-  }
-  menuBtn.addEventListener('click', function () {
-    if (overlay.classList.contains('open')) { closeMenu(); } else { openMenu(); }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) {
-      closeMenu();
-      menuBtn.focus();
-    }
-  });
-  $$('.m-link', overlay).forEach(function (a) {
-    a.addEventListener('click', closeMenu);
-  });
-  var desktopMq = window.matchMedia('(min-width: 901px)');
-  var mqHandler = function (e) { if (e.matches) closeMenu(); };
-  if (desktopMq.addEventListener) { desktopMq.addEventListener('change', mqHandler); }
-  else if (desktopMq.addListener) { desktopMq.addListener(mqHandler); }
-
-  /* ---------- Accordions ---------- */
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.acc-btn');
-    if (!btn) return;
-    var item = btn.closest('.acc-item');
-    var open = item.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
-  /* ---------- Toast ---------- */
-  var toastEl = $('.toast');
-  var toastTimer = null;
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 4200);
-  }
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-play]')) {
-      toast('The video player connects here at launch. Until then, the best seat is a real one — Sundays at 10:00.');
-    }
-    if (e.target.closest('[data-podcast]')) {
-      toast('Podcast and social links go live with the site. For now, come say hi in person.');
-    }
-  });
+  /* ---- desktop: vertical wheel travels the morning ---- */
+  /* A panel that is taller than the viewport gets the wheel first, or its own
+     content could never be reached. Only once it has run out of travel in the
+     direction being pushed, and the push has been held there briefly, does the
+     wheel go back to moving the morning sideways. The dwell is what stops a
+     single flick from tearing through a panel and out the far side. */
+  var edgeAt = 0;
+  track.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;  // trackpad horizontal pans natively
 
-  /* ---------- Contact form ---------- */
-  var form = $('.contact-form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      var success = $('.form-success', form);
-      success.textContent = 'Got it. A real person — probably Kristin — will write back within a couple of days.';
-      var btn = $('.btn[type="submit"]', form);
-      if (btn) btn.disabled = true;
-    });
-  }
-
-  /* ---------- Init ---------- */
-  show(routeFromHash(), true);
-  onScrollFrame();
-
-  /* ---------- Opening title ---------- */
-  var intro = $('.intro');
-  if (intro) {
-    if (gsapReady) {
-      var introTl = gsap.timeline({ onComplete: function () { intro.remove(); } });
-      introTl
-        .from('.intro-inner svg', { scale: 0.78, opacity: 0, duration: 0.7, ease: 'power3.out' })
-        .from('.intro-name', { y: 16, opacity: 0, duration: 0.5, ease: 'power3.out' }, '-=0.35')
-        .from('.intro-sub', { opacity: 0, duration: 0.4 }, '-=0.2')
-        .to('.intro-inner', { opacity: 0, y: -24, duration: 0.35, ease: 'power2.in' }, '+=0.5')
-        .to(intro, { yPercent: -100, duration: 0.75, ease: 'power4.inOut' }, '-=0.1');
-      if (current === 'home') {
-        introTl.fromTo('#view-home .hero-film', { scale: 1.06 }, {
-          scale: 1, duration: 2.4, ease: 'power1.out'
-        }, '-=0.55');
-        introTl.from('#view-home .hero-card > *', {
-          y: 24, opacity: 0, stagger: 0.12, duration: 1.0, ease: 'power2.out'
-        }, '-=2.1');
-        introTl.fromTo('#view-home .hero-rule', { scaleX: 0 }, {
-          scaleX: 1, duration: 0.7, ease: 'power2.inOut'
-        }, '-=1.6');
-        introTl.from('#view-home .hero-credits', { opacity: 0, duration: 0.6 }, '-=0.9');
-      }
+    var pane = e.target && e.target.closest ? e.target.closest('.hour') : null;
+    if (pane && pane.scrollHeight > pane.clientHeight + 1) {
+      var atTop = pane.scrollTop <= 0;
+      var atBot = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 1;
+      if ((e.deltaY > 0 && !atBot) || (e.deltaY < 0 && !atTop)) { edgeAt = 0; return; }
+      if (!edgeAt) edgeAt = Date.now();
+      if (Date.now() - edgeAt < 380) { e.preventDefault(); return; }
     } else {
-      intro.remove();
+      edgeAt = 0;
     }
-  }
+
+    e.preventDefault();
+    track.scrollLeft += e.deltaY;
+  }, { passive: false });
+
+  /* ---- keyboard ---- */
+  document.addEventListener('keydown', function (e) {
+    var step = track.clientWidth;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); track.scrollBy({ left: step, behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); track.scrollBy({ left: -step, behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (e.key === 'Home') { e.preventDefault(); track.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (e.key === 'End') { e.preventDefault(); track.scrollTo({ left: track.scrollWidth, behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+
+  /* ---- in-page travel ---- */
+  $$('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var target = document.getElementById(b.dataset.goto);
+      if (target) track.scrollTo({ left: target.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---- boot ---- */
+  /* Each reveal is told its place in its own panel, so a panel arrives as one
+     staggered mass rather than a queue. Capped at 4 by the stylesheet. */
+  panels.forEach(function (pn) {
+    $$('.rv', pn).forEach(function (el, i) { el.style.setProperty('--i', i); });
+  });
+  if (seenAll) panels.forEach(function (pn) { pn.classList.add('seen'); });
+
+  window.addEventListener('resize', function () { placePill(Math.max(0, current)); render(); });
+  var fromHash = location.hash.replace('#', '');
+  var startIdx = HOURS.findIndex(function (h) { return h.id === fromHash; });
+  if (startIdx < 0) startIdx = HOME_IDX;
+  track.scrollLeft = panels[startIdx].offsetLeft;
+  render();
+  panels[startIdx].classList.add('live');
+  panels[startIdx].classList.add('seen');
+
 })();
 </script>
 </body>
