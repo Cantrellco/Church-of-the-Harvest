@@ -1,0 +1,1138 @@
+/* ============================================================================
+   CHURCH OF THE HARVEST — the shared system
+   Wayne City, Illinois.  One stylesheet for every page.
+
+   THE THREE LAWS (see DESIGN.md)
+   1. The home hero is frozen.
+   2. One continuous field: body carries the colour, every body section is
+      transparent, the parchment footer is the single break.
+   3. Motion has three classes and they never mix.
+        Narrative  content arriving  ->  one-shot, triggered, never reverses
+        Device     position or state ->  scrubbed, welded to scroll, reverses
+        None       information       ->  present at first paint, never animates
+      Scrub what indicates position. Trigger what delivers content.
+      Never animate a fact. No infinite loops anywhere: the dust canvas is the
+      only ambient system on this site and it is already coupled to scroll.
+
+   HARD BANS enforced throughout: no CSS gradients (flat rgba only), no glow
+   shadows, no glassmorphism, no pill buttons, no blue, no wood texture,
+   no mix-blend-mode, no magnetic buttons, no tilt, no count-up numbers.
+   ========================================================================= */
+
+/* ----------------------------------------------------------------- fonts
+   Self-hosted rather than loaded from the Google CDN: it removes the only
+   third-party request on the site, drops two DNS/TLS round trips out of the
+   critical path, and means the type cannot change under us.
+
+   Both families are VARIABLE, so one file covers every weight each is used
+   at: three files, 88 KB, against seven static faces. Paths are relative to
+   this stylesheet, which lives in assets/, so ./fonts/ is assets/fonts/.
+
+   GETTING THE RIGHT FILE IS THE WHOLE PROBLEM. Google serves a DIFFERENT
+   build of these woff2s depending on how the CSS is requested: a `curl` or a
+   `fetch()` is handed a variation-stripped copy, and only a real
+   `<link rel=stylesheet>` load is given the one with the outline deltas in
+   it. The stripped copy looks fine (`wOF2` header, an `fvar` table, sensible
+   size) and renders every weight from 200 to 500 identically at 400, quietly
+   flattening the entire type hierarchy. Measured: 0% ink difference across
+   200 to 500, where the correct file gives 58.7%.
+
+   So the files here were captured by watching what Chrome actually requests
+   while rendering the page, not by fetching the CSS and following its URLs.
+   If they are ever refreshed, do it that way, and verify by measuring ink at
+   two weights. It cannot be checked by eye.                                 */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;src:url("./fonts/archivo.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url("./fonts/cormorant-italic.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url("./fonts/cormorant.woff2") format("woff2")}
+
+/* ---------------------------------------------------------------- tokens */
+:root{
+  /* ground and ink */
+  --black:#120E09;          /* the field, a warm umber near-black */
+  --black-deep:#0B0908;     /* the Passion page's darker ground */
+  --parchment:#F2EAD9;      /* 16.1:1 on the field */
+  --parchment-dim:#EDE5D4;
+  --ivory:#E9DFCB;          /* 14.6:1 */
+  --gold:#C9A96A;           /* 8.6:1 */
+  --gold-lit:#D8BC85;
+  --gold-deep:#8A6D3E;      /* large gold text on parchment only */
+  --gold-label:#6E5530;     /* 12px gold on parchment needs this for AA */
+  --ink:#1C1712;
+  --ink-soft:#4A4034;
+
+  /* hairlines */
+  --hair-dark:rgba(28,23,18,.22);
+  --hair-light:rgba(233,223,203,.16);
+  --hair-gold:rgba(201,169,106,.34);
+
+  /* The dim floor. Ivory at .62 alpha over the field measures 6.1:1 and
+     passes AA; .4 measures 3.18:1 and does not. No readable text on this
+     site may sit below .62, and that is why this is a token. */
+  --dim:.62;
+  --on-field:rgba(233,223,203,.82);
+  --on-field-dim:rgba(233,223,203,.62);
+
+  /* --- five curves, each with one job -----------------------------------
+     Quint, not expo: expo front-loads ~90% of its travel into the first
+     third, which reads as a product launch. Quint is the same gesture with
+     less performance in it.                                               */
+  --e-out:cubic-bezier(.22,1,.36,1);      /* arrivals. ~90% of the site */
+  --e-in:cubic-bezier(.5,0,.75,0);        /* exits only, never an arrival */
+  --e-inout:cubic-bezier(.83,0,.17,1);    /* A to B, both ends on screen */
+  --e-micro:cubic-bezier(.33,1,.68,1);    /* under 40px, and colour */
+  --e-lin:linear;                         /* scroll-driven timelines only */
+
+  /* --- seven durations. There is no eighth. --------------------------- */
+  --t-tap:90ms;      /* :active press */
+  --t-micro:140ms;   /* hover-in: colour, border, a few px of travel */
+  --t-ui:260ms;      /* dropdown, accordion, a message arriving */
+  --t-panel:460ms;   /* nav overlay, the ask panel */
+  --t-nav:520ms;     /* the cross-document view transition */
+  --t-veil:700ms;    /* one half of the curtain */
+  --t-rise:820ms;    /* section reveal, editorial line rise */
+
+  /* --- stagger. Duration must be 8x to 15x the step, or a group reads as
+     a queue instead of one moving mass. ---------------------------------- */
+  --s-ui:55ms;       /* grouped UI items, capped at 6 */
+  --s-line:110ms;    /* editorial lines, capped at 4 */
+  --s-word:45ms;     /* words in one line. One element per page, ever. */
+
+  --bar-h:70px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+/* the field colour must be on <html> too, or a cross-document view
+   transition flashes white canvas between pages */
+html{background:var(--black);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--black);
+  color:var(--ivory);
+  font-family:"Archivo",sans-serif;
+  font-weight:300;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* height:auto is load-bearing: every image carries intrinsic width/height
+   attributes to reserve its box, and without this the HTML height wins over
+   any CSS width and the image renders at its full natural height. */
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{text-wrap:balance}
+p{text-wrap:pretty}
+time,.num,.tab{font-variant-numeric:tabular-nums lining}
+a:focus-visible,button:focus-visible,summary:focus-visible,
+[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--gold);outline-offset:3px;border-radius:1px;
+}
+.footer a:focus-visible,.footer button:focus-visible{outline-color:var(--ink)}
+::selection{background:var(--gold);color:var(--black)}
+
+.serif{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+/* The skip link. It is the first focusable thing in the document, so a
+   keyboard or screen-reader user is not made to walk the whole masthead on
+   every page before reaching the words. It stays off-screen until focused
+   rather than being display:none, because a hidden element cannot take
+   focus and the link would then do nothing. */
+.skip{
+  position:fixed;left:12px;top:12px;z-index:100;
+  padding:14px 22px;border-radius:2px;
+  background:var(--gold);color:#1C1712;
+  font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  /* parked off-screen by transform, not by `top`: nothing on this site
+     animates a layout property */
+  translate:0 -260%;
+  transition:translate var(--t-ui) var(--e-out);
+}
+.skip:focus{translate:0 0}
+/* the landing target must not sit under the fixed bar */
+main:focus{outline:none}
+main{scroll-margin-top:calc(var(--bar-h) + 12px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ======================================================================== */
+/*  THE FIELD                                                               */
+/* ======================================================================== */
+.field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+
+/* The one thing outer space cannot have: a surface. Anisotropic noise,
+   denser across than down, so the field reads as primed canvas rather than a
+   void. Static, rasterised once, never animated. Noise is a texture. */
+.tooth{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86 0.42' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:200px 200px;
+}
+
+/* Every body section paints nothing of its own and carries no edge. This is
+   the continuity law expressed as a selector. */
+section,.cases,.case,.finale,.fin-stage,.l-sec,.l-manifesto,.l-beat,.l-proc{
+  background-color:transparent;background-image:none;border-top:0;border-bottom:0;
+}
+
+/* below the fold, let the browser skip what it cannot see */
+.l-sec,.case,.cross,.finale{content-visibility:auto;contain-intrinsic-size:0 720px}
+
+/* ======================================================================== */
+/*  TYPE                                                                    */
+/* ======================================================================== */
+.l-sec{padding:clamp(64px,8vh,104px) 0}
+.l-open{text-align:center;max-width:900px;margin:0 auto clamp(36px,4.5vh,58px)}
+.l-open.left{text-align:left;margin-left:0}
+.l-h2{font-size:clamp(38px,4.4vw,52px);font-weight:200;letter-spacing:-.015em;line-height:1.1;color:var(--parchment)}
+.l-h2 .serif{font-size:1.08em}
+.l-open p{margin:22px auto 0;max-width:56ch;font-size:16px;line-height:1.62;color:var(--on-field-dim)}
+.l-open.left p{margin-left:0}
+h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
+
+.l-chip{
+  display:inline-block;border:1px solid var(--hair-light);border-radius:2px;
+  padding:9px 18px;margin-bottom:26px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
+  color:rgba(233,223,203,.84);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:11px;
+  font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+}
+.eyebrow::before{content:"\2726";font-size:9px;opacity:.9}
+
+/* a hairline broken by the mark: closes a hero, never a section */
+.orn{display:flex;align-items:center;gap:18px;max-width:520px}
+.orn i{flex:1;height:1px;background:var(--hair-gold);display:block}
+.orn b{font-size:10px;font-weight:400;color:var(--gold);opacity:.8}
+
+/* ======================================================================== */
+/*  REVEAL                                                                  */
+/*  The AUTHORED state is the revealed state, so a script failure, a         */
+/*  crawler or Reader mode all get a complete page. The hidden state only    */
+/*  exists once html.js is set, which happens before first paint.            */
+/* ======================================================================== */
+.rv,.rvs>*{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:no-preference){
+  html.js .rv{
+    opacity:0;transform:translateY(20px);
+    transition:opacity var(--t-rise) var(--e-out),transform var(--t-rise) var(--e-out);
+    transition-delay:calc(min(var(--i,0),6) * var(--s-ui));
+  }
+  html.js .rv.in{opacity:1;transform:none}
+
+  html.js .rvs>*{
+    opacity:0;transform:translateY(16px);
+    transition:opacity var(--t-rise) var(--e-out),transform var(--t-rise) var(--e-out);
+    transition-delay:calc(min(var(--i,0),6) * var(--s-ui));
+  }
+  html.js .rvs.in>*{opacity:1;transform:none}
+}
+/* A per-line mask rise (.rl) was built here and is deliberately gone: it was
+   used on nothing, and the site already has three arrival devices (the .rv
+   fade, the word-by-word lit type, and the veil). A fourth would have been a
+   dialect rather than a word. */
+/* under reduced motion a reveal is an opacity crossfade with no travel */
+@media (prefers-reduced-motion:reduce){
+  html.js .rv{opacity:0;transition:opacity 400ms var(--e-lin)}
+  html.js .rv.in{opacity:1}
+}
+
+/* ======================================================================== */
+/*  THE VEIL                                                                */
+/*  One flat parchment plane sweeps down over an empty frame; as it lifts,   */
+/*  the image is behind it. A curtain being drawn, not a fade.               */
+/*  Three uses on the whole site, maximum. Never above the fold.             */
+/*  Every veil moves DOWN: one axis is a grammar, mixed axes are noise.      */
+/* ======================================================================== */
+.veil{position:relative;overflow:hidden}
+.veil>img{display:block;width:100%}
+.veil::after{
+  content:"";position:absolute;inset:0;background:var(--parchment);
+  clip-path:inset(0 0 100% 0);pointer-events:none;
+}
+.veil.on-parchment::after{background:var(--black)}
+@keyframes veil-panel{
+  0%{clip-path:inset(0 0 100% 0)}
+  42%{clip-path:inset(0 0 0 0)}
+  58%{clip-path:inset(0 0 0 0)}
+  100%{clip-path:inset(100% 0 0 0)}
+}
+@keyframes veil-media{from{clip-path:inset(0 0 100% 0);scale:1.03}to{clip-path:inset(0 0 0 0);scale:1}}
+@media (prefers-reduced-motion:no-preference){
+  html.js .veil>img{clip-path:inset(0 0 100% 0)}
+  html.js .veil.in::after{animation:veil-panel 1180ms var(--e-out) both;will-change:clip-path}
+  html.js .veil.in>img{animation:veil-media 1180ms var(--e-out) 60ms both}
+}
+
+/* ======================================================================== */
+/*  BUTTONS — three tiers, three different hovers, so hover is hierarchical  */
+/*  Every hover is asymmetric: 140ms in, ~294ms out. That asymmetry is most  */
+/*  of why an expensive site feels responsive without feeling twitchy.       */
+/* ======================================================================== */
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:14px;
+  padding:18px 30px;border-radius:2px;
+  font-family:"Archivo",sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;cursor:pointer;
+  border:1px solid transparent;
+  transition:color calc(var(--t-micro)*2.1) var(--e-in),
+             border-color calc(var(--t-micro)*2.1) var(--e-in),
+             background-color calc(var(--t-micro)*2.1) var(--e-in);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover,.btn:focus-visible{transition-duration:var(--t-micro);transition-timing-function:var(--e-out)}
+.btn:active{translate:0 1px;transition-duration:var(--t-tap)}
+
+/* the label rolls: the outgoing copy leaves as the incoming arrives, one
+   30ms behind the other so the exit leads */
+.btn .lbl{position:relative;display:block;overflow:hidden;line-height:1.1}
+.btn .lbl i{display:block;font-style:normal;transition:translate var(--t-ui) var(--e-inout)}
+.btn .lbl i+i{position:absolute;inset:0;translate:0 112%;transition-delay:30ms}
+.btn:hover .lbl i:first-child,.btn:focus-visible .lbl i:first-child{translate:0 -112%}
+.btn:hover .lbl i+i,.btn:focus-visible .lbl i+i{translate:0 0}
+.btn .arr{display:block;font-size:14px;line-height:1;transition:translate 220ms var(--e-out)}
+.btn:hover .arr,.btn:focus-visible .arr{translate:4px -4px}
+
+/* primary: one per page. The label rolls; the plane stays put. */
+.btn-gold{background:var(--gold);color:#1C1712;border-color:var(--gold)}
+.btn-gold:hover,.btn-gold:focus-visible{background:var(--gold-lit);border-color:var(--gold-lit)}
+
+/* secondary: a solid gold plane sweeps up behind the label, and retracts out
+   the opposite edge on leaving, so the sweep is one continuous move. This is
+   the veil again at a smaller scale, which is why the button reads as this
+   site's rather than a UI kit's. */
+.btn-line{
+  overflow:hidden;border-color:var(--hair-gold);color:var(--gold);background:transparent;
+}
+.btn-line::before{
+  content:"";position:absolute;inset:0;z-index:0;background:var(--gold);
+  transform:scaleY(0);transform-origin:top;
+  transition:transform calc(var(--t-ui)*.6) var(--e-in);
+}
+.btn-line>*{position:relative;z-index:1}
+.btn-line:hover::before,.btn-line:focus-visible::before{
+  transform:scaleY(1);transform-origin:bottom;
+  transition:transform var(--t-ui) var(--e-out);
+}
+.btn-line:hover,.btn-line:focus-visible{color:#1C1712;border-color:var(--gold);transition-delay:80ms}
+
+/* on the parchment footer the polarity flips */
+.btn-ink{overflow:hidden;border-color:var(--hair-dark);color:var(--ink);background:transparent}
+.btn-ink::before{
+  content:"";position:absolute;inset:0;z-index:0;background:var(--ink);
+  transform:scaleY(0);transform-origin:top;
+  transition:transform calc(var(--t-ui)*.6) var(--e-in);
+}
+.btn-ink>*{position:relative;z-index:1}
+.btn-ink:hover::before,.btn-ink:focus-visible::before{transform:scaleY(1);transform-origin:bottom;transition:transform var(--t-ui) var(--e-out)}
+.btn-ink:hover,.btn-ink:focus-visible{color:var(--parchment);border-color:var(--ink);transition-delay:80ms}
+
+/* tertiary: a rule that draws itself in full gold */
+.go{
+  position:relative;display:inline-flex;align-items:baseline;gap:11px;
+  padding-bottom:9px;font-size:12px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ivory);
+  transition:color calc(var(--t-micro)*2.1) var(--e-in);
+}
+.go::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(233,223,203,.22)}
+.go::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform calc(var(--t-ui)*.6) var(--e-in);
+}
+.go .arr{font-size:14px;transition:translate 220ms var(--e-out)}
+.go:hover,.go:focus-visible{color:var(--gold);transition-duration:var(--t-micro);transition-timing-function:var(--e-out)}
+.go:hover::after,.go:focus-visible::after{transform:scaleX(1);transform-origin:left;transition:transform 420ms var(--e-out)}
+.go:hover .arr,.go:focus-visible .arr{translate:4px -4px}
+
+/* ======================================================================== */
+/*  THE PAINTED OBJECT                                                      */
+/*  Every accent piece is one of these: an oil-painted object photographed   */
+/*  on pure black and keyed to real transparency, so the field's dust drifts */
+/*  behind and through it. Never a sticker on a box.                         */
+/* ======================================================================== */
+/* These are trimmed to their own bounding box, so their aspect ratios differ
+   wildly. Anywhere several appear together they must be sized by HEIGHT and
+   contained, or a tall lantern reads as half the weight of a wide open book. */
+.obj{display:block;pointer-events:none;user-select:none;object-fit:contain}
+.empty .obj{height:clamp(90px,10vw,124px);width:auto;object-fit:contain}
+
+.ph-obj{
+  position:absolute;z-index:0;pointer-events:none;
+  right:0;top:0;width:clamp(200px,25vw,360px);
+  translate:17% -17%;rotate:13deg;
+  opacity:.6;
+}
+@media (max-width:720px){.ph-obj{width:190px;opacity:.34;translate:28% -22%}}
+
+/* ======================================================================== */
+/*  THE INTERIOR PAGE HERO                                                   */
+/*  No banner, no photograph, no seam: the field runs from pixel zero. The    */
+/*  page's own name stands behind the words as a giant ghost, and one         */
+/*  painted object leans in off the top corner.                              */
+/* ======================================================================== */
+.ph{
+  position:relative;overflow:hidden;
+  padding:calc(var(--bar-h) + clamp(58px,11vh,116px)) 0 clamp(48px,7vh,84px);
+}
+.ph-ghost::before{content:attr(data-ghost)}
+.ph-ghost{
+  position:absolute;left:0;top:-.06em;z-index:0;
+  padding:0 clamp(20px,4vw,56px);
+  font-weight:200;font-size:clamp(96px,20vw,258px);line-height:.8;letter-spacing:-.045em;
+  color:rgba(242,234,217,.05);
+  pointer-events:none;user-select:none;white-space:nowrap;
+}
+.ph-in{position:relative;z-index:1}
+.ph h1{
+  margin-top:26px;max-width:15ch;
+  font-weight:200;font-size:clamp(42px,6.2vw,84px);line-height:1;letter-spacing:-.026em;
+  color:var(--parchment);
+}
+.ph h1 .serif{font-size:1.07em;letter-spacing:-.01em}
+.ph .lead{margin-top:26px;max-width:58ch;font-size:clamp(16px,1.35vw,18.5px);line-height:1.6;color:var(--on-field)}
+.ph .orn{margin-top:clamp(38px,6vh,64px)}
+@media (max-width:720px){
+  .ph h1{max-width:none}
+  /* at this size the ghost is shorter than the bar, so anchored to the top
+     of the page it would sit entirely behind it and never be seen */
+  .ph-ghost{font-size:clamp(84px,24vw,150px);top:calc(var(--bar-h) - 8px)}
+}
+
+/* ======================================================================== */
+/*  THE BAR + THE OVERLAY MENU                                              */
+/* ======================================================================== */
+.bar{
+  position:fixed;left:0;right:0;top:0;z-index:60;height:var(--bar-h);
+  display:flex;align-items:center;
+  /* opaque, not translucent. Blur is banned as glassmorphism, and at any
+     alpha below 1 the parchment type behind it bleeds through legibly. */
+  background:#130F0A;
+  border-bottom:1px solid rgba(201,169,106,.22);
+  translate:0 -102%;
+  transition:translate 300ms var(--e-out);
+}
+.bar.on,.bar.static{translate:0 0}
+.bar.static.hide{translate:0 -102%}
+.bar-in{
+  width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+/* the read-progress rule, welded to the document's own scroll. Zero JS. */
+.bar-rule{
+  position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--gold);
+  transform:scaleX(0);transform-origin:0 50%;
+}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .bar-rule{animation:barfill var(--e-lin) both;animation-timeline:scroll(root block)}
+    @keyframes barfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+.bar-mark{
+  font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:400;
+  letter-spacing:.34em;text-indent:.34em;color:var(--parchment);
+  transition:color calc(var(--t-micro)*2.1) var(--e-in);
+}
+.bar-mark:hover{color:var(--gold);transition-duration:var(--t-micro)}
+.bar-nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px)}
+.bar-nav a{
+  position:relative;font-size:14px;font-weight:300;color:rgba(233,223,203,.82);
+  padding:6px 0;transition:color calc(var(--t-micro)*2.1) var(--e-in);
+}
+.bar-nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform calc(var(--t-ui)*.6) var(--e-in);
+}
+.bar-nav a:hover{color:var(--parchment);transition-duration:var(--t-micro)}
+.bar-nav a:hover::after{transform:scaleX(1);transform-origin:left;transition:transform 420ms var(--e-out)}
+.bar-nav a[aria-current="page"]{color:var(--gold)}
+.bar-nav a[aria-current="page"]::after{transform:scaleX(1)}
+.bar-cta{display:none}
+@media (min-width:1120px){.bar-cta{display:inline-flex;padding:12px 20px}}
+
+/* the trigger is the WORD, with a rule under it. A bigger target, a better
+   label, and typographically consistent with everything else. */
+.bar-burger{
+  position:relative;display:flex;align-items:center;gap:12px;padding:12px 2px;min-height:44px;
+  font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--parchment);
+}
+.bar-burger .rules{display:block;width:22px}
+/* the short rule lengthens on hover by scaling from its right edge, not by
+   animating width: nothing here may animate a layout property */
+.bar-burger .rules i{
+  display:block;height:1px;background:currentColor;margin:5px 0;
+  transform-origin:right center;
+  transition:transform calc(var(--t-micro)*2.1) var(--e-in);
+}
+.bar-burger .rules i:nth-child(2){transform:scaleX(.636)}
+.bar-burger:hover .rules i:nth-child(2){transform:scaleX(1);transition-duration:var(--t-micro)}
+@media (min-width:1000px){.bar-burger{display:none}}
+@media (max-width:999px){.bar-nav{display:none}}
+
+/* --- the overlay: a solid plane wiping down, then the links rising ------ */
+.nav{
+  position:fixed;inset:0;z-index:90;background:var(--black);
+  display:flex;flex-direction:column;
+  visibility:hidden;clip-path:inset(0 0 100% 0);
+  transition:clip-path 300ms var(--e-in),visibility 0s linear 300ms;
+}
+.nav.on{
+  visibility:visible;clip-path:inset(0 0 0 0);
+  transition:clip-path 520ms var(--e-out),visibility 0s;
+}
+.nav-top{height:var(--bar-h);flex:none;display:flex;align-items:center;border-bottom:1px solid var(--hair-light)}
+.nav-body{flex:1;display:flex;align-items:center;padding:clamp(30px,6vh,70px) 0;overflow-y:auto}
+.nav-grid{
+  width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px);
+  display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(30px,5vw,80px);align-items:center;
+}
+.nav-list{list-style:none}
+.nav-list li{position:relative;border-bottom:1px solid var(--hair-light)}
+.nav-list li::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 520ms var(--e-out);transition-delay:calc(180ms + min(var(--i,0),6) * var(--s-ui));
+}
+.nav.on .nav-list li::after{transform:scaleX(1)}
+.nav-list a{
+  display:flex;align-items:baseline;gap:clamp(16px,2.4vw,34px);
+  padding:clamp(10px,1.6vh,18px) 0;min-height:48px;
+  font-weight:200;font-size:clamp(34px,5.6vw,74px);line-height:1.06;letter-spacing:-.026em;
+  color:var(--parchment);
+  opacity:0;translate:0 22px;
+  transition:opacity 380ms var(--e-out),translate 520ms var(--e-out),color var(--t-micro) var(--e-micro);
+  transition-delay:calc(180ms + min(var(--i,0),6) * var(--s-ui));
+}
+.nav.on .nav-list a{opacity:1;translate:0 0}
+.nav-list a .n{font-size:12px;font-weight:400;letter-spacing:.2em;color:var(--gold);opacity:.7;flex:none}
+/* the italic understudy waiting behind each word */
+.nav-list a .w{position:relative;display:block}
+.nav-list a .w em{
+  position:absolute;left:0;top:0;font-family:"Cormorant Garamond",serif;font-style:italic;
+  font-size:1.07em;color:var(--gold);white-space:nowrap;
+  opacity:0;translate:0 .09em;
+  transition:opacity var(--t-micro) var(--e-micro),translate var(--t-micro) var(--e-micro);
+}
+.nav-list a .w b{font-weight:200;transition:opacity var(--t-micro) var(--e-micro)}
+.nav-list a:hover .w b,.nav-list a:focus-visible .w b{opacity:0}
+.nav-list a:hover .w em,.nav-list a:focus-visible .w em{opacity:1;translate:0 0}
+.nav.closing .nav-list a,.nav.closing .nav-list li::after{transition-delay:0s;transition-duration:300ms}
+
+.nav-side{display:flex;flex-direction:column;gap:clamp(24px,3.4vh,38px);opacity:0;transition:opacity 380ms var(--e-out) .34s}
+.nav.on .nav-side{opacity:1}
+.nav-side h2,.nav-side .foot-h{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.nav-side p,.nav-side a{font-size:15.5px;line-height:1.62;color:var(--on-field)}
+.nav-side a:hover{color:var(--gold)}
+.nav-obj{width:180px;opacity:.5;margin-top:6px}
+@media (max-width:900px){
+  .nav-grid{grid-template-columns:1fr;gap:34px}
+  .nav-obj{display:none}
+  .nav-body{align-items:flex-start}
+}
+
+/* ======================================================================== */
+/*  CARDS                                                                   */
+/*  These are framed pictures hanging on a wall, and walls do not move.      */
+/*  Only the brushwork drifts inside the frame. No lift, no tilt, no shadow  */
+/*  (a shadow is invisible on this field, so it would not even function).    */
+/* ======================================================================== */
+.card{
+  position:relative;display:flex;flex-direction:column;
+  border:1px solid var(--hair-light);border-radius:2px;
+  padding:clamp(24px,2.6vw,36px);
+  transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
+}
+.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;border-radius:2px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+/* the tick: two hairlines drawing an L into the top-right corner */
+.card .tick{position:absolute;top:-1px;right:-1px;width:26px;height:26px;pointer-events:none}
+.card .tick::before,.card .tick::after{content:"";position:absolute;background:var(--gold);transition:transform calc(var(--t-ui)*.6) var(--e-in)}
+.card .tick::before{top:0;right:0;height:1px;width:100%;transform:scaleX(0);transform-origin:right}
+.card .tick::after{top:0;right:0;width:1px;height:100%;transform:scaleY(0);transform-origin:top}
+.card:hover,.card:focus-within{border-color:rgba(201,169,106,.52);transition-duration:var(--t-micro)}
+.card:hover .tick::before,.card:focus-within .tick::before{transform:scaleX(1);transition:transform 420ms var(--e-out)}
+.card:hover .tick::after,.card:focus-within .tick::after{transform:scaleY(1);transition:transform 420ms var(--e-out) .1s}
+
+.card h3{font-size:clamp(21px,2vw,27px);font-weight:200;letter-spacing:-.012em;line-height:1.18;color:var(--parchment)}
+.card h3 .serif{font-size:1.08em}
+.card p{margin-top:14px;font-size:15.5px;line-height:1.64;color:var(--on-field-dim);max-width:52ch}
+.card .idx{display:block;margin-bottom:20px;font-size:11px;letter-spacing:.22em;color:var(--gold);opacity:.85}
+
+  width:100%;height:clamp(200px,26vw,300px);object-fit:cover;
+  filter:sepia(.62) saturate(.84) contrast(1.04);
+  scale:1.001;transition:scale 640ms var(--e-out);
+}
+
+
+/* ======================================================================== */
+/*  LISTS — the site's most-used component                                  */
+/*  A dated hairline-ruled list in warm greys with the reference as the only */
+/*  accent. It scales from six entries to two hundred without a redesign.    */
+/* ======================================================================== */
+.rows{list-style:none;border-top:1px solid var(--hair-light)}
+.row{position:relative;border-bottom:1px solid var(--hair-light)}
+.row>a,.row>.inner{
+  position:relative;display:grid;
+  grid-template-columns:44px 1fr auto;align-items:center;
+  gap:clamp(16px,2vw,32px);min-height:64px;padding:clamp(16px,2.2vh,24px) 0;
+}
+.row .n{font-size:13px;color:var(--on-field-dim);font-variant-numeric:tabular-nums lining}
+.row .t{
+  font-size:clamp(19px,2vw,26px);font-weight:300;line-height:1.24;color:var(--parchment);
+  transition:translate calc(var(--t-micro)*2.1) var(--e-in);
+}
+.row .t .serif{font-size:1.08em}
+.row .m{
+  text-align:right;font-size:13px;color:var(--on-field-dim);
+  font-variant-numeric:tabular-nums lining;
+  transition:color calc(var(--t-micro)*2.1) var(--e-in);
+}
+/* the gold rule drawn over the dim one */
+.row::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform calc(var(--t-ui)*.6) var(--e-in);
+}
+.row:hover .t,.row:focus-within .t{translate:10px 0;transition-duration:var(--t-micro);transition-timing-function:var(--e-micro)}
+.row:hover .n,.row:focus-within .n{color:var(--gold)}
+.row:hover .m,.row:focus-within .m{color:var(--ivory);transition-duration:var(--t-micro)}
+.row:hover::after,.row:focus-within::after{transform:scaleX(1);transform-origin:left;transition:transform 420ms var(--e-out)}
+@media (max-width:640px){
+  .row>a,.row>.inner{grid-template-columns:34px 1fr;row-gap:6px}
+  .row .m{grid-column:2;text-align:left}
+}
+
+/* ======================================================================== */
+/*  ACCORDION — native <details>, one instance on the site (the Visit FAQ)   */
+/*  Doctrine is never collapsed: collapsed doctrine is unsearchable,         */
+/*  unlinkable, unprintable, and reads as concealment.                       */
+/* ======================================================================== */
+.acc{border-top:1px solid var(--hair-light)}
+.acc details{border-bottom:1px solid var(--hair-light)}
+.acc summary{
+  display:flex;align-items:flex-start;gap:clamp(16px,2.2vw,30px);
+  min-height:48px;padding:clamp(20px,2.5vh,28px) 0;cursor:pointer;list-style:none;
+}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .q{
+  flex:1;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+  font-size:clamp(21px,2.2vw,28px);line-height:1.28;color:var(--parchment);
+  transition:translate calc(var(--t-micro)*2.1) var(--e-in);
+}
+.acc summary:hover .q{translate:6px 0;transition-duration:var(--t-micro)}
+/* a hairline plus that becomes a minus: one continuous move, no asset */
+.acc .ico{position:relative;flex:none;width:14px;height:14px;margin-top:.5em}
+.acc .ico::before,.acc .ico::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1px;background:var(--gold)}
+.acc .ico::after{rotate:90deg;transition:rotate var(--t-ui) var(--e-inout)}
+.acc details[open] .ico::after{rotate:0deg}
+.acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t-ui) var(--e-inout)}
+.acc .body>div{overflow:hidden;min-height:0}
+.acc details[open] .body{grid-template-rows:1fr}
+.acc .body p{padding-bottom:2px;max-width:62ch;font-size:16.5px;line-height:1.68;color:var(--on-field)}
+.acc .body>div>*:last-child{margin-bottom:clamp(24px,3vh,32px)}
+.acc .body p+p{margin-top:14px}
+
+/* ======================================================================== */
+/*  DROPDOWN — a select-only combobox, for in-page navigation on a long      */
+/*  document. DOM focus never enters the listbox; aria-activedescendant      */
+/*  moves instead.                                                          */
+/* ======================================================================== */
+/* the floor matters: inside a flex row the control would otherwise shrink to
+   its label and every option would wrap to three lines */
+.drop{position:relative;display:block;min-width:min(258px,78vw);max-width:420px}
+.drop-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:48px;padding:12px 2px;border-bottom:1px solid var(--hair-light);
+  font-size:15px;font-weight:300;color:var(--parchment);text-align:left;
+  transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
+}
+.drop-btn .lab{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;opacity:.85}
+.drop-btn .cv{flex:none;width:9px;height:9px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);rotate:45deg;translate:0 -2px;transition:rotate var(--t-ui) var(--e-inout)}
+.drop.open .drop-btn{border-color:var(--gold);transition-duration:var(--t-micro)}
+.drop.open .drop-btn .cv{rotate:225deg}
+.drop-panel{
+  position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;
+  background:var(--black);border:1px solid var(--hair-gold);border-radius:2px;
+  clip-path:inset(0 0 100% 0);opacity:0;translate:0 4px;visibility:hidden;
+  transition:clip-path calc(var(--t-ui)*.6) var(--e-in),opacity calc(var(--t-ui)*.6) var(--e-in),
+             translate calc(var(--t-ui)*.6) var(--e-in),visibility 0s linear calc(var(--t-ui)*.6);
+}
+.drop.open .drop-panel{
+  clip-path:inset(0 0 0 0);opacity:1;translate:0 0;visibility:visible;
+  transition:clip-path var(--t-ui) var(--e-out),opacity var(--t-ui) var(--e-out),
+             translate var(--t-ui) var(--e-out),visibility 0s;
+}
+.drop-panel ul{list-style:none;max-height:min(46vh,340px);overflow-y:auto}
+.drop-opt{
+  position:relative;display:block;width:100%;text-align:left;
+  min-height:44px;padding:12px 16px 12px 20px;
+  font-size:14.5px;font-weight:300;color:var(--on-field);cursor:pointer;
+  transition:color var(--t-micro) var(--e-micro);
+}
+/* a 1px gold bar in the gutter, never a checkmark glyph and never a fill */
+.drop-opt::before{
+  content:"";position:absolute;left:8px;top:14px;bottom:14px;width:1px;background:var(--gold);
+  transform:scaleY(0);transform-origin:top;transition:transform var(--t-micro) var(--e-micro);
+}
+.drop-opt:hover,.drop-opt.cursor{color:var(--parchment)}
+.drop-opt:hover::before,.drop-opt.cursor::before{transform:scaleY(1)}
+.drop-opt[aria-selected="true"]{color:var(--gold)}
+
+/* ======================================================================== */
+/*  CAROUSEL                                                                */
+/*  Native scroll-snap is the substrate, so the inertia is the platform's    */
+/*  and matches system feel. scroll-padding-inline is what aligns a snapped  */
+/*  slide to the content gutter instead of the viewport edge; that one       */
+/*  property is the difference between designed and default. No dots: a      */
+/*  typeset counter, because dots would be pills.                            */
+/* ======================================================================== */
+.car{position:relative}
+.car-track{
+  display:flex;gap:clamp(16px,1.8vw,24px);list-style:none;
+  overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px;
+}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 clamp(268px,30vw,392px);scroll-snap-align:start}
+@media (max-width:760px){.car-slide{flex:0 0 78vw}}
+.car-foot{display:flex;align-items:center;gap:22px;margin-top:clamp(24px,3vh,36px)}
+.car-rail{position:relative;flex:1;height:1px;background:var(--hair-light)}
+/* The rail is a Device: it reports position, so it is welded to the scroll
+   and carries no transition at all. The scroll is its clock, and a 200ms ease
+   on top would be restarted on every frame of it.
+   --v is the visible fraction of the track, --x the progress offset. Scaling
+   a full-width bar keeps this on the compositor; animating its width would
+   relayout the rail on every scroll event. */
+.car-fill{
+  position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--gold);
+  transform-origin:left center;
+  translate:var(--x,0) 0;
+  scale:var(--v,.3) 1;
+}
+.car-nav{display:flex;gap:8px;flex:none}
+.car-btn{
+  width:46px;height:46px;border:1px solid var(--hair-light);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;color:var(--parchment);
+  transition:border-color calc(var(--t-micro)*2.1) var(--e-in),background-color calc(var(--t-micro)*2.1) var(--e-in),color calc(var(--t-micro)*2.1) var(--e-in);
+}
+.car-btn:hover:not(:disabled){border-color:var(--gold);background:var(--gold);color:#1C1712;transition-duration:var(--t-micro)}
+.car-btn:disabled{opacity:.3;cursor:not-allowed}
+.car-btn .cv{width:9px;height:9px;border-left:1px solid currentColor;border-bottom:1px solid currentColor}
+.car-btn.next .cv{rotate:-135deg;translate:-1px -1px}
+.car-btn.prev .cv{rotate:45deg;translate:-1px -1px}
+.car-count{flex:none;font-size:12.5px;letter-spacing:.14em;color:var(--on-field-dim);font-variant-numeric:tabular-nums lining}
+.car-count b{color:var(--gold);font-weight:400}
+
+/* ======================================================================== */
+/*  EMPTY STATE                                                             */
+/*  A real sentence in the church's voice, one painted object at low weight, */
+/*  and exactly one thing to do. An empty state must not perform.            */
+/* ======================================================================== */
+.empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-block-size:22rem;padding:clamp(40px,6vh,72px) 20px;
+}
+.empty .obj{width:clamp(96px,12vw,132px);opacity:.4;margin-bottom:24px}
+.empty .mk{display:block;width:40px;height:1px;background:var(--gold);margin-bottom:24px;transform:scaleX(0);transform-origin:left;transition:transform 420ms var(--e-out)}
+.empty.in .mk{transform:scaleX(1)}
+.empty h3{font-size:clamp(21px,2.2vw,28px);font-weight:200;color:var(--parchment);letter-spacing:-.012em}
+.empty h3 .serif{font-size:1.08em}
+.empty p{margin-top:14px;max-width:48ch;font-size:15.5px;line-height:1.64;color:var(--on-field-dim)}
+.empty .go,.empty .btn{margin-top:26px}
+
+/* ======================================================================== */
+/*  THE STANDING PANEL                                                      */
+/*  A dashboard on a church site is not KPIs. There is no funnel and no      */
+/*  uptime. The honest version of "the state of things at a glance" is when  */
+/*  the next one is, what time, where, and who to call. It is information,   */
+/*  so it is present at first paint and it never animates in.                */
+/* ======================================================================== */
+.panel{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--hair-gold);border-bottom:1px solid var(--hair-gold);
+}
+.panel>div{
+  padding:clamp(22px,2.6vw,32px) clamp(18px,2vw,28px);
+  border-right:1px solid var(--hair-light);
+}
+.panel>div:last-child{border-right:0}
+.panel dt{font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--on-field-dim)}
+.panel dd{
+  margin-top:14px;font-size:clamp(18px,1.7vw,21px);font-weight:300;line-height:1.32;color:var(--parchment);
+  font-variant-numeric:tabular-nums lining;
+}
+.panel dd small{display:block;margin-top:7px;font-size:13.5px;color:var(--on-field-dim);letter-spacing:.02em}
+.panel dd a{position:relative;transition:color calc(var(--t-micro)*2.1) var(--e-in)}
+.panel dd a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform calc(var(--t-ui)*.6) var(--e-in);
+}
+.panel dd a:hover{color:var(--gold);transition-duration:var(--t-micro)}
+.panel dd a:hover::after{transform:scaleX(1);transform-origin:left;transition:transform 420ms var(--e-out)}
+@media (max-width:960px){
+  .panel{grid-template-columns:repeat(2,1fr)}
+  .panel>div:nth-child(2){border-right:0}
+  .panel>div:nth-child(-n+2){border-bottom:1px solid var(--hair-light)}
+}
+@media (max-width:520px){
+  .panel{grid-template-columns:1fr}
+  .panel>div{border-right:0;border-bottom:1px solid var(--hair-light)}
+  .panel>div:last-child{border-bottom:0}
+}
+
+/* ======================================================================== */
+/*  THE RETICLE                                                             */
+/*  The native cursor is never hidden: system pointer size, high-contrast    */
+/*  pointers and pointer trails all matter for this audience. This is not a  */
+/*  pointer, it is a highlight, and it only exists over a target.            */
+/*  No fill, no blur, no blend mode. A square, like everything else here.    */
+/* ======================================================================== */
+.ret{
+  position:fixed;left:0;top:0;z-index:80;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  translate:-300px -300px;
+  opacity:0;transition:opacity var(--t-ui) var(--e-out);
+}
+.ret i{
+  display:block;width:44px;height:44px;border:1px solid rgba(201,169,106,.85);
+  margin:-22px 0 -22px;
+  scale:.27;transition:scale var(--t-ui) var(--e-out);
+}
+.ret b{
+  font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--parchment);white-space:nowrap;margin-top:22px;
+  opacity:0;transition:opacity var(--t-ui) var(--e-out);
+}
+body.ret-on .ret{opacity:1}
+body.ret-lg .ret i{scale:1}
+body.ret-lg .ret b{opacity:1}
+body.ret-press .ret i{scale:.86}
+@media (hover:none),(pointer:coarse){.ret{display:none}}
+
+/* ======================================================================== */
+/*  ASK — the answering desk                                                */
+/*  No bubbles. The answer is the site's own voice set in the site's own     */
+/*  type with a gold rule down its edge; the question is quiet and right     */
+/*  aligned. That one decision removes most of the bolted-on quality.        */
+/* ======================================================================== */
+.ask-open{
+  position:fixed;right:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:70;
+  display:flex;align-items:center;gap:12px;min-height:48px;
+  padding:10px 20px 10px 12px;
+  background:rgba(15,12,8,.94);border:1px solid var(--hair-gold);border-radius:2px;
+  font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--parchment);
+  transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
+}
+.ask-open:hover{border-color:var(--gold);transition-duration:var(--t-micro)}
+.ask-open .obj{width:30px;flex:none}
+.ask-open[hidden]{display:none}
+/* on a phone the launcher shrinks to the mark and one short word, so it
+   stops sitting across a paragraph of the page it is meant to serve */
+@media (max-width:560px){
+  .ask-open{padding:10px 15px 10px 10px;gap:9px;font-size:11px}
+  .ask-open .obj{width:24px}
+  .ask-open span{font-size:0}
+  .ask-open span::after{content:"Ask";font-size:11px;letter-spacing:.18em}
+}
+
+.ask{
+  position:fixed;right:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:88;
+  width:min(388px,calc(100vw - 32px));height:min(540px,calc(100dvh - 44px));
+  display:flex;flex-direction:column;
+  background:#150F09;border:1px solid var(--hair-gold);border-radius:2px;
+  /* the panel expands from the launcher's own geometry rather than sliding */
+  clip-path:inset(calc(100% - 48px) 0 0 calc(100% - 150px));opacity:0;visibility:hidden;
+  transition:clip-path calc(var(--t-panel)*.6) var(--e-in),opacity calc(var(--t-panel)*.6) var(--e-in),
+             visibility 0s linear calc(var(--t-panel)*.6);
+}
+.ask.on{
+  clip-path:inset(0 0 0 0);opacity:1;visibility:visible;
+  transition:clip-path var(--t-panel) var(--e-out),opacity var(--t-panel) var(--e-out),visibility 0s;
+}
+@media (max-width:640px){
+  .ask{right:0;bottom:0;width:100vw;height:100dvh;border-width:1px 0 0}
+}
+.ask-head{flex:none;display:flex;align-items:center;gap:13px;padding:16px 14px 16px 18px;border-bottom:1px solid var(--hair-light)}
+.ask-head .obj{width:28px;flex:none}
+.ask-head .ti{flex:1;min-width:0}
+.ask-head .ti b{display:block;font-size:14px;font-weight:400;color:var(--parchment)}
+.ask-head .ti span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-top:4px}
+.ask-x{
+  position:relative;flex:none;width:44px;height:44px;
+  font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--on-field-dim);
+  transition:color var(--t-micro) var(--e-micro);
+}
+.ask-x:hover{color:var(--parchment)}
+.ask-log{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:18px;scrollbar-width:thin}
+.msg{max-width:92%;font-size:15px;line-height:1.62;opacity:0;translate:0 6px;animation:msgin var(--t-ui) var(--e-out) forwards}
+@keyframes msgin{to{opacity:1;translate:0 0}}
+.msg.them{align-self:flex-start;color:var(--on-field);border-left:1px solid var(--hair-gold);padding-left:15px}
+.msg.them .op{
+  display:block;font-family:"Cormorant Garamond",serif;font-style:italic;
+  font-size:1.22em;line-height:1.32;color:var(--parchment);margin-bottom:8px;
+}
+.msg.them a{color:var(--gold);border-bottom:1px solid rgba(201,169,106,.4)}
+.msg.you{align-self:flex-end;text-align:right;color:rgba(233,223,203,.62);font-size:14.5px}
+.msg.wait{display:flex;gap:6px;align-self:flex-start;padding-left:16px}
+.msg.wait i{width:4px;height:4px;background:var(--gold);border-radius:50%;opacity:.35;animation:mote 1.15s var(--e-inout) infinite}
+.msg.wait i:nth-child(2){animation-delay:.15s}
+.msg.wait i:nth-child(3){animation-delay:.3s}
+@keyframes mote{0%,100%{translate:0 0;opacity:.28}50%{translate:0 -5px;opacity:1}}
+.ask-sug{flex:none;display:flex;flex-wrap:wrap;gap:7px;padding:0 18px 14px}
+/* a class rule beats the UA's [hidden], so it has to be restated here */
+.ask-sug[hidden]{display:none}
+.ask-sug button{
+  min-height:36px;padding:8px 13px;border:1px solid var(--hair-light);border-radius:2px;
+  font-size:12.5px;font-weight:300;color:var(--on-field);
+  transition:border-color var(--t-micro) var(--e-micro),color var(--t-micro) var(--e-micro);
+}
+.ask-sug button:hover{border-color:var(--gold);color:var(--parchment)}
+.ask-form{flex:none;display:flex;gap:10px;align-items:flex-end;padding:14px 18px;border-top:1px solid var(--hair-light)}
+.ask-form textarea{
+  flex:1;min-width:0;height:38px;max-height:120px;resize:none;
+  overflow-y:auto;scrollbar-width:none;
+  background:transparent;border:0;border-bottom:1px solid var(--hair-light);
+  padding:9px 2px;font-family:"Archivo",sans-serif;font-size:16px;font-weight:300;
+  line-height:1.35;color:var(--parchment);
+  transition:border-color var(--t-micro) var(--e-micro);
+}
+.ask-form textarea::placeholder{color:rgba(233,223,203,.62)}
+.ask-form textarea:focus{outline:none;border-color:var(--gold)}
+.ask-form button{
+  flex:none;min-height:40px;padding:10px 16px;border:1px solid var(--gold);border-radius:2px;
+  font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  transition:background-color var(--t-micro) var(--e-micro),color var(--t-micro) var(--e-micro);
+}
+.ask-form button:hover{background:var(--gold);color:#1C1712}
+.ask-note{flex:none;padding:0 18px 14px;font-size:11.5px;line-height:1.5;color:rgba(233,223,203,.62)}
+
+/* ======================================================================== */
+/*  THE LIT SPINE                                                           */
+/*  A position indicator, so it is scrubbed and it reverses. The dim floor   */
+/*  is .62 and never lower: this is real text.                               */
+/* ======================================================================== */
+.l-proc-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,7vw,120px);align-items:start}
+.l-proc-left{position:sticky;top:calc(var(--bar-h) + clamp(20px,8vh,90px));align-self:start}
+.l-proc-left .lead{margin-top:22px;max-width:44ch;font-size:16.5px;line-height:1.62;color:var(--on-field)}
+.l-proc-left .btn{margin-top:34px}
+.l-steps{--pl:clamp(28px,4vw,60px);border-left:1px solid var(--hair-light);padding-left:var(--pl);position:relative;list-style:none}
+.lstep{padding:clamp(34px,6vh,70px) 0;opacity:var(--dim)}
+.lstep:first-child{padding-top:clamp(14px,3vh,40px)}
+.lstep:last-child{padding-bottom:clamp(32px,7vh,84px)}
+/* solid ivory, NOT --on-field-dim: the step already sits inside a .62
+     spine, and a second .62 on top renders the number at .38 effective. */
+  .lstep .n{position:relative;display:block;margin-bottom:16px;font-size:12px;letter-spacing:.22em;color:var(--ivory);font-variant-numeric:tabular-nums lining}
+.lstep .dot{
+  position:absolute;left:calc(-1 * var(--pl) - 5px);top:50%;
+  width:9px;height:9px;border-radius:50%;background:var(--gold);
+  margin-top:-4.5px;scale:.34;
+}
+.lstep h3{font-size:clamp(23px,2.4vw,32px);font-weight:200;letter-spacing:-.012em;line-height:1.18;color:var(--parchment)}
+.lstep h3 .serif{font-size:1.08em}
+/* solid ivory for the same reason as .n above: the spine is already at
+     .62, so an .82 alpha on top renders this prose at .51 effective. */
+  .lstep p{margin-top:16px;max-width:56ch;font-size:16px;line-height:1.66;color:var(--ivory)}
+/* IO fallback for browsers without a view timeline */
+.lstep.lit{opacity:1}
+.lstep.lit .dot{scale:1}
+.lstep,.lstep .dot{transition:opacity var(--t-panel) var(--e-out),scale var(--t-panel) var(--e-out)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .lstep{animation:lit var(--e-lin) both;animation-timeline:view();animation-range:cover 18% cover 82%}
+    .lstep .dot{animation:litdot var(--e-lin) both;animation-timeline:view();animation-range:cover 18% cover 82%}
+    @keyframes lit{0%{opacity:var(--dim)}42%,58%{opacity:1}100%{opacity:var(--dim)}}
+    @keyframes litdot{0%{scale:.34}42%,58%{scale:1}100%{scale:.34}}
+  }
+}
+@media (max-width:900px){
+  .l-proc-grid{grid-template-columns:1fr;gap:50px}
+  .l-proc-left{position:static}
+  .lstep{opacity:1;animation:none}
+  .lstep .dot{scale:1;animation:none}
+}
+
+/* ======================================================================== */
+/*  FORM                                                                    */
+/* ======================================================================== */
+.fld{position:relative;display:block}
+.fld label{display:block;font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:10px}
+.fld input,.fld textarea,.fld select{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair-light);
+  padding:11px 2px;font-family:"Archivo",sans-serif;font-size:16px;font-weight:300;color:var(--parchment);
+  border-radius:0;appearance:none;
+  transition:border-color var(--t-micro) var(--e-micro);
+}
+.fld select option{background:var(--black);color:var(--parchment)}
+.fld textarea{resize:vertical;min-height:104px;line-height:1.6}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--gold)}
+.fld .cv{position:absolute;right:6px;bottom:18px;width:8px;height:8px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);rotate:45deg;pointer-events:none}
+
+/* ======================================================================== */
+/*  FOOTER — the single deliberate break in the field                       */
+/* ======================================================================== */
+.footer{
+  position:relative;z-index:1;background:var(--parchment);color:var(--ink);
+  padding:clamp(76px,10vh,120px) 0 42px;overflow:hidden;
+}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+.foot-top .lead{max-width:420px;font-size:17px;line-height:1.62;color:var(--ink-soft)}
+.foot-name{margin:clamp(50px,8vh,90px) 0 clamp(50px,8vh,80px);line-height:.95;position:relative}
+.foot-name .l1{font-weight:200;font-size:clamp(44px,7.4vw,110px);letter-spacing:-.015em;display:block}
+.foot-name .l2{
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+  font-size:clamp(58px,10vw,150px);display:block;color:var(--gold-deep);
+}
+/* the painted object leaning into the footer's white space. It is keyed
+   transparent, so multiply only darkens where paint actually is, and it
+   reads as an engraving printed on the paper rather than a pasted cutout. */
+.foot-obj{
+  position:absolute;right:0;bottom:-8%;width:clamp(140px,18vw,262px);
+  opacity:.5;mix-blend-mode:multiply;pointer-events:none;
+}
+@media (max-width:820px){.foot-obj{display:none}}
+.foot-cols{
+  display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:clamp(28px,4vw,60px);
+  border-top:1px solid var(--hair-dark);padding-top:48px;position:relative;z-index:1;
+}
+.foot-cols h2,.foot-cols .foot-h{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gold-label);margin-bottom:20px}
+.foot-cols li{list-style:none;margin-bottom:12px;font-size:16px;line-height:1.5}
+.foot-cols a{position:relative;transition:color calc(var(--t-micro)*2.1) var(--e-in)}
+.foot-cols a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold-deep);transform:scaleX(0);transform-origin:right;transition:transform calc(var(--t-ui)*.6) var(--e-in)}
+.foot-cols a:hover{color:var(--gold-deep);transition-duration:var(--t-micro)}
+.foot-cols a:hover::after{transform:scaleX(1);transform-origin:left;transition:transform 420ms var(--e-out)}
+.foot-base{
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  border-top:1px solid var(--hair-dark);margin-top:54px;padding-top:26px;
+  font-size:13.5px;color:var(--ink-soft);position:relative;z-index:1;
+}
+@media (max-width:760px){.foot-cols{grid-template-columns:1fr}}
+
+/* ======================================================================== */
+/*  PAGE TRANSITION                                                         */
+/*  Naming the dust canvas is the detail that matters: with its snapshot     */
+/*  held still on both sides, the continuous field is continuous ACROSS      */
+/*  navigations, not merely down a page. The building does not move.        */
+/* ======================================================================== */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+}
+::view-transition-group(root){animation-duration:var(--t-nav);animation-timing-function:var(--e-out)}
+.field{view-transition-name:field}
+.bar{view-transition-name:masthead}
+::view-transition-old(field),::view-transition-new(field){animation:none;mix-blend-mode:normal}
+::view-transition-old(masthead),::view-transition-new(masthead){animation:none}
+
+/* ======================================================================== */
+/*  PRINT                                                                   */
+/*  A statement of faith gets printed and handed to people, which is half    */
+/*  of why the articles on About are never collapsed. So printing has to     */
+/*  actually work.                                                           */
+/*                                                                          */
+/*  The first rule is the one that matters: a reveal that has not been       */
+/*  scrolled into view is at opacity 0, and printing takes the document as   */
+/*  it stands, so without this a print of the beliefs page comes out mostly  */
+/*  BLANK. Everything below it is ordinary ink economy.                      */
+/* ======================================================================== */
+@media print{
+  html.js .rv,html.js .rvs>*,html.js .rl>span,.lstep,.veil>img{
+    opacity:1 !important;transform:none !important;translate:none !important;
+    clip-path:none !important;animation:none !important;transition:none !important;
+  }
+  .veil::after{display:none !important}
+
+  @page{margin:16mm}
+  html,body{background:#fff !important;color:#000 !important}
+
+  /* the field, the chrome, and everything that only exists on screen */
+  .field,.tooth,.bar,.nav,.ask,.ask-open,.ret,
+  .ph-ghost,.ph-obj,.foot-obj,.nav-obj,.obj,.art .mark,
+  .car-foot,.car-btn,.car-rail,.cross,.finale,.hero-scroll{
+    display:none !important;
+  }
+
+  /* type back to ink on paper */
+  .l-h2,.ph h1,.art h3,.card h3,.two h3,h1,h2,h3,h4{color:#000 !important}
+  p,li,dd,.lead,.acc .body p,.art p,.lstep p{color:#1a1a1a !important}
+  .eyebrow,.l-chip,.art .ref,.arts-idx h3,.panel dt{color:#5a4620 !important}
+  .l-chip{border-color:#bbb !important}
+
+  /* the field's photographs are warm-filtered for a dark ground */
+  img{filter:none !important;max-width:100% !important}
+
+  /* an article must not split across a page break */
+  .art,.card,.lstep,.acc details,.two article,.row{
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  h1,h2,h3{break-after:avoid;page-break-after:avoid}
+
+  /* sections stop being screens */
+  .l-sec,.ph{padding:14pt 0 !important}
+
+  /* Nothing may stay sticky: on paper a sticky element prints once, in place,
+     on top of whatever is under it. */
+  .l-proc-left,.arts-idx{position:static !important}
+  /* the contents index and its mobile jump control are navigation, and paper
+     has no navigation */
+  .arts-idx,.arts-drop{display:none !important}
+
+  /* Every multi-column layout collapses. .art matters most: its grid is
+     `58px 1fr` and the 58px column holds the painted mark, so hiding the mark
+     without also unsetting the grid leaves the prose in a 58px column and it
+     prints one word per line. */
+  .l-proc-grid,.arts,.two,.found,.here,.hour,.listen,.art,.feat,.plate-head{
+    display:block !important;
+  }
+  .acc .body{grid-template-rows:1fr !important}
+  .acc .body>div{overflow:visible !important}
+  .car-track{display:block !important;overflow:visible !important}
+  .car-slide{break-inside:avoid}
+
+  /* gold on paper is nearly invisible. !important is needed because a couple
+     of inline links carry their colour as a style attribute. */
+  main a,.art p a,.acc .body a{color:#000 !important;text-decoration:underline}
+  /* a printed page has no idea where a link went */
+  main a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555;text-decoration:none}
+
+  /* every printed sheet should carry the church's details */
+  .footer{background:#fff !important;color:#000 !important;border-top:1pt solid #999}
+  .foot-name{display:none}
+  .footer a{color:#000 !important}
+}
+
+/* ======================================================================== */
+/*  REDUCED MOTION — the authored path, not a global zero                   */
+/*  A blanket duration reset kills state feedback and would freeze the veil  */
+/*  half open. Kill travel and timelines; keep colour, focus, and state.     */
+/* ======================================================================== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .veil::after{display:none}
+  .veil>img{clip-path:none;animation:none;scale:1}
+  .nav{transition:opacity 200ms var(--e-lin),visibility 0s linear 200ms;clip-path:none;opacity:0}
+  .nav.on{opacity:1;transition:opacity 200ms var(--e-lin),visibility 0s}
+  .nav-list a{opacity:1;translate:0 0;transition-delay:0s}
+  .nav-list li::after{transform:scaleX(1);transition:none}
+  .nav-side{opacity:1;transition:none}
+  .bar{translate:0 0 !important}
+  .bar-rule{animation:none}
+  .lstep{opacity:1;animation:none}
+  .lstep .dot{scale:1;animation:none}
+  .btn .lbl i+i{display:none}
+  .btn-line::before,.btn-ink::before{transition:none}
+  .row .t,.acc summary .q{translate:0 0 !important}
+  .ret{display:none}
+  .msg{opacity:1;translate:0 0;animation:none}
+  .msg.wait i{animation:none;opacity:.7}
+  .car-track{scroll-behavior:auto}
+  .drop-panel{transition:opacity 120ms var(--e-lin),visibility 0s linear 120ms;clip-path:none}
+  .drop.open .drop-panel{transition:opacity 120ms var(--e-lin),visibility 0s}
+  .ask{transition:opacity 160ms var(--e-lin),visibility 0s linear 160ms;clip-path:none}
+  .ask.on{transition:opacity 160ms var(--e-lin),visibility 0s}
+  .empty .mk{transform:scaleX(1);transition:none}
+}

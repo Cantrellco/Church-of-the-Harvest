@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Share card generator · Church of the Harvest</title>
+<!--
+  Renders the 1200x630 social cards in assets/og/ using the site's own type
+  and painted objects, so a share card can never drift from the site.
+
+  It is a generator, not a page of the site. Open it with ?card=home (or
+  beliefs / visit / media / jesus) and screenshot the .card element at
+  1200x630. tools/make-og.js drives that with Playwright.
+-->
+<style>
+  @font-face{font-family:"Archivo";font-style:normal;font-weight:200;src:url("../assets/fonts/archivo.woff2") format("woff2")}
+  @font-face{font-family:"Archivo";font-style:normal;font-weight:400;src:url("../assets/fonts/archivo.woff2") format("woff2")}
+  @font-face{font-family:"Archivo";font-style:normal;font-weight:500;src:url("../assets/fonts/archivo.woff2") format("woff2")}
+  @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;src:url("../assets/fonts/cormorant-italic.woff2") format("woff2")}
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#333;font-family:"Archivo",sans-serif}
+
+  .card{
+    position:relative;width:1200px;height:630px;overflow:hidden;
+    background:#120E09;color:#F2EAD9;
+  }
+  /* the same canvas tooth the site uses, so the ground matches */
+  .card .tooth{
+    position:absolute;inset:0;opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86 0.42' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23w)'/%3E%3C/svg%3E");
+    background-size:200px 200px;
+  }
+  .card .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card .veil{position:absolute;inset:0;background:rgba(12,10,8,.62)}
+  .card.plain .shot,.card.plain .veil{display:none}
+
+  /* the giant ghost word, exactly as the interior heroes use it */
+  .ghost{
+    position:absolute;left:52px;top:-26px;
+    font-weight:200;font-size:230px;line-height:.8;letter-spacing:-.045em;
+    color:rgba(242,234,217,.055);white-space:nowrap;
+  }
+  .obj{
+    position:absolute;right:-40px;top:-40px;height:430px;width:auto;
+    object-fit:contain;opacity:.66;transform:rotate(13deg);
+  }
+  .card.wide .obj{height:360px;right:20px;top:60px}
+
+  .in{position:absolute;left:74px;top:0;bottom:0;right:420px;display:flex;flex-direction:column;justify-content:center}
+  .eyebrow{
+    display:flex;align-items:center;gap:12px;
+    font-size:15px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#C9A96A;
+    margin-bottom:26px;
+  }
+  .eyebrow::before{content:"\2726";font-size:12px}
+  h1{font-weight:200;font-size:78px;line-height:1;letter-spacing:-.028em;color:#F2EAD9}
+  h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.07em}
+  /* balance keeps a one-word orphan off the second line at these widths */
+  .lead{margin-top:26px;max-width:38ch;font-size:23px;line-height:1.5;color:rgba(233,223,203,.82);font-weight:300;text-wrap:balance}
+  h1{text-wrap:balance}
+
+  .foot{
+    position:absolute;left:74px;right:74px;bottom:52px;
+    display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
+    padding-top:24px;border-top:1px solid rgba(201,169,106,.34);
+  }
+  .mark{font-family:"Cormorant Garamond",serif;font-style:normal;font-size:26px;letter-spacing:.34em;text-indent:.34em;color:#F2EAD9}
+  .meta{text-align:right;font-size:19px;line-height:1.45;color:rgba(233,223,203,.72);font-weight:300}
+</style>
+</head>
+<body>
+
+<!-- the two images are inserted by the script rather than authored with an
+     empty src: src="" resolves to this document's own URL and fires a
+     pointless request, and a card that is about to be screenshotted must
+     never have a broken-image box in it -->
+<div class="card" id="card">
+  <div class="veil"></div>
+  <div class="tooth"></div>
+  <span class="ghost" id="ghost"></span>
+  <div class="in">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+  </div>
+  <div class="foot">
+    <span class="mark">COTH</span>
+    <span class="meta">Sundays at 10:00 AM<br>Wayne City, Illinois</span>
+  </div>
+</div>
+
+<script>
+const CARDS = {
+  home: {
+    plain: false, shot: '../assets/painterly.webp',
+    ghost: '', obj: '',
+    eyebrow: 'Church of the Harvest',
+    title: 'Come home<br><em>to the harvest</em>',
+    lead: 'A church in the fields of Wayne City, Illinois. Planted 1989.'
+  },
+  beliefs: {
+    plain: true, obj: '../assets/obj/o-book.webp', ghost: 'Believe',
+    eyebrow: 'What We Believe',
+    title: 'Plain words about<br>what we <em>hold</em>',
+    lead: 'Eleven articles, each with the scripture it rests on.'
+  },
+  visit: {
+    plain: true, obj: '../assets/obj/o-door.webp', ghost: 'Visit',
+    eyebrow: 'Plan Your Visit',
+    title: 'Sundays at ten,<br>on <em>Industrial Drive</em>',
+    lead: 'One service, about an hour. No pressure. Come as you are.'
+  },
+  media: {
+    plain: true, obj: '../assets/obj/o-horn.webp', ghost: 'Media',
+    eyebrow: 'Media',
+    title: 'Everything there is<br>to <em>watch and hear</em>',
+    lead: 'The Final Hours, and how to hear a message.'
+  },
+  jesus: {
+    plain: false, shot: '../assets/passion/14-dawn.webp', obj: '', ghost: '',
+    eyebrow: 'A Scroll Film',
+    title: 'The Final <em>Hours</em>',
+    lead: 'The last night and day of Jesus, in fifteen paintings.'
+  }
+};
+
+const key = new URLSearchParams(location.search).get('card') || 'home';
+const c = CARDS[key] || CARDS.home;
+const card = document.getElementById('card');
+card.classList.toggle('plain', !!c.plain);
+card.classList.toggle('wide', key === 'beliefs' || key === 'media');
+
+function put(cls, src, before) {
+  if (!src) return;
+  const i = document.createElement('img');
+  i.className = cls;
+  i.alt = '';
+  i.src = src;
+  card.insertBefore(i, before);
+}
+put('shot', c.shot, card.firstElementChild);          // behind the veil
+put('obj', c.obj, document.querySelector('.in'));     // above the ground, under the text
+
+document.getElementById('ghost').textContent = c.ghost || '';
+document.getElementById('eyebrow').textContent = c.eyebrow;
+document.getElementById('title').innerHTML = c.title;
+document.getElementById('lead').textContent = c.lead;
+</script>
+</body>
+</html>

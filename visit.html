@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* The stylesheet hides every reveal on the strength of this class, and
+   assets/site.js is what gives them back. Those two can fail apart: this
+   inline script always runs, an external file can 404 or throw. So the class
+   is taken straight back off if the reveal never happens, and the page is a
+   complete document either way. */
+(function(){var d=document.documentElement;d.className+=' js';
+setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove('js');},1800);})();
+</script>
+<title>Plan Your Visit · Church of the Harvest</title>
+<meta name="description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. What the hour is like, where to park, and what happens when you walk in.">
+
+<!-- ===================================================================
+     SHARE CARD + CRAWL METADATA
+
+     SITE_ORIGIN below is the one thing that must change at launch. Set it
+     to the real domain (no trailing slash) here and in every other page,
+     then re-check with a share-card debugger. Relative og:image URLs work
+     in Slack, Discord and iMessage but several crawlers require absolute,
+     so this is a launch blocker rather than a nice-to-have.
+     ================================================================= -->
+<link rel="canonical" href="/visit.html">
+<meta name="theme-color" content="#120E09">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Church of the Harvest">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Plan Your Visit · Church of the Harvest">
+<meta property="og:description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. What the hour is like, where to park, and what happens when you walk in.">
+<meta property="og:url" content="/visit.html">
+<meta property="og:image" content="/assets/og/visit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An oil-painted open door beside the words: Sundays at ten, on Industrial Drive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plan Your Visit · Church of the Harvest">
+<meta name="twitter:description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. What the hour is like, where to park, and what happens when you walk in.">
+<meta name="twitter:image" content="/assets/og/visit.jpg">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
+<style>
+  /* ---- the welcome: one set-off passage in the church's own voice.
+     It costs a screen and buys the tone for everything under it, which is
+     what lets the logistics below be flat and factual without reading cold. */
+  .welcome{max-width:min(860px,92vw);margin:0 auto;text-align:center}
+  .welcome .rule{display:block;width:52px;height:1px;background:rgba(201,169,106,.5);margin:0 auto clamp(30px,4vh,46px)}
+  .welcome p{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(28px,4.2vw,56px);line-height:1.18;letter-spacing:-.01em;color:var(--parchment);
+  }
+
+  /* ---- the hour ---- */
+  .hour{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,26px)}
+  /* sized by HEIGHT, not width: these objects have wildly different aspect
+     ratios, and matching their widths makes a tall lamp read half the size of
+     a wide book. Equal height is what reads as equal weight. */
+  .hour .card .obj{height:clamp(46px,4.6vw,62px);width:auto;object-fit:contain;object-position:left center;opacity:.62;margin-bottom:clamp(22px,2.6vh,30px)}
+  @media (max-width:860px){.hour{grid-template-columns:1fr}}
+
+  .plain{
+    margin-top:clamp(30px,4vh,48px);padding:clamp(26px,3vw,40px);
+    border-left:1px solid var(--hair-gold);max-width:66ch;
+  }
+  .plain p{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(21px,2.4vw,30px);line-height:1.36;color:var(--parchment);
+  }
+
+  /* ---- the Sunday strip ---- */
+  .strip .car-slide figure{margin:0}
+  .strip .fr{overflow:hidden;border:1px solid var(--hair-light);border-radius:2px;padding:10px}
+  .strip img{
+    width:100%;height:clamp(220px,26vw,300px);object-fit:cover;border-radius:2px;
+    filter:sepia(.66) saturate(.82) contrast(1.04);
+    scale:1.001;transition:scale 640ms var(--e-out);
+  }
+  .strip .car-slide:hover img{scale:1.045}
+  .strip figcaption{margin-top:14px;font-size:13.5px;letter-spacing:.02em;color:var(--on-field-dim)}
+
+  /* ---- getting here ---- */
+  .here{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(34px,5vw,80px);align-items:start}
+  .here dl{border-top:1px solid var(--hair-light)}
+  .here dt{
+    padding-top:clamp(20px,2.4vh,26px);font-size:10.5px;font-weight:500;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.9;
+  }
+  .here dd{
+    padding:12px 0 clamp(20px,2.4vh,26px);border-bottom:1px solid var(--hair-light);
+    font-size:clamp(18px,1.8vw,22px);font-weight:300;line-height:1.4;color:var(--parchment);
+    font-variant-numeric:tabular-nums lining;
+  }
+  .here dd small{display:block;margin-top:8px;font-size:14.5px;color:var(--on-field-dim);letter-spacing:.01em}
+  .here dd a{position:relative;transition:color calc(var(--t-micro)*2.1) var(--e-in)}
+  .here dd a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform calc(var(--t-ui)*.6) var(--e-in)}
+  .here dd a:hover{color:var(--gold);transition-duration:var(--t-micro)}
+  .here dd a:hover::after{transform:scaleX(1);transform-origin:left;transition:transform 420ms var(--e-out)}
+  .here-obj{height:clamp(104px,11vw,150px);width:auto;object-fit:contain;object-position:left center;opacity:.55;margin-bottom:clamp(24px,3vh,36px)}
+  .here .btn{margin-top:clamp(28px,3.4vh,40px)}
+  @media (max-width:860px){.here{grid-template-columns:1fr;gap:38px}}
+
+  .close-l{text-align:center;max-width:900px;margin:0 auto}
+  .close-l p{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(28px,4.2vw,56px);line-height:1.2;color:var(--parchment);
+  }
+  .close-l .btn{margin-top:clamp(34px,4.6vh,52px)}
+</style>
+
+<!-- Structured data. Every value is a fact already stated on this site: no
+     coordinates, because they are not known and a wrong map pin is worse than
+     none. Add "geo" and "hasMap" once the real ones are confirmed. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": "Church of the Harvest",
+  "description": "A church in Wayne City, Illinois, planted in 1989 to teach people who they are in Christ and how to pray.",
+  "foundingDate": "1989",
+  "founder": [
+    { "@type": "Person", "name": "Bill Clark" },
+    { "@type": "Person", "name": "Vicki Clark" }
+  ],
+  "telephone": "+1-618-895-3229",
+  "email": "contactcoth@yahoo.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "110 Industrial Drive",
+    "addressLocality": "Wayne City",
+    "addressRegion": "IL",
+    "postalCode": "62895",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Sunday",
+    "opens": "10:00",
+    "closes": "11:00"
+  }],
+  "event": {
+    "@type": "Event",
+    "name": "Sunday Worship",
+    "description": "One service, about an hour. Songs, teaching and prayer.",
+    "eventSchedule": {
+      "@type": "Schedule",
+      "byDay": "https://schema.org/Sunday",
+      "startTime": "10:00",
+      "repeatFrequency": "P1W"
+    },
+    "location": {
+      "@type": "Place",
+      "name": "Church of the Harvest",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "110 Industrial Drive",
+        "addressLocality": "Wayne City",
+        "addressRegion": "IL",
+        "postalCode": "62895",
+        "addressCountry": "US"
+      }
+    },
+    "isAccessibleForFree": true
+  }
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="tooth" aria-hidden="true"></div>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+
+<header class="bar static" id="bar" role="banner">
+  <div class="bar-in">
+    <a class="bar-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">Beliefs</a>
+      <a href="visit.html" aria-current="page">Visit</a>
+      <a href="media.html">Media</a>
+      <a href="jesus.html">Jesus</a>
+    </nav>
+    <a class="btn btn-line bar-cta" href="tel:+16188953229">
+      <span class="lbl"><i>(618) 895-3229</i><i aria-hidden="true">(618) 895-3229</i></span>
+    </a>
+    <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
+      <span class="rules" aria-hidden="true"><i></i><i></i></span>
+      <span>Menu</span>
+    </button>
+  </div>
+  <span class="bar-rule" aria-hidden="true"></span>
+</header>
+
+<!-- ============ THE HERO ============ -->
+<main id="main">
+<section class="ph" aria-label="Page introduction">
+  <span class="ph-ghost" data-ghost="Visit" aria-hidden="true"></span>
+  <img class="ph-obj" src="./assets/obj/o-door.webp" alt="" width="451" height="680">
+  <div class="wrap ph-in">
+    <p class="eyebrow rv">Plan Your Visit</p>
+    <h1 class="rv" style="--i:1">Sundays at ten,<br>on <span class="serif">Industrial Drive</span></h1>
+    <p class="lead rv" style="--i:2">One service, about an hour, at 110 Industrial Drive in Wayne City. Everything that will happen is written out below, so that none of it has to be a surprise. No pressure. Come as you are.</p>
+    <div class="orn rv" style="--i:3" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>
+  </div>
+</section>
+
+<!-- ============ THE WELCOME ============ -->
+<section class="l-sec" aria-label="A welcome">
+  <div class="wrap">
+    <div class="welcome rv">
+      <span class="rule" aria-hidden="true"></span>
+      <p>You do not have to know anybody, believe anything yet, or be having a good week. Park, walk in, sit anywhere. That is the whole of what is asked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHEN YOU ARRIVE ============ -->
+<section class="l-sec l-proc" aria-labelledby="arrive-h">
+  <div class="wrap">
+    <div class="l-proc-grid">
+      <div class="l-proc-left">
+        <span class="l-chip">If You Have Never Come</span>
+        <h2 class="l-h2" id="arrive-h">Your first Sunday,<br><span class="serif">start to finish</span></h2>
+        <p class="lead">About an hour, door to door. Here it is in advance, in the order it happens, so you can picture the whole of it before you turn off the road.</p>
+        <a class="btn btn-line" href="tel:+16188953229">
+          <span class="lbl"><i>Call And Ask</i><i aria-hidden="true">Call And Ask</i></span>
+        </a>
+      </div>
+
+      <ol class="l-steps">
+        <li class="lstep">
+          <span class="n">01<span class="dot" aria-hidden="true"></span></span>
+          <h3>Park</h3>
+          <p>110 Industrial Drive, Wayne City. The lot sits right beside the doors, so there is no long walk and nothing to work out once you are there. Come a few minutes early if you would rather arrive before the room fills.</p>
+        </li>
+        <li class="lstep">
+          <span class="n">02<span class="dot" aria-hidden="true"></span></span>
+          <h3>Walk <span class="serif">in</span></h3>
+          <p>Somebody will say hello and point you toward the coffee, which is on before the first song. Nobody hands you a clipboard, nobody asks for your details, and nobody will ask you to stand up and be introduced.</p>
+        </li>
+        <li class="lstep">
+          <span class="n">03<span class="dot" aria-hidden="true"></span></span>
+          <h3>Sit <span class="serif">anywhere</span></h3>
+          <p>There is no reserved seating and no wrong row. Sit near the back if that is easier. Children are welcome in the room with you, and nobody minds the noise they make.</p>
+        </li>
+        <li class="lstep">
+          <span class="n">04<span class="dot" aria-hidden="true"></span></span>
+          <h3>Stay, or <span class="serif">go</span></h3>
+          <p>Afterward people talk for a while, and on fellowship days they eat. Stay as long as you like or leave straight away. Both are completely normal here and neither will be remarked on.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE HOUR ============ -->
+<section class="l-sec" aria-labelledby="hour-h">
+  <div class="wrap">
+    <div class="l-open left rv">
+      <span class="l-chip">The Hour Itself</span>
+      <h2 class="l-h2" id="hour-h">What actually <span class="serif">happens</span></h2>
+      <p>One service. Three things in it, in roughly this order, finishing about an hour after it starts.</p>
+    </div>
+
+    <div class="hour rvs">
+      <article class="card">
+        <span class="tick" aria-hidden="true"></span>
+        <img class="obj" src="./assets/obj/o-bell.webp" alt="" loading="lazy" width="680" height="680">
+        <span class="idx">01</span>
+        <h3>Songs</h3>
+        <p>A handful of songs, played simply. Sing if you want to and stay quiet if you would rather. Both are completely ordinary in this room.</p>
+      </article>
+      <article class="card">
+        <span class="tick" aria-hidden="true"></span>
+        <img class="obj" src="./assets/obj/o-book.webp" alt="" loading="lazy" width="680" height="473">
+        <span class="idx">02</span>
+        <h3>Teaching</h3>
+        <p>Scripture opened and explained in plain language, usually about who you are in Christ. Bring a Bible or borrow one at the door.</p>
+      </article>
+      <article class="card">
+        <span class="tick" aria-hidden="true"></span>
+        <img class="obj" src="./assets/obj/o-lamp.webp" alt="" loading="lazy" width="680" height="678">
+        <span class="idx">03</span>
+        <h3>Prayer</h3>
+        <p>Prayed together, out loud and in quiet. Nobody will put a microphone in front of you or ask you to pray on the spot.</p>
+      </article>
+    </div>
+
+    <div class="plain rv">
+      <p>You will not be singled out, asked to stand, or introduced to the room. In a congregation this size a visitor is noticed, and being noticed is not the same as being put on the spot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE SUNDAY STRIP ============ -->
+<section class="l-sec" aria-labelledby="strip-h">
+  <div class="wrap">
+    <div class="l-open left rv">
+      <span class="l-chip">The Room</span>
+      <h2 class="l-h2" id="strip-h">What it is <span class="serif">actually like</span></h2>
+      <p>An ordinary building on an industrial road, and a room that has been used every Sunday since 1989.</p>
+    </div>
+
+    <div class="car strip rv" role="region" aria-label="Sunday mornings">
+      <ul class="car-track" data-cursor="Drag">
+        <li class="car-slide"><figure>
+          <div class="fr"><img src="./assets/lobby.webp" alt="The entrance, where the coffee is set out before the service" loading="lazy" width="1200" height="800"></div>
+          <figcaption>The way in, and the coffee</figcaption>
+        </figure></li>
+        <li class="car-slide"><figure>
+          <div class="fr"><img src="./assets/sanctuary.webp" alt="The room where the church meets, chairs facing forward in warm light" loading="lazy" width="1200" height="800"></div>
+          <figcaption>One room, one service</figcaption>
+        </figure></li>
+        <li class="car-slide"><figure>
+          <div class="fr"><img src="./assets/group.webp" alt="A circle of people praying together after the service" loading="lazy" width="1200" height="800"></div>
+          <figcaption>Prayer, afterward</figcaption>
+        </figure></li>
+        <li class="car-slide"><figure>
+          <div class="fr"><img src="./assets/dinner.webp" alt="The long fellowship table set for a meal" loading="lazy" width="1200" height="800"></div>
+          <figcaption>The long table</figcaption>
+        </figure></li>
+        <li class="car-slide"><figure>
+          <div class="fr"><img src="./assets/courtyard.webp" alt="Outside the building in evening light" loading="lazy" width="1200" height="800"></div>
+          <figcaption>Outside, on the way home</figcaption>
+        </figure></li>
+      </ul>
+      <div class="car-foot">
+        <div class="car-nav">
+          <button class="car-btn prev" type="button" aria-label="Previous"><span class="cv" aria-hidden="true"></span></button>
+          <button class="car-btn next" type="button" aria-label="Next"><span class="cv" aria-hidden="true"></span></button>
+        </div>
+        <span class="car-rail" aria-hidden="true"><span class="car-fill"></span></span>
+        <span class="car-count" aria-hidden="true">01 / 05</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section class="l-sec" aria-labelledby="q-h">
+  <div class="wrap">
+    <div class="l-open left rv">
+      <span class="l-chip">Before You Come</span>
+      <h2 class="l-h2" id="q-h">The questions people <span class="serif">actually ask</span></h2>
+    </div>
+
+    <div class="acc rv" style="max-width:940px">
+      <details>
+        <summary>
+          <span class="q">What should I wear?</span>
+          <span class="ico" aria-hidden="true"></span>
+        </summary>
+        <div class="body"><div>
+          <p>Whatever you already own. Some people wear a tie, most do not, and nobody is counting. If you are worried about it, that worry is the only thing here that would stand out.</p>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="q">How long does it last?</span>
+          <span class="ico" aria-hidden="true"></span>
+        </summary>
+        <div class="body"><div>
+          <p>About an hour. It starts at 10:00 AM and it is not dragged out. People stay and talk afterward for as long as they like, and slipping out at the end is completely normal.</p>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="q">Where do I park?</span>
+          <span class="ico" aria-hidden="true"></span>
+        </summary>
+        <div class="body"><div>
+          <p>In the lot beside the building at 110 Industrial Drive. It is a short walk to the door and there is no charge, no attendant, and nothing to work out when you get there.</p>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="q">Can I bring my children?</span>
+          <span class="ico" aria-hidden="true"></span>
+        </summary>
+        <div class="body"><div>
+          <p>Yes, and they are welcome in the room with you. Nobody minds the noise. If you want to know anything more specific than that before you come, call <a href="tel:+16188953229" style="color:var(--gold)">(618) 895-3229</a> and ask.</p>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="q">Will I be singled out?</span>
+          <span class="ico" aria-hidden="true"></span>
+        </summary>
+        <div class="body"><div>
+          <p>No. Nobody is asked to stand, to speak, or to introduce themselves. Somebody will almost certainly say hello, because it is a small church and a new face is visible, but that is where it stops.</p>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="q">Is anything asked of a visitor?</span>
+          <span class="ico" aria-hidden="true"></span>
+        </summary>
+        <div class="body"><div>
+          <p>Nothing at all. No form, no card to fill in, and no envelope handed to you. Come, sit, and see what you think of it.</p>
+        </div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GETTING HERE ============ -->
+<section class="l-sec" aria-labelledby="here-h">
+  <div class="wrap">
+    <div class="here">
+      <div class="rv">
+        <span class="l-chip">Getting Here</span>
+        <h2 class="l-h2" id="here-h">Where we are, and<br>who to <span class="serif">call</span></h2>
+        <dl>
+          <dt>The Address</dt>
+          <dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Church%20of%20the%20Harvest%2C%20110%20Industrial%20Drive%2C%20Wayne%20City%2C%20IL%2062895" target="_blank" rel="noopener">110 Industrial Drive</a><small>Wayne City, Illinois 62895 &middot; opens in maps</small></dd>
+          <dt>The Hour</dt>
+          <dd>Sundays, 10:00 AM<small>One service, about an hour</small></dd>
+          <dt>By Phone</dt>
+          <dd><a href="tel:+16188953229">(618) 895-3229</a><small>A real person, not a menu</small></dd>
+          <dt>By Email</dt>
+          <dd><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a><small>Answered by hand</small></dd>
+        </dl>
+      </div>
+      <div class="rv" style="--i:1">
+        <img class="obj here-obj" src="./assets/obj/o-key.webp" alt="" loading="lazy" width="680" height="680">
+        <h3 class="l-h2" style="font-size:clamp(26px,2.8vw,36px)">Telling us you are <span class="serif">coming</span></h3>
+        <p style="margin-top:20px;max-width:44ch;font-size:16.5px;line-height:1.68;color:var(--on-field)">You do not have to. Nobody is keeping a list and nothing is booked. But if you would rather somebody be watching for you at the door, call or write and one of us will be.</p>
+        <p style="margin-top:14px;max-width:44ch;font-size:16.5px;line-height:1.68;color:var(--on-field-dim)">There is no form on this page on purpose. A form that quietly sends nowhere is worse than a phone number that works.</p>
+        <a class="btn btn-gold" href="mailto:contactcoth@yahoo.com?subject=Visiting%20on%20Sunday">
+          <span class="lbl"><i>Write To Us</i><i aria-hidden="true">Write To Us</i></span>
+          <span class="arr" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE CLOSE ============ -->
+<section class="l-sec" aria-label="Come as you are">
+  <div class="wrap">
+    <div class="close-l rv">
+      <p>The doors, and the mornings, are open to you.</p>
+      <a class="btn btn-line" href="media.html">
+        <span class="lbl"><i>Hear Something First</i><i aria-hidden="true">Hear Something First</i></span>
+        <span class="arr" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. The door is open and the coffee is on before the first song.</p>
+      <a class="btn btn-ink rv" href="tel:+16188953229">
+        <span class="lbl"><i>(618) 895-3229</i><i aria-hidden="true">(618) 895-3229</i></span>
+      </a>
+    </div>
+    <div class="foot-name rv" aria-hidden="true">
+      <span class="l1">Church of the</span>
+      <span class="l2">Harvest</span>
+      <img class="foot-obj" src="./assets/obj/o-door.webp" alt="" loading="lazy" width="451" height="680">
+    </div>
+    <div class="foot-cols">
+      <div class="rv">
+        <h2 class="foot-h">Visit Us</h2>
+        <ul>
+          <li>110 Industrial Drive</li>
+          <li>Wayne City, IL 62895</li>
+          <li>Sundays &middot; 10:00 AM &middot; One service</li>
+        </ul>
+      </div>
+      <div class="rv" style="--i:1">
+        <h2 class="foot-h">Reach Us</h2>
+        <ul>
+          <li><a href="tel:+16188953229">(618) 895-3229</a></li>
+          <li><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></li>
+        </ul>
+      </div>
+      <div class="rv" style="--i:2">
+        <h2 class="foot-h">Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">What We Believe</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="jesus.html">The Final Hours</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Planted 1989 by Bill and Vicki Clark</span>
+      <span>&copy; 2026 Church of the Harvest, Wayne City, Illinois</span>
+    </div>
+  </div>
+</footer>
+
+<div class="nav" id="nav">
+  <div class="nav-top">
+    <div class="bar-in">
+      <a class="bar-mark" href="index.html">COTH</a>
+      <button class="bar-burger" type="button" data-nav-close>
+        <span>Close</span>
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-body">
+    <div class="nav-grid">
+      <nav aria-label="All pages">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="n">01</span><span class="w"><b>Home</b><em>Home</em></span></a></li>
+          <li><a href="about.html"><span class="n">02</span><span class="w"><b>Beliefs</b><em>Beliefs</em></span></a></li>
+          <li><a href="visit.html" aria-current="page"><span class="n">03</span><span class="w"><b>Visit</b><em>Visit</em></span></a></li>
+          <li><a href="media.html"><span class="n">04</span><span class="w"><b>Media</b><em>Media</em></span></a></li>
+          <li><a href="jesus.html"><span class="n">05</span><span class="w"><b>Jesus</b><em>Jesus</em></span></a></li>
+        </ul>
+      </nav>
+      <div class="nav-side">
+        <div>
+          <h2 class="foot-h">Sunday</h2>
+          <p>10:00 AM, one service<br>110 Industrial Drive<br>Wayne City, Illinois 62895</p>
+        </div>
+        <div>
+          <h2 class="foot-h">Reach Us</h2>
+          <p><a href="tel:+16188953229">(618) 895-3229</a><br><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></p>
+        </div>
+        <img class="nav-obj" src="./assets/obj/o-door.webp" alt="" loading="lazy" width="451" height="680">
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside aria-label="Ask a question">
+<button class="ask-open" type="button" aria-label="Ask a question about Sunday">
+  <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
+  <span>Ask A Question</span>
+</button>
+
+<div class="ask" role="dialog" aria-label="Ask the Harvest">
+  <div class="ask-head">
+    <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
+    <span class="ti"><b>The answering desk</b><span>Automated &middot; not a person</span></span>
+    <button class="ask-x" type="button">Close</button>
+  </div>
+  <div class="ask-log" role="log" aria-live="polite"></div>
+  <div class="ask-sug">
+    <button type="button">Where are you?</button>
+    <button type="button">Can I bring my children?</button>
+    <button type="button">Is it accessible?</button>
+  </div>
+  <form class="ask-form">
+    <label class="vh" for="askq">Your question</label>
+    <textarea id="askq" rows="1" autocomplete="off" placeholder="Ask about Sunday morning"></textarea>
+    <button type="submit">Ask</button>
+  </form>
+  <p class="ask-note">Answers come from a short written list, not from a person. Anything it does not know, it hands you the phone number for.</p>
+</div>
+</aside>
+
+<div class="ret" aria-hidden="true"><i></i><b></b></div>
+
+<script src="./assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

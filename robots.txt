@@ -1,0 +1,10 @@
+# Church of the Harvest, Wayne City, Illinois
+# Nothing here is private and nothing is tracked, so everything is crawlable.
+
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /_retired/
+
+# Set the real domain here at launch, alongside the og: tags in each page.
+Sitemap: /sitemap.xml

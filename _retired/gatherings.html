@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gatherings · Church of the Harvest · Wayne City, Illinois</title>
+<meta name="description" content="Worship, prayer, and the long table. One service, Sundays at 10:00 AM, at Church of the Harvest in Wayne City, Illinois.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#120E09;
+    --black-deep:#0B0908;
+    --parchment:#F2EAD9;
+    --parchment-dim:#EDE5D4;
+    --ivory:#E9DFCB;
+    --gold:#C9A96A;
+    --gold-deep:#8A6D3E;
+    --gold-label:#7A5F34;
+    --ink:#1C1712;
+    --ink-soft:#4A4034;
+    --hair-dark:rgba(28,23,18,.22);
+    --hair-light:rgba(242,234,217,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+
+  /* ===========================================================
+     0. THE CONTINUOUS FIELD
+     One colour for the whole page, one fixed drifting layer
+     behind it. Every section below the poster is transparent,
+     so the page reads as a single unbroken living surface from
+     the poster all the way down to the parchment footer.
+     =========================================================== */
+  body{
+    background:#120E09;
+    color:var(--ivory);
+    font-family:"Archivo",sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .field{
+    position:fixed;inset:0;width:100%;height:100%;
+    z-index:-1;pointer-events:none;display:block;
+  }
+
+  /* ---- CANVAS TOOTH ----
+     The one thing outer space cannot have: a surface. Anisotropic noise,
+     denser across than down, so the field reads as primed canvas or old
+     plaster rather than a void. Static, rasterised once, never animated.
+     Noise is a texture, not a gradient. */
+  .tooth{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86 0.42' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23w)'/%3E%3C/svg%3E");
+    background-repeat:repeat;
+    background-size:200px 200px;
+  }
+
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  ::selection{background:var(--gold);color:var(--black)}
+
+  .serif{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+  .btn{
+    display:inline-block;padding:19px 38px;border-radius:2px;
+    font-family:"Archivo",sans-serif;font-size:12px;font-weight:500;
+    letter-spacing:.22em;text-transform:uppercase;cursor:pointer;
+    transition:background .3s,color .3s,border-color .3s;
+  }
+  .btn-gold{background:var(--gold);color:#141109;border:1px solid var(--gold)}
+  .btn-gold:hover{background:#D8BC85;border-color:#D8BC85}
+  .btn-line-light{border:1px solid rgba(242,234,217,.4);color:var(--parchment);background:transparent}
+  .btn-line-light:hover{border-color:var(--parchment)}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+  .rv2{transition-delay:.15s}.rv3{transition-delay:.3s}
+
+  /* ============ 1. POSTER HEADER (the page's hero) ============ */
+  .poster{position:relative;min-height:76vh;height:76vh;overflow:hidden;color:var(--parchment)}
+  .poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+  .poster-veil{position:absolute;inset:0;background:rgba(12,10,8,.62)}
+  /* the poster does not end on a line: it steps down, flat rgba by flat
+     rgba, into the exact field colour so the edge simply dissolves */
+  .poster-fade{
+    position:absolute;left:0;right:0;bottom:0;height:clamp(170px,27vh,320px);
+    display:flex;flex-direction:column;pointer-events:none;
+    filter:blur(1px);
+  }
+  .poster-fade i{flex:1;display:block}
+  .poster-fade i:nth-child(1){background:rgba(14,12,10,.03)}
+  .poster-fade i:nth-child(2){background:rgba(14,12,10,.07)}
+  .poster-fade i:nth-child(3){background:rgba(14,12,10,.12)}
+  .poster-fade i:nth-child(4){background:rgba(14,12,10,.18)}
+  .poster-fade i:nth-child(5){background:rgba(14,12,10,.25)}
+  .poster-fade i:nth-child(6){background:rgba(14,12,10,.33)}
+  .poster-fade i:nth-child(7){background:rgba(14,12,10,.42)}
+  .poster-fade i:nth-child(8){background:rgba(14,12,10,.51)}
+  .poster-fade i:nth-child(9){background:rgba(14,12,10,.60)}
+  .poster-fade i:nth-child(10){background:rgba(14,12,10,.69)}
+  .poster-fade i:nth-child(11){background:rgba(14,12,10,.77)}
+  .poster-fade i:nth-child(12){background:rgba(14,12,10,.84)}
+  .poster-fade i:nth-child(13){background:rgba(14,12,10,.90)}
+  .poster-fade i:nth-child(14){background:rgba(14,12,10,.95)}
+  .poster-fade i:nth-child(15){background:rgba(14,12,10,.98)}
+  .poster-fade i:nth-child(16){background:#120E09}
+  /* the last few pixels are the field colour itself, so the poster and the
+     field meet with no seam at all */
+  .poster-floor{position:absolute;left:0;right:0;bottom:0;height:8px;background:#120E09;pointer-events:none}
+  .poster-inner{position:absolute;inset:0}
+  .poster-top{
+    position:absolute;top:0;left:0;right:0;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px clamp(20px,3vw,42px);font-size:14px;font-weight:400;letter-spacing:.02em;
+  }
+  .poster-top .grp{display:flex;gap:clamp(14px,2.4vw,34px)}
+  .poster-top a:hover{color:var(--gold)}
+  .poster-mark{
+    position:absolute;left:50%;transform:translateX(-50%);
+    font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:400;
+    font-size:22px;letter-spacing:.34em;text-indent:.34em;
+  }
+  .poster-nav{
+    position:absolute;top:31%;left:0;right:0;
+    display:flex;justify-content:space-between;
+    padding:0 clamp(20px,3vw,44px);font-size:15px;font-weight:400;
+  }
+  .poster-nav .grp{display:flex;gap:clamp(22px,3vw,56px)}
+  .poster-nav a{opacity:.92}
+  .poster-nav a:hover{color:var(--gold);opacity:1}
+  .poster-nav a[aria-current="page"]{color:var(--gold);opacity:1;border-bottom:1px solid var(--gold);padding-bottom:5px}
+  .poster-title{
+    position:absolute;top:46%;left:0;right:0;text-align:center;
+    transform:translateY(-30%);
+  }
+  .poster-title .t-serif{
+    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(52px,8.4vw,112px);line-height:.9;letter-spacing:-.01em;
+  }
+  .poster-title .t-sans{
+    display:block;font-weight:200;letter-spacing:.02em;
+    font-size:clamp(40px,6.6vw,92px);line-height:1.04;margin-top:.04em;
+  }
+  .poster-page{
+    position:absolute;left:clamp(20px,3vw,42px);bottom:32px;
+    display:flex;align-items:baseline;gap:16px;
+  }
+  .poster-page .nm{font-weight:200;font-size:clamp(24px,3.2vw,42px);letter-spacing:-.01em;line-height:1}
+  .poster-page .nm .serif{font-size:1.08em}
+  .poster-corner{
+    position:absolute;right:clamp(20px,3vw,42px);bottom:36px;
+    text-align:right;font-size:15px;line-height:1.55;font-weight:300;letter-spacing:.05em;
+  }
+  .poster-corner .serif{font-size:1.15em}
+  @media (max-width:980px){
+    .poster-nav{display:none}
+    .poster-top .grp.left{display:none}
+    .poster-title{top:44%}
+    .poster-page{display:none}
+  }
+
+  /* ===========================================================
+     THE BODY: nothing here paints a background of its own.
+     No section-level rules, no bands, no veils. Only the field.
+     =========================================================== */
+  .l-sec,.l-void,.l-cases-head,.cases,.case,.l-proc,.l-close{
+    background-color:transparent;background-image:none;
+    border-top:0;border-bottom:0;
+  }
+  .case-frame,.lit-frame,.l-show-img{background-color:transparent;background-image:none}
+
+  /* ---- shared Luna rhythm ---- */
+  .l-sec{padding:clamp(96px,15vh,180px) 0}
+  .l-void{height:clamp(240px,40vh,445px)}
+  .l-void.short{height:clamp(150px,24vh,290px)}
+
+  /* ---- the one centered opener, used by every section ---- */
+  .l-open{text-align:center;max-width:900px;margin:0 auto clamp(56px,9vh,104px)}
+  .l-chip{
+    display:inline-block;border:1px solid var(--hair-light);border-radius:2px;
+    padding:9px 18px;margin-bottom:26px;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
+    color:rgba(233,223,203,.84);
+  }
+  .l-h2{font-size:clamp(38px,4.4vw,52px);font-weight:200;letter-spacing:-.015em;line-height:1.1;color:var(--parchment)}
+  .l-h2 .serif{font-size:1.08em}
+  .l-open p{margin:22px auto 0;max-width:540px;font-size:16px;line-height:1.66;color:rgba(233,223,203,.74)}
+
+  /* ---- 2. CASES: WORSHIP / PRAY / EAT (the signature device) ---- */
+  .l-cases-head{padding:clamp(96px,15vh,180px) 0 0}
+  .cases{padding:2vh 0 8vh}
+  .case{
+    position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;padding:13vh 0;
+  }
+  .case-word{
+    position:absolute;top:50%;left:50%;z-index:1;white-space:nowrap;
+    transform:translate(-50%,-50%);
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(150px,28vw,440px);line-height:1;color:var(--parchment);
+    letter-spacing:-.02em;will-change:transform;user-select:none;pointer-events:none;
+  }
+  .case-card{position:relative;z-index:2;width:min(640px,86vw)}
+  .case-frame{border:1px solid var(--hair-light);padding:12px;border-radius:2px}
+  .case-frame img{width:100%;height:min(52vh,420px);object-fit:cover;border-radius:2px;filter:sepia(.35) saturate(.85) contrast(1.02)}
+  .case-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+  .case-meta .nm{font-size:22px;font-weight:300;letter-spacing:.01em;color:var(--parchment)}
+  .case-meta .nm .serif{font-size:1.1em}
+  .case-meta .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--hair-light);border-radius:2px;padding:8px 14px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:rgba(233,223,203,.85);
+  }
+  .case-body{
+    margin-top:20px;border-top:1px solid var(--hair-light);padding-top:20px;
+    font-size:16px;line-height:1.65;color:rgba(233,223,203,.82);
+  }
+  .case-arrow{
+    position:absolute;top:-6px;right:-2px;z-index:3;font-size:22px;color:var(--parchment);opacity:.9;
+  }
+
+  /* ---- 3. KIDS + YOUTH: floating framed cards on the field ---- */
+  .lit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4.5vw,72px);align-items:start}
+  .lit-frame{border:1px solid var(--hair-light);padding:10px;border-radius:2px}
+  .lit-frame img{width:100%;height:clamp(280px,46vh,400px);object-fit:cover;border-radius:2px;filter:sepia(.58) saturate(.82) contrast(1.02)}
+  .lit-card h3{margin-top:28px;font-size:clamp(26px,2.7vw,36px);font-weight:200;letter-spacing:-.012em;line-height:1.16;color:var(--parchment)}
+  .lit-card h3 .serif{font-size:1.08em}
+  .lit-card p{margin-top:16px;max-width:480px;font-size:16px;line-height:1.68;color:rgba(233,223,203,.8)}
+  .lit-card .tag{
+    display:inline-block;margin-top:20px;border:1px solid var(--hair-light);border-radius:2px;
+    padding:8px 14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;
+    color:rgba(233,223,203,.84);
+  }
+  @media (max-width:900px){.lit-grid{grid-template-columns:1fr;gap:64px}}
+
+  /* ---- 4. STICKY DIM-LIT PROCESS (the weekly rhythm) ---- */
+  .l-proc{color:var(--ivory)}
+  .l-proc-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,7vw,120px);align-items:start}
+  .l-proc-left{position:sticky;top:clamp(84px,20vh,170px);align-self:start}
+  .l-proc-left .l-chip{margin-bottom:28px}
+  .l-proc-left .lead{margin-top:24px;max-width:400px;font-size:16.5px;line-height:1.66;color:rgba(233,223,203,.76)}
+  .l-proc-left .btn{margin-top:38px}
+  .l-steps{--pl:clamp(28px,4vw,60px);border-left:1px solid var(--hair-light);padding-left:var(--pl);position:relative}
+  .lstep{padding:clamp(56px,11vh,120px) 0;opacity:.4;transition:opacity .55s ease}
+  .lstep:first-child{padding-top:clamp(16px,3vh,44px)}
+  .lstep:last-child{padding-bottom:clamp(36px,7vh,88px)}
+  .lstep.lit{opacity:1}
+  .lstep .n{position:relative;display:block;margin-bottom:18px;font-size:12px;letter-spacing:.22em;color:rgba(233,223,203,.68)}
+  .lstep .dot{
+    position:absolute;left:calc(-1 * var(--pl) - 5px);top:50%;
+    width:9px;height:9px;border-radius:50%;background:var(--gold);
+    transform:translateY(-50%) scale(.4);opacity:0;transition:opacity .45s ease,transform .45s ease;
+  }
+  .lstep.lit .dot{opacity:1;transform:translateY(-50%) scale(1)}
+  .lstep h3{font-size:clamp(24px,2.5vw,34px);font-weight:200;letter-spacing:-.012em;line-height:1.16;color:var(--parchment)}
+  .lstep h3 .serif{font-size:1.08em}
+  .lstep p{margin-top:18px;max-width:520px;font-size:16px;line-height:1.7;color:rgba(233,223,203,.78)}
+  @media (max-width:900px){
+    .l-proc-grid{grid-template-columns:1fr;gap:56px}
+    .l-proc-left{position:static}
+  }
+
+  /* ---- 5. SHOWCASE ROW: the room, as a floating framed photo ---- */
+  .l-show-row{
+    display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,4.2fr) minmax(100px,.7fr);
+    gap:clamp(18px,3vw,44px);align-items:start;padding:clamp(46px,8vh,96px) 0;
+  }
+  .l-show-l .nm{
+    display:block;font-size:19px;font-weight:300;letter-spacing:.01em;color:var(--parchment);
+    padding-bottom:12px;border-bottom:1px solid var(--hair-light);
+  }
+  .l-show-l .nm .serif{font-size:1.1em}
+  .l-show-l .cat{display:block;margin-top:14px;font-size:13.5px;line-height:1.5;color:rgba(233,223,203,.72)}
+  .l-show-r{text-align:right;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;line-height:1.7;color:rgba(233,223,203,.72)}
+  .l-show-img{border:1px solid var(--hair-light);border-radius:2px;padding:10px}
+  .l-show-img img{
+    width:100%;height:clamp(280px,60vh,600px);object-fit:cover;border-radius:2px;
+    filter:sepia(.3) saturate(.88) contrast(1.02);
+  }
+  @media (max-width:900px){
+    .l-show-row{grid-template-columns:1fr;gap:18px}
+    .l-show-r{text-align:left}
+  }
+
+  /* ---- 6. THE CLOSE: words and CTAs floating on the open field ---- */
+  .l-close{padding:clamp(96px,15vh,180px) 0 clamp(110px,17vh,200px);text-align:center}
+  .l-close-card{max-width:min(720px,90vw);margin:0 auto clamp(54px,9vh,100px);border:1px solid var(--hair-light);border-radius:2px;padding:10px}
+  .l-close-card img{width:100%;height:clamp(240px,42vh,420px);object-fit:cover;border-radius:2px;filter:sepia(.38) saturate(.84) contrast(1.02)}
+  .l-close-card figcaption{
+    border-top:1px solid var(--hair-light);margin-top:12px;padding-top:16px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,223,203,.78);
+  }
+  .l-close-line{
+    margin:0 auto;max-width:900px;font-weight:200;color:var(--parchment);
+    font-size:clamp(34px,5vw,68px);line-height:1.18;letter-spacing:-.015em;
+  }
+  .l-close-line .serif{font-size:1.1em}
+  .l-close-sub{margin:26px auto 0;max-width:480px;font-size:16px;line-height:1.66;color:rgba(233,223,203,.78)}
+  .l-close-ctas{margin-top:52px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+
+  /* ---- 7. FOOTER: the single deliberate break in the field ---- */
+  .footer{
+    background:var(--parchment);color:var(--ink);
+    padding:clamp(120px,18vh,200px) 0 42px;position:relative;z-index:1;
+  }
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+  .foot-top .lead{max-width:420px;font-size:17px;line-height:1.65;color:var(--ink-soft)}
+  .foot-name{margin:clamp(50px,8vh,90px) 0 clamp(50px,8vh,80px);line-height:.95}
+  .foot-name .l1{font-weight:200;font-size:clamp(44px,7.4vw,110px);letter-spacing:-.015em;display:block}
+  .foot-name .l2{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(58px,10vw,150px);display:block;color:var(--gold-deep);
+  }
+  .foot-cols{
+    display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:clamp(28px,4vw,60px);
+    border-top:1px solid var(--hair-dark);padding-top:48px;
+  }
+  .foot-cols h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#6E5530;margin-bottom:20px}
+  .foot-cols li{list-style:none;margin-bottom:12px;font-size:16px;line-height:1.5}
+  .foot-cols a:hover{color:var(--gold-label)}
+  .foot-cols a[aria-current="page"]{color:var(--gold-label)}
+  .foot-base{
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    border-top:1px solid var(--hair-dark);margin-top:54px;padding-top:26px;
+    font-size:13.5px;color:var(--ink-soft);
+  }
+  @media (max-width:760px){.foot-cols{grid-template-columns:1fr}}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .case-word{transform:translate(-50%,-50%) !important}
+    .plate{transform:none !important}
+    .lstep{opacity:1 !important}
+    .lstep .dot{opacity:1;transform:translateY(-50%) scale(1)}
+    .l-proc-left{position:static}
+    *{transition-duration:.01ms !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. POSTER HEADER ============ -->
+<header class="poster">
+  <img class="poster-img" src="./assets/dinner.webp" alt="A long fellowship dinner table set in warm light at Church of the Harvest">
+  <div class="poster-veil"></div>
+  <div class="poster-fade" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="poster-floor" aria-hidden="true"></div>
+  <div class="poster-inner">
+
+    <div class="poster-top">
+      <nav class="grp left" aria-label="Quick links">
+        <a href="visit.html">Sundays 10:00 AM</a>
+        <a href="visit.html">Wayne City, IL</a>
+      </nav>
+      <a class="poster-mark" href="index.html">COTH</a>
+      <nav class="grp" aria-label="Contact links">
+        <a href="visit.html">Visit</a>
+        <a href="mailto:contactcoth@yahoo.com">Contact</a>
+      </nav>
+    </div>
+
+    <nav class="poster-nav" aria-label="Primary">
+      <div class="grp">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gatherings.html" aria-current="page">Gatherings</a>
+      </div>
+      <div class="grp">
+        <a href="jesus.html">Jesus</a>
+        <a href="visit.html">Visit</a>
+        <a href="media.html">Media</a>
+      </div>
+    </nav>
+
+    <h1 class="poster-title">
+      <span class="t-serif">Come</span>
+      <span class="t-sans">GATHER</span>
+    </h1>
+
+    <div class="poster-page">
+      <span class="nm">Our <span class="serif">Gatherings</span></span>
+    </div>
+
+    <p class="poster-corner">One service <span class="serif">&middot;</span> Sundays 10:00 AM</p>
+  </div>
+</header>
+
+<!-- ============ THE CONTINUOUS FIELD (fixed, behind everything) ============ -->
+<div class="tooth" aria-hidden="true"></div>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+
+<!-- ============ 2. OPENER ============ -->
+<section class="l-cases-head" id="what">
+  <div class="wrap">
+    <div class="l-open rv">
+      <span class="l-chip">What We Do</span>
+      <h2 class="l-h2">Three things, <span class="serif">done slowly</span></h2>
+      <p>Everything at Church of the Harvest fits inside three plain words: worship, pray, eat. They have carried us since 1989, and they will carry you too.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. VOID (deliberate empty rhythm, pure field) ============ -->
+<div class="l-void" aria-hidden="true"></div>
+
+<!-- ============ 4. CASES: WORSHIP / PRAY / EAT (kept signature) ============ -->
+<div class="cases">
+
+  <section class="case" aria-label="Worship: the Sunday service">
+    <span class="case-word" data-dir="ltr" aria-hidden="true">WORSHIP</span>
+    <div class="case-card rv">
+      <span class="case-arrow" aria-hidden="true">&#8599;</span>
+      <div class="case-frame">
+        <img src="./assets/worship.webp" alt="Hands raised in warm light during Sunday worship">
+      </div>
+      <div class="case-meta">
+        <span class="nm">Sunday <span class="serif">Worship</span></span>
+        <span class="chips">
+          <span class="chip">One Service</span><span class="chip">10:00 AM</span>
+        </span>
+      </div>
+      <p class="case-body">One service, Sundays at 10:00 AM. We sing, we read scripture, and the preaching is honest about who you are in Christ. It lasts about an hour, and the coffee is on before the first song. Sit anywhere. Sing, or just listen.</p>
+    </div>
+  </section>
+
+  <section class="case" aria-label="Pray: learning to pray together">
+    <span class="case-word" data-dir="rtl" aria-hidden="true">PRAY</span>
+    <div class="case-card rv">
+      <span class="case-arrow" aria-hidden="true">&#8599;</span>
+      <div class="case-frame">
+        <img src="./assets/group.webp" alt="A circle of people praying together in a living room">
+      </div>
+      <div class="case-meta">
+        <span class="nm">Learning <span class="serif">to Pray</span></span>
+        <span class="chips">
+          <span class="chip">Living Rooms</span><span class="chip">Midweek</span>
+        </span>
+      </div>
+      <p class="case-body">Prayer is the other half of our purpose, and we treat it like a language you learn by speaking it. We pray together in living rooms and midweek circles, out loud and in quiet, until it stops feeling like a performance and starts feeling like home.</p>
+    </div>
+  </section>
+
+  <section class="case" aria-label="Eat: the long table">
+    <span class="case-word" data-dir="ltr" aria-hidden="true">EAT</span>
+    <div class="case-card rv">
+      <span class="case-arrow" aria-hidden="true">&#8599;</span>
+      <div class="case-frame">
+        <img src="./assets/dinner.webp" alt="A long fellowship dinner table set in warm light">
+      </div>
+      <div class="case-meta">
+        <span class="nm">The Long <span class="serif">Table</span></span>
+        <span class="chips">
+          <span class="chip">Fellowship Meals</span><span class="chip">All Welcome</span>
+        </span>
+      </div>
+      <p class="case-body">Fellowship meals where the food is plain and the conversation is not. Faith grows at the pace of a shared meal, so we keep the table long and leave a chair open for whoever walks in. You will not eat alone here unless you want to.</p>
+    </div>
+  </section>
+
+
+</div>
+
+<!-- ============ 5. KIDS + YOUTH (was parchment, now on the field) ============ -->
+<section class="l-sec" id="kids">
+  <div class="wrap">
+    <div class="l-open rv">
+      <span class="l-chip">The Younger Harvest</span>
+      <h2 class="l-h2">Kids and youth, <span class="serif">known by name</span></h2>
+      <p>Children belong at the harvest as much as anyone. We keep it small enough that every child is checked in by name, and every teenager is missed when they are gone.</p>
+    </div>
+    <div class="lit-grid">
+      <article class="lit-card rv">
+        <figure class="lit-frame">
+          <img src="./assets/kids.webp" alt="Children at a craft table in a warm, sunlit room">
+        </figure>
+        <h3>Harvest <span class="serif">Kids</span></h3>
+        <p>On Sunday mornings, children are checked in by name and cared for by people who know their families. They hear the same truth the grown-ups do, told at their own height: who they are in Christ, and how to talk to Him.</p>
+        <span class="tag">Sunday Mornings</span>
+      </article>
+      <article class="lit-card rv rv2">
+        <figure class="lit-frame">
+          <img src="./assets/youth.webp" alt="Teenagers gathered together, laughing in warm evening light">
+        </figure>
+        <h3>Harvest <span class="serif">Youth</span></h3>
+        <p>Our young people gather to read scripture, ask their real questions, and learn to pray out loud without embarrassment. Nobody performs for them and nobody talks down to them. They get the same plain gospel as everyone else.</p>
+        <span class="tag">Gathering Together</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. THE WEEKLY RHYTHM (sticky dim-lit process) ============ -->
+<section class="l-sec l-proc" id="rhythm">
+  <div class="wrap">
+    <div class="l-proc-grid">
+      <div class="l-proc-left">
+        <span class="l-chip">The Weekly Rhythm</span>
+        <h2 class="l-h2">One morning, <span class="serif">fully given</span></h2>
+        <p class="lead">The whole rhythm fits inside one purpose: to teach people who they are in Christ and how to pray. If you are wondering where to begin, begin with a Sunday.</p>
+        <a class="btn btn-gold" href="visit.html">Plan Your Visit</a>
+      </div>
+
+      <div class="l-steps">
+        <div class="lstep">
+          <span class="n">01<span class="dot" aria-hidden="true"></span></span>
+          <h3><span class="serif">Sunday</span> Worship</h3>
+          <p>One service at 10:00 AM. Songs, scripture, and honest preaching, about an hour from the first note to the last word.</p>
+        </div>
+        <div class="lstep">
+          <span class="n">02<span class="dot" aria-hidden="true"></span></span>
+          <h3><span class="serif">Kids</span> and Youth</h3>
+          <p>Children checked in by name on Sunday mornings, and youth gathering to read, question, and learn to pray.</p>
+        </div>
+        <div class="lstep">
+          <span class="n">03<span class="dot" aria-hidden="true"></span></span>
+          <h3><span class="serif">Prayer</span> Midweek</h3>
+          <p>Living rooms and quiet circles through the week, where prayer is practiced like a language until it feels like home.</p>
+        </div>
+        <div class="lstep">
+          <span class="n">04<span class="dot" aria-hidden="true"></span></span>
+          <h3><span class="serif">The Long</span> Table</h3>
+          <p>Fellowship meals that stretch the morning past the last song, with a chair always left open for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. THE ROOM (floating framed photo) ============ -->
+<section class="l-sec" aria-label="The room">
+  <div class="wrap">
+    <div class="l-open rv">
+      <span class="l-chip">The Room</span>
+      <h2 class="l-h2">Where the morning <span class="serif">happens</span></h2>
+    </div>
+    <div class="l-show-row rv">
+      <div class="l-show-l">
+        <span class="nm">The <span class="serif">Sanctuary</span></span>
+        <span class="cat">Worship, prayer, and the Word</span>
+      </div>
+      <figure class="l-show-img">
+        <img src="./assets/sanctuary.webp" alt="The sanctuary of Church of the Harvest, warm light over simple rows of seats">
+      </figure>
+      <p class="l-show-r">Sundays<br>10:00 AM<br>110 Industrial Drive</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. VOID (short breath before the close) ============ -->
+<div class="l-void short" aria-hidden="true"></div>
+
+<!-- ============ 9. THE CLOSE (floats on the field, no band, no veil) ============ -->
+<section class="l-close" aria-label="An invitation">
+  <div class="wrap">
+    <figure class="l-close-card rv">
+      <img src="./assets/courtyard.webp" alt="The courtyard outside Church of the Harvest in warm evening light">
+      <figcaption>Since 1989 &middot; Wayne City, Illinois</figcaption>
+    </figure>
+    <p class="l-close-line rv">The doors, and the <span class="serif">mornings,</span><br>are <span class="serif">open to you.</span></p>
+    <p class="l-close-sub rv rv2">Thirty-seven years of Sundays at the same address, and there is still a seat with nobody's name on it. No pressure. Come as you are.</p>
+    <div class="l-close-ctas rv rv3">
+      <a class="btn btn-gold" href="visit.html">Plan Your Visit</a>
+      <a class="btn btn-line-light" href="media.html">Watch Sermons</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FOOTER (the one place the field ends) ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="lead rv">A church in the fields of southern Illinois, planted in 1989 to teach people who they are in Christ and how to pray. One service, Sundays at 10:00 AM.</p>
+      <a class="btn btn-gold rv" href="visit.html">Plan Your Visit</a>
+    </div>
+    <div class="foot-name rv" aria-hidden="true">
+      <span class="l1">Church of the</span>
+      <span class="l2">Harvest</span>
+    </div>
+    <div class="foot-cols">
+      <div class="rv">
+        <h4>Visit Us</h4>
+        <ul>
+          <li>110 Industrial Drive</li>
+          <li>Wayne City, IL 62895</li>
+          <li>Sundays &middot; 10:00 AM &middot; One service</li>
+        </ul>
+      </div>
+      <div class="rv rv2">
+        <h4>Reach Us</h4>
+        <ul>
+          <li><a href="tel:+16188953229">(618) 895-3229</a></li>
+          <li><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></li>
+        </ul>
+      </div>
+      <div class="rv rv3">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="gatherings.html" aria-current="page">Gatherings</a></li>
+          <li><a href="jesus.html">Jesus</a></li>
+          <li><a href="visit.html">Visit</a></li>
+          <li><a href="media.html">Media</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Planted 1989 by Bill and Vicki Clark</span>
+      <span>&copy; 2026 Church of the Harvest, Wayne City, Illinois</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ THE CONTINUOUS MOVING FIELD ============ -->
+<script>
+(function(){
+  var cv = document.getElementById('field');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var W = 0, H = 0, dpr = 1;
+  var dust = [];
+  var COUNT = 190;
+
+  /* Dust in a sanctuary, not stars in a void. Three things do the work:
+     size variance, a light direction, and settling rather than rising.
+     Colours stay flat rgba fills; there is no gradient and no glow. */
+  var GOLD  = [201,169,106];
+  var IVORY = [242,234,217];
+  var AMBER = [176,132,72];
+
+  /* the shaft: high and left of centre, tilted like the break in the hero.
+     shaftX drifts a little as the page descends, so the light reads as a
+     window being walked past rather than a fixed spotlight. */
+  var LX = 0.32, LY = -0.14, ANG = 0.19, SPREAD = 0.25;
+  var shaftX = LX;
+
+  function litness(x, y){
+    var nx = x / W, ny = y / H;
+    var dx = nx - shaftX, dy = ny - LY;
+    /* perpendicular distance from the shaft's axis */
+    var perp = Math.abs(dx * Math.cos(ANG) - dy * Math.sin(ANG));
+    var t = perp / SPREAD;
+    var lit = Math.exp(-t * t * 2.1);
+    return lit * (1 - 0.34 * ny);        /* thins out toward the floor */
+  }
+
+  function seed(){
+    dust.length = 0;
+    for (var i = 0; i < COUNT; i++){
+      var roll = Math.random();
+      var settling = roll > 0.34;        /* two thirds settle, a third rides a thermal */
+      /* squared distribution: mostly near-invisible, a few motes catch the light */
+      var r = 0.35 + Math.pow(Math.random(), 2.4) * 2.9;
+      dust.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: r,
+        /* depth, read off size: a big mote is a near mote, and near things
+           sweep past faster than far ones. This is the parallax. */
+        z: 0.16 + ((r - 0.35) / 2.9) * 0.84,
+        vx: (Math.random() - 0.5) * 0.10,
+        vy: settling ? (0.015 + Math.random() * 0.09) : -(0.02 + Math.random() * 0.07),
+        a: 0.14 + Math.random() * 0.30,
+        ph: Math.random() * 6.2832,      /* phase, so lateral wander is not linear */
+        sw: 0.10 + Math.random() * 0.22, /* how far it wanders */
+        c: roll < 0.56 ? GOLD : (roll < 0.86 ? AMBER : IVORY)
+      });
+    }
+  }
+
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    /* measure the canvas's own rendered box (inset:0 sizes it), so the
+       field never overhangs the viewport and never invents a scrollbar */
+    var box = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(box.width));
+    H = Math.max(1, Math.round(box.height));
+    cv.width  = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  function paint(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < dust.length; i++){
+      var p = dust[i];
+      /* a mote is only as bright as the light reaching it */
+      var a = p.a * (0.09 + 0.91 * litness(p.x, p.y));
+      if (a < 0.012) continue;             /* skip what would not be seen */
+      ctx.fillStyle = 'rgba(' + p.c[0] + ',' + p.c[1] + ',' + p.c[2] + ',' + a.toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+      ctx.fill();                          /* flat fill, no shadowBlur, no glow */
+    }
+  }
+
+  var t = 0;
+  var lastScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var swirl = 0;                           /* disturbance, decays once you stop */
+
+  function scrollTop(){
+    return window.pageYOffset || document.documentElement.scrollTop || 0;
+  }
+
+  function step(){
+    t += 0.006;
+
+    /* --- what scrolling does to the air ------------------------------- */
+    var now = scrollTop();
+    var dy  = now - lastScroll;
+    lastScroll = now;
+    /* clamp so a jump to anchor does not fling the whole field at once */
+    if (dy >  260) dy =  260;
+    if (dy < -260) dy = -260;
+    /* the disturbance builds while you move and settles when you stop */
+    swirl = swirl * 0.90 + dy * 0.10;
+
+    /* the light source slides a little as the page descends */
+    var doc = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    shaftX = LX + Math.min(1, now / doc) * 0.14;
+
+    for (var i = 0; i < dust.length; i++){
+      var p = dust[i];
+      /* PARALLAX: near motes sweep past, far motes barely stir */
+      p.y -= dy * p.z * 0.34;
+      /* the swirl pushes sideways, so disturbed air does not just slide */
+      p.x += p.vx + Math.sin(t + p.ph) * p.sw * 0.06 + swirl * p.z * p.sw * 0.05;
+      p.y += p.vy;
+      if (p.x < -6) p.x = W + 6;           /* wrap at the edges */
+      else if (p.x > W + 6) p.x = -6;
+      if (p.y < -6) p.y = H + 6;
+      else if (p.y > H + 6) p.y = -6;
+    }
+    paint();
+    raf = window.requestAnimationFrame(step);
+  }
+
+  var raf = null;
+  size();
+
+  if (reduce){
+    paint();                                /* static field, no motion */
+  } else {
+    raf = window.requestAnimationFrame(step);
+  }
+
+  var rt = null;
+  window.addEventListener('resize', function(){
+    window.clearTimeout(rt);
+    rt = window.setTimeout(function(){ size(); if (reduce) paint(); }, 160);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slice = function(n){ return Array.prototype.slice.call(n); };
+
+  /* ---- reveal on scroll ---- */
+  var rvEls = slice(document.querySelectorAll('.rv'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    rvEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    rvEls.forEach(function(el){ io.observe(el); });
+  }
+
+  var words  = slice(document.querySelectorAll('.case-word'));
+  var steps  = slice(document.querySelectorAll('.lstep'));
+  var plates = slice(document.querySelectorAll('.plate[data-drift]'));
+
+  if (reduce) {
+    steps.forEach(function(s){ s.classList.add('lit'); });
+    return;
+  }
+
+  var ticking = false;
+
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight;
+    var vw = window.innerWidth;
+
+    /* giant italic words drift edge-to-edge with scroll */
+    words.forEach(function(w){
+      var sec = w.parentElement;
+      var r = sec.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      var p = 1 - r.bottom / (vh + r.height);   /* 0 entering, 1 leaving */
+      var dir = w.dataset.dir === 'rtl' ? -1 : 1;
+      var x = (p - 0.5) * dir * vw * 1.1;
+      w.style.transform = 'translate(-50%,-50%) translateX(' + x.toFixed(1) + 'px)';
+    });
+
+    /* paintings drift a few dozen pixels as they pass, translateY only.
+       Measured on the untransformed wrapper so the drift cannot feed
+       back into its own reading. */
+    plates.forEach(function(pl){
+      var host = pl.parentElement;
+      var r = host.getBoundingClientRect();
+      if (r.bottom < -140 || r.top > vh + 140) return;
+      var t = 1 - r.bottom / (vh + r.height);    /* 0 entering, 1 leaving */
+      var amt = parseFloat(pl.getAttribute('data-drift')) || 20;
+      pl.style.transform = 'translateY(' + ((0.5 - t) * amt * 2).toFixed(1) + 'px)';
+    });
+
+    /* sticky process: one step lights as it reaches the viewport centre */
+    if (steps.length) {
+      if (vw < 900) {
+        steps.forEach(function(s){ s.classList.add('lit'); });
+      } else {
+        var active = -1;
+        steps.forEach(function(s, i){
+          var n = s.querySelector('.n');
+          if (n && n.getBoundingClientRect().top <= vh * 0.58) active = i;
+        });
+        steps.forEach(function(s, i){ s.classList.toggle('lit', i === active); });
+      }
+    }
+  }
+
+  function onScroll(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+
+</body>
+</html>
