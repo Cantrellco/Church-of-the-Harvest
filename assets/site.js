@@ -92,7 +92,7 @@
     var COUNT = 190;
 
     /* Caffeine: primary, foreground, light secondary */
-    var GOLD = [255, 224, 194];
+    var GOLD = [255, 209, 163];
     var IVORY = [238, 238, 238];
     var AMBER = [255, 223, 181];
 

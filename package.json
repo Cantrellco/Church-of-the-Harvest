@@ -9,6 +9,7 @@
     "serve": "http-server -p 3000 -c-1"
   },
   "devDependencies": {
-    "browser-sync": "^3.0.2"
+    "browser-sync": "^3.0.2",
+    "sharp": "^0.35.3"
   }
 }

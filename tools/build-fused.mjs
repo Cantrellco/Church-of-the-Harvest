@@ -17,8 +17,11 @@
  * Mechanics of the transplant:
  *   - their whole stylesheet is scoped under .v2body so it cannot touch the
  *     hero, bar, footer, or site.css components
- *   - fonts stay self-hosted: Inter -> Archivo, Pinyon Script -> Cormorant
- *     italic (the serif was already Cormorant Garamond on both sites)
+ *   - fonts stay self-hosted, and since 2026-08-19 they are the church's own
+ *     sign: Inter -> Jost (the geometric), Pinyon Script -> Great Vibes (the
+ *     joined script). Their --serif drove uppercase letterspaced headings, which on
+ *     the sign is the geometric too, so it is shimmed to Jost and only the
+ *     mixed-case <em> inside a heading takes the script.
  *   - GSAP + ScrollTrigger load from assets/vendor/ (no CDN, no third-party
  *     requests); ScrollSmoother is deliberately NOT used - it would replace
  *     native scrolling and break site.js's bar/dust/reveal couplings
@@ -56,6 +59,59 @@ const viewClose = two.lastIndexOf('</section>', aboutIdx);          // closes #v
 const ctaClose = two.lastIndexOf('</section>', viewClose - 1);      // closes .cta-band
 let body = two.slice(featIdx, ctaClose + '</section>'.length);
 
+/* The eight ministries (owner, 2026-08-19). Names and age ranges are the owner's; the
+   subtitles carry only the one known fact (Sundays at 10:00 AM) and no other times. */
+const MINISTRY_RAIL = `<div class="htrack">
+        <div class="ministry-card">
+          <img src="./assets/v2/worship-team.jpg" alt="Worship team silhouetted in warm amber stage light" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Sunday Morning Service</h3><p>Sundays at 10:00 AM</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/bible-study.webp" alt="Open Bibles on a wooden table under one warm lamp, hands resting on the pages" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Sunday Evening Service / Bible Study</h3><p>Go deeper in the Word together</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/prayer.webp" alt="A few people bowed in prayer in a quiet wooden sanctuary, one warm shaft of light across them" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Wednesday Night Prayer</h3><p>Learning how to pray, together</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/nursery.webp" alt="A quiet nursery corner: a wooden crib with a knitted blanket, a rocking chair, soft toys and a warm lamp" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Nursery</h3><p>Ages 0 to 3</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/kids.jpg" alt="Young children doing crafts at a long table in warm morning light" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Kinderchurch</h3><p>Ages 4 through kindergarten</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/childrens-church.webp" alt="Children seated on a rug with hands raised, listening to a teacher read from a storybook Bible in warm window light" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Children's Church</h3><p>1st through 4th grade</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/bonfire.jpg" alt="Teens and young adults laughing around a bonfire at night" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Harvest Rush Youth Group</h3><p>9th through 12th grade</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/lobby.jpg" alt="Young adults talking over coffee at a long candlelit table in a timber-framed hall" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Young Lions</h3><p>Young adults</p></div>
+          </div>
+        </div>
+      </div>`;
+
 /* facts + destinations (everything else stays verbatim) */
 body = body
   .split('35+').join('37')
@@ -77,7 +133,38 @@ body = body
      are display only, so drop the anchor and the arrow that promised a click */
   .replace(/<a class="ministry-card" href="[^"]*">([\s\S]*?)<\/a>/g,
            (_, inner) => '<div class="ministry-card">' + inner + '</div>')
-  .replace(/\s*<span class="ministry-arrow" aria-hidden="true">→<\/span>/g, '');
+  .replace(/\s*<span class="ministry-arrow" aria-hidden="true">→<\/span>/g, '')
+  /* the pastors' portrait (owner, 2026-08-19): the floating collage photo is the
+     Musgraves — the owner's circular photo, Higgsfield-upscaled to 2K with the faces
+     untouched, circle keyed to alpha at 1080px in assets/v2/pastors.webp. The inline
+     style rounds the .photo frame to the circle. */
+  .replace('<figure class="photo collage-float" data-speed="1.1">',
+           '<figure class="photo collage-float" data-speed="1.1" style="aspect-ratio:1/1;border-radius:50%;background:none">')
+  .replace(/<img src="\.\/assets\/v2\/lobby\.jpg" alt="Coffee and conversation in The Commons" loading="lazy">/,
+           '<img src="./assets/v2/pastors.webp" alt="Pastors Laythan and Kristin Musgrave" loading="lazy" width="1080" height="1080">')
+  /* the collage building photo (owner, 2026-08-19): the real church at 110 Industrial
+     Drive, the owner's own exterior photo run through Higgsfield (nano_banana_2,
+     image-to-image) for a golden-hour regrade only — same camera, same roofline,
+     every window and door where it was. 1600px webp in assets/v2/building.webp. */
+  .replace(/<img src="\.\/assets\/v2\/building\.jpg" alt="[^"]*" loading="lazy">/,
+           '<img src="./assets/v2/building.webp" alt="Church of the Harvest at 110 Industrial Drive, Wayne City, at golden hour" loading="lazy" width="1600" height="1195">')
+  .replace(/<figcaption class="photo-cap">110 Industrial Drive · Golden hour<\/figcaption>/,
+           '<figcaption class="photo-cap">110 Industrial Drive · Wayne City</figcaption>')
+  /* the Our Story button (owner, 2026-08-19): the ghost link into about.html reads
+     "What we believe", not "Our Story & Values". */
+  .replace('href="about.html">Our Story &amp; Values <span class="arrow"',
+           'href="about.html">What we believe <span class="arrow"')
+  /* no "Find us online" section on the home page (owner, 2026-08-19): the social
+     links already live in the footer and on media.html. Drop the whole block,
+     comment through its closing </section>. */
+  .replace(/\s*<!-- Follow along: social media -->[\s\S]*?<\/section>\n/, '\n')
+  /* the ministries rail (owner, 2026-08-19): their five placeholder cards (Kids, Youth,
+     Worship, Groups, Outreach) become the church's real eight. Four photos are reused,
+     four were generated in the same film look and live in assets/v2/ as .webp. The
+     regex runs from the rail's opening tag to the section close, so the closers are
+     put back by the replacement. Replacer FUNCTION for the same $-pattern reason as swap(). */
+  .replace(/<div class="htrack">[\s\S]*?<\/div>\s*<\/div>\s*<\/section>/,
+           () => MINISTRY_RAIL + '\n    </div>\n  </section>');
 
 /* ================= 2. scope :3002's stylesheet ================= */
 const cssStart = two.indexOf('<style>') + '<style>'.length;
@@ -138,7 +225,7 @@ let css = scope(rawCss)
   .split('animation:maniDrift').join('animation:v2-maniDrift')
   .split('animation:spinSlow').join('animation:v2-spinSlow')
   /* the ✦ was filled from an SVG gradient def that lives in their chrome; solid gold reads the same */
-  .split('fill:url(#goldGrad)').join('fill:#FFE0C2')
+  .split('fill:url(#goldGrad)').join('fill:#FFD1A3')
   /* their asset URLs */
   .split('url("assets/').join('url("./assets/v2/')
   /* the reveal hidden state arms only when JS is alive (script-dead = visible page) */
@@ -161,15 +248,15 @@ const V2_PALETTE = [
   ['--ink:#2B2419', '--ink:#111111'], ['--ink-dim:#5C503B', '--ink-dim:#393028'],
   ['--text:#F0E9DC', '--text:#EEEEEE'], ['--text-dim:#BBB0A0', '--text-dim:#B4B4B4'],
   ['--text-faint:#877C6C', '--text-faint:#808080'],
-  ['--cedar:#C99943', '--cedar:#FFE0C2'], ['--cedar-bright:#E8C273', '--cedar-bright:#FFF0DF'],
+  ['--cedar:#C99943', '--cedar:#FFD1A3'], ['--cedar-bright:#E8C273', '--cedar-bright:#FFE6CC'],
   ['--bronze:#8A6642', '--bronze:#644A40'],
   ['--sage:#8FA882', '--sage:#B4B4B4'],          /* green: banned hue, neutralised */
-  ['--olive:#C99943', '--olive:#FFE0C2'], ['--olive-bright:#E8C273', '--olive-bright:#FFF0DF'],
+  ['--olive:#C99943', '--olive:#FFD1A3'], ['--olive-bright:#E8C273', '--olive-bright:#FFE6CC'],
   ['--rust:#A45A3D', '--rust:#644A40'], ['--pine:#333824', '--pine:#222222'],
   /* raw literals in their rules and inline SVG */
-  ['#E8C273', '#FFF0DF'], ['#C99943', '#FFE0C2'], ['#8A6642', '#644A40'],
+  ['#E8C273', '#FFE6CC'], ['#C99943', '#FFD1A3'], ['#8A6642', '#644A40'],
   ['#FBF8F1', '#FFF0DF'], ['#2A2723', '#2A2A2A'], ['#131110', '#111111'], ['#12100F', '#111111'],
-  ['rgba(201,153,67,', 'rgba(255,224,194,'],
+  ['rgba(201,153,67,', 'rgba(255,209,163,'],
   ['rgba(240,233,220,', 'rgba(238,238,238,'],
   ['rgba(19,17,16,', 'rgba(17,17,17,'], ['rgba(18,16,15,', 'rgba(17,17,17,'],
   ['rgba(13,11,9,', 'rgba(17,17,17,'], ['rgba(34,31,26,', 'rgba(17,17,17,'],
@@ -179,13 +266,27 @@ const recolour = s => V2_PALETTE.reduce((acc, [a, b]) => acc.split(a).join(b), s
 css = recolour(css);
 body = recolour(body);
 
-/* self-hosted faces stand in for the two Google faces; serif was already Cormorant */
+/* self-hosted faces stand in for the three Google faces; see assets/site.css > fonts */
 css += `
 /* ---- transplant shims (the only non-verbatim CSS) ---- */
 .v2body{
-  --sans:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --script:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  /* their --serif drives the uppercase letterspaced h1/h2, and on the sign a
+     letterspaced cap line is the geometric. Only the mixed-case <em> inside a
+     heading is the script, so --script is the only Great Vibes here. */
+  --serif:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --script:"Great Vibes",cursive;
 }
+/* Cormorant's capitals ran small and their heading scale was built up around
+   that ("Cormorant runs small - scaled up" above). Jost sets caps 18.7% higher
+   at the same px, so the scale comes back down by the same amount and the <em>
+   words come back up by its inverse: every heading keeps the size it rendered
+   at and its own internal proportion. */
+.v2body h1{font-size:clamp(2.86rem,7.24vw,6.4rem)}
+.v2body h2{font-size:clamp(2.27rem,4.88vw,4.12rem)}
+.v2body h3{font-size:clamp(1.18rem,2.1vw,1.64rem)}
+.v2body h1 em,.v2body h2 em,.v2body h3 em{font-family:var(--script);font-weight:400;font-size:1.19em}
+.v2body #h-story em{font-size:1.57em}
 .v2body .story-sig,.v2body .cta-note{font-style:italic}  /* Pinyon was an upright script */
 .v2body{position:relative;z-index:1}                      /* above the host's dust canvas */
 /* the manifesto sits on the same flat field as the rest of the body: no starfield, no glow */
@@ -196,6 +297,17 @@ css += `
 /* ministry cards are display only: no lift, no zoom, no pointer, nothing that reads as a link */
 .v2body .ministry-card:hover{transform:none;box-shadow:var(--shadow)}
 .v2body .ministry-card:hover img{transform:none}
+/* the desktop rail only moves under GSAP. Until the pin callback marks .v2-rail (scripts
+   blocked, the vendor files missing, reduced motion, or the script dying before the pin)
+   the pin is dropped and the eight cards wrap into rows, all of them reachable (law 4).
+   Keyed to the v2 script's own state, not html.js: site.js's failsafe strips that flag
+   when site.js 404s or throws while GSAP, a separate file, is still pinning. Under 900px
+   the rail is a plain CSS swipe that needs no script, so it is left alone. */
+@media (min-width:900px){
+  .v2body:not(.v2-rail) .hpin{min-height:0;display:block;padding-block:48px}
+  .v2body:not(.v2-rail) .hpin > .container{margin-bottom:28px}
+  .v2body:not(.v2-rail) .htrack{width:auto;flex-wrap:wrap}
+}
 `;
 
 /* ================= 3. the ported choreography ================= */
@@ -304,6 +416,7 @@ const js = `
     var track = $('.htrack');
     var wrap = $('.hwrap');
     if (!track || !wrap) return;
+    root.classList.add('v2-rail');   // the rail is pinned: lets the CSS drop its no-pin fallback
     gsap.to(track, {
       x: function () { return -Math.max(0, track.scrollWidth - window.innerWidth + 48); },
       ease: 'none',
@@ -313,6 +426,7 @@ const js = `
         pin: true, scrub: 1, invalidateOnRefresh: true
       }
     });
+    return function () { root.classList.remove('v2-rail'); };   // matchMedia teardown
   });
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });

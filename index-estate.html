@@ -46,8 +46,8 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <meta name="twitter:description" content="A church in the fields of Wayne City, Illinois, planted in 1989 to teach people who they are in Christ and how to pray. One service, Sundays at 10:00 AM.">
 <meta name="twitter:image" content="/assets/og/home.jpg">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/jost.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/greatvibes.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 <style>
   /* =========================================================================
@@ -68,8 +68,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .hero-top a:hover{color:var(--gold)}
   .hero-mark{
     position:absolute;left:50%;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:400;
-    font-size:22px;letter-spacing:.34em;text-indent:.34em;
+    /* letterspaced caps: on the sign this line is the geometric, not the script */
+    font-family:"Jost",sans-serif;font-style:normal;font-weight:300;
+    font-size:18px;letter-spacing:.34em;text-indent:.34em;
   }
   .hero-nav{
     position:absolute;top:43.5%;left:0;right:0;
@@ -84,17 +85,19 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     transform:translateY(-14%);
   }
   .hero-title .t-serif{
-    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(64px,10.8vw,146px);line-height:.96;letter-spacing:.02em;
+    display:block;font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
+    font-size:clamp(74px,12.4vw,168px);line-height:.96;letter-spacing:.02em;
   }
+  /* HARVEST is drawn in the same gold as the mark top left (2026-08-19, owner request) */
   .hero-title .t-sans{
     display:block;font-weight:200;letter-spacing:.09em;text-indent:.09em;
-    font-size:clamp(48px,8.2vw,118px);line-height:1.12;margin-top:.12em;
+    font-size:clamp(55px,9.4vw,136px);line-height:1.12;margin-top:.12em;
+    color:var(--gold);
   }
   .hero-title .t-sub{display:block;margin-top:40px;font-size:clamp(17px,1.65vw,23px);font-weight:300;letter-spacing:.14em;text-indent:.14em}
   .hero-scroll{
     position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;opacity:.85;
+    font-family:"Great Vibes",cursive;font-style:italic;font-size:20px;opacity:.85;
   }
   /* Every block in here is absolutely positioned and full-bleed, so they lie on
      top of one another: the title's box alone is 266px tall and runs edge to
@@ -107,7 +110,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     position:absolute;top:22px;left:clamp(26px,3.4vw,56px);z-index:2;
     display:flex;align-items:center;justify-content:center;line-height:0;
     width:100px;height:100px;border-radius:50%;
-    border:1px solid rgba(255,224,194,.62);background:rgba(11,11,11,.28);
+    border:1px solid rgba(255,209,163,.62);background:rgba(11,11,11,.28);
     transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
   }
   /* the mark is painted in the gold token: the webp is only the mask, the colour is --gold (2026-08-19, owner request) */
@@ -156,14 +159,14 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   /* ---- the beat: type standing where a picture used to hang ---- */
   .l-beat{padding:clamp(76px,10vh,132px) 0}
   .beat{max-width:min(900px,92vw);margin:0 auto;text-align:center}
-  .beat-rule{display:block;width:52px;height:1px;background:rgba(255,224,194,.5);margin:0 auto clamp(32px,4.5vh,52px)}
+  .beat-rule{display:block;width:52px;height:1px;background:rgba(255,209,163,.5);margin:0 auto clamp(32px,4.5vh,52px)}
   .beat-line{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
     font-size:clamp(30px,4.6vw,62px);line-height:1.16;letter-spacing:-.01em;color:var(--parchment);
   }
   .beat-ref{
     display:block;margin-top:clamp(26px,3.6vh,40px);
-    font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,224,194,.86);
+    font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,209,163,.86);
   }
 
   /* ---- the cases: a giant italic word drifting behind a framed photo ---- */
@@ -175,7 +178,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .case-word{
     position:absolute;top:50%;left:50%;z-index:1;white-space:nowrap;
     transform:translate(-50%,-50%);
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
     font-size:clamp(150px,30vw,470px);line-height:1;color:var(--parchment);
     letter-spacing:-.02em;will-change:transform;user-select:none;pointer-events:none;
   }
@@ -577,7 +580,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <footer class="footer">
   <div class="wrap">
     <div class="foot-top">
-      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. The door is open and the coffee is on before the first song.</p>
+      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. Come as you are, and come expecting God to meet you.</p>
       <a class="btn btn-ink rv" href="visit.html">
         <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
         <span class="arr" aria-hidden="true">&#8599;</span>

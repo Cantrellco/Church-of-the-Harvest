@@ -24,26 +24,61 @@
    third-party request on the site, drops two DNS/TLS round trips out of the
    critical path, and means the type cannot change under us.
 
-   Both families are VARIABLE, so one file covers every weight each is used
-   at: three files, 88 KB, against seven static faces. Paths are relative to
-   this stylesheet, which lives in assets/, so ./fonts/ is assets/fonts/.
+   The type IS the church's own sign at 110 Industrial Drive (owner direction,
+   2026-08-19). The sign sets two things: a Futura-class geometric in caps
+   (OF THE, WINNERS IN CHRIST, EST. 1989) and a joined script (Church, Harvest).
+   Jost is the geometric, Great Vibes is the script. Two files, 62 KB, against
+   Archivo + Cormorant Garamond's 97 KB. Paths are relative to this stylesheet,
+   which lives in assets/, so ./fonts/ is assets/fonts/.
 
-   GETTING THE RIGHT FILE IS THE WHOLE PROBLEM. Google serves a DIFFERENT
-   build of these woff2s depending on how the CSS is requested: a `curl` or a
-   `fetch()` is handed a variation-stripped copy, and only a real
-   `<link rel=stylesheet>` load is given the one with the outline deltas in
-   it. The stripped copy looks fine (`wOF2` header, an `fvar` table, sensible
-   size) and renders every weight from 200 to 500 identically at 400, quietly
-   flattening the entire type hierarchy. Measured: 0% ink difference across
-   200 to 500, where the correct file gives 58.7%.
+   THE SCRIPT HAS TO JOIN, and that is the whole reason it is this one. The sign
+   is cursive: a stroke leaves each letter and arrives at the next. Most free
+   "script" faces are brush FLAVOURED - every letter drawn standing alone - and
+   they read wrong beside it. Lobster Two, which shipped here first, is one of
+   those. Measured by rendering the word and counting islands of ink, it draws
+   `Harvest` in FOUR separate pieces; Great Vibes draws it in ONE. That test is
+   the bar for any replacement: render the site's own words, count the pieces.
+   The joins live in the outlines, not in OpenType substitution, so no feature
+   setting can rescue a face that does not have them - verified across calt,
+   clig, salt, swsh, dlig and ss01-ss12, all of which changed nothing.
 
-   So the files here were captured by watching what Chrome actually requests
-   while rendering the page, not by fetching the CSS and following its URLs.
-   If they are ever refreshed, do it that way, and verify by measuring ink at
-   two weights. It cannot be checked by eye.                                 */
-@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;src:url("./fonts/archivo.woff2") format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url("./fonts/cormorant-italic.woff2") format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url("./fonts/cormorant.woff2") format("woff2")}
+   That is also why these are subset with `--layout-features='*'`. A narrower
+   feature list drops `calt`, `init` and `fina`, which IS how a joining script
+   picks the right connector, and the joins quietly degrade.
+
+   GETTING THE RIGHT FILE IS THE WHOLE PROBLEM, and the CDN is where it goes
+   wrong. Google serves a DIFFERENT build of these woff2s depending on how the
+   CSS is requested: a `curl` or a `fetch()` is handed a variation-stripped
+   copy, and only a real `<link rel=stylesheet>` load is given the one with the
+   outline deltas in it. The stripped copy looks fine (`wOF2` header, an `fvar`
+   table, sensible size) and renders every weight identically, quietly
+   flattening the entire type hierarchy.
+
+   These files sidestep the CDN. They were subset with pyftsubset from the
+   UPSTREAM SOURCE TTFs in github.com/google/fonts (ofl/jost, ofl/greatvibes),
+   which are always the full build. Verified by measuring ink, not by eye:
+   Jost at 200 and at 500 differ by 225.7%. Refresh them from source the same
+   way and re-measure. Both licences ship beside them. See project-conventions.
+
+   Jost carries a size-adjust and it is not a taste call: its x-height sits
+   12.5% under Archivo's, so 106% keeps body copy legible while still leaving
+   every uppercase line NARROWER than Archivo set it, which is what makes the
+   frozen hero safe. Engines without size-adjust (Safari 16 and earlier) land
+   within 2% of the old line widths, so the degradation is weight, not layout.
+
+   GREAT VIBES DELIBERATELY CARRIES NONE. Measured against the outgoing face it
+   sets `Church of the` at 3.931em where Lobster Two set 3.993em, so at 100% it
+   reproduces the current line widths to within 2% and nothing on the site
+   reflows. Its x-height sits 10% under Cormorant's, which is the same relation
+   the voice has had to the body face since the first build. What it does bring
+   is ink 16% taller: it climbs to 0.807em and descends to -0.351em, so the
+   tight display line-heights below were re-checked against real renders rather
+   than inherited. Both licences ship beside the files. See project-conventions.*/
+@font-face{font-family:"Jost";font-style:normal;font-weight:100 900;font-display:swap;size-adjust:106%;src:url("./fonts/jost.woff2") format("woff2")}
+/* one file answers to both styles: the face is already a slanted hand, so a call
+   site asking for normal must NOT be given a synthetic upright or a fake oblique */
+@font-face{font-family:"Great Vibes";font-style:italic;font-weight:400;font-display:swap;src:url("./fonts/greatvibes.woff2") format("woff2")}
+@font-face{font-family:"Great Vibes";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/greatvibes.woff2") format("woff2")}
 
 /* ---------------------------------------------------------------- tokens */
 :root{
@@ -54,8 +89,8 @@
   --parchment:#EEEEEE;      /* Caffeine `foreground`. The brightest text. 16.3:1 on the field */
   --cream:#FFE0C2;          /* Caffeine `primary` used as a surface: the footer, the single light break */
   --ivory:#EEEEEE;          /* body text; Caffeine draws body and headline in one ink, weight does the work */
-  --gold:#FFE0C2;           /* Caffeine `primary`, the accent. 15.0:1 on the field */
-  --gold-lit:#FFF0DF;       /* hover (derived: primary raised to L.965) */
+  --gold:#FFD1A3;           /* Caffeine `primary`, warmed one step for punch on wide-gamut displays (2026-08-19, owner request). 13.4:1 on the field */
+  --gold-lit:#FFE6CC;       /* hover (derived: the accent raised to L.905, the same step it always was) */
   --gold-deep:#644A40;      /* Caffeine light `primary`: large accent text on the cream footer, 6.4:1 */
   --gold-label:#582D1D;     /* Caffeine light `secondary-foreground`: 12px labels on cream, 9.2:1 */
   --ink:#111111;            /* text on cream */
@@ -64,7 +99,7 @@
   /* hairlines */
   --hair-dark:rgba(17,17,17,.22);
   --hair-light:rgba(238,238,238,.16);
-  --hair-gold:rgba(255,224,194,.34);
+  --hair-gold:rgba(255,209,163,.34);
 
   /* The dim floor. Ivory at .62 alpha over the field measures 6.7:1 and
      passes AA; .4 measures 3.4:1 and does not. No readable text on this
@@ -108,7 +143,7 @@ html{background:var(--black);scroll-behavior:smooth;-webkit-text-size-adjust:100
 body{
   background:var(--black);
   color:var(--ivory);
-  font-family:"Archivo",sans-serif;
+  font-family:"Jost",sans-serif;
   font-weight:300;
   font-optical-sizing:auto;
   -webkit-font-smoothing:antialiased;
@@ -130,7 +165,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,
 .footer a:focus-visible,.footer button:focus-visible{outline-color:var(--ink)}
 ::selection{background:var(--gold);color:var(--black)}
 
-.serif{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400}
+.serif{font-family:"Great Vibes",cursive;font-style:italic;font-weight:400}
 .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 
 /* The skip link. It is the first focusable thing in the document, so a
@@ -274,7 +309,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 .btn{
   position:relative;display:inline-flex;align-items:center;gap:14px;
   padding:18px 30px;border-radius:2px;
-  font-family:"Archivo",sans-serif;font-size:12px;font-weight:500;
+  font-family:"Jost",sans-serif;font-size:12px;font-weight:500;
   letter-spacing:.22em;text-transform:uppercase;cursor:pointer;
   border:1px solid transparent;
   transition:color calc(var(--t-micro)*2.1) var(--e-in),
@@ -368,8 +403,11 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   height:clamp(320px,66vh,660px);width:clamp(260px,40vw,600px);
   object-fit:contain;object-position:right center;
   /* --obj-x is set inline per page: tall objects (door, cross) come further in
-     than wide ones (book, horn), so each meets the words at the same place */
-  translate:var(--obj-x,2%) calc(-50% + var(--drift,0px));rotate:13deg;
+     than wide ones (book, horn), so each meets the words at the same place.
+     --obj-rot is the same idea for the tilt. 13deg reads as a study propped against
+     a wall on a lamp or a book, and as a building falling over on the church, which
+     is the only subject here with a horizon of its own to contradict. */
+  translate:var(--obj-x,2%) calc(-50% + var(--drift,0px));rotate:var(--obj-rot,13deg);
   opacity:.9;
 }
 @media (max-width:1100px){.ph-obj{height:clamp(300px,56vh,520px);width:clamp(240px,34vw,420px)}}
@@ -419,7 +457,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
   position:absolute;left:0;top:-.06em;z-index:0;translate:0 var(--drift,0px);
   padding:0 clamp(20px,4vw,56px);
   font-weight:200;font-size:clamp(96px,20vw,258px);line-height:.8;letter-spacing:-.045em;
-  color:rgba(255,224,194,.075);
+  color:rgba(255,209,163,.075);
   pointer-events:none;user-select:none;white-space:nowrap;
 }
 .ph-in{position:relative;z-index:1}
@@ -473,7 +511,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
   /* opaque, not translucent. Blur is banned as glassmorphism, and at any
      alpha below 1 the parchment type behind it bleeds through legibly. */
   background:var(--surface);
-  border-bottom:1px solid rgba(255,224,194,.22);
+  border-bottom:1px solid rgba(255,209,163,.22);
   translate:0 -102%;
   transition:translate 300ms var(--e-out);
 }
@@ -495,7 +533,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
   }
 }
 .bar-mark{
-  font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:400;
+  font-family:"Jost",sans-serif;font-size:16px;font-weight:300;
   letter-spacing:.34em;text-indent:.34em;color:var(--parchment);
   transition:color calc(var(--t-micro)*2.1) var(--e-in);
 }
@@ -575,7 +613,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 /* the italic understudy waiting behind each word */
 .nav-list a .w{position:relative;display:block}
 .nav-list a .w em{
-  position:absolute;left:0;top:0;font-family:"Cormorant Garamond",serif;font-style:italic;
+  position:absolute;left:0;top:0;font-family:"Great Vibes",cursive;font-style:italic;
   font-size:1.07em;color:var(--gold);white-space:nowrap;
   opacity:0;translate:0 .09em;
   transition:opacity var(--t-micro) var(--e-micro),translate var(--t-micro) var(--e-micro);
@@ -619,7 +657,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 .card .tick::before,.card .tick::after{content:"";position:absolute;background:var(--gold);transition:transform calc(var(--t-ui)*.6) var(--e-in)}
 .card .tick::before{top:0;right:0;height:1px;width:100%;transform:scaleX(0);transform-origin:right}
 .card .tick::after{top:0;right:0;width:1px;height:100%;transform:scaleY(0);transform-origin:top}
-.card:hover,.card:focus-within{border-color:rgba(255,224,194,.52);transition-duration:var(--t-micro)}
+.card:hover,.card:focus-within{border-color:rgba(255,209,163,.52);transition-duration:var(--t-micro)}
 .card:hover .tick::before,.card:focus-within .tick::before{transform:scaleX(1);transition:transform 420ms var(--e-out)}
 .card:hover .tick::after,.card:focus-within .tick::after{transform:scaleY(1);transition:transform 420ms var(--e-out) .1s}
 
@@ -685,7 +723,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 }
 .acc summary::-webkit-details-marker{display:none}
 .acc summary .q{
-  flex:1;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+  flex:1;font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
   font-size:clamp(21px,2.2vw,28px);line-height:1.28;color:var(--parchment);
   transition:translate calc(var(--t-micro)*2.1) var(--e-in);
 }
@@ -902,7 +940,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 .fld label{display:block;font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:10px}
 .fld input,.fld textarea,.fld select{
   width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair-light);
-  padding:11px 2px;font-family:"Archivo",sans-serif;font-size:16px;font-weight:300;color:var(--parchment);
+  padding:11px 2px;font-family:"Jost",sans-serif;font-size:16px;font-weight:300;color:var(--parchment);
   border-radius:0;appearance:none;
   transition:border-color var(--t-micro) var(--e-micro);
 }
@@ -923,7 +961,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 .foot-name{margin:clamp(50px,8vh,90px) 0 clamp(50px,8vh,80px);line-height:.95;position:relative}
 .foot-name .l1{font-weight:200;font-size:clamp(44px,7.4vw,110px);letter-spacing:-.015em;display:block}
 .foot-name .l2{
-  font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+  font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
   font-size:clamp(58px,10vw,150px);display:block;color:var(--gold-deep);
 }
 /* the painted object leaning into the footer's white space. It is keyed
@@ -1003,6 +1041,9 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
   .l-chip{border-color:#bbb !important}
   /* the fused home's gold accents and labels: a hint of the accent, never white ink */
   .l-display .serif,.mani-line em{color:#644A40 !important}
+  /* the two distinctives: their accent is cream on the field, invisible on paper */
+  .two h3 .serif,.two .n{color:#644A40 !important}
+  .two article::before{background:#644A40 !important}
   .stat-band dt,.sermon-series,.ev-date .mo{color:#644A40 !important}
   .min-body b,.min-body i,.ev-date .dy,.stat-band dd{color:#1a1a1a !important}
 
@@ -1095,7 +1136,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 }
 .bar-pill{ /* design-law:allow no-pill */
   display:flex;align-items:center;
-  background:var(--surface);border:2px solid rgba(255,224,194,.38);
+  background:var(--surface);border:2px solid rgba(255,209,163,.38);
   border-radius:999px;padding:5px; /* design-law:allow no-pill */
 }
 .bar-pill .bar-nav{display:flex;align-items:center;gap:2px}
@@ -1106,8 +1147,8 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
   transition:color calc(var(--t-micro)*2.1) var(--e-in),background-color calc(var(--t-micro)*2.1) var(--e-in);
 }
 .bar-pill .bar-nav a::after{display:none}
-.bar-pill .bar-nav a:hover{color:var(--parchment);background-color:rgba(255,224,194,.1);transition-duration:var(--t-micro)}
-.bar-pill .bar-nav a[aria-current="page"]{color:var(--gold);background-color:rgba(255,224,194,.14)}
+.bar-pill .bar-nav a:hover{color:var(--parchment);background-color:rgba(255,209,163,.1);transition-duration:var(--t-micro)}
+.bar-pill .bar-nav a[aria-current="page"]{color:var(--gold);background-color:rgba(255,209,163,.14)}
 .bar-pill .bar-burger{padding:9px 16px;color:rgba(238,238,238,.85)}
 .bar .bar-rule{display:none}
 /* the new selector out-specifies the old .bar-nav hide, so restate it */

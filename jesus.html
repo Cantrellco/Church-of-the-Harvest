@@ -54,8 +54,8 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <meta name="twitter:description" content="The last night and day of Jesus of Nazareth, told in fifteen moments. A slow scroll from Church of the Harvest, Wayne City, Illinois.">
 <meta name="twitter:image" content="/assets/og/jesus.jpg">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/jost.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/greatvibes.woff2" crossorigin>
 <link rel="preload" as="image" href="./assets/passion/00-city.webp">
 <link rel="preload" as="image" href="./assets/passion/01-table.webp">
 <link rel="stylesheet" href="./assets/site.css">
@@ -84,6 +84,12 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .over-frame{position:relative;margin:26px 0 clamp(28px,4vh,44px);height:min(58vh,460px);overflow:hidden}
   .over-frame img{width:100%;height:100%;object-fit:cover;filter:sepia(.17) saturate(.9) contrast(1.03)}
   .over-frame::after{content:"";position:absolute;inset:0;background:rgba(11,11,11,.40);pointer-events:none}
+  .over-name{
+    width:min(760px,calc(100% - 44px));margin:0 auto;text-align:center;
+    color:var(--parchment);font-size:clamp(30px,4.2vw,54px);font-weight:200;line-height:1.12;
+  }
+  .over-name .n-a{font-family:"Great Vibes",cursive;font-style:italic}
+  .over-name .n-b{letter-spacing:.06em;text-transform:uppercase}
   .over-cue{display:none}
 
   /* ---- the moments, stacked ---- */
@@ -104,7 +110,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
     font-weight:500;color:var(--gold);margin-bottom:16px;
   }
-  .cap .ch .rn{font-family:"Cormorant Garamond",serif;font-style:italic;text-transform:none;font-size:17px;letter-spacing:.04em;margin-right:.5em;vertical-align:-.05em}
+  .cap .ch .rn{font-family:"Great Vibes",cursive;font-style:italic;text-transform:none;font-size:17px;letter-spacing:.04em;margin-right:.5em;vertical-align:-.05em}
   .cap h3{font-size:clamp(29px,3.7vw,52px);font-weight:200;line-height:1.06;letter-spacing:-.015em;color:var(--parchment)}
   .cap h3 .serif{font-size:1.08em}
   .cap h3 .w{display:inline-block;margin-right:.26em}
@@ -122,7 +128,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       /* the frame opens from a card on the field; the stage itself paints
          nothing, so the room is still there around the card and the film
          falls back to it at the end */
-      --p:0;--h:0;
+      --p:0;--h:0;--n:0;
       --ix:30vw;   /* the closed frame's inset from each side */
       --iy:26vh;   /* and from top and bottom */
     }
@@ -147,6 +153,15 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       transform:scale(calc(1.08 - .08 * var(--p)));transform-origin:center center;will-change:transform;
     }
     html.film .over-frame::after{opacity:calc(.35 + .65 * var(--p))}
+    /* a pool of shade under the name on the open frame, so the words hold
+       against the bright cloud band across the middle of the painting. It
+       arrives and leaves with the name, on --n, not with the opening. */
+    html.film .over-frame::before{
+      content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:radial-gradient(ellipse 36vw 22vh at 50% 50%,
+        rgba(11,9,8,.82),rgba(11,9,8,.48) 56%,rgba(11,9,8,0) 100%);
+      opacity:var(--n,0);
+    }
     html.film .over-t{position:absolute;inset:0;width:auto;margin:0;font-size:16px;pointer-events:none}
     html.film .over-a,html.film .over-b{
       position:absolute;top:50%;white-space:nowrap;line-height:1;
@@ -159,9 +174,49 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     }
     html.film .over-b{
       left:calc(100% - var(--ix) + 30px);
-      font-family:"Archivo",sans-serif;font-style:normal;font-weight:200;
+      font-family:"Jost",sans-serif;font-style:normal;font-weight:200;
       font-size:clamp(36px,5vw,68px);letter-spacing:.02em;text-transform:uppercase;
       transform:translate(calc(var(--p) * 40vw),-50%);
+    }
+    /* the name on the painting. It does not exist while the frame is opening:
+       --n is nought until the picture fills the screen, holds it open, and is
+       back to nought before beat I rises through. It follows the figure in the
+       document, so it paints over the frame and under every scene after it. */
+    html.film .over-name{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:min(92vw,1100px);margin:0;text-align:center;pointer-events:none;
+      /* two clocks off the one scrubbed value, so the lines do not arrive
+         together: the serif is most of the way up before JESUS starts */
+      --na:clamp(0,calc(var(--n,0) / .78),1);
+      --nb:clamp(0,calc((var(--n,0) - .22) / .78),1);
+    }
+    /* each line rises out of a blur, and the sans opens its tracking as it
+       settles: the same focus-pull the paintings use, run off the scroll */
+    html.film .over-name .n-a{
+      display:block;font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
+      font-size:clamp(46px,7.4vw,112px);line-height:1;color:var(--parchment);
+      opacity:var(--na);
+      transform:translateY(calc((1 - var(--na)) * 26px)) scale(calc(1 + (1 - var(--na)) * .03));
+      filter:blur(calc((1 - var(--na)) * 9px));
+      will-change:transform,filter,opacity;
+    }
+    html.film .over-name .n-b{
+      display:block;margin-top:.18em;
+      font-family:"Jost",sans-serif;font-weight:200;
+      font-size:clamp(38px,6vw,88px);text-transform:uppercase;line-height:1;
+      color:var(--parchment);
+      letter-spacing:calc(.08em + (1 - var(--nb)) * .3em);
+      text-indent:calc(.08em + (1 - var(--nb)) * .3em);   /* tracking pads the right; keep it centred */
+      opacity:var(--nb);
+      transform:translateY(calc((1 - var(--nb)) * -12px));
+      filter:blur(calc((1 - var(--nb)) * 8px));
+      will-change:transform,filter,opacity;
+    }
+    /* and a gold hairline draws itself out from the middle underneath */
+    html.film .over-name::after{
+      content:"";display:block;height:1px;width:min(34vw,400px);
+      margin:clamp(20px,2.6vh,34px) auto 0;background:var(--gold);
+      transform:scaleX(var(--nb));opacity:calc(var(--nb) * .8);
     }
     html.film .over-lab{
       position:absolute;left:50%;bottom:calc(100% - var(--iy) + 22px);width:auto;margin:0;
@@ -171,7 +226,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     }
     html.film .over-cue{
       display:block;position:absolute;left:50%;bottom:30px;
-      font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:rgba(238,238,238,.85);
+      font-family:"Great Vibes",cursive;font-style:italic;font-size:19px;color:rgba(238,238,238,.85);
       white-space:nowrap;opacity:calc(1 - var(--p) * 2.2);transform:translateX(-50%);
     }
     @media (max-width:760px){
@@ -183,6 +238,10 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       html.film .over-b{
         left:50%;top:calc(100% - var(--iy) + 18px);
         transform:translate(-50%,calc(var(--p) * 42vh));
+      }
+      html.film .over-frame::before{
+        background:radial-gradient(ellipse 52vw 18vh at 50% 50%,
+          rgba(11,9,8,.82),rgba(11,9,8,.48) 56%,rgba(11,9,8,0) 100%);
       }
       html.film .over-lab{display:none}
       html.film .over-cue{font-size:16px}
@@ -262,7 +321,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     }
     .hud-num{
       position:absolute;right:clamp(46px,4.6vw,72px);bottom:34px;
-      font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold);
+      font-family:"Great Vibes",cursive;font-style:italic;font-size:20px;color:var(--gold);
       font-variant-numeric:tabular-nums lining;
     }
     .hud-num .of{font-size:.7em;color:rgba(238,238,238,.72);margin-left:.35em}
@@ -302,29 +361,22 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   /* =====================================================================
      THE EPILOGUE
      ================================================================== */
-  .ep{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,110px);align-items:start}
+  .ep{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,110px);align-items:stretch}
+  /* the left column wears the prayer card's inset so its first line sits on
+     the card's first line and its buttons land on the card's last */
+  .ep-body{display:flex;flex-direction:column;padding:clamp(28px,3.4vw,44px) 0}
   .ep-lead{font-size:clamp(16.5px,1.4vw,18.5px);line-height:1.68;color:var(--on-field);max-width:52ch}
   .ep-lead+.ep-lead{margin-top:20px}
-  .ep-ctas{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+  .ep-ctas{margin-top:auto;padding-top:40px;display:flex;gap:14px;flex-wrap:wrap}
   .prayer{border:1px solid var(--hair-light);border-radius:2px;padding:clamp(28px,3.4vw,44px)}
   .prayer h3{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:22px}
   .prayer p{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
     font-size:clamp(20px,1.9vw,25px);line-height:1.5;color:var(--parchment);
   }
   .prayer p+p{margin-top:16px}
   .prayer .amen{display:block;margin-top:26px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-  .source{
-    border-top:1px solid var(--hair-light);margin-top:clamp(60px,9vh,96px);padding-top:28px;
-    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
-    font-size:13.5px;line-height:1.6;color:var(--on-field-dim);
-  }
-  .source a{
-    color:var(--ivory);border-bottom:1px solid var(--hair-light);
-    transition:color calc(var(--t-micro)*2.1) var(--e-in),border-color calc(var(--t-micro)*2.1) var(--e-in);
-  }
-  .source a:hover{color:var(--gold);border-color:var(--gold);transition-duration:var(--t-micro)}
-  @media (max-width:900px){.ep{grid-template-columns:1fr;gap:40px}}
+  @media (max-width:900px){.ep{grid-template-columns:1fr;gap:40px}.ep-body{padding:0}}
   /* the cross is tall where the other pages' objects are wide; sized by
      height so it carries the same weight in the footer's corner */
   .foot-obj{width:auto;height:clamp(150px,20vw,260px);bottom:-6%}
@@ -382,6 +434,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       <figure class="over-frame">
         <img src="./assets/passion/00-city.webp" alt="Oil painting of ancient Jerusalem at night, a low dark band of walls and lamplight under an enormous black sky" width="2000" height="1116" decoding="async">
       </figure>
+      <p class="over-name"><span class="n-a">The Beauty of</span> <span class="n-b">Jesus</span></p>
       <p class="over-cue" aria-hidden="true">Scroll slowly &middot; take your time</p>
     </div>
 
@@ -567,9 +620,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       <h2 class="l-h2" id="ep-h">He did all of that<br>with your <span class="serif">name</span> in mind.</h2>
     </div>
     <div class="ep">
-      <div class="rv">
+      <div class="ep-body rv">
         <p class="ep-lead">We are a small church planted in 1989 to teach people who they are in Christ and how to pray. Everything on this page is the reason we bother. Not a lesson but a rescue, carried out in public, by someone who could have stopped it at any moment and did not.</p>
-        <p class="ep-lead">If something in you moved while you scrolled, you do not have to sort it out alone or get cleaned up first. Come sit down with us on a Sunday morning, or just call the number below. There is no pressure at any step, and there never will be.</p>
+        <p class="ep-lead">If something in you moved while you scrolled, you do not have to sort it out alone or get cleaned up first. Come sit down with us on a Sunday morning. Jesus loves you so much and He wants a relationship with you. Come be in His presence.</p>
         <div class="ep-ctas">
           <a class="btn btn-gold" href="visit.html">
             <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
@@ -591,11 +644,6 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
         <span class="amen">Amen</span>
       </div>
     </div>
-
-    <div class="source rv">
-      <p>Told from <em>&ldquo;The Passion of Jesus,&rdquo;</em> a message by Pastor Michael Koulianos of Jesus Image. <a href="https://www.youtube.com/watch?v=vYtY1vzM9Ts" target="_blank" rel="noopener">Watch the full message &#8599;</a></p>
-      <p>Scripture references from Matthew, Luke, John, Genesis, Leviticus, Psalms and Isaiah.<br>Paintings made for Church of the Harvest.</p>
-    </div>
   </div>
 </section>
 
@@ -604,7 +652,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <footer class="footer">
   <div class="wrap">
     <div class="foot-top">
-      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. The door is open and the coffee is on before the first song.</p>
+      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. Come as you are, and come expecting God to meet you.</p>
       <a class="btn btn-ink rv" href="visit.html">
         <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
         <span class="arr" aria-hidden="true">&#8599;</span>
@@ -740,7 +788,12 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
        tight through the arrest, long and slow into the dark act breaks and the dawn. */
     var XFS  = scenes.map(function(s){ return parseFloat(s.dataset.xf) || 0.34; });
     var OVER = 1.2;     /* the overture: the first painting opens from a card to the full frame */
-    var HOLD = 0.15;    /* and holds, open, before beat I begins to rise through it */
+    var HOLD = 1.6;     /* and holds, open, before beat I begins to rise through it. Long
+                           enough for the name to arrive slowly, sit, and leave;
+                           raised from 0.15 on 2026-08-19. */
+    var NIN  = 0.95;    /* the name fades up only once the frame is open, and takes
+                           the better part of a beat's scroll to do it ... */
+    var NOUT = 0.3;     /* ... and is gone again before beat I starts to rise */
     var LEAD = OVER + HOLD + XFS[0];  /* beat I is fully up exactly here; never open on black */
     var TAIL = 0.66;   /* the film still falls back to the room after beat XV */
     var HALFLIFE = 235;/* ms for the film to close half the gap to the scrollbar */
@@ -767,7 +820,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     var target = 0, shown = 0, running = false, last = 0;
     var lastO = new Array(scenes.length).fill(-1);
     var lit   = new Array(scenes.length).fill(false);
-    var lastP = -1, lastH = -1, overHidden = false;
+    var lastP = -1, lastH = -1, lastN = -1, overHidden = false;
 
     function measure(){
       var r = film.getBoundingClientRect();
@@ -786,6 +839,20 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       if (Math.abs(p - lastP) > 0.0006) {
         stage.style.setProperty('--p', p.toFixed(4));
         lastP = p;
+      }
+
+      /* the name on the open frame. Nought until the painting fills the screen,
+         then up, held, and down again before the first beat rises through it. */
+      /* the arrival is deliberately NOT eased: smootherstep holds still at each
+         end and spends the whole change in the middle, which is what reads as
+         a pop. Linear coming in, eased going out. */
+      var n = Math.min(
+        clamp01((f - OVER) / NIN),
+        1 - ease(clamp01((f - (OVER + HOLD - NOUT)) / NOUT))
+      );
+      if (Math.abs(n - lastN) > 0.0006) {
+        stage.style.setProperty('--n', n.toFixed(4));
+        lastN = n;
       }
       /* the slate and rail arrive as the frame finishes opening and leave as
          the last painting falls back to the room */

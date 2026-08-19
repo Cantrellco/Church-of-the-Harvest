@@ -19,6 +19,7 @@ npm install && npm run dev     # http://localhost:3000, live reload
 | Planted | 1989, by Bill & Vicki Clark (led until 2019) |
 | Now led by | Laythan & Kristin Musgrave (since 2019) |
 | Purpose | "to teach people who they are in Christ and how to pray" |
+| Ministries | Sunday Morning Service (10:00 AM) · Sunday Evening Service / Bible Study · Wednesday Night Prayer · Nursery (ages 0 to 3) · Kinderchurch (ages 4 through kindergarten) · Children's Church (1st through 4th grade) · Harvest Rush Youth Group (9th through 12th grade) · Young Lions (young adults). Owner-supplied 2026-08-19; these ranges are the only other numbers allowed; no clock time exists for the evening service or Wednesday prayer |
 
 No other numbers, dates, prices, or statistics may appear anywhere. No invented staff
 names, no fabricated event dates, no sermon titles until real ones exist. Do not tell a
@@ -31,9 +32,10 @@ index.html about.html visit.html media.html jesus.html   the site
 404.html                                                 not-found, in the site's voice
 assets/site.css   every shared rule
 assets/site.js    every shared behaviour
-assets/obj/       18 keyed painted objects      assets/fonts/  3 self-hosted faces
+assets/obj/       19 keyed painted objects      assets/fonts/  2 self-hosted faces
 assets/passion/   the 15 Passion paintings      assets/cross/  32-frame turntable
 tools/og.html     the share-card generator      _retired/      out of the nav
+tools/key-object.mjs  keys a generated object off its black ground into assets/obj/
 ```
 
 Everything else at the repo root (`direction-*`, `fusion-*`, `index-*-backup`, `options`,
@@ -81,7 +83,7 @@ palette via `V2_PALETTE` in `tools/build-fused.mjs`.
 
 ```
 --black #111111   --black-deep #0B0B0B   --surface #191919     --parchment #EEEEEE (brightest text)
---ivory #EEEEEE   --cream #FFE0C2 (footer) --gold #FFE0C2 (accent) --gold-lit #FFF0DF
+--ivory #EEEEEE   --cream #FFE0C2 (footer) --gold #FFD1A3 (accent) --gold-lit #FFE6CC
 --gold-deep #644A40  --gold-label #582D1D  --ink #111111  --ink-soft #393028
 --dim .62         the floor for any real text on the field. .4 fails AA. This is a law.
 ```
@@ -102,7 +104,12 @@ Five curves, seven durations, no eighth of either:
 Hover is asymmetric on purpose: in over `--t-micro`, out over `calc(var(--t-micro)*2.1)`
 with `--e-in`. Leave on the base rule, enter on the state rule.
 
-Type: **Archivo** 200/300/400/500 structural, **Cormorant Garamond** italic for the voice.
+Type: the church's own sign (owner direction, 2026-08-19). **Jost** 200/300/400/500
+structural, the sign's geometric; **Great Vibes** for the voice, the sign's script.
+A letterspaced line of capitals is always the geometric, never the script.
+**The script must JOIN.** The sign is cursive; a face whose letters stand apart reads wrong
+beside it. Test any replacement by rendering `Harvest` and counting islands of ink: Great
+Vibes draws it in one, Lobster Two drew it in four and was removed for exactly that.
 One heading scale sitewide, `clamp(38px,4.4vw,52px)`. `tabular-nums lining` on every time,
 date, phone and index number.
 
@@ -118,7 +125,8 @@ date, phone and index number.
 - No magnetic buttons, tilt cards, parallax on a painting, smooth-scroll library, preloader,
   back-to-top button, cookie banner, or count-up statistics.
 - Banned fonts: Inter, Roboto, Arial, Helvetica, Fraunces, Instrument Serif, Playfair,
-  Montserrat, Lato, Open Sans, Space Grotesk, Plus Jakarta Sans, Geist.
+  Montserrat, Lato, Open Sans, Space Grotesk, Plus Jakarta Sans, Geist, and now Archivo,
+  Cormorant Garamond and Lobster Two, whose files all left `assets/fonts/` on 2026-08-19.
 - Avoid the "X. No Y. Just Z." cadence. "No pressure. Come as you are." once per page, max.
 - **Zero third-party requests.** Fonts are self-hosted. Nothing loads from a CDN.
 - The site renders entirely from `.webp`. No shipped file references a `.png`.

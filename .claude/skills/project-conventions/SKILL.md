@@ -34,8 +34,11 @@ what is there now. Keep it that way.
 
 ## The fonts, and why a naive re-download breaks the type hierarchy
 
-Three woff2 files, ~100 KB, self-hosted in `assets/fonts/`, and **zero third-party requests
-on the whole site**.
+Three woff2 files, ~66 KB, self-hosted in `assets/fonts/`, and **zero third-party requests
+on the whole site**. Since 2026-08-19 they are the church's own sign: **Jost** (the sign's
+geometric, replacing Archivo) and **Lobster Two** regular + italic (the sign's script,
+replacing Cormorant Garamond). The rule that settles ambiguous call sites is the sign's
+own: **a letterspaced line of capitals is the geometric, never the script.**
 
 **Google serves a different build of these files depending on how the CSS is asked for.** A
 `curl`, or a `fetch()` from inside a page, is handed a variation-stripped copy; only a real
@@ -47,11 +50,37 @@ hierarchy.
 Measured: **0% ink difference** between weight 200 and 500 on the stripped file, against
 **58.7%** on the correct one.
 
-If the fonts are ever refreshed, capture them by watching what Chrome actually requests
-while rendering, not by reading the CSS and following its URLs. **Verify by measuring ink,
-not by eye**: render the same word at two weights, count the lit pixels, compare. A
-flattened hierarchy is almost invisible in a screenshot and obvious in a measurement. Once
-the file is right, the plain range form (`font-weight:100 900`) works.
+That trap is why the current files never touch the CDN. **Build them from the upstream
+source TTFs**, which are always the full build:
+
+```bash
+python3 -m venv /tmp/f && /tmp/f/bin/pip install fonttools brotli
+B=https://raw.githubusercontent.com/google/fonts/main/ofl
+curl -sSfL -o 'Jost[wght].ttf' "$B/jost/Jost%5Bwght%5D.ttf"       # variable, wght 100-900
+curl -sSfL -o LobsterTwo-Italic.ttf "$B/lobstertwo/LobsterTwo-Italic.ttf"
+U="U+0000-00FF,U+2000-206F,U+2122,U+2190-21FF,U+25C6,U+2726"
+/tmp/f/bin/pyftsubset 'Jost[wght].ttf' --output-file=jost.woff2 --flavor=woff2 \
+  --unicodes="$U" --layout-features="kern,tnum" --no-hinting
+```
+
+`tnum` is not in pyftsubset's default feature set and the site sets `tabular-nums lining`
+on every time, date, phone and index number, so it has to be named or the numerals go
+proportional. Lobster Two wants `kern,liga` instead. Jost has no `↑ → ↗ ◆ ✦` — neither did
+Archivo or Cormorant, so those five already fall back to a system face and nothing regressed.
+
+**Verify by measuring ink, not by eye**: render the same word at two weights, count the lit
+pixels, compare. A flattened hierarchy is almost invisible in a screenshot and obvious in a
+measurement. `fontTools.pens.areaPen.AreaPen` over an instantiated variable font does this
+without a browser; Jost as shipped measures **225.7%** more ink at 500 than at 200. Once the
+file is right, the plain range form (`font-weight:100 900`) works.
+
+**Then re-derive `size-adjust` before shipping.** Both faces carry one in `site.css`, and
+both are computed from `OS/2` metrics, not chosen: Jost `106%` (its x-height sits 12.5%
+under Archivo's, and 106% is the most that still leaves every uppercase line narrower than
+Archivo set it, which is what keeps the frozen hero safe) and Lobster Two `84%` (its
+cap-height sits 20.6% over Cormorant's; 84% lands within 1.3% and every line comes out
+shorter, never longer). `tools/og.html` repeats both values in its own `@font-face` block —
+if it drifts, every share card drifts with it.
 
 ## Painted objects
 

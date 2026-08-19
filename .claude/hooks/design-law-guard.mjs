@@ -28,8 +28,14 @@ const LIVE_ASSET = ['site.css', 'site.js'];
 // The five permitted curves. DESIGN.md: "Nothing else may be invented at a call site."
 const CURVES = new Set(['.22,1,.36,1', '.5,0,.75,0', '.83,0,.17,1', '.33,1,.68,1']);
 
+// Archivo, Cormorant Garamond and Lobster Two are on this list as of 2026-08-19. All
+// three were the site's faces at some point that day and none of their files are in
+// assets/fonts/ any more, so a call site naming one now renders as a system fallback.
+// Lobster Two specifically must not come back: it does not join, which is the whole
+// reason the voice is Great Vibes. See DESIGN.md > The fonts.
 const BANNED_FONTS = ['Inter', 'Roboto', 'Arial', 'Helvetica', 'Fraunces', 'Instrument Serif',
-  'Playfair', 'Montserrat', 'Lato', 'Open Sans', 'Space Grotesk', 'Plus Jakarta Sans', 'Geist'];
+  'Playfair', 'Montserrat', 'Lato', 'Open Sans', 'Space Grotesk', 'Plus Jakarta Sans', 'Geist',
+  'Archivo', 'Cormorant Garamond', 'Lobster Two'];
 
 /** Replace a matched span with spaces, keeping newlines so line numbers survive. */
 const blank = s => s.replace(/[^\n]/g, ' ');
@@ -113,7 +119,7 @@ const RULES = [
   },
   {
     id: 'banned-font',
-    why: 'Banned typeface. The site is Archivo + Cormorant Garamond only.',
+    why: 'Banned typeface. The site is Jost + Great Vibes only, off the church sign.',
     test: l => /font-family/i.test(l)
       && BANNED_FONTS.some(f => new RegExp(`["'\s:,]${f}["',;]`, 'i').test(l)),
   },

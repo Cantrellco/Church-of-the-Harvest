@@ -46,8 +46,8 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <meta name="twitter:description" content="A church in the fields of Wayne City, Illinois, planted in 1989 to teach people who they are in Christ and how to pray. One service, Sundays at 10:00 AM.">
 <meta name="twitter:image" content="/assets/og/home.jpg">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/jost.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/greatvibes.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 <style>
   /* =========================================================================
@@ -68,8 +68,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .hero-top a:hover{color:var(--gold)}
   .hero-mark{
     position:absolute;left:50%;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:400;
-    font-size:22px;letter-spacing:.34em;text-indent:.34em;
+    /* letterspaced caps: on the sign this line is the geometric, not the script */
+    font-family:"Jost",sans-serif;font-style:normal;font-weight:300;
+    font-size:18px;letter-spacing:.34em;text-indent:.34em;
   }
   .hero-nav{
     position:absolute;top:43.5%;left:0;right:0;
@@ -84,17 +85,19 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     transform:translateY(-14%);
   }
   .hero-title .t-serif{
-    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(64px,10.8vw,146px);line-height:.96;letter-spacing:.02em;
+    display:block;font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
+    font-size:clamp(74px,12.4vw,168px);line-height:.96;letter-spacing:.02em;
   }
+  /* HARVEST is drawn in the same gold as the mark top left (2026-08-19, owner request) */
   .hero-title .t-sans{
     display:block;font-weight:200;letter-spacing:.09em;text-indent:.09em;
-    font-size:clamp(48px,8.2vw,118px);line-height:1.12;margin-top:.12em;
+    font-size:clamp(55px,9.4vw,136px);line-height:1.12;margin-top:.12em;
+    color:var(--gold);
   }
   .hero-title .t-sub{display:block;margin-top:40px;font-size:clamp(17px,1.65vw,23px);font-weight:300;letter-spacing:.14em;text-indent:.14em}
   .hero-scroll{
     position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;opacity:.85;
+    font-family:"Great Vibes",cursive;font-style:italic;font-size:20px;opacity:.85;
   }
   /* Every block in here is absolutely positioned and full-bleed, so they lie on
      top of one another: the title's box alone is 266px tall and runs edge to
@@ -107,7 +110,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     position:absolute;top:22px;left:clamp(26px,3.4vw,56px);z-index:2;
     display:flex;align-items:center;justify-content:center;line-height:0;
     width:100px;height:100px;border-radius:50%;
-    border:1px solid rgba(255,224,194,.62);background:rgba(11,11,11,.28);
+    border:1px solid rgba(255,209,163,.62);background:rgba(11,11,11,.28);
     transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
   }
   /* the mark is painted in the gold token: the webp is only the mask, the colour is --gold (2026-08-19, owner request) */
@@ -156,14 +159,14 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   /* ---- the beat: type standing where a picture used to hang ---- */
   .l-beat{padding:clamp(76px,10vh,132px) 0}
   .beat{max-width:min(900px,92vw);margin:0 auto;text-align:center}
-  .beat-rule{display:block;width:52px;height:1px;background:rgba(255,224,194,.5);margin:0 auto clamp(32px,4.5vh,52px)}
+  .beat-rule{display:block;width:52px;height:1px;background:rgba(255,209,163,.5);margin:0 auto clamp(32px,4.5vh,52px)}
   .beat-line{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
     font-size:clamp(30px,4.6vw,62px);line-height:1.16;letter-spacing:-.01em;color:var(--parchment);
   }
   .beat-ref{
     display:block;margin-top:clamp(26px,3.6vh,40px);
-    font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,224,194,.86);
+    font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,209,163,.86);
   }
 
   /* ---- the cases: a giant italic word drifting behind a framed photo ---- */
@@ -175,7 +178,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .case-word{
     position:absolute;top:50%;left:50%;z-index:1;white-space:nowrap;
     transform:translate(-50%,-50%);
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-family:"Great Vibes",cursive;font-style:italic;font-weight:400;
     font-size:clamp(150px,30vw,470px);line-height:1;color:var(--parchment);
     letter-spacing:-.02em;will-change:transform;user-select:none;pointer-events:none;
   }
@@ -349,18 +352,18 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   --text:#EEEEEE;         /* linen */
   --text-dim:#B4B4B4;     /* linenDim */
   --text-faint:#808080;   /* linenFaint */
-  --cedar:#FFE0C2;        /* antique gold — THE accent */
-  --cedar-bright:#FFF0DF; /* lit gold */
+  --cedar:#FFD1A3;        /* antique gold — THE accent */
+  --cedar-bright:#FFE6CC; /* lit gold */
   --bronze:#644A40;       /* gold spoken as text on parchment */
   --sage:#B4B4B4;         /* highlight ink — growth */
-  --olive:#FFE0C2;        /* primary button = gold, ink text */
-  --olive-bright:#FFF0DF;
+  --olive:#FFD1A3;        /* primary button = gold, ink text */
+  --olive-bright:#FFE6CC;
   --rust:#644A40;         /* terracotta */
   --pine:#222222;         /* deep forest-olive */
-  --line:rgba(255,224,194,.16);
-  --line-strong:rgba(255,224,194,.34);
-  --gold-grad:linear-gradient(135deg,#FFF0DF,#FFE0C2,#644A40);
-  --hairline:linear-gradient(135deg,rgba(255,224,194,.55),rgba(255,224,194,.12),rgba(255,224,194,.4));
+  --line:rgba(255,209,163,.16);
+  --line-strong:rgba(255,209,163,.34);
+  --gold-grad:linear-gradient(135deg,#FFE6CC,#FFD1A3,#644A40);
+  --hairline:linear-gradient(135deg,rgba(255,209,163,.55),rgba(255,209,163,.12),rgba(255,209,163,.4));
   /* HarvestRadius — every rounded rect picks from these four */
   --r-control:12px;
   --r-card:18px;
@@ -411,8 +414,8 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 
 /* ---------- Blanket-stripe pattern band ---------- */.v2body .pattern-band{
   height:30px;
-  border-top:1px solid rgba(255,224,194,.35);
-  border-bottom:1px solid rgba(255,224,194,.35);
+  border-top:1px solid rgba(255,209,163,.35);
+  border-bottom:1px solid rgba(255,209,163,.35);
   background-color:var(--bg-deep);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath d='M0 14 L7 7 L14 14 L7 21 Z' fill='%23A34D33'/%3E%3Cpath d='M14 14 L21 7 L28 14 L21 21 Z' fill='%23D89B5A'/%3E%3Cpath d='M28 14 L35 7 L42 14 L35 21 Z' fill='%234A5A43'/%3E%3Cpath d='M42 14 L49 7 L56 14 L49 21 Z' fill='%23D89B5A'/%3E%3Cpath d='M7 3 h42 v1.5 h-42 z M7 23.5 h42 v1.5 h-42 z' fill='%23543F2C'/%3E%3C/svg%3E");
   background-repeat:repeat-x;background-position:center;background-size:56px 28px;
@@ -424,7 +427,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   padding-block:clamp(80px,12vh,140px);
 }.v2body .mani-glow{
   position:absolute;inset:-30%;pointer-events:none;
-  background:radial-gradient(38% 30% at 62% 42%,rgba(255,224,194,.16),transparent 70%);
+  background:radial-gradient(38% 30% at 62% 42%,rgba(255,209,163,.16),transparent 70%);
   animation:v2-maniDrift 26s var(--ease) infinite alternate;
 }
 @keyframes v2-maniDrift{
@@ -459,7 +462,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   color:var(--cedar-bright);margin-bottom:16px;
 }.v2body .light .eyebrow{color:var(--bronze)}.v2body .eyebrow::before{content:none}.v2body .eyebrow.no-rule::before{content:none}.v2body .sec-head{margin-bottom:clamp(40px,6vw,72px)}.v2body .sec-head h2::after{
   content:"";display:block;width:56px;height:1px;margin-top:22px;
-  background:linear-gradient(90deg,rgba(255,224,194,.75),rgba(255,224,194,.1));
+  background:linear-gradient(90deg,rgba(255,209,163,.75),rgba(255,209,163,.1));
 }.v2body .sec-head.center h2::after{margin-inline:auto}.v2body .light .sec-head h2::after{background:linear-gradient(90deg,rgba(138,102,66,.7),rgba(138,102,66,.08))}.v2body .sec-head p.sub{margin-top:12px;color:var(--text-dim);font-size:1.05rem}.v2body .light .sec-head p.sub{color:var(--ink-dim)}.v2body .sec-head.center{text-align:center}.v2body .sec-head.center .eyebrow{justify-content:center}.v2body .sec-head.center h2,.v2body .sec-head.center p.sub{margin-inline:auto}.v2body .sec-head.split-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 /* ---------- Buttons (flat matte brass — pinboard style) ---------- */.v2body .btn{
@@ -470,12 +473,12 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   transition:background .3s var(--ease),border-color .3s var(--ease);
 }.v2body .btn .arrow{transition:transform .3s var(--ease)}.v2body .btn:hover .arrow{transform:translateX(4px)}.v2body .btn-solid{
   background:var(--gold-grad);color:#1A1408;font-weight:600;
-  box-shadow:0 8px 26px rgba(255,224,194,.22);
+  box-shadow:0 8px 26px rgba(255,209,163,.22);
 }.v2body .btn-solid:hover{filter:brightness(1.07)}.v2body .btn-ghost{
   background:rgba(238,238,238,.05);color:var(--text);
-  border:1px solid rgba(255,224,194,.34);
+  border:1px solid rgba(255,209,163,.34);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-}.v2body .btn-ghost:hover{background:rgba(255,224,194,.12);border-color:rgba(255,224,194,.6)}.v2body .light .btn-ghost{color:var(--ink);border-color:rgba(17,17,17,.3)}.v2body .light .btn-ghost:hover{border-color:var(--cedar);background:rgba(126,74,52,.07)}.v2body .btn-sm{min-height:44px;padding:9px 20px;font-size:.85rem}.v2body .link{
+}.v2body .btn-ghost:hover{background:rgba(255,209,163,.12);border-color:rgba(255,209,163,.6)}.v2body .light .btn-ghost{color:var(--ink);border-color:rgba(17,17,17,.3)}.v2body .light .btn-ghost:hover{border-color:var(--cedar);background:rgba(126,74,52,.07)}.v2body .btn-sm{min-height:44px;padding:9px 20px;font-size:.85rem}.v2body .link{
   position:relative;display:inline-flex;align-items:center;gap:8px;
   font-weight:500;font-size:.95rem;color:var(--cedar);
   padding:10px 2px;margin:-10px -2px;
@@ -559,7 +562,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   padding:7px 12px;border-radius:var(--r-control);
   background:rgba(17,17,17,.6);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,224,194,.18);
+  border:1px solid rgba(255,209,163,.18);
   font-family:var(--sans);
   font-size:.6rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
   color:rgba(232,194,115,.92);
@@ -588,7 +591,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   text-wrap:balance;color:var(--text);
 }.v2body .hero-rule{
   display:block;width:64px;height:1px;margin:22px auto;
-  background:rgba(255,224,194,.55);
+  background:rgba(255,209,163,.55);
   transform-origin:center;
 }.v2body .hero-subline{
   font-family:var(--serif);font-style:italic;font-weight:400;
@@ -668,7 +671,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 }.v2body .arch-frame{
   margin:0;position:relative;overflow:hidden;
   border-radius:999px 999px var(--r-card) var(--r-card);
-  border:1px solid rgba(255,224,194,.28);
+  border:1px solid rgba(255,209,163,.28);
   box-shadow:0 30px 80px rgba(0,0,0,.35);
   aspect-ratio:3/4;
 }.v2body .arch-frame img{width:100%;height:100%;object-fit:cover;display:block}.v2body .script-line{
@@ -800,7 +803,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 }.v2body .tl-row:last-child{border-bottom:1px solid var(--line)}.v2body .tl-year{
   font-family:var(--serif);font-weight:500;line-height:.95;
   font-size:clamp(2.6rem,5.6vw,4.4rem);color:var(--cedar);
-}.v2body .tl-row:nth-child(even) .tl-year{color:rgba(255,224,194,.45)}.v2body .tl-body h3{margin-bottom:10px}.v2body .tl-body p{color:var(--text-dim);max-width:58ch}
+}.v2body .tl-row:nth-child(even) .tl-year{color:rgba(255,209,163,.45)}.v2body .tl-body h3{margin-bottom:10px}.v2body .tl-body p{color:var(--text-dim);max-width:58ch}
 
 /* ---------- Pastors ---------- */.v2body .pastor-grid{display:grid;grid-template-columns:38fr 27fr 35fr;gap:clamp(22px,3vw,36px);align-items:start}
 @media (min-width:901px){.v2body .pastor-grid > :nth-child(2){transform:translateY(64px)}.v2body .pastor-grid > :nth-child(3){transform:translateY(28px)}.v2body .pastor-grid{padding-bottom:64px}
@@ -863,13 +866,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   padding:7px 12px;border-radius:var(--r-control);
   background:rgba(17,17,17,.6);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,224,194,.18);
+  border:1px solid rgba(255,209,163,.18);
   font-family:var(--sans);
   font-size:.58rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
   color:rgba(232,194,115,.9);
 }.v2body .cta-note{
   margin-top:14px;font-family:var(--script);
-  font-size:1.5rem;color:rgba(255,224,194,.8);transform:rotate(-2deg);
+  font-size:1.5rem;color:rgba(255,209,163,.8);transform:rotate(-2deg);
   transform-origin:left center;
 }
 @media (max-width:900px){.v2body .cta-cap{left:4%;bottom:4%}}.v2body .cta-art img{
@@ -890,10 +893,10 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
 }.v2body .field input:focus,.v2body .field textarea:focus{
   outline:none;border-color:var(--cedar);
-  box-shadow:0 0 0 3px rgba(255,224,194,.18);
+  box-shadow:0 0 0 3px rgba(255,209,163,.18);
 }.v2body .field textarea{min-height:150px;resize:vertical}.v2body .form-success{
   margin-top:4px;padding:16px 20px;border-radius:var(--radius-sm);
-  border:1px solid rgba(255,224,194,.4);background:rgba(255,224,194,.1);
+  border:1px solid rgba(255,209,163,.4);background:rgba(255,209,163,.1);
   font-size:.95rem;
 }.v2body .form-success:empty{padding:0;border-width:0}.v2body .light .field label{color:var(--ink-dim)}.v2body .light .field input,.v2body .light .field textarea{background:#FFF0DF;color:var(--ink);border-color:rgba(17,17,17,.2)}.v2body .light .field input:focus,.v2body .light .field textarea:focus{border-color:var(--cedar);box-shadow:0 0 0 3px rgba(126,74,52,.15)}.v2body .light .form-success{border-color:rgba(126,74,52,.45);background:rgba(126,74,52,.08)}
 
@@ -902,7 +905,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 /* ---------- Footer ---------- */.v2body .end-credits{
   display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(18px,3vw,38px);
   padding:clamp(30px,4vw,48px) 0;margin-bottom:8px;
-  border-top:1px solid rgba(255,224,194,.16);
+  border-top:1px solid rgba(255,209,163,.16);
   font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;
   color:rgba(238,238,238,.55);text-align:center;
@@ -937,13 +940,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   color:var(--text);
 }.v2body .section.light{
   border-radius:14px;
-  box-shadow:inset 0 1px 0 rgba(255,224,194,.22),0 26px 64px rgba(0,0,0,.45);
-  border:1px solid rgba(255,224,194,.12);
-}.v2body .light .eyebrow{color:var(--cedar)}.v2body .light .lede,.v2body .light .muted,.v2body .light .sec-head p.sub{color:var(--text-dim)}.v2body .light .btn-ghost{color:var(--text);border-color:var(--line-strong)}.v2body .light .btn-ghost:hover{border-color:var(--cedar);background:rgba(255,224,194,.08)}.v2body .light .btn-solid{box-shadow:0 12px 30px rgba(0,0,0,.3)}.v2body .light .card{background:#2A2A2A;border-color:var(--line);box-shadow:var(--shadow)}.v2body .light .card:hover{border-color:rgba(255,224,194,.3);box-shadow:var(--shadow-deep)}.v2body .light .event-item .ev-meta,.v2body .light .event-item .ev-desc{color:var(--text-dim)}.v2body .light .date-block{background:var(--bg-deep);border-color:var(--line-strong);color:var(--text)}.v2body .light .link{color:var(--cedar)}.v2body .light .acc{border-bottom-color:var(--line-strong)}.v2body .light .acc-item{border-top-color:var(--line-strong)}.v2body .light .acc-btn:hover .acc-q{color:var(--cedar)}.v2body .light .acc-icon::before,.v2body .light .acc-icon::after{background:var(--cedar)}.v2body .light .acc-panel p{color:var(--text-dim)}.v2body .light .pastor-role{color:var(--cedar)}.v2body .light .pastor-card p{color:var(--text-dim)}.v2body .light .step{border-top-color:var(--line-strong)}.v2body .light .step .step-no{color:var(--cedar)}.v2body .light .step p{color:var(--text-dim)}.v2body .light .info-row{background:#2A2A2A}.v2body .light .info-ic{border-color:var(--line-strong);color:var(--cedar)}.v2body .light .info-row p{color:var(--text-dim)}.v2body .light .field label{color:var(--text-dim)}.v2body .light .field input,.v2body .light .field textarea{background:var(--bg-deep);color:var(--text);border-color:var(--line-strong)}.v2body .light .field input:focus,.v2body .light .field textarea:focus{border-color:var(--cedar);box-shadow:0 0 0 3px rgba(255,224,194,.16)}.v2body .light .form-success{border-color:rgba(255,224,194,.4);background:rgba(255,224,194,.08);color:var(--text)}.v2body .light .sermon-tile-body .series{color:var(--cedar)}.v2body .light .sermon-tile-body .meta{color:var(--text-dim)}.v2body .light .vision-block{border-left-color:var(--cedar)}.v2body .light .vision-block p{color:var(--text-dim)}.v2body .light :focus-visible{outline-color:var(--cedar)}.v2body .light .contact-lines{color:var(--text-dim)}.v2body .light .contact-lines strong{color:var(--text)}.v2body .light .contact-aside p{color:var(--text-dim)}.v2body .light .story-sig{color:var(--cedar)}.v2body .light .story-sig span{color:var(--text-dim)}.v2body .collage-panel.light{
+  box-shadow:inset 0 1px 0 rgba(255,209,163,.22),0 26px 64px rgba(0,0,0,.45);
+  border:1px solid rgba(255,209,163,.12);
+}.v2body .light .eyebrow{color:var(--cedar)}.v2body .light .lede,.v2body .light .muted,.v2body .light .sec-head p.sub{color:var(--text-dim)}.v2body .light .btn-ghost{color:var(--text);border-color:var(--line-strong)}.v2body .light .btn-ghost:hover{border-color:var(--cedar);background:rgba(255,209,163,.08)}.v2body .light .btn-solid{box-shadow:0 12px 30px rgba(0,0,0,.3)}.v2body .light .card{background:#2A2A2A;border-color:var(--line);box-shadow:var(--shadow)}.v2body .light .card:hover{border-color:rgba(255,209,163,.3);box-shadow:var(--shadow-deep)}.v2body .light .event-item .ev-meta,.v2body .light .event-item .ev-desc{color:var(--text-dim)}.v2body .light .date-block{background:var(--bg-deep);border-color:var(--line-strong);color:var(--text)}.v2body .light .link{color:var(--cedar)}.v2body .light .acc{border-bottom-color:var(--line-strong)}.v2body .light .acc-item{border-top-color:var(--line-strong)}.v2body .light .acc-btn:hover .acc-q{color:var(--cedar)}.v2body .light .acc-icon::before,.v2body .light .acc-icon::after{background:var(--cedar)}.v2body .light .acc-panel p{color:var(--text-dim)}.v2body .light .pastor-role{color:var(--cedar)}.v2body .light .pastor-card p{color:var(--text-dim)}.v2body .light .step{border-top-color:var(--line-strong)}.v2body .light .step .step-no{color:var(--cedar)}.v2body .light .step p{color:var(--text-dim)}.v2body .light .info-row{background:#2A2A2A}.v2body .light .info-ic{border-color:var(--line-strong);color:var(--cedar)}.v2body .light .info-row p{color:var(--text-dim)}.v2body .light .field label{color:var(--text-dim)}.v2body .light .field input,.v2body .light .field textarea{background:var(--bg-deep);color:var(--text);border-color:var(--line-strong)}.v2body .light .field input:focus,.v2body .light .field textarea:focus{border-color:var(--cedar);box-shadow:0 0 0 3px rgba(255,209,163,.16)}.v2body .light .form-success{border-color:rgba(255,209,163,.4);background:rgba(255,209,163,.08);color:var(--text)}.v2body .light .sermon-tile-body .series{color:var(--cedar)}.v2body .light .sermon-tile-body .meta{color:var(--text-dim)}.v2body .light .vision-block{border-left-color:var(--cedar)}.v2body .light .vision-block p{color:var(--text-dim)}.v2body .light :focus-visible{outline-color:var(--cedar)}.v2body .light .contact-lines{color:var(--text-dim)}.v2body .light .contact-lines strong{color:var(--text)}.v2body .light .contact-aside p{color:var(--text-dim)}.v2body .light .story-sig{color:var(--cedar)}.v2body .light .story-sig span{color:var(--text-dim)}.v2body .collage-panel.light{
   position:relative;
   background:var(--bg-raise);
-  border:1px solid rgba(255,224,194,.18);
-  box-shadow:inset 0 1px 0 rgba(255,224,194,.26),0 26px 64px rgba(0,0,0,.5);
+  border:1px solid rgba(255,209,163,.18);
+  box-shadow:inset 0 1px 0 rgba(255,209,163,.26),0 26px 64px rgba(0,0,0,.5);
 }
 
 /* ---------- Icon feature band (thin-line icons, hairline dividers) ---------- */.v2body .feature-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.v2body .feature-band .container{display:grid;grid-template-columns:repeat(2,1fr)}.v2body .feature{padding:clamp(30px,3.6vw,48px) clamp(14px,2vw,32px);text-align:center;position:relative}.v2body .feature + .feature::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:var(--line)}.v2body .feature svg{width:34px;height:34px;margin:0 auto 14px;color:var(--cedar)}.v2body .feature h3{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;margin-bottom:8px;line-height:1.6}.v2body .feature p{font-size:.88rem;color:var(--text-dim);max-width:24ch;margin-inline:auto}
@@ -951,9 +954,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 }
 
 /* ---------- Stat band ---------- */.v2body .stat-band{
-  background:var(--bg-raise);border:1px solid rgba(255,224,194,.14);
+  background:var(--bg-raise);border:1px solid rgba(255,209,163,.14);
   border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,224,194,.2),0 22px 56px rgba(0,0,0,.4);
+  box-shadow:inset 0 1px 0 rgba(255,209,163,.2),0 22px 56px rgba(0,0,0,.4);
 }.v2body .stat{padding:clamp(24px,2.8vw,38px) 12px;text-align:center;position:relative}.v2body .stat + .stat::before{content:"";position:absolute;left:0;top:26%;bottom:26%;width:1px;background:var(--line)}.v2body .stat .n{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.2vw,3rem);color:var(--cedar);line-height:1.05}.v2body .stat .l{font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--text-dim);margin-top:8px}
 @media (max-width:640px){.v2body .stat-band{grid-template-columns:1fr 1fr}}
 
@@ -964,12 +967,12 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 }.v2body .orn-rule::before,.v2body .orn-rule::after{
   content:"";height:1px;width:min(120px,16vw);
   position:relative;
-}.v2body .orn-rule::before{background:linear-gradient(90deg,rgba(255,224,194,.12),rgba(255,224,194,.7))}.v2body .orn-rule::after{background:linear-gradient(90deg,rgba(255,224,194,.7),rgba(255,224,194,.12))}.v2body .orn-rule svg{
+}.v2body .orn-rule::before{background:linear-gradient(90deg,rgba(255,209,163,.12),rgba(255,209,163,.7))}.v2body .orn-rule::after{background:linear-gradient(90deg,rgba(255,209,163,.7),rgba(255,209,163,.12))}.v2body .orn-rule svg{
   width:10px;height:10px;
-  fill:#FFE0C2;
+  fill:#FFD1A3;
 }.v2body .orn-bud{
   width:3px;height:3px;border-radius:50%;
-  background:rgba(255,224,194,.65);flex:none;
+  background:rgba(255,209,163,.65);flex:none;
 }
 
 /* ---------- Rotating stamp badge ---------- */.v2body .badge-rot{
@@ -1027,9 +1030,23 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 
 /* ---- transplant shims (the only non-verbatim CSS) ---- */
 .v2body{
-  --sans:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --script:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  /* their --serif drives the uppercase letterspaced h1/h2, and on the sign a
+     letterspaced cap line is the geometric. Only the mixed-case <em> inside a
+     heading is the script, so --script is the only Great Vibes here. */
+  --serif:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --script:"Great Vibes",cursive;
 }
+/* Cormorant's capitals ran small and their heading scale was built up around
+   that ("Cormorant runs small - scaled up" above). Jost sets caps 18.7% higher
+   at the same px, so the scale comes back down by the same amount and the <em>
+   words come back up by its inverse: every heading keeps the size it rendered
+   at and its own internal proportion. */
+.v2body h1{font-size:clamp(2.86rem,7.24vw,6.4rem)}
+.v2body h2{font-size:clamp(2.27rem,4.88vw,4.12rem)}
+.v2body h3{font-size:clamp(1.18rem,2.1vw,1.64rem)}
+.v2body h1 em,.v2body h2 em,.v2body h3 em{font-family:var(--script);font-weight:400;font-size:1.19em}
+.v2body #h-story em{font-size:1.57em}
 .v2body .story-sig,.v2body .cta-note{font-style:italic}  /* Pinyon was an upright script */
 .v2body{position:relative;z-index:1}                      /* above the host's dust canvas */
 /* the manifesto sits on the same flat field as the rest of the body: no starfield, no glow */
@@ -1040,6 +1057,17 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 /* ministry cards are display only: no lift, no zoom, no pointer, nothing that reads as a link */
 .v2body .ministry-card:hover{transform:none;box-shadow:var(--shadow)}
 .v2body .ministry-card:hover img{transform:none}
+/* the desktop rail only moves under GSAP. Until the pin callback marks .v2-rail (scripts
+   blocked, the vendor files missing, reduced motion, or the script dying before the pin)
+   the pin is dropped and the eight cards wrap into rows, all of them reachable (law 4).
+   Keyed to the v2 script's own state, not html.js: site.js's failsafe strips that flag
+   when site.js 404s or throws while GSAP, a separate file, is still pinning. Under 900px
+   the rail is a plain CSS swipe that needs no script, so it is left alone. */
+@media (min-width:900px){
+  .v2body:not(.v2-rail) .hpin{min-height:0;display:block;padding-block:48px}
+  .v2body:not(.v2-rail) .hpin > .container{margin-bottom:28px}
+  .v2body:not(.v2-rail) .htrack{width:auto;flex-wrap:wrap}
+}
 
 </style>
 </head>
@@ -1135,8 +1163,8 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       </div>
       <div class="collage">
         <figure class="photo collage-photo" data-inner data-speed="0.96">
-          <img src="./assets/v2/building.jpg" alt="Church of the Harvest building at golden hour — concrete facade with a tall slender cross" loading="lazy">
-          <figcaption class="photo-cap">110 Industrial Drive · Golden hour</figcaption>
+          <img src="./assets/v2/building.webp" alt="Church of the Harvest at 110 Industrial Drive, Wayne City, at golden hour" loading="lazy" width="1600" height="1195">
+          <figcaption class="photo-cap">110 Industrial Drive · Wayne City</figcaption>
         </figure>
         <div class="light collage-panel" data-lag="0.12" data-reveal>
           <svg class="badge-rot" viewBox="0 0 112 112" aria-hidden="true">
@@ -1150,11 +1178,11 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
           <p style="margin-top:1em">In 2019, Laythan &amp; Kristin Musgrave stepped in as pastors. They did not start over. They took up the same message and the same plan the Clarks carried from the beginning: teach people who they are in Christ, and teach them how to pray.</p>
           <p class="story-sig" style="margin-top:22px">Laythan &amp; Kristin Musgrave<span>Pastors</span></p>
           <div style="margin-top:28px">
-            <a class="btn btn-ghost" href="about.html">Our Story &amp; Values <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="about.html">What we believe <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
-        <figure class="photo collage-float" data-speed="1.1">
-          <img src="./assets/v2/lobby.jpg" alt="Coffee and conversation in The Commons" loading="lazy">
+        <figure class="photo collage-float" data-speed="1.1" style="aspect-ratio:1/1;border-radius:50%;background:none">
+          <img src="./assets/v2/pastors.webp" alt="Pastors Laythan and Kristin Musgrave" loading="lazy" width="1080" height="1080">
         </figure>
       </div>
       <div class="stat-band" style="margin-top:clamp(56px,8vw,110px)" data-reveal>
@@ -1196,37 +1224,6 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     </div>
   </section>
 
-  <!-- Follow along: social media -->
-  <section class="section light" aria-labelledby="h-social">
-    <div class="container">
-      <div class="sec-head split-head" data-reveal>
-        <div>
-          <p class="eyebrow">Follow along</p>
-          <h2 id="h-social">Find us <em>online</em>.</h2>
-        </div>
-        <p class="ev-meta" style="max-width:40ch">Messages, announcements, and life around Harvest, one tap away.</p>
-      </div>
-      <div class="event-list" data-reveal-group>
-        <article class="card event-item" data-reveal>
-          <p class="date-block"><span class="mo">Follow</span><span class="dy">FB</span></p>
-          <div>
-            <h3>Facebook</h3>
-            <p class="ev-meta">facebook.com/wccoth · Announcements, special services, and the week around here land here first</p>
-          </div>
-          <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Follow on Facebook <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-        <article class="card event-item" data-reveal>
-          <p class="date-block"><span class="mo">Watch</span><span class="dy">YT</span></p>
-          <div>
-            <h3>YouTube</h3>
-            <p class="ev-meta">@churchoftheharvesttoday4667 · Every Sunday message, posted after the service</p>
-          </div>
-          <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">Watch on YouTube <span class="arrow" aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- Our Ministries — pinned horizontal flow -->
   <section class="hwrap" aria-labelledby="h-min">
     <div class="hpin">
@@ -1238,33 +1235,51 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       </div>
       <div class="htrack">
         <div class="ministry-card">
-          <img src="./assets/v2/kids.jpg" alt="Harvest Kids — children doing crafts in warm morning light" loading="lazy">
-          <div class="ministry-body">
-            <div><h3>Kids</h3><p>Little ones are part of the family</p></div>
-          </div>
-        </div>
-        <div class="ministry-card">
-          <img src="./assets/v2/bonfire.jpg" alt="Youth and young adults around a bonfire at night" loading="lazy">
-          <div class="ministry-body">
-            <div><h3>Youth</h3><p>Invest in the next generation</p></div>
-          </div>
-        </div>
-        <div class="ministry-card">
           <img src="./assets/v2/worship-team.jpg" alt="Worship team silhouetted in warm amber stage light" loading="lazy">
           <div class="ministry-body">
-            <div><h3>Worship</h3><p>Encounter God together</p></div>
+            <div><h3>Sunday Morning Service</h3><p>Sundays at 10:00 AM</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/lobby.jpg" alt="People talking over coffee in the warm church lobby" loading="lazy">
+          <img src="./assets/v2/bible-study.webp" alt="Open Bibles on a wooden table under one warm lamp, hands resting on the pages" loading="lazy">
           <div class="ministry-body">
-            <div><h3>Groups</h3><p>Build lasting relationships</p></div>
+            <div><h3>Sunday Evening Service / Bible Study</h3><p>Go deeper in the Word together</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/wheat.jpg" alt="Golden wheat at sunset — the harvest we're named for" loading="lazy">
+          <img src="./assets/v2/prayer.webp" alt="A few people bowed in prayer in a quiet wooden sanctuary, one warm shaft of light across them" loading="lazy">
           <div class="ministry-body">
-            <div><h3>Outreach</h3><p>Make a difference in Wayne City</p></div>
+            <div><h3>Wednesday Night Prayer</h3><p>Learning how to pray, together</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/nursery.webp" alt="A quiet nursery corner: a wooden crib with a knitted blanket, a rocking chair, soft toys and a warm lamp" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Nursery</h3><p>Ages 0 to 3</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/kids.jpg" alt="Young children doing crafts at a long table in warm morning light" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Kinderchurch</h3><p>Ages 4 through kindergarten</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/childrens-church.webp" alt="Children seated on a rug with hands raised, listening to a teacher read from a storybook Bible in warm window light" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Children's Church</h3><p>1st through 4th grade</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/bonfire.jpg" alt="Teens and young adults laughing around a bonfire at night" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Harvest Rush Youth Group</h3><p>9th through 12th grade</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/lobby.jpg" alt="Young adults talking over coffee at a long candlelit table in a timber-framed hall" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Young Lions</h3><p>Young adults</p></div>
           </div>
         </div>
       </div>
@@ -1298,7 +1313,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <footer class="footer">
   <div class="wrap">
     <div class="foot-top">
-      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. The door is open and the coffee is on before the first song.</p>
+      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. Come as you are, and come expecting God to meet you.</p>
       <a class="btn btn-ink rv" href="visit.html">
         <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
         <span class="arr" aria-hidden="true">&#8599;</span>
@@ -1503,6 +1518,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     var track = $('.htrack');
     var wrap = $('.hwrap');
     if (!track || !wrap) return;
+    root.classList.add('v2-rail');   // the rail is pinned: lets the CSS drop its no-pin fallback
     gsap.to(track, {
       x: function () { return -Math.max(0, track.scrollWidth - window.innerWidth + 48); },
       ease: 'none',
@@ -1512,6 +1528,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
         pin: true, scrub: 1, invalidateOnRefresh: true
       }
     });
+    return function () { root.classList.remove('v2-rail'); };   // matchMedia teardown
   });
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });

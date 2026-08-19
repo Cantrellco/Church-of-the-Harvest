@@ -12,13 +12,14 @@
   1200x630. tools/make-og.js drives that with Playwright.
 -->
 <style>
-  @font-face{font-family:"Archivo";font-style:normal;font-weight:200;src:url("../assets/fonts/archivo.woff2") format("woff2")}
-  @font-face{font-family:"Archivo";font-style:normal;font-weight:400;src:url("../assets/fonts/archivo.woff2") format("woff2")}
-  @font-face{font-family:"Archivo";font-style:normal;font-weight:500;src:url("../assets/fonts/archivo.woff2") format("woff2")}
-  @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;src:url("../assets/fonts/cormorant-italic.woff2") format("woff2")}
+  /* the same three faces and the same size-adjust as assets/site.css, so a card
+     can never drift from the type it is a picture of */
+  @font-face{font-family:"Jost";font-style:normal;font-weight:100 900;size-adjust:106%;src:url("../assets/fonts/jost.woff2") format("woff2")}
+  @font-face{font-family:"Great Vibes";font-style:italic;font-weight:400;size-adjust:84%;src:url("../assets/fonts/greatvibes.woff2") format("woff2")}
+  @font-face{font-family:"Great Vibes";font-style:normal;font-weight:400;size-adjust:84%;src:url("../assets/fonts/greatvibes.woff2") format("woff2")}
 
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#333;font-family:"Archivo",sans-serif}
+  body{background:#333;font-family:"Jost",sans-serif}
 
   .card{
     position:relative;width:1200px;height:630px;overflow:hidden;
@@ -42,19 +43,23 @@
   }
   .obj{
     position:absolute;right:-40px;top:-40px;height:430px;width:auto;
-    object-fit:contain;opacity:.66;transform:rotate(13deg);
+    object-fit:contain;opacity:.66;transform:rotate(var(--obj-rot,13deg));
   }
+  /* the church is a building and has a horizon of its own, so the 13deg tilt that
+     reads as a propped study on a lamp reads as collapse on it. Matches --obj-rot
+     on the page itself. */
+  .card.visit .obj{--obj-rot:3deg;right:10px;top:20px;height:400px}
   .card.wide .obj{height:360px;right:20px;top:60px}
 
   .in{position:absolute;left:74px;top:0;bottom:0;right:420px;display:flex;flex-direction:column;justify-content:center}
   .eyebrow{
     display:flex;align-items:center;gap:12px;
-    font-size:15px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#FFE0C2;
+    font-size:15px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#FFD1A3;
     margin-bottom:26px;
   }
   .eyebrow::before{content:"\2726";font-size:12px}
   h1{font-weight:200;font-size:78px;line-height:1;letter-spacing:-.028em;color:#EEEEEE}
-  h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.07em}
+  h1 em{font-family:"Great Vibes",cursive;font-style:italic;font-size:1.07em}
   /* balance keeps a one-word orphan off the second line at these widths */
   .lead{margin-top:26px;max-width:38ch;font-size:23px;line-height:1.5;color:rgba(238,238,238,.82);font-weight:300;text-wrap:balance}
   h1{text-wrap:balance}
@@ -62,9 +67,9 @@
   .foot{
     position:absolute;left:74px;right:74px;bottom:52px;
     display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
-    padding-top:24px;border-top:1px solid rgba(255,224,194,.34);
+    padding-top:24px;border-top:1px solid rgba(255,209,163,.34);
   }
-  .mark{font-family:"Cormorant Garamond",serif;font-style:normal;font-size:26px;letter-spacing:.34em;text-indent:.34em;color:#EEEEEE}
+  .mark{font-family:"Jost",sans-serif;font-style:normal;font-weight:300;font-size:22px;letter-spacing:.34em;text-indent:.34em;color:#EEEEEE}
   .meta{text-align:right;font-size:19px;line-height:1.45;color:rgba(238,238,238,.72);font-weight:300}
 </style>
 </head>
@@ -105,7 +110,7 @@ const CARDS = {
     lead: 'Eleven articles, each with the scripture it rests on.'
   },
   visit: {
-    plain: true, obj: '../assets/obj/o-door.webp', ghost: 'Visit',
+    plain: true, obj: '../assets/obj/o-church.webp', ghost: 'Visit',
     eyebrow: 'Plan Your Visit',
     title: 'Sundays at ten,<br>on <em>Industrial Drive</em>',
     lead: 'One service, about an hour. No pressure. Come as you are.'
@@ -129,6 +134,7 @@ const c = CARDS[key] || CARDS.home;
 const card = document.getElementById('card');
 card.classList.toggle('plain', !!c.plain);
 card.classList.toggle('wide', key === 'beliefs' || key === 'media');
+card.classList.add(key);   // so a card can correct its own object, as Visit does
 
 function put(cls, src, before) {
   if (!src) return;

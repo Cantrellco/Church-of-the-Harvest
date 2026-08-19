@@ -22,6 +22,21 @@ Save any `.html` file or drop a file in `assets/` and the browser reloads itself
 | Planted | 1989, by Bill & Vicki Clark |
 | Purpose | "to teach people who they are in Christ and how to pray" |
 
+One more date is real but appears only inside the pastors' own letter on the Visit
+page: **1987**, the year the Clarks graduated from Rhema Bible Training Center in
+Tulsa, Oklahoma. It is the church's own copy, supplied verbatim by the owner
+(committed 2026-08-19), and the line carries `facts:allow year`. Do not repeat it
+anywhere else.
+
+The ministries are real too, supplied by the owner on 2026-08-19, and their age and grade
+ranges are the only other numbers permitted. They appear on the home ministries rail only:
+Sunday Morning Service (Sundays at 10:00 AM) · Sunday Evening Service / Bible Study ·
+Wednesday Night Prayer · Nursery, ages 0 to 3 · Kinderchurch, ages 4 through kindergarten ·
+Children's Church, 1st through 4th grade · Harvest Rush Youth Group, 9th through 12th grade ·
+Young Lions, young adults. The evening service and Wednesday prayer carry **no clock time**;
+none is known, so write none. Open with the owner: the footer and this table still say
+"one service".
+
 Thirty-seven years as of 2026. No other numbers, dates, prices, or statistics may appear anywhere. No invented staff names, no fabricated event dates, and no sermon titles until real ones exist.
 
 ## Files
@@ -45,21 +60,29 @@ DESIGN.md                              this file
 DOSSIER.md                             the 2026 research this build was set against
 ```
 
-## The fonts are self-hosted, and getting them was not obvious
+## The fonts are the church's own sign
 
-Three woff2 files, 100 KB, and **zero third-party requests on the whole site**.
+**Since 2026-08-19, at the owner's direction, the type is taken from the sign on the building at 110 Industrial Drive.** The sign sets two things and the site now sets the same two: a Futura-class geometric in caps (`OF THE`, `WINNERS IN CHRIST`, `EST. 1989`) and a cut retro script (`Church`, `Harvest`). **Jost** is the geometric and replaces Archivo everywhere it stood; **Lobster Two** is the script and replaces Cormorant Garamond italic everywhere it stood. Both are OFL, and both licences ship in `assets/fonts/`.
+
+The one rule that decides ambiguous call sites: **a letterspaced line of capitals is the geometric, never the script.** That is what the sign does, and it is why the bar mark, the hero mark, the share-card mark and the fused home page's uppercase `h1`/`h2` all took Jost rather than Lobster Two even though they were Cormorant before.
+
+Three woff2 files, 66 KB, and **zero third-party requests on the whole site**.
 
 **Google serves a different build of these files depending on how the CSS is asked for.** A `curl`, or a `fetch()` from inside a page, is handed a variation-stripped copy; only a real `<link rel=stylesheet>` load gets the one with the outline deltas. The stripped copy is convincing: valid `wOF2` header, an `fvar` table, a sensible file size. It renders every weight from 200 to 500 **identically at 400**, silently flattening the entire type hierarchy.
 
 Measured: 0% ink difference between weight 200 and 500 on the stripped file, against 58.7% on the correct one.
 
-So the files here were captured by watching what Chrome actually requests while rendering, not by reading the CSS and following its URLs. If they are ever refreshed, do it that way. **Verify by measuring ink, not by eye**: render the same word at two weights, count the lit pixels, and compare. A flattened hierarchy is almost invisible in a screenshot and obvious in a measurement.
+The Archivo and Cormorant files were captured by watching what Chrome actually requests while rendering. **The Jost and Lobster Two files sidestep the CDN entirely**, which is better: they were subset with `pyftsubset` from the upstream source TTFs in `github.com/google/fonts` (`ofl/jost`, `ofl/lobstertwo`), which are always the full build. Refresh them from source the same way.
+
+**Verify by measuring ink, not by eye**: render the same word at two weights, count the lit pixels, and compare. A flattened hierarchy is almost invisible in a screenshot and obvious in a measurement. Jost as shipped measures **225.7%** more ink at weight 500 than at 200.
 
 Once the file is right, the plain range form (`font-weight:100 900`) works. Discrete per-weight blocks are not required; that was a wrong theory held briefly on the way to the real cause.
 
+**`size-adjust` on both faces is load-bearing and neither number is a taste call.** Jost's x-height sits 12.5% under Archivo's, so `106%` keeps body copy legible while still leaving every uppercase line *narrower* than Archivo set it, which is what makes the frozen hero safe to reface. Lobster Two's cap-height sits 20.6% over Cormorant's, so `84%` lands its capitals within 1.3% of Cormorant's and every line it sets comes out shorter, never longer. Engines without `size-adjust` (Safari 16 and earlier) land within 2% of the old line widths, so the degradation there is weight, not layout. Change either number and re-measure the hero.
+
 ## Share cards
 
-Five 1200x630 JPEGs in `assets/og/`, about 590 KB total (regenerated 2026-08-19 for the Caffeine palette), generated by `tools/og.html` in the browser so they use the site's own type and painted objects and can never drift from it. Open it with `?card=home|beliefs|visit|media|jesus` and screenshot `#card`.
+Five 1200x630 JPEGs in `assets/og/`, about 530 KB total (regenerated 2026-08-19, first for the Caffeine palette and then again for the sign's faces), generated by `tools/og.html` in the browser so they use the site's own type and painted objects and can never drift from it. `tools/og.html` carries its own `@font-face` block: it must repeat `site.css`'s `size-adjust` values or the cards drift from the pages they advertise. Open it with `?card=home|beliefs|visit|media|jesus` and screenshot `#card`.
 
 Every page carries `og:` and `twitter:` tags, a canonical link, `theme-color` and `color-scheme`. Home and Visit also carry `Church` structured data, which is how a rural church is actually found. It deliberately has **no `geo` block**: the coordinates are not known here and a wrong pin on a map is worse than no pin.
 
@@ -112,7 +135,7 @@ Each page carries only its own layout CSS inline. If a rule would be useful on a
 
 **1. The home hero is frozen.** On `index.html`, everything from `<!DOCTYPE html>` through the hero's closing `</header>` is locked: the painterly storm, its type, its layout, its CSS. Those rules stay inline in `index.html` precisely so the lock is literal. To edit the home page, work below `</header>`.
 
-One amendment (2026-08-19, owner direction): when the whole site moved to the Caffeine palette (see Tokens) the hero's inline colour literals moved with it, so that the hero and the field under it are one ground. That was a colour substitution only: the same alphas, the same rules, the same layout and type. The lock on everything else stands.
+Two amendments, both 2026-08-19 and both owner direction. **Colour:** when the whole site moved to the Caffeine palette (see Tokens) the hero's inline colour literals moved with it, so that the hero and the field under it are one ground. That was a colour substitution only: the same alphas, the same rules, the same layout. **Type:** when the whole site moved to the sign's faces, the hero moved with it, because a hero in the old type is the one place a visitor would see the site disagree with the building. `.hero-mark` took Jost. The title lockup was refaced in place: `.t-serif` took Lobster Two at `clamp(74px,12.4vw,168px)` and `.t-sans` kept its geometric, now Jost, at `clamp(55px,9.4vw,136px)`, both grown ~15% purely to hold the lockup's old optical width since each new face sets its string narrower than the old one did. Measured after: within 5% of the width it had, and 390px still has zero horizontal scroll. **A flip of the two lines was tried the same day and reverted at the owner's direction** - the first line in letterspaced geometric caps over the big word in script, which is the sign's own order, but not what the owner wanted on the page. Do not re-propose it. Nothing else in the hero moved, and the lock on everything else stands.
 
 The nav labels inside it are the one thing that has moved, and only to follow the site's page list. It is now `Home · Beliefs · Visit` and `Media · Jesus`.
 
@@ -185,8 +208,12 @@ Scroll delta is clamped to ±260px so an anchor jump does not fling the field at
 --parchment    #EEEEEE   the brightest text, 16.3:1.    Caffeine foreground
 --ivory        #EEEEEE   body text (Caffeine draws body and headline in one ink)
 --cream        #FFE0C2   the footer, the single light surface. Caffeine primary
---gold         #FFE0C2   the accent, 15.0:1 on the field. Caffeine primary
---gold-lit     #FFF0DF   hover (derived: primary at L.965)
+--gold         #FFD1A3   the accent, 13.4:1 on the field. Caffeine primary warmed
+                        one step (2026-08-19, owner request): the theme ships the
+                        accent and the footer surface as one hex, and at that
+                        lightness the accent read washed out on a wide-gamut
+                        display. Same hue, same saturation, L .88 to .82.
+--gold-lit     #FFE6CC   hover (derived: the accent at L.905, the same step up)
 --gold-deep    #644A40   large accent text on cream, 6.4:1. Caffeine light primary
 --gold-label   #582D1D   12px labels on cream, 9.2:1.   Caffeine light secondary-foreground
 --ink          #111111   text on cream
@@ -232,8 +259,8 @@ Stagger: `--s-ui 55ms` for grouped UI (capped at 6 via `min(var(--i),6)`), `--s-
 
 ## Type
 
-- **Archivo** 200/300/400/500 — everything structural. Display headings at 200.
-- **Cormorant Garamond** italic — the voice: emphasis words inside headings, marquee words, verse quotes.
+- **Jost** 200/300/400/500 — everything structural. Display headings at 200. It is the sign's geometric, and it takes every letterspaced line of capitals, including the marks that used to be Cormorant.
+- **Lobster Two** italic — the voice: emphasis words inside headings, marquee words, verse quotes. It is the sign's script. It never sets a letterspaced capital line, and it never sets a paragraph.
 - One heading scale for section headings sitewide: `clamp(38px,4.4vw,52px)`. The interior hero `h1` is display type at `clamp(44px,7.2vw,100px)` (see The interior page hero) and the home hero is frozen; neither is a second section scale. Do not introduce another.
 - Eyebrows: 11.5px, `letter-spacing:.24em`, with a `✦` mark.
 - `text-wrap:balance` on headings, `pretty` on body, `tabular-nums lining` on every time, date, phone and index number.
@@ -290,20 +317,21 @@ Exactly one value is computed: the next Sunday, via `Intl.DateTimeFormat` in `Am
 
 ## The painted objects
 
-`assets/obj/*.webp` — eighteen oil-painted objects in the hero's exact hand, generated with `nano_banana_pro` at 2k/1:1 passing `assets/painterly.webp` as an `image`-role style reference. The prompt says to use the attachment **only** as a style reference for brushwork, palette and value key, then a fixed style block (19th-century tonalist oil on linen, impasto, canvas weave, strictly warm, no blue and no green, not photographic), then the subject as an **isolated object study floating in a pure black void** with no table, no floor, no backdrop and no light spill reaching the frame edge.
+`assets/obj/*.webp` — nineteen oil-painted objects in the hero's exact hand, generated with `nano_banana_pro` at 2k/1:1 passing `assets/painterly.webp` as an `image`-role style reference. The prompt says to use the attachment **only** as a style reference for brushwork, palette and value key, then a fixed style block (19th-century tonalist oil on linen, impasto, canvas weave, strictly warm, no blue and no green, not photographic), then the subject as an **isolated object study floating in a pure black void** with no table, no floor, no backdrop and no light spill reaching the frame edge.
 
 That last constraint is the whole ballgame, exactly as it was for the cross. The ground has to be genuinely black or the key has nothing to work with.
 
-**Keying is done at build time here, not in the browser.** The cross needs browser keying because 32 frames of alpha webp is 6 MB; a single still does not. `alpha = smoothstep(brightness, LO, LO+26)` — a **short ramp, near binary**. The obvious `alpha = brightest × 3` produces an alpha channel that is a near-copy of the luminance channel, which is high-entropy and costs 200 KB a file; the ramp throws away the halo gradation, which is the one thing not needed, and the same object lands at 35 KB. Then `trim()` to the real bounding box, fit inside 680px, `quality 76 / alphaQuality 55`. Eighteen objects, 955 KB total, average 53 KB.
+**Keying is done at build time here, not in the browser.** The cross needs browser keying because 32 frames of alpha webp is 6 MB; a single still does not. `alpha = smoothstep(brightness, LO, LO+26)` — a **short ramp, near binary**. The obvious `alpha = brightest × 3` produces an alpha channel that is a near-copy of the luminance channel, which is high-entropy and costs 200 KB a file; the ramp throws away the halo gradation, which is the one thing not needed, and the same object lands at 35 KB. Then `trim()` to the real bounding box, fit inside 680px, `quality 76 / alphaQuality 55`. Eighteen objects, 955 KB total, average 53 KB. `o-church` is the nineteenth, at 61 KB.
 
-A few came back with a faint lit panel behind the subject; `FLOOR` in the keying script raises the ramp's start per file and removes it without touching the paint. Two came back unusable (a pew painted inside a white picture frame) and were simply dropped. Higgsfield's safety filter also rejects innocuous prompts at random: a stone basin, a chapel bench and a pocket watch all returned `nsfw` and only some of them recovered on a reword. Do not fight it, generate something else.
+A few came back with a faint lit panel behind the subject; `FLOOR` in `tools/key-object.mjs` raises the ramp's start per file and removes it without touching the paint. `o-church` is the case where `FLOOR` could not save a generation. Its first take had a painted glow in the void sitting at the same brightness as the shadowed side of the nave, so every threshold either left the haze or ate the wall: at `FLOOR 22` a 7% rectangle of it multiplied down into a visible bounding box on the cream footer, and at `FLOOR 50` the field showed through the boards. **Measure the void before keying rather than after** — the mean brightness of a strip of empty frame separated three otherwise identical takes at 7.8, 2.7 and 0.4, and only the last keyed clean, at `FLOOR 0`, 61 KB, with a tight `trim()`. A dirty void is a bad generation, not a keying problem. Two came back unusable (a pew painted inside a white picture frame) and were simply dropped. Higgsfield's safety filter also rejects innocuous prompts at random: a stone basin, a chapel bench and a pocket watch all returned `nsfw` and only some of them recovered on a reword. Do not fight it, generate something else.
 
 **Sizing them is not obvious.** They are trimmed to their own bounding boxes, so their aspect ratios differ wildly. Anywhere several appear together they must be sized by **height** with `object-fit:contain` — matching their widths makes a tall lantern read as half the weight of a wide open book, and it knocks every heading beneath them off a shared baseline.
 
 | file | subject | used for |
 |---|---|---|
 | `o-book` | open gilt-edged Bible | About hero, Scriptures, Teaching |
-| `o-door` | plank door ajar, light in the gap | Visit hero, Salvation |
+| `o-church` | clapboard country chapel, bell tower and steeple, windows lit | Visit hero, footer and nav (2026-08-19) |
+| `o-door` | plank door ajar, light in the gap | Salvation |
 | `o-horn` | brass gramophone horn | Media hero, how to listen |
 | `o-key` | two crossed iron keys | Who you are in Christ |
 | `o-lamp` | brass oil lamp, lit | Prayer, the nav panel |
@@ -316,7 +344,8 @@ A few came back with a faint lit panel behind the subject; `FLOOR` in the keying
 | `o-bread` | torn country loaf | how we are meant to live |
 | `o-window` | small arched church window | God |
 | `o-bell` | brass hand bell | Songs |
-| `o-letter`, `o-pot`, `o-basin`, `o-stone` | | unused, available |
+| `o-letter` | folded letter | unassigned since the pastors' real photograph took its slot (2026-08-19) |
+| `o-pot`, `o-basin`, `o-stone` | | unused, available |
 
 ### Every image must earn its place
 
@@ -404,7 +433,7 @@ hero · meet the pastors · where we are (address + the town map) · the questio
 
 Reordered and cut to three acts at the owner's direction (2026-08-19). Each act borrows the beliefs page's vocabulary: a left-set `.l-open` with the fact held in gold serif, a hair-gold rule over each article, 200-weight headings at the `.two` size, 19px reading copy. **The questions are open on the page, not collapsed**, for the same reason the articles are: a collapsed answer cannot be found with find-in-page, and on this page the whole point is that nothing is a surprise. The address `<dl>` and the map carry no `.rv`: they are information, present at first paint.
 
-**The pastors' slot holds `o-letter`, not a photograph.** `assets/pastors.webp` is a generated placeholder that earlier explorations captioned as the Clarks; it is not the Musgraves and must never be presented as them. When the church supplies a real photograph it goes in that slot in a `.fr` frame with an honest alt.
+**The pastors' slot holds their real photograph** (2026-08-19): `assets/v2/pastors.webp`, with the honest alt "Pastors Laythan and Kristin Musgrave". The photo's native circle crop is keyed to true alpha and it sits directly on the field like the painted objects do — the `.fr` mount this paragraph once prescribed was built and the owner turned it down as a box around the circle, so no frame. It was upscaled with the faces untouched, it is already warm so it takes no sepia, and it sits at full opacity because .62 was the ghost-object treatment and a dimmed face reads as a printing error. The same file floats in the home page's story collage. The old warning stands: `assets/pastors.webp` (the repo-root file) is a generated placeholder that earlier explorations captioned as the Clarks; it is not the Musgraves and must never be presented as them.
 
 **The town map is inline SVG, drawn once from public road data** (OpenStreetMap geometry, ODbL; the address located with the US Census geocoder) and shipped as markup. Nothing is fetched to show it, so the zero-third-party rule holds. Hairlines for the town grid, a dashed line for the rail, one gold road for Route 15, one gold point for the door; the whole figure is a link to directions. Strokes are `non-scaling-stroke` and the labels are set larger in viewBox units under 860px and again under 480px so they land near 12px on a phone. The stroke ladder is `--hair-light` for the grid, then ivory at `.24` (rail) and `.34` (Main Street), gold at `.55` (Route 15) and `--gold` for the point: literals, because a ladder for one figure does not earn tokens, and no text sits in it. If the address ever moves, regenerate it rather than nudging the point by hand. **The point has not been confirmed by the church** (see Still to do) and the caption claims nothing beyond "off Route 15". **Structured data still carries no `geo` block**; the schematic is for a human reading it, not a crawler.
 
@@ -448,7 +477,7 @@ The frames must keep a **pure black ground** (the key depends on it) and **never
 **Needs a decision from the church, not from a developer:**
 
 - **The eleven belief articles need the pastors' sign-off.** They are written as a mainstream evangelical statement of faith shaped around the church's own stated purpose, and every scripture reference is correct, but they are not yet the church's own words. This is the one thing on the site that should not go public unread.
-- **A photograph of Laythan and Kristin Musgrave.** They are named in the structured data as `employee` and have their own section at the top of Visit (2026-08-19), which holds `o-letter` in the slot a photograph should fill. What is missing is a face. The staff page is a top-three destination on every church site measured, and for a church this size one real person is the highest-trust element available.
+- ~~A photograph of Laythan and Kristin Musgrave.~~ **Done** (2026-08-19). The church supplied their photo; it fills the Visit slot, frameless on the field, and floats in the home story collage as `assets/v2/pastors.webp`. The reasoning stands for anything that replaces it: one real person is the highest-trust element available, and it must always be the actual Musgraves, never a stock or generated face.
 - ~~A giving destination, or a decision to omit it.~~ **Done.** Venmo `ChurchoftheHarvest-Waynecity` and `paypal.me/churchoftheharvest` are both live and belong to this church (verified against their `og:title`). They are a fourth footer column on all five pages. The rule still stands for anything added later: a giving link that goes nowhere is worse than none.
 
 **Needs real content:**
