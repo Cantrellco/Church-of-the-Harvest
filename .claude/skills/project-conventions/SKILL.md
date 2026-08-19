@@ -34,11 +34,20 @@ what is there now. Keep it that way.
 
 ## The fonts, and why a naive re-download breaks the type hierarchy
 
-Three woff2 files, ~66 KB, self-hosted in `assets/fonts/`, and **zero third-party requests
+Two woff2 files, ~62 KB, self-hosted in `assets/fonts/`, and **zero third-party requests
 on the whole site**. Since 2026-08-19 they are the church's own sign: **Jost** (the sign's
-geometric, replacing Archivo) and **Lobster Two** regular + italic (the sign's script,
-replacing Cormorant Garamond). The rule that settles ambiguous call sites is the sign's
-own: **a letterspaced line of capitals is the geometric, never the script.**
+geometric, replacing Archivo) and **Great Vibes** (the sign's script, replacing Cormorant
+Garamond, and replacing Lobster Two which shipped for a few hours the same day). Two rules
+settle every call site, both taken from the sign itself: **a letterspaced line of capitals
+is the geometric, never the script**, and **the script must JOIN**. Lobster Two was pulled
+for failing the second: render `Harvest` and count the islands of ink, Great Vibes gives
+one and Lobster Two gave four. A third file joined them later that day, by owner
+direction: **Lobster Two** regular, 21 KB, for the last word of each manifesto line on the
+home page (`Way`, `Truth`, `Life`) and nothing else. Three single words never reach the next
+word, so the joining test does not bind them. Declared in `site.css` with
+`design-law:allow banned-font`; used from `.v2body .mani-line em` in `index.html` and
+`tools/build-fused.mjs` both. Upright, no `size-adjust`: its caps land within 2% of Jost's
+and each word sets ~9% narrower, so nothing reflows.
 
 **Google serves a different build of these files depending on how the CSS is asked for.** A
 `curl`, or a `fetch()` from inside a page, is handed a variation-stripped copy; only a real
@@ -57,16 +66,17 @@ source TTFs**, which are always the full build:
 python3 -m venv /tmp/f && /tmp/f/bin/pip install fonttools brotli
 B=https://raw.githubusercontent.com/google/fonts/main/ofl
 curl -sSfL -o 'Jost[wght].ttf' "$B/jost/Jost%5Bwght%5D.ttf"       # variable, wght 100-900
-curl -sSfL -o LobsterTwo-Italic.ttf "$B/lobstertwo/LobsterTwo-Italic.ttf"
+curl -sSfL -o GreatVibes.ttf "$B/greatvibes/GreatVibes-Regular.ttf"
 U="U+0000-00FF,U+2000-206F,U+2122,U+2190-21FF,U+25C6,U+2726"
 /tmp/f/bin/pyftsubset 'Jost[wght].ttf' --output-file=jost.woff2 --flavor=woff2 \
-  --unicodes="$U" --layout-features="kern,tnum" --no-hinting
+  --unicodes="$U" --layout-features='*' --no-hinting
 ```
 
-`tnum` is not in pyftsubset's default feature set and the site sets `tabular-nums lining`
-on every time, date, phone and index number, so it has to be named or the numerals go
-proportional. Lobster Two wants `kern,liga` instead. Jost has no `↑ → ↗ ◆ ✦` — neither did
-Archivo or Cormorant, so those five already fall back to a system face and nothing regressed.
+`--layout-features='*'` is not laziness. Named lists drop things that matter: `tnum`, which
+the site needs because it sets `tabular-nums lining` on every time, date, phone and index
+number, and `calt`/`init`/`fina`, which is how a joining script picks its connectors. Jost
+has no `↑ → ↗ ◆ ✦` — neither did Archivo or Cormorant, so those five already fall back to a
+system face and nothing regressed.
 
 **Verify by measuring ink, not by eye**: render the same word at two weights, count the lit
 pixels, compare. A flattened hierarchy is almost invisible in a screenshot and obvious in a
@@ -74,13 +84,18 @@ measurement. `fontTools.pens.areaPen.AreaPen` over an instantiated variable font
 without a browser; Jost as shipped measures **225.7%** more ink at 500 than at 200. Once the
 file is right, the plain range form (`font-weight:100 900`) works.
 
-**Then re-derive `size-adjust` before shipping.** Both faces carry one in `site.css`, and
-both are computed from `OS/2` metrics, not chosen: Jost `106%` (its x-height sits 12.5%
-under Archivo's, and 106% is the most that still leaves every uppercase line narrower than
-Archivo set it, which is what keeps the frozen hero safe) and Lobster Two `84%` (its
-cap-height sits 20.6% over Cormorant's; 84% lands within 1.3% and every line comes out
-shorter, never longer). `tools/og.html` repeats both values in its own `@font-face` block —
-if it drifts, every share card drifts with it.
+**Then re-derive `size-adjust` before shipping.** Jost carries `106%`, computed from `OS/2`
+metrics and not chosen: its x-height sits 12.5% under Archivo's, and 106% is the most that
+still leaves every uppercase line narrower than Archivo set it, which is what keeps the
+frozen hero safe. Great Vibes carries none, on purpose — at 100% it reproduces the outgoing
+line widths to within 2%, so nothing reflows. `tools/og.html` repeats Jost's value in its
+own `@font-face` block; if it drifts, every share card drifts with it.
+
+Great Vibes is declared **twice from one file**, once `font-style:italic` and once `normal`.
+It is already a slanted hand, so neither a synthetic upright nor a fake oblique may be
+applied. Its ink runs 16% taller than the outgoing face (up to 0.807em, down to -0.351em)
+and escapes the tight display line boxes by up to 17px at hero scale. That was measured on
+real renders and clears every neighbour; re-measure if you touch those line-heights.
 
 ## Painted objects
 

@@ -127,6 +127,10 @@ date, phone and index number.
 - Banned fonts: Inter, Roboto, Arial, Helvetica, Fraunces, Instrument Serif, Playfair,
   Montserrat, Lato, Open Sans, Space Grotesk, Plus Jakarta Sans, Geist, and now Archivo,
   Cormorant Garamond and Lobster Two, whose files all left `assets/fonts/` on 2026-08-19.
+  **Lobster Two has one licensed exception since 2026-08-19:** the last word of each
+  manifesto line on the home page (`Way`, `Truth`, `Life`) and nothing else. Its face is
+  declared once in `site.css`; the call site is `.v2body .mani-line em`, in `index.html`
+  and in `tools/build-fused.mjs`. It is never the voice and never sets a heading.
 - Avoid the "X. No Y. Just Z." cadence. "No pressure. Come as you are." once per page, max.
 - **Zero third-party requests.** Fonts are self-hosted. Nothing loads from a CDN.
 - The site renders entirely from `.webp`. No shipped file references a `.png`.

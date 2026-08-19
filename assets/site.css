@@ -38,6 +38,9 @@
    those. Measured by rendering the word and counting islands of ink, it draws
    `Harvest` in FOUR separate pieces; Great Vibes draws it in ONE. That test is
    the bar for any replacement: render the site's own words, count the pieces.
+   It came back on 2026-08-19 for ONE job the owner asked for by name - the last
+   word of each manifesto line on the home page, three single words that never
+   have to join to anything - and for nothing else. It is not the voice.
    The joins live in the outlines, not in OpenType substitution, so no feature
    setting can rescue a face that does not have them - verified across calt,
    clig, salt, swsh, dlig and ss01-ss12, all of which changed nothing.
@@ -79,6 +82,10 @@
    site asking for normal must NOT be given a synthetic upright or a fake oblique */
 @font-face{font-family:"Great Vibes";font-style:italic;font-weight:400;font-display:swap;src:url("./fonts/greatvibes.woff2") format("woff2")}
 @font-face{font-family:"Great Vibes";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/greatvibes.woff2") format("woff2")}
+/* the manifesto's three last words only, at the owner's direction (2026-08-19). It is
+   not the voice and never sets a heading: the voice is Great Vibes, which joins.
+   See DESIGN.md > The fonts. */
+@font-face{font-family:"Lobster Two";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/lobstertwo.woff2") format("woff2")} /* design-law:allow banned-font */
 
 /* ---------------------------------------------------------------- tokens */
 :root{

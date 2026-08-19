@@ -1047,6 +1047,11 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 .v2body h3{font-size:clamp(1.18rem,2.1vw,1.64rem)}
 .v2body h1 em,.v2body h2 em,.v2body h3 em{font-family:var(--script);font-weight:400;font-size:1.19em}
 .v2body #h-story em{font-size:1.57em}
+/* the manifesto's last word is the one place the sign's other hand is allowed
+   (owner direction, 2026-08-19): Lobster Two, upright, since the face is already
+   a drawn script and must not take a synthetic oblique. Its caps sit within 2% of
+   Jost's and each word sets ~9% narrower, so nothing reflows. */
+.v2body .mani-line em{font-family:"Lobster Two",cursive;font-style:normal;font-weight:400}
 .v2body .story-sig,.v2body .cta-note{font-style:italic}  /* Pinyon was an upright script */
 .v2body{position:relative;z-index:1}                      /* above the host's dust canvas */
 /* the manifesto sits on the same flat field as the rest of the body: no starfield, no glow */
