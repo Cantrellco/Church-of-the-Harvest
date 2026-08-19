@@ -251,6 +251,17 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     html.film .scene{position:absolute;inset:0}
     html.film .shot{position:absolute;inset:0;height:auto;opacity:0;will-change:opacity}
     html.film .shot img{will-change:transform;transform-origin:center center}
+    /* A shot at nought is taken out of the compositor, not merely made
+       transparent. Fifteen viewport layers, each one promoted for the whole
+       scroll and backed by a 2000px painting once it has loaded, is what made
+       the last beats tear and flash on a real machine: the compositor runs out
+       of room, drops textures, and re-rasterises them under the playhead. Only
+       the two or three shots inside the current dissolve are ever alive. The
+       class flips exactly on o crossing zero, where nothing is on screen to
+       see it, and a shot wakes on the first frame of its own dissolve, with
+       the whole crossfade to rasterise in. */
+    html.film .shot.dark{visibility:hidden;will-change:auto}
+    html.film .shot.dark img{will-change:auto}
     /* the wordless beat has no painting: its shot IS the black, and fades like
        any other. An opaque background belongs on .shot, never on .scene: the
        scenes stack absolutely and one opaque scene paints over every earlier one. */
@@ -350,7 +361,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   @media print,(prefers-reduced-motion:reduce){
     .film{height:auto !important}
     .over{visibility:visible !important}
-    .shot{opacity:1 !important}
+    .shot{opacity:1 !important;visibility:visible !important}
     .shot img,.over-frame img{transform:none !important}
     .cap{opacity:1 !important}
   }
@@ -820,6 +831,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     var target = 0, shown = 0, running = false, last = 0;
     var lastO = new Array(scenes.length).fill(-1);
     var lit   = new Array(scenes.length).fill(false);
+    /* which shots are currently out of the compositor. Nothing is lit at the
+       head of the film, so every one of them starts asleep. */
+    var dark  = new Array(scenes.length).fill(false);
     var lastP = -1, lastH = -1, lastN = -1, overHidden = false;
 
     function measure(){
@@ -883,9 +897,19 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
           lastO[i] = o;
         }
 
+        /* asleep at exactly nought, awake on the first frame above it. The
+           dissolve's own ease is flat at that end, so the frame a shot wakes
+           on is far below anything the eye can see, and it has the whole
+           crossfade to rasterise before it carries the picture. */
+        var isDark = (o <= 0);
+        if (shots[i] && isDark !== dark[i]) {
+          shots[i].classList.toggle('dark', isDark);
+          dark[i] = isDark;
+        }
+
         /* slow push / pull plus a little lateral drift, alternating,
            so no two neighbours move the same way through a dissolve */
-        if (o > 0.001 && imgs[i]) {
+        if (!isDark && imgs[i]) {
           var k = (f - s) / W[i];
           if (k < -0.6) k = -0.6; if (k > 1.6) k = 1.6;
           var even = (i % 2 === 0);
