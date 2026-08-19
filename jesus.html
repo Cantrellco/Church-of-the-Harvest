@@ -3,6 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* The stylesheet hides every reveal on the strength of the js class, and
+   assets/site.js is what gives them back. Those two can fail apart: this
+   inline script always runs, an external file can 404 or throw. So the class
+   is taken straight back off if the reveal never happens, and the page is a
+   complete document either way.
+
+   The film class is the same idea for the cinema below: the authored page is
+   a stacked, readable sequence of paintings and captions, and the scrubbed
+   film only exists while html.film is set. It is set here, before first
+   paint, only when motion is welcome; the film script takes it back off if it
+   cannot run. The test is the POSITIVE match, no-preference, so that it is
+   the same predicate the cinema CSS block is gated on: a browser without the
+   media feature gets neither, never one without the other.
+
+   This is a fork of the shared head script the other pages carry, with the
+   film line added. If that one changes, change this one. */
+(function(){var d=document.documentElement;d.className+=' js';
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: no-preference)').matches)d.className+=' film';
+setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove('js');},1800);})();
+</script>
 <title>The Final Hours · Church of the Harvest</title>
 <meta name="description" content="The last night and day of Jesus of Nazareth, told in fifteen moments. A slow scroll from Church of the Harvest, Wayne City, Illinois.">
 
@@ -16,7 +37,7 @@
      so this is a launch blocker rather than a nice-to-have.
      ================================================================= -->
 <link rel="canonical" href="/jesus.html">
-<meta name="theme-color" content="#120E09">
+<meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Church of the Harvest">
@@ -37,370 +58,339 @@
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
 <link rel="preload" as="image" href="./assets/passion/00-city.webp">
 <link rel="preload" as="image" href="./assets/passion/01-table.webp">
+<link rel="stylesheet" href="./assets/site.css">
 <style>
-  /* This page is deliberately standalone and does not link site.css, so the
-     self-hosted faces are declared again here. Paths are relative to the
-     document rather than to a stylesheet in assets/. */
-  @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;src:url("./assets/fonts/archivo.woff2") format("woff2")}
-  @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url("./assets/fonts/cormorant-italic.woff2") format("woff2")}
-  @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url("./assets/fonts/cormorant.woff2") format("woff2")}
+  /* =====================================================================
+     THE FILM
+     The authored state is a stacked page: the overture painting, then each
+     moment as a painting over its caption, in document order. That is what
+     a crawler, a printer, a reduced-motion visitor and a visitor with
+     scripting off all receive, and it is complete.
 
-  :root{
-    --black:#120E09;
-    --black-deep:#0B0908;
-    --parchment:#F2EAD9;
-    --parchment-dim:#EDE5D4;
-    --ivory:#E9DFCB;
-    --gold:#C9A96A;
-    --gold-deep:#8A6D3E;
-    --ink:#1C1712;
-    --ink-soft:#4A4034;
-    --hair-dark:rgba(28,23,18,.22);
-    --hair-light:rgba(242,234,217,.22);
-    --unit:78;              /* vh of scroll travel per story beat */
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--black-deep);
-    color:var(--ink);
-    font-family:"Archivo",sans-serif;
-    font-weight:300;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  img{max-width:100%;display:block}
-  a{color:inherit;text-decoration:none}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  ::selection{background:var(--gold);color:var(--black)}
+     The cinema exists only under html.film, inside a screen + no-preference
+     media block, so none of it can leak into print or reduced motion. The
+     pacing dials, the exponential follower and the dissolve maths are in the
+     script at the foot of the page and are unchanged from the first cut.
+     ================================================================== */
+  .film{position:relative}
+  .stage{position:relative;color:var(--ivory)}
 
-  .serif{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400}
-  .eyebrow{font-size:15px;letter-spacing:.08em;font-weight:400;display:inline-flex;align-items:center;gap:.55em}
-  .eyebrow::before{content:"\2726";font-size:.8em;color:var(--gold-deep)}
-  .dark .eyebrow::before{color:var(--gold)}
-  .h2{font-size:clamp(38px,5vw,64px);font-weight:200;letter-spacing:-.015em;line-height:1.06}
-  .h2 .serif{font-size:1.06em}
-  .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+  /* ---- the overture, stacked ---- */
+  .over{padding:clamp(28px,4vh,44px) 0 0}
+  .over-t,.over-lab{width:min(760px,calc(100% - 44px));margin-left:auto;margin-right:auto}
+  .over-t{font-size:clamp(38px,4.4vw,52px);font-weight:200;letter-spacing:-.015em;line-height:1.06;color:var(--parchment)}
+  .over-t .serif{font-size:1.08em}
+  .over-lab{margin-top:16px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .over-frame{position:relative;margin:26px 0 clamp(28px,4vh,44px);height:min(58vh,460px);overflow:hidden}
+  .over-frame img{width:100%;height:100%;object-fit:cover;filter:sepia(.17) saturate(.9) contrast(1.03)}
+  .over-frame::after{content:"";position:absolute;inset:0;background:rgba(11,11,11,.40);pointer-events:none}
+  .over-cue{display:none}
 
-  .btn{
-    display:inline-block;padding:19px 38px;border-radius:2px;
-    font-family:"Archivo",sans-serif;font-size:12px;font-weight:500;
-    letter-spacing:.22em;text-transform:uppercase;cursor:pointer;
-    transition:background .3s,color .3s,border-color .3s;
-  }
-  .btn-gold{background:var(--gold);color:#141109;border:1px solid var(--gold)}
-  .btn-gold:hover{background:#D8BC85;border-color:#D8BC85}
-  .btn-line-dark{border:1px solid rgba(28,23,18,.45);color:var(--ink);background:transparent}
-  .btn-line-dark:hover{border-color:var(--ink)}
+  /* ---- the moments, stacked ---- */
+  .scene{position:relative}
+  .shot{position:relative;height:min(58vh,460px);overflow:hidden}
+  .shot img{width:100%;height:100%;object-fit:cover;filter:sepia(.17) saturate(.9) contrast(1.03)}
+  .shot::after{content:"";position:absolute;inset:0;background:rgba(11,11,11,.40)}
+  /* the wordless beat has no painting; stacked, it is simply its words */
+  .scene--word .shot{display:none}
+  /* a lazy image that script never filled must not render as alt text */
+  html:not(.film) .shot img[data-src]:not([src]){display:none}
 
-  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
-  .rv.in{opacity:1;transform:none}
-  .rv2{transition-delay:.15s}.rv3{transition-delay:.3s}
-
-  /* ============ TITLE CARD ============ */
-  .poster{position:relative;min-height:100vh;height:100vh;overflow:hidden;color:var(--parchment)}
-  .poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:sepia(.14) saturate(.94)}
-  .poster-veil{position:absolute;inset:0;background:rgba(11,9,8,.44)}
-  .poster-inner{position:absolute;inset:0}
-  .poster-top{
-    position:absolute;top:0;left:0;right:0;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:26px clamp(20px,3vw,42px);font-size:14px;font-weight:400;letter-spacing:.02em;
-  }
-  .poster-top .grp{display:flex;gap:clamp(14px,2.4vw,34px)}
-  .poster-top a:hover{color:var(--gold)}
-  .poster-mark{
-    position:absolute;left:50%;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-weight:400;
-    font-size:22px;letter-spacing:.34em;text-indent:.34em;
-  }
-  .poster-nav{
-    position:absolute;top:43.5%;left:0;right:0;
-    display:flex;justify-content:space-between;
-    padding:0 clamp(20px,3vw,44px);font-size:15px;font-weight:400;
-  }
-  .poster-nav .grp{display:flex;gap:clamp(22px,3vw,56px)}
-  .poster-nav a{opacity:.92}
-  .poster-nav a:hover{color:var(--gold);opacity:1}
-  .poster-nav a[aria-current="page"]{color:var(--gold);opacity:1;border-bottom:1px solid var(--gold);padding-bottom:5px}
-  .poster-whisper{position:absolute;top:21%;right:clamp(24px,9vw,150px);text-align:right;font-size:16px;line-height:1.55}
-  .poster-whisper .serif{font-size:1.15em}
-  .poster-title{position:absolute;top:33%;left:0;right:0;text-align:center;transform:translateY(-14%)}
-  .poster-title .t-serif{
-    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(58px,9.4vw,126px);line-height:.9;letter-spacing:-.01em;
-  }
-  .poster-title .t-sans{display:block;font-weight:200;font-size:clamp(42px,7vw,100px);line-height:1.04;margin-top:.02em}
-  .poster-title .t-sub{display:block;margin-top:26px;font-size:clamp(15px,1.4vw,19px);font-weight:300;letter-spacing:.04em}
-  .poster-name{position:absolute;left:clamp(20px,3vw,42px);bottom:34px;display:flex;align-items:baseline;gap:18px}
-  .poster-name .nm{font-weight:200;font-size:clamp(30px,4.4vw,58px);letter-spacing:-.01em;line-height:1}
-  .poster-name .nm .serif{font-size:1.08em}
-  .poster-name .yr{font-size:15px;font-weight:400;opacity:.85}
-  .poster-intro{position:absolute;right:clamp(20px,3vw,42px);bottom:38px;max-width:370px;font-size:15.5px;line-height:1.6}
-  .poster-scroll{
-    position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;opacity:.85;white-space:nowrap;
-  }
-  @media (max-width:980px){
-    .poster-nav,.poster-whisper,.poster-intro{display:none}
-    .poster-title{top:36%}
-    .poster-top .grp.left{display:none}
-    .poster-scroll{font-size:16px}
-  }
-  @media (max-width:620px){
-    /* stack the byline clear of the scroll cue */
-    .poster-name{bottom:82px;flex-direction:column;align-items:flex-start;gap:7px}
-    .poster-scroll{bottom:32px}
-  }
-
-  /* ============ THE FILM ============ */
-  .film{position:relative;background:var(--black-deep)}
-  .stage{
-    position:sticky;top:0;height:100vh;overflow:hidden;
-    background:var(--black-deep);color:var(--ivory);
-  }
-
-  .scene{position:absolute;inset:0}
-  .shot{position:absolute;inset:0;opacity:0;will-change:opacity}
-  .shot img{
-    width:100%;height:100%;object-fit:cover;
-    filter:sepia(.17) saturate(.9) contrast(1.03);
-    will-change:transform;transform-origin:center center;
-  }
-  .shot::after{content:"";position:absolute;inset:0;background:rgba(11,9,8,.40)}
-  /* the wordless beat has no painting: its shot IS the black, and fades like any other */
-  .scene--word .shot{background:var(--black-deep)}
-  .scene--word .shot::after{display:none}
-
-  /* caption block */
   .cap{
-    position:absolute;bottom:clamp(96px,15vh,150px);
-    width:min(560px,calc(100% - clamp(40px,8vw,140px)));
-    background:rgba(11,9,8,.52);
-    border-left:1px solid var(--gold);
-    padding:clamp(22px,2.6vw,32px) clamp(22px,2.8vw,36px) clamp(24px,2.8vw,34px);
-    opacity:0;pointer-events:none;
-    /* the panel itself must fade, or the dark block pops on every change */
-    transition:opacity .46s cubic-bezier(.4,0,.6,1);
+    width:min(760px,calc(100% - 44px));margin:0 auto;
+    padding:34px 0 68px;border-bottom:1px solid var(--hair-light);
   }
-  .scene.on .cap{pointer-events:auto;transition-duration:.9s}
-  .cap[data-pos="l"]{left:clamp(20px,6vw,110px)}
-  .cap[data-pos="r"]{right:clamp(20px,6vw,110px)}
-  .cap[data-pos="c"]{left:50%;transform:translateX(-50%);text-align:left}
-
   .cap .ch{
     display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
     font-weight:500;color:var(--gold);margin-bottom:16px;
   }
   .cap .ch .rn{font-family:"Cormorant Garamond",serif;font-style:italic;text-transform:none;font-size:17px;letter-spacing:.04em;margin-right:.5em;vertical-align:-.05em}
-  .cap h2{
-    font-size:clamp(29px,3.7vw,52px);font-weight:200;line-height:1.06;letter-spacing:-.015em;
-  }
-  .cap h2 .serif{font-size:1.08em}
-  .cap p{margin-top:18px;font-size:clamp(15px,1.25vw,17px);line-height:1.62;color:rgba(233,223,203,.84)}
-  .cap .ref{margin-top:20px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;color:var(--gold)}
+  .cap h3{font-size:clamp(29px,3.7vw,52px);font-weight:200;line-height:1.06;letter-spacing:-.015em;color:var(--parchment)}
+  .cap h3 .serif{font-size:1.08em}
+  .cap h3 .w{display:inline-block;margin-right:.26em}
+  .cap p{margin-top:18px;font-size:clamp(15px,1.25vw,17px);line-height:1.62;color:rgba(238,238,238,.84)}
+  .cap .ref{display:block;margin-top:20px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;color:var(--gold)}
 
-  /* the wordless beat */
-  .scene--word .cap{
-    position:absolute;top:50%;left:50%;bottom:auto;transform:translate(-50%,-50%);
-    width:min(760px,calc(100% - clamp(40px,10vw,160px)));
-    background:transparent;border-left:none;border-top:1px solid var(--hair-light);
-    border-bottom:1px solid var(--hair-light);padding:clamp(34px,5vh,54px) 0;text-align:center;
-  }
-  .scene--word .cap h2{font-size:clamp(28px,3.9vw,54px)}
-  .scene--word .cap p{margin:20px auto 0;max-width:600px}
-  .scene--word .cap .ch{color:var(--gold)}
+  .hud{display:none}
 
-  /* caption motion — driven by the .on class, staggered in CSS */
-  .cap .ch,.cap h2 .w,.cap p,.cap .ref{
-    display:inline-block;opacity:0;transform:translateY(16px);
-    /* base state = the EXIT: quick, and every line leaves together.
-       Reveals are slow and staggered; removals are fast and simultaneous. */
-    transition:opacity .42s cubic-bezier(.4,0,.6,1),transform .42s cubic-bezier(.4,0,.6,1);
-  }
-  .cap .ch{display:block}
-  .cap p{display:block}
-  .cap .ref{display:block}
-  .cap h2 .w{margin-right:.26em}
-  .scene.on .cap{opacity:1}
-  .scene.on .cap .ch,
-  .scene.on .cap h2 .w,
-  .scene.on .cap p,
-  .scene.on .cap .ref{
-    transition:opacity .95s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1);
-  }
-  .scene.on .cap .ch{opacity:1;transform:none;transition-delay:.04s}
-  .scene.on .cap h2 .w{opacity:1;transform:none}
-  .scene.on .cap h2 .w:nth-child(1){transition-delay:.13s}
-  .scene.on .cap h2 .w:nth-child(2){transition-delay:.20s}
-  .scene.on .cap h2 .w:nth-child(3){transition-delay:.27s}
-  .scene.on .cap h2 .w:nth-child(4){transition-delay:.34s}
-  .scene.on .cap h2 .w:nth-child(5){transition-delay:.41s}
-  .scene.on .cap h2 .w:nth-child(6){transition-delay:.48s}
-  .scene.on .cap h2 .w:nth-child(n+7){transition-delay:.55s}
-  .scene.on .cap p{opacity:1;transform:none;transition-delay:.56s}
-  .scene.on .cap .ref{opacity:1;transform:none;transition-delay:.74s}
-  .cap.leaving{opacity:0;transition:opacity .45s ease}
+  /* =====================================================================
+     THE CINEMA  (html.film, screen, motion welcome)
+     ================================================================== */
+  @media screen and (prefers-reduced-motion:no-preference){
+    html.film .stage{
+      position:sticky;top:0;height:100vh;overflow:hidden;
+      /* the frame opens from a card on the field; the stage itself paints
+         nothing, so the room is still there around the card and the film
+         falls back to it at the end */
+      --p:0;--h:0;
+      --ix:30vw;   /* the closed frame's inset from each side */
+      --iy:26vh;   /* and from top and bottom */
+    }
+    @media (max-width:760px){
+      html.film .stage{--ix:11vw;--iy:30vh}
+    }
 
-  /* heads-up display */
-  .hud{position:absolute;inset:0;pointer-events:none;z-index:5}
-  .hud-mark{
-    position:absolute;top:26px;left:clamp(20px,3vw,42px);
-    font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(233,223,203,.72);
-  }
-  .hud-mark a{pointer-events:auto}
-  .hud-mark a:hover{color:var(--gold)}
-  .hud-num{
-    position:absolute;right:clamp(46px,4.6vw,72px);bottom:34px;
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold);
-  }
-  .hud-num .of{font-size:.7em;color:rgba(233,223,203,.72);margin-left:.35em}
-  .rail{
-    position:absolute;right:clamp(22px,2.4vw,38px);top:20vh;bottom:20vh;width:1px;
-    background:rgba(242,234,217,.2);
-  }
-  .rail-fill{
-    display:block;width:1px;height:100%;background:var(--gold);
-    transform:scaleY(0);transform-origin:top center;will-change:transform;
-  }
-  @media (max-width:760px){
-    .rail{right:14px;top:16vh;bottom:16vh}
-    .hud-num{right:30px;bottom:26px;font-size:17px}
-    .hud-mark{font-size:10px;letter-spacing:.2em}
-    .cap{bottom:clamp(76px,12vh,120px);width:calc(100% - 46px)}
-    .cap[data-pos="l"],.cap[data-pos="r"]{left:23px;right:auto}
-    .cap[data-pos="c"]{left:23px;transform:none}
+    /* ---- the overture ----
+       One painting, clipped to a card in the middle of the room, opens to
+       the full frame as --p runs 0 to 1. clip-path and transform only: the
+       box never relayouts. The title flanks the card and slides out of the
+       way as the frame comes through it. This is a Device: scrubbed to the
+       scroll, and it reverses. */
+    /* no z-index: the scenes that follow it in the document paint over it,
+       which is what lets beat I rise through the open frame */
+    html.film .over{position:absolute;inset:0;padding:0}
+    html.film .over-frame{
+      position:absolute;inset:0;margin:0;height:auto;
+      clip-path:inset(calc(var(--iy) * (1 - var(--p))) calc(var(--ix) * (1 - var(--p))) round calc(2px * (1 - var(--p))));
+    }
+    html.film .over-frame img{
+      transform:scale(calc(1.08 - .08 * var(--p)));transform-origin:center center;will-change:transform;
+    }
+    html.film .over-frame::after{opacity:calc(.35 + .65 * var(--p))}
+    html.film .over-t{position:absolute;inset:0;width:auto;margin:0;font-size:16px;pointer-events:none}
+    html.film .over-a,html.film .over-b{
+      position:absolute;top:50%;white-space:nowrap;line-height:1;
+      opacity:calc(1 - var(--p) * 1.7);
+    }
+    html.film .over-a{
+      right:calc(100% - var(--ix) + 30px);
+      font-size:clamp(40px,5.6vw,76px);
+      transform:translate(calc(var(--p) * -40vw),-50%);
+    }
+    html.film .over-b{
+      left:calc(100% - var(--ix) + 30px);
+      font-family:"Archivo",sans-serif;font-style:normal;font-weight:200;
+      font-size:clamp(36px,5vw,68px);letter-spacing:.02em;text-transform:uppercase;
+      transform:translate(calc(var(--p) * 40vw),-50%);
+    }
+    html.film .over-lab{
+      position:absolute;left:50%;bottom:calc(100% - var(--iy) + 22px);width:auto;margin:0;
+      white-space:nowrap;text-align:center;
+      /* rides the top edge of the frame up as it opens */
+      opacity:calc(1 - var(--p) * 2.2);transform:translate(-50%,calc(-1 * var(--iy) * var(--p)));
+    }
+    html.film .over-cue{
+      display:block;position:absolute;left:50%;bottom:30px;
+      font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:rgba(238,238,238,.85);
+      white-space:nowrap;opacity:calc(1 - var(--p) * 2.2);transform:translateX(-50%);
+    }
+    @media (max-width:760px){
+      /* no room beside the card: the title stands above and below it */
+      html.film .over-a{
+        right:auto;left:50%;top:calc(var(--iy) - 18px);
+        transform:translate(-50%,calc(-100% - var(--p) * 42vh));
+      }
+      html.film .over-b{
+        left:50%;top:calc(100% - var(--iy) + 18px);
+        transform:translate(-50%,calc(var(--p) * 42vh));
+      }
+      html.film .over-lab{display:none}
+      html.film .over-cue{font-size:16px}
+    }
+
+    /* ---- the moments ---- */
+    html.film .scene{position:absolute;inset:0}
+    html.film .shot{position:absolute;inset:0;height:auto;opacity:0;will-change:opacity}
+    html.film .shot img{will-change:transform;transform-origin:center center}
+    /* the wordless beat has no painting: its shot IS the black, and fades like
+       any other. An opaque background belongs on .shot, never on .scene: the
+       scenes stack absolutely and one opaque scene paints over every earlier one. */
+    html.film .scene--word .shot{display:block;background:var(--black-deep)}
+    html.film .scene--word .shot::after{display:none}
+
+    /* caption block */
+    html.film .cap{
+      position:absolute;bottom:clamp(96px,15vh,150px);margin:0;
+      width:min(560px,calc(100% - clamp(40px,8vw,140px)));
+      background:rgba(11,11,11,.52);
+      border-bottom:0;border-left:1px solid var(--gold);
+      padding:clamp(22px,2.6vw,32px) clamp(22px,2.8vw,36px) clamp(24px,2.8vw,34px);
+      opacity:0;pointer-events:none;
+      /* the panel itself must fade, or the dark block pops on every change */
+      transition:opacity .46s cubic-bezier(.4,0,.6,1);
+    }
+    html.film .scene.on .cap{pointer-events:auto;transition-duration:.9s}
+    html.film .cap[data-pos="l"]{left:clamp(20px,6vw,110px)}
+    html.film .cap[data-pos="r"]{right:clamp(20px,6vw,110px)}
+    html.film .cap[data-pos="c"]{left:50%;transform:translateX(-50%);text-align:left}
+
+    /* the wordless beat */
+    html.film .scene--word .cap{
+      position:absolute;top:50%;left:50%;bottom:auto;transform:translate(-50%,-50%);
+      width:min(760px,calc(100% - clamp(40px,10vw,160px)));
+      background:transparent;border-left:none;border-top:1px solid var(--hair-light);
+      border-bottom:1px solid var(--hair-light);padding:clamp(34px,5vh,54px) 0;text-align:center;
+    }
+    html.film .scene--word .cap h3{font-size:clamp(28px,3.9vw,54px)}
+    html.film .scene--word .cap p{margin:20px auto 0;max-width:600px}
+
+    /* caption motion: driven by the .on class, staggered in CSS */
+    html.film .cap .ch,html.film .cap h3 .w,html.film .cap p,html.film .cap .ref{
+      opacity:0;transform:translateY(16px);
+      /* base state = the EXIT: quick, and every line leaves together.
+         Reveals are slow and staggered; removals are fast and simultaneous. */
+      transition:opacity .42s cubic-bezier(.4,0,.6,1),transform .42s cubic-bezier(.4,0,.6,1);
+    }
+    html.film .scene.on .cap{opacity:1}
+    html.film .scene.on .cap .ch,
+    html.film .scene.on .cap h3 .w,
+    html.film .scene.on .cap p,
+    html.film .scene.on .cap .ref{
+      transition:opacity .95s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1);
+    }
+    html.film .scene.on .cap .ch{opacity:1;transform:none;transition-delay:.04s}
+    html.film .scene.on .cap h3 .w{opacity:1;transform:none}
+    html.film .scene.on .cap h3 .w:nth-child(1){transition-delay:.13s}
+    html.film .scene.on .cap h3 .w:nth-child(2){transition-delay:.20s}
+    html.film .scene.on .cap h3 .w:nth-child(3){transition-delay:.27s}
+    html.film .scene.on .cap h3 .w:nth-child(4){transition-delay:.34s}
+    html.film .scene.on .cap h3 .w:nth-child(5){transition-delay:.41s}
+    html.film .scene.on .cap h3 .w:nth-child(6){transition-delay:.48s}
+    html.film .scene.on .cap h3 .w:nth-child(n+7){transition-delay:.55s}
+    html.film .scene.on .cap p{opacity:1;transform:none;transition-delay:.56s}
+    html.film .scene.on .cap .ref{opacity:1;transform:none;transition-delay:.74s}
+
+    /* heads-up display: a slate along the bottom edge, and the rail. It is
+       not there during the overture and arrives as the frame finishes opening. */
+    html.film .hud{
+      display:block;position:absolute;inset:0;pointer-events:none;z-index:5;
+      opacity:var(--h,0);
+    }
+    .hud-mark{
+      position:absolute;left:clamp(20px,3vw,42px);bottom:34px;
+      font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(238,238,238,.72);
+    }
+    .hud-num{
+      position:absolute;right:clamp(46px,4.6vw,72px);bottom:34px;
+      font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold);
+      font-variant-numeric:tabular-nums lining;
+    }
+    .hud-num .of{font-size:.7em;color:rgba(238,238,238,.72);margin-left:.35em}
+    .rail{
+      position:absolute;right:clamp(22px,2.4vw,38px);top:20vh;bottom:20vh;width:1px;
+      background:rgba(238,238,238,.2);
+    }
+    .rail-fill{
+      display:block;width:1px;height:100%;background:var(--gold);
+      transform:scaleY(0);transform-origin:top center;will-change:transform;
+    }
+    @media (max-width:760px){
+      .rail{right:14px;top:16vh;bottom:16vh}
+      .hud-num{right:30px;bottom:26px;font-size:17px}
+      .hud-mark{bottom:26px;font-size:10px;letter-spacing:.2em}
+      html.film .cap{bottom:clamp(76px,12vh,120px);width:calc(100% - 46px)}
+      html.film .cap[data-pos="l"],html.film .cap[data-pos="r"]{left:23px;right:auto}
+      html.film .cap[data-pos="c"]{left:23px;transform:none}
+    }
   }
 
-  /* ============ EPILOGUE ============ */
-  .after{background:var(--parchment);color:var(--ink);padding:clamp(90px,14vh,160px) 0 clamp(70px,10vh,110px)}
-  .after .eyebrow{margin-bottom:34px}
-  .after-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,110px);align-items:start}
-  .after-lead{font-size:clamp(17px,1.4vw,19px);line-height:1.68;color:var(--ink-soft);max-width:520px}
-  .after-lead + .after-lead{margin-top:22px}
-  .after-ctas{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
-  .prayer{border:1px solid var(--hair-dark);border-radius:2px;padding:clamp(28px,3.4vw,44px)}
-  .prayer h3{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gold-deep);margin-bottom:22px}
+  /* On paper, and if reduced motion is switched on while the film is up, the
+     script's inline state must not survive: the film height, the shot
+     opacities, the hidden overture. Paper also loses the veils: a painting
+     printed under forty percent black is a grey smudge. */
+  @media print,(prefers-reduced-motion:reduce){
+    .film{height:auto !important}
+    .over{visibility:visible !important}
+    .shot{opacity:1 !important}
+    .shot img,.over-frame img{transform:none !important}
+    .cap{opacity:1 !important}
+  }
+  @media print{
+    .shot::after,.over-frame::after{display:none}
+  }
+
+  /* =====================================================================
+     THE EPILOGUE
+     ================================================================== */
+  .ep{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,110px);align-items:start}
+  .ep-lead{font-size:clamp(16.5px,1.4vw,18.5px);line-height:1.68;color:var(--on-field);max-width:52ch}
+  .ep-lead+.ep-lead{margin-top:20px}
+  .ep-ctas{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+  .prayer{border:1px solid var(--hair-light);border-radius:2px;padding:clamp(28px,3.4vw,44px)}
+  .prayer h3{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:22px}
   .prayer p{
     font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(20px,1.9vw,25px);line-height:1.5;color:var(--ink);
+    font-size:clamp(20px,1.9vw,25px);line-height:1.5;color:var(--parchment);
   }
-  .prayer p + p{margin-top:16px}
-  .prayer .amen{margin-top:26px;font-family:"Archivo",sans-serif;font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep)}
+  .prayer p+p{margin-top:16px}
+  .prayer .amen{display:block;margin-top:26px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
   .source{
-    border-top:1px solid var(--hair-dark);margin-top:clamp(60px,9vh,96px);padding-top:28px;
+    border-top:1px solid var(--hair-light);margin-top:clamp(60px,9vh,96px);padding-top:28px;
     display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
-    font-size:13.5px;line-height:1.6;color:var(--ink-soft);
+    font-size:13.5px;line-height:1.6;color:var(--on-field-dim);
   }
-  .source a{border-bottom:1px solid var(--hair-dark)}
-  .source a:hover{color:var(--gold-deep);border-color:var(--gold-deep)}
-  @media (max-width:980px){.after-grid{grid-template-columns:1fr}}
-
-  /* ============ FOOTER ============ */
-  .footer{background:var(--parchment-dim);color:var(--ink);padding:clamp(70px,10vh,110px) 0 42px}
-  .foot-name{margin:0 0 clamp(50px,8vh,80px);line-height:.95}
-  .foot-name .l1{font-weight:200;font-size:clamp(44px,7.4vw,110px);letter-spacing:-.015em;display:block}
-  .foot-name .l2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:clamp(58px,10vw,150px);display:block;color:var(--gold-deep)}
-  .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:clamp(28px,4vw,60px);border-top:1px solid var(--hair-dark);padding-top:48px}
-  .foot-cols h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gold-deep);margin-bottom:20px}
-  .foot-cols li{list-style:none;margin-bottom:12px;font-size:16px;line-height:1.5}
-  .foot-cols a:hover{color:var(--gold-deep)}
-  .foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--hair-dark);margin-top:54px;padding-top:26px;font-size:13.5px;color:var(--ink-soft)}
-  @media (max-width:760px){.foot-cols{grid-template-columns:1fr}}
-
-  /* ============ REDUCED MOTION: the film becomes a quiet page ============ */
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .rv{opacity:1;transform:none;transition:none}
-    .film{height:auto !important}
-    .stage{position:static;height:auto;padding:0 0 60px}
-    .scene{position:static;margin-top:0}
-    .shot{position:relative;inset:auto;opacity:1 !important;height:min(58vh,460px)}
-    .shot img{transform:none !important;height:100%}
-    .cap{
-      position:static;transform:none !important;width:min(760px,calc(100% - 44px));
-      margin:0 auto;padding:34px 0 68px;background:transparent;border-left:none;
-      border-bottom:1px solid var(--hair-light);opacity:1 !important;
-    }
-    .cap[data-pos]{left:auto;right:auto}
-    .scene--word .cap{position:static;top:auto;left:auto;width:min(760px,calc(100% - 44px));border-top:none}
-    .cap .ch,.cap h2 .w,.cap p,.cap .ref{opacity:1 !important;transform:none !important;transition:none !important}
-    .hud{display:none}
-    *{transition-duration:.01ms !important;animation:none !important}
+  .source a{
+    color:var(--ivory);border-bottom:1px solid var(--hair-light);
+    transition:color calc(var(--t-micro)*2.1) var(--e-in),border-color calc(var(--t-micro)*2.1) var(--e-in);
   }
+  .source a:hover{color:var(--gold);border-color:var(--gold);transition-duration:var(--t-micro)}
+  @media (max-width:900px){.ep{grid-template-columns:1fr;gap:40px}}
+  /* the cross is tall where the other pages' objects are wide; sized by
+     height so it carries the same weight in the footer's corner */
+  .foot-obj{width:auto;height:clamp(150px,20vw,260px);bottom:-6%}
 </style>
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ TITLE CARD ============ -->
-<header class="poster">
-  <img class="poster-img" src="./assets/passion/00-city.webp" alt="Oil painting of ancient Jerusalem at night, a low dark band of walls and lamplight under an enormous black sky">
-  <div class="poster-veil"></div>
-  <div class="poster-inner">
+<div class="tooth" aria-hidden="true"></div>
 
-    <div class="poster-top">
-      <nav class="grp left" aria-label="Quick links">
-        <a href="visit.html">Sundays 10:00 AM</a>
-        <a href="visit.html">Wayne City, IL</a>
+<header class="bar static" id="bar" role="banner">
+  <div class="bar-in">
+    <div class="bar-pill">
+      <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="about.html">Beliefs</a>
+      <a href="visit.html">Visit</a>
+      <a href="media.html">Media</a>
+      <a href="jesus.html" aria-current="page">Jesus</a>
       </nav>
-      <a class="poster-mark" href="index.html" aria-label="Church of the Harvest home">COTH</a>
-      <nav class="grp" aria-label="Contact links">
-        <a href="visit.html">Visit</a>
-        <a href="mailto:contactcoth@yahoo.com">Contact</a>
-      </nav>
+      <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
     </div>
-
-    <p class="poster-whisper">The night He was <span class="serif">betrayed</span><br>and the day He was <span class="serif">given</span></p>
-
-    <nav class="poster-nav" aria-label="Primary">
-      <div class="grp">
-        <a href="index.html">Home</a>
-        <a href="about.html">Beliefs</a>
-        <a href="visit.html">Visit</a>
-      </div>
-      <div class="grp">
-        <a href="media.html">Media</a>
-        <a href="jesus.html" aria-current="page">Jesus</a>
-      </div>
-    </nav>
-
-    <h1 class="poster-title">
-      <span class="t-serif">The Final</span>
-      <span class="t-sans">HOURS</span>
-      <span class="t-sub">The last night and day of Jesus of Nazareth, in fifteen moments</span>
-    </h1>
-
-    <div class="poster-name">
-      <span class="nm">The <span class="serif">Passion</span></span>
-      <span class="yr">Matthew 26 &ndash; John 19</span>
-    </div>
-
-    <p class="poster-intro">Nothing here is invented. Every moment below happened, was written down, and in most cases was written down centuries before it happened. Take it slowly.</p>
-
-    <span class="poster-scroll">Scroll slowly &middot; take your time</span>
   </div>
 </header>
 
+<!-- ============ THE HERO ============
+     The same interior hero as every other page: the field from pixel zero,
+     the page's name standing behind the words, one painted object leaning
+     in off the corner. The film begins below it. ======================= -->
 <main id="main">
+<section class="ph" aria-label="Page introduction">
+  <span class="ph-ghost rv" data-ghost="Jesus" aria-hidden="true"></span>
+  <img class="ph-obj rv" style="--i:2;--obj-x:-8%" src="./assets/obj/o-cross.webp" alt="" width="479" height="680">
+  <div class="wrap ph-in">
+    <p class="eyebrow rv">A Scroll Film &middot; One Minute</p>
+    <h1 class="rv" style="--i:1">The last night and day<br>of <span class="serif">Jesus</span></h1>
+    <p class="lead rv" style="--i:2">Fifteen moments, from a borrowed upper room to an empty tomb, in paint and in the words written down at the time. Nothing here is invented, and most of it was written down centuries before it happened. It plays as you scroll, at whatever pace you scroll it. Take it slowly.</p>
+    <div class="orn rv" style="--i:3" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>
+  </div>
+</section>
 
 <!-- ============ THE FILM ============ -->
-<section class="film" id="film" aria-label="The Passion of Jesus, told in fifteen moments">
+<section class="film" id="film" aria-labelledby="film-h">
   <div class="stage">
 
-    <div class="hud" aria-hidden="true">
-      <span class="hud-mark"><a href="index.html">Church of the Harvest</a> &middot; <span class="hud-chapter">The Upper Room</span></span>
-      <span class="hud-num"><span class="hud-i">01</span><span class="of">/ 15</span></span>
-      <div class="rail"><span class="rail-fill"></span></div>
+    <!-- the overture: the first painting, closed to a card in the middle of
+         the room, opens to the full frame as you scroll, and the film begins -->
+    <div class="over">
+      <h2 class="over-t" id="film-h"><span class="over-a serif">The Final</span> <span class="over-b">Hours</span></h2>
+      <p class="over-lab">The Passion &middot; Matthew 26 to John 19</p>
+      <figure class="over-frame">
+        <img src="./assets/passion/00-city.webp" alt="Oil painting of ancient Jerusalem at night, a low dark band of walls and lamplight under an enormous black sky" width="2000" height="1116" decoding="async">
+      </figure>
+      <p class="over-cue" aria-hidden="true">Scroll slowly &middot; take your time</p>
     </div>
 
     <!-- I -->
     <article class="scene" data-w="1.7" data-xf="0.42" data-name="The Upper Room">
-      <figure class="shot"><img data-src="./assets/passion/01-table.webp" alt="An empty upper room at night, one oil lamp burning beside a torn loaf and clay cups on a long wooden table"></figure>
+      <figure class="shot"><img data-src="./assets/passion/01-table.webp" width="2000" height="1116" decoding="async" alt="An empty upper room at night, one oil lamp burning beside a torn loaf and clay cups on a long wooden table"><noscript><img src="./assets/passion/01-table.webp" width="2000" height="1116" loading="lazy" alt="An empty upper room at night, one oil lamp burning beside a torn loaf and clay cups on a long wooden table"></noscript></figure>
       <div class="cap" data-pos="r">
         <span class="ch"><span class="rn">I</span> The Upper Room</span>
-        <h2><span class="w">It</span><span class="w">began</span><span class="w">at</span><span class="w">a</span><span class="w serif">table.</span></h2>
+        <h3><span class="w">It</span><span class="w">began</span><span class="w">at</span><span class="w">a</span><span class="w serif">table.</span></h3>
         <p>Among friends. Over bread He had just broken and handed to the man who would sell Him.</p>
         <span class="ref">Psalm 41:9</span>
       </div>
@@ -408,10 +398,10 @@
 
     <!-- II -->
     <article class="scene" data-w="1.87" data-xf="0.34" data-name="The Garden">
-      <figure class="shot"><img data-src="./assets/passion/02-garden.webp" alt="A solitary figure kneeling face-down on bare rock in a dark olive grove, one shaft of moonlight falling on him"></figure>
+      <figure class="shot"><img data-src="./assets/passion/02-garden.webp" width="2000" height="1116" decoding="async" alt="A solitary figure kneeling face-down on bare rock in a dark olive grove, one shaft of moonlight falling on him"><noscript><img src="./assets/passion/02-garden.webp" width="2000" height="1116" loading="lazy" alt="A solitary figure kneeling face-down on bare rock in a dark olive grove, one shaft of moonlight falling on him"></noscript></figure>
       <div class="cap" data-pos="l">
         <span class="ch"><span class="rn">II</span> The Garden</span>
-        <h2><span class="w">Not</span><span class="w">My</span><span class="w">will,</span><span class="w">but</span><span class="w serif">Thine.</span></h2>
+        <h3><span class="w">Not</span><span class="w">My</span><span class="w">will,</span><span class="w">but</span><span class="w serif">Thine.</span></h3>
         <p>He prayed until He bled. The first drop fell before a single hand had been laid on Him.</p>
         <span class="ref">Luke 22:44</span>
       </div>
@@ -419,10 +409,10 @@
 
     <!-- III -->
     <article class="scene" data-w="1.7" data-xf="0.26" data-name="The Arrest">
-      <figure class="shot"><img data-src="./assets/passion/03-torches.webp" alt="A long line of torches winding up a dark olive hillside toward one small figure waiting alone at the top"></figure>
+      <figure class="shot"><img data-src="./assets/passion/03-torches.webp" width="2000" height="1116" decoding="async" alt="A long line of torches winding up a dark olive hillside toward one small figure waiting alone at the top"><noscript><img src="./assets/passion/03-torches.webp" width="2000" height="1116" loading="lazy" alt="A long line of torches winding up a dark olive hillside toward one small figure waiting alone at the top"></noscript></figure>
       <div class="cap" data-pos="r">
         <span class="ch"><span class="rn">III</span> The Arrest</span>
-        <h2><span class="w">A</span><span class="w serif">kiss,</span><span class="w">in</span><span class="w">the</span><span class="w">dark.</span></h2>
+        <h3><span class="w">A</span><span class="w serif">kiss,</span><span class="w">in</span><span class="w">the</span><span class="w">dark.</span></h3>
         <p>One of His own led them to His prayer place. When a sword was drawn, He healed the man it wounded.</p>
         <span class="ref">Luke 22:48</span>
       </div>
@@ -430,10 +420,10 @@
 
     <!-- IV -->
     <article class="scene" data-w="1.7" data-xf="0.24" data-name="The Night Trial">
-      <figure class="shot"><img data-src="./assets/passion/04-stairs.webp" alt="A narrow stone stairway descending into a sleeping ancient city at night, lit by two guttering torches"></figure>
+      <figure class="shot"><img data-src="./assets/passion/04-stairs.webp" width="2000" height="1116" decoding="async" alt="A narrow stone stairway descending into a sleeping ancient city at night, lit by two guttering torches"><noscript><img src="./assets/passion/04-stairs.webp" width="2000" height="1116" loading="lazy" alt="A narrow stone stairway descending into a sleeping ancient city at night, lit by two guttering torches"></noscript></figure>
       <div class="cap" data-pos="l">
         <span class="ch"><span class="rn">IV</span> The Night Trial</span>
-        <h2><span class="w">The</span><span class="w serif">Light,</span><span class="w">tried</span><span class="w">in</span><span class="w">the</span><span class="w">dark.</span></h2>
+        <h3><span class="w">The</span><span class="w serif">Light,</span><span class="w">tried</span><span class="w">in</span><span class="w">the</span><span class="w">dark.</span></h3>
         <p>No one could be tried at night. They tried Him anyway, bound by the nation He once carried out of Egypt.</p>
         <span class="ref">Matthew 26:57</span>
       </div>
@@ -441,10 +431,10 @@
 
     <!-- V -->
     <article class="scene" data-w="1.7" data-xf="0.24" data-name="The Mocking">
-      <figure class="shot"><img data-src="./assets/passion/05-hall.webp" alt="A vast dark stone hall with an empty judgment seat, one small solitary figure standing alone on the floor"></figure>
+      <figure class="shot"><img data-src="./assets/passion/05-hall.webp" width="2000" height="1116" decoding="async" alt="A vast dark stone hall with an empty judgment seat, one small solitary figure standing alone on the floor"><noscript><img src="./assets/passion/05-hall.webp" width="2000" height="1116" loading="lazy" alt="A vast dark stone hall with an empty judgment seat, one small solitary figure standing alone on the floor"></noscript></figure>
       <div class="cap" data-pos="l">
         <span class="ch"><span class="rn">V</span> The Mocking</span>
-        <h2><span class="w serif">Prophesy</span><span class="w serif">now,</span><span class="w">who</span><span class="w">struck</span><span class="w">You?</span></h2>
+        <h3><span class="w serif">Prophesy</span><span class="w serif">now,</span><span class="w">who</span><span class="w">struck</span><span class="w">You?</span></h3>
         <p>They covered the eyes that made light, and asked Him to guess.</p>
         <span class="ref">Matthew 26:67</span>
       </div>
@@ -455,29 +445,29 @@
       <figure class="shot"></figure>
       <div class="cap" data-pos="c">
         <span class="ch"><span class="rn">VI</span> The Scapegoat</span>
-        <h2><span class="w">They</span><span class="w">thought</span><span class="w">they</span><span class="w">were</span><span class="w serif">judging</span><span class="w">Him.</span></h2>
+        <h3><span class="w">They</span><span class="w">thought</span><span class="w">they</span><span class="w">were</span><span class="w serif">judging</span><span class="w">Him.</span></h3>
         <p>On the Day of Atonement the priest laid his hands on the goat, confessed the sins of the people over its head, and sent it out of the camp. Every hand laid on Jesus that night was doing the same thing, and He let them.</p>
         <span class="ref">Leviticus 16:21</span>
       </div>
     </article>
 
     <!-- VII -->
-    <article class="scene" data-w="1.79" data-xf="0.58" data-name="The Pit">
-      <figure class="shot"><img data-src="./assets/passion/06-pit.webp" alt="Looking up out of a narrow rough-cut stone shaft toward a small opening of night sky far above, a rope hanging down the wall"></figure>
-      <div class="cap" data-pos="c">
-        <span class="ch"><span class="rn">VII</span> The Pit</span>
-        <h2><span class="w">Lowered</span><span class="w">into</span><span class="w">the</span><span class="w serif">rock.</span></h2>
-        <p>A stone hole beneath the high priest's house. Above Him, the high priest slept in a bed.</p>
-        <span class="ref">Psalm 88:6</span>
+    <article class="scene" data-w="1.79" data-xf="0.58" data-name="Barabbas">
+      <figure class="shot"><img data-src="./assets/passion/06-cell.webp" width="2000" height="1116" decoding="async" alt="A dark stone cell with its heavy door standing open onto a pale morning street, a pair of iron shackles lying open and empty on the flagstones"><noscript><img src="./assets/passion/06-cell.webp" width="2000" height="1116" loading="lazy" alt="A dark stone cell with its heavy door standing open onto a pale morning street, a pair of iron shackles lying open and empty on the flagstones"></noscript></figure>
+      <div class="cap" data-pos="l">
+        <span class="ch"><span class="rn">VII</span> Barabbas</span>
+        <h3><span class="w">Give</span><span class="w">us</span><span class="w serif">Barabbas.</span></h3>
+        <p>Pilate set a murderer beside Him and let the crowd choose, and the crowd chose the murderer. His name means son of the father. The guilty son walked out free that morning, and the true Son took his place.</p>
+        <span class="ref">Matthew 27:21</span>
       </div>
     </article>
 
     <!-- VIII -->
     <article class="scene" data-w="1.79" data-xf="0.3" data-name="The Scourging">
-      <figure class="shot"><img data-src="./assets/passion/07-courtyard.webp" alt="An empty walled stone courtyard at grey first light, a single worn post standing alone with a coil of cord dropped beside it"></figure>
+      <figure class="shot"><img data-src="./assets/passion/07-courtyard.webp" width="2000" height="1116" decoding="async" alt="An empty walled stone courtyard at grey first light, a single worn post standing alone with a coil of cord dropped beside it"><noscript><img src="./assets/passion/07-courtyard.webp" width="2000" height="1116" loading="lazy" alt="An empty walled stone courtyard at grey first light, a single worn post standing alone with a coil of cord dropped beside it"></noscript></figure>
       <div class="cap" data-pos="l">
         <span class="ch"><span class="rn">VIII</span> The Scourging</span>
-        <h2><span class="w">By</span><span class="w">His</span><span class="w serif">stripes</span><span class="w">we</span><span class="w">are</span><span class="w">healed.</span></h2>
+        <h3><span class="w">By</span><span class="w">His</span><span class="w serif">stripes</span><span class="w">we</span><span class="w">are</span><span class="w">healed.</span></h3>
         <p>Isaiah wrote that seven hundred years early. His mother stood close enough to watch it happen.</p>
         <span class="ref">Isaiah 53:5</span>
       </div>
@@ -485,10 +475,10 @@
 
     <!-- IX -->
     <article class="scene" data-w="1.7" data-xf="0.3" data-name="The Crown">
-      <figure class="shot"><img data-src="./assets/passion/08-crown.webp" alt="A crown twisted from long black thorn branches lying alone on a rough stone ledge in near-total darkness"></figure>
+      <figure class="shot"><img data-src="./assets/passion/08-crown.webp" width="2000" height="1116" decoding="async" alt="A crown twisted from long black thorn branches lying alone on a rough stone ledge in near-total darkness"><noscript><img src="./assets/passion/08-crown.webp" width="2000" height="1116" loading="lazy" alt="A crown twisted from long black thorn branches lying alone on a rough stone ledge in near-total darkness"></noscript></figure>
       <div class="cap" data-pos="l">
         <span class="ch"><span class="rn">IX</span> The Crown</span>
-        <h2><span class="w">They</span><span class="w">crowned</span><span class="w">Him</span><span class="w">with</span><span class="w serif">thorns.</span></h2>
+        <h3><span class="w">They</span><span class="w">crowned</span><span class="w">Him</span><span class="w">with</span><span class="w serif">thorns.</span></h3>
         <p>A thorn bush pressed down as a joke, on the One who once spoke to Moses out of a bush on fire.</p>
         <span class="ref">Matthew 27:29</span>
       </div>
@@ -496,10 +486,10 @@
 
     <!-- X -->
     <article class="scene" data-w="1.95" data-xf="0.4" data-name="The Judgment Hall">
-      <figure class="shot"><img data-src="./assets/passion/09-behold.webp" alt="A lone bowed figure standing on a high stone platform above a great crowd at dawn, lit from behind"></figure>
+      <figure class="shot"><img data-src="./assets/passion/09-behold.webp" width="2000" height="1116" decoding="async" alt="A lone bowed figure standing on a high stone platform above a great crowd at dawn, lit from behind"><noscript><img src="./assets/passion/09-behold.webp" width="2000" height="1116" loading="lazy" alt="A lone bowed figure standing on a high stone platform above a great crowd at dawn, lit from behind"></noscript></figure>
       <div class="cap" data-pos="r">
         <span class="ch"><span class="rn">X</span> The Judgment Hall</span>
-        <h2><span class="w serif">Behold</span><span class="w">the</span><span class="w">Man.</span></h2>
+        <h3><span class="w serif">Behold</span><span class="w">the</span><span class="w">Man.</span></h3>
         <p>Pilate meant it as pity. It is the truest sentence he ever said. This is what a man was always meant to look like.</p>
         <span class="ref">John 19:5</span>
       </div>
@@ -507,10 +497,10 @@
 
     <!-- XI -->
     <article class="scene" data-w="1.7" data-xf="0.3" data-name="The Road">
-      <figure class="shot"><img data-src="./assets/passion/10-road.webp" alt="A bare stony road climbing out of a walled city toward a low pale skull-shaped hill under heavy cloud"></figure>
+      <figure class="shot"><img data-src="./assets/passion/10-road.webp" width="2000" height="1116" decoding="async" alt="A bare stony road climbing out of a walled city toward a low pale skull-shaped hill under heavy cloud"><noscript><img src="./assets/passion/10-road.webp" width="2000" height="1116" loading="lazy" alt="A bare stony road climbing out of a walled city toward a low pale skull-shaped hill under heavy cloud"></noscript></figure>
       <div class="cap" data-pos="l">
         <span class="ch"><span class="rn">XI</span> The Road</span>
-        <h2><span class="w">To</span><span class="w">the</span><span class="w">place</span><span class="w">called</span><span class="w serif">The Skull.</span></h2>
+        <h3><span class="w">To</span><span class="w">the</span><span class="w">place</span><span class="w">called</span><span class="w serif">The Skull.</span></h3>
         <p>He carried the wood up the hill, the way Isaac once did. When He could not, a stranger was pulled out of the crowd to carry it.</p>
         <span class="ref">Matthew 27:33</span>
       </div>
@@ -518,10 +508,10 @@
 
     <!-- XII -->
     <article class="scene" data-w="1.87" data-xf="0.42" data-name="The Cross">
-      <figure class="shot"><img data-src="./assets/passion/11-hill.webp" alt="Three bare wooden crosses on the crest of a low hill, seen small and far off against an enormous darkening sky"></figure>
+      <figure class="shot"><img data-src="./assets/passion/11-hill.webp" width="2000" height="1116" decoding="async" alt="Three bare wooden crosses on the crest of a low hill, seen small and far off against an enormous darkening sky"><noscript><img src="./assets/passion/11-hill.webp" width="2000" height="1116" loading="lazy" alt="Three bare wooden crosses on the crest of a low hill, seen small and far off against an enormous darkening sky"></noscript></figure>
       <div class="cap" data-pos="l">
         <span class="ch"><span class="rn">XII</span> The Cross</span>
-        <h2><span class="w">They</span><span class="w serif">pierced</span><span class="w">My</span><span class="w">hands</span><span class="w">and</span><span class="w">My</span><span class="w">feet.</span></h2>
+        <h3><span class="w">They</span><span class="w serif">pierced</span><span class="w">My</span><span class="w">hands</span><span class="w">and</span><span class="w">My</span><span class="w">feet.</span></h3>
         <p>David wrote that a thousand years before anyone had ever seen a cross.</p>
         <span class="ref">Psalm 22:16</span>
       </div>
@@ -529,10 +519,10 @@
 
     <!-- XIII -->
     <article class="scene" data-w="2.04" data-xf="0.52" data-name="The Ninth Hour">
-      <figure class="shot"><img data-src="./assets/passion/12-darkness.webp" alt="Midday turned to midnight over an ancient walled city, one thin seam of dull gold on the far horizon"></figure>
+      <figure class="shot"><img data-src="./assets/passion/12-darkness.webp" width="2000" height="1116" decoding="async" alt="Midday turned to midnight over an ancient walled city, one thin seam of dull gold on the far horizon"><noscript><img src="./assets/passion/12-darkness.webp" width="2000" height="1116" loading="lazy" alt="Midday turned to midnight over an ancient walled city, one thin seam of dull gold on the far horizon"></noscript></figure>
       <div class="cap" data-pos="r">
         <span class="ch"><span class="rn">XIII</span> The Ninth Hour</span>
-        <h2><span class="w">It</span><span class="w">is</span><span class="w serif">finished.</span></h2>
+        <h3><span class="w">It</span><span class="w">is</span><span class="w serif">finished.</span></h3>
         <p>At noon the sky went black as midnight. His side was opened, and out came blood and water, and out of that wound, the Church.</p>
         <span class="ref">John 19:30</span>
       </div>
@@ -540,10 +530,10 @@
 
     <!-- XIV -->
     <article class="scene" data-w="1.95" data-xf="0.52" data-name="The Tomb">
-      <figure class="shot"><img data-src="./assets/passion/13-tomb.webp" alt="A rock-cut tomb sealed with a great round stone in a quiet walled garden at last light, jars of spices set on the ground"></figure>
+      <figure class="shot"><img data-src="./assets/passion/13-tomb.webp" width="2000" height="1116" decoding="async" alt="A rock-cut tomb sealed with a great round stone in a quiet walled garden at last light, jars of spices set on the ground"><noscript><img src="./assets/passion/13-tomb.webp" width="2000" height="1116" loading="lazy" alt="A rock-cut tomb sealed with a great round stone in a quiet walled garden at last light, jars of spices set on the ground"></noscript></figure>
       <div class="cap" data-pos="r">
         <span class="ch"><span class="rn">XIV</span> The Tomb</span>
-        <h2><span class="w">And</span><span class="w">He</span><span class="w serif">rested.</span></h2>
+        <h3><span class="w">And</span><span class="w">He</span><span class="w serif">rested.</span></h3>
         <p>They washed Him, wrapped Him, and laid Him in a borrowed grave. On the seventh day, God rested from all His work. Again.</p>
         <span class="ref">Genesis 2:2</span>
       </div>
@@ -551,34 +541,48 @@
 
     <!-- XV -->
     <article class="scene" data-w="2.3" data-xf="0.62" data-name="The First Day">
-      <figure class="shot"><img data-src="./assets/passion/14-dawn.webp" alt="First morning light over a quiet hillside garden of rock-cut tombs, gold along the horizon beneath receding cloud"></figure>
+      <figure class="shot"><img data-src="./assets/passion/14-dawn.webp" width="2000" height="1116" decoding="async" alt="First morning light over a quiet hillside garden of rock-cut tombs, gold along the horizon beneath receding cloud"><noscript><img src="./assets/passion/14-dawn.webp" width="2000" height="1116" loading="lazy" alt="First morning light over a quiet hillside garden of rock-cut tombs, gold along the horizon beneath receding cloud"></noscript></figure>
       <div class="cap" data-pos="l">
         <span class="ch"><span class="rn">XV</span> The First Day</span>
-        <h2><span class="w">This</span><span class="w">is</span><span class="w">where</span><span class="w">your</span><span class="w">story</span><span class="w serif">starts.</span></h2>
+        <h3><span class="w">This</span><span class="w">is</span><span class="w">where</span><span class="w">your</span><span class="w">story</span><span class="w serif">starts.</span></h3>
         <p>Newness of life has only ever come out of a restful death. Whoever loses his life for His sake will find it.</p>
         <span class="ref">Matthew 16:25</span>
       </div>
     </article>
 
+    <div class="hud" aria-hidden="true">
+      <span class="hud-mark"><span class="hud-chapter">The Upper Room</span></span>
+      <span class="hud-num"><span class="hud-i">01</span><span class="of">/ 15</span></span>
+      <div class="rail"><span class="rail-fill"></span></div>
+    </div>
+
   </div>
 </section>
 
-<!-- ============ EPILOGUE ============ -->
-<section class="after">
+<!-- ============ THE EPILOGUE ============ -->
+<section class="l-sec" aria-labelledby="ep-h">
   <div class="wrap">
-    <span class="eyebrow rv">Why this page exists</span>
-    <div class="after-grid">
-      <div>
-        <h2 class="h2 rv">He did all of that<br>with your <span class="serif">name</span> in mind.</h2>
-        <p class="after-lead rv" style="margin-top:34px">We are a small church planted in 1989 to teach people who they are in Christ and how to pray. Everything on this page is the reason we bother. Not a lesson but a rescue, carried out in public, by someone who could have stopped it at any moment and did not.</p>
-        <p class="after-lead rv rv2">If something in you moved while you scrolled, you do not have to sort it out alone or get cleaned up first. Come sit down with us on a Sunday morning, or just call the number below. There is no pressure at any step, and there never will be.</p>
-        <div class="after-ctas rv rv2">
-          <a class="btn btn-gold" href="visit.html">Plan Your Visit</a>
-          <a class="btn btn-line-dark" href="media.html">Watch Sermons</a>
+    <div class="l-open left rv">
+      <span class="l-chip">Why This Page Exists</span>
+      <h2 class="l-h2" id="ep-h">He did all of that<br>with your <span class="serif">name</span> in mind.</h2>
+    </div>
+    <div class="ep">
+      <div class="rv">
+        <p class="ep-lead">We are a small church planted in 1989 to teach people who they are in Christ and how to pray. Everything on this page is the reason we bother. Not a lesson but a rescue, carried out in public, by someone who could have stopped it at any moment and did not.</p>
+        <p class="ep-lead">If something in you moved while you scrolled, you do not have to sort it out alone or get cleaned up first. Come sit down with us on a Sunday morning, or just call the number below. There is no pressure at any step, and there never will be.</p>
+        <div class="ep-ctas">
+          <a class="btn btn-gold" href="visit.html">
+            <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="btn btn-line" href="media.html">
+            <span class="lbl"><i>Watch Sermons</i><i aria-hidden="true">Watch Sermons</i></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
         </div>
       </div>
 
-      <div class="prayer rv rv2">
+      <div class="prayer rv" style="--i:1">
         <h3>A prayer, if you want it</h3>
         <p>Holy Father, thank You for the wonder of Jesus, and for His suffering, which I did not earn and cannot repay.</p>
         <p>I turn from my sin. I ask You to be my Lord, to wash me and make me clean.</p>
@@ -595,14 +599,21 @@
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
 </main>
 
 <footer class="footer">
   <div class="wrap">
+    <div class="foot-top">
+      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. The door is open and the coffee is on before the first song.</p>
+      <a class="btn btn-ink rv" href="visit.html">
+        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
+        <span class="arr" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
     <div class="foot-name rv" aria-hidden="true">
       <span class="l1">Church of the</span>
       <span class="l2">Harvest</span>
+      <img class="foot-obj" src="./assets/obj/o-cross.webp" alt="" loading="lazy" width="479" height="680">
     </div>
     <div class="foot-cols">
       <div class="rv">
@@ -613,22 +624,28 @@
           <li>Sundays &middot; 10:00 AM &middot; One service</li>
         </ul>
       </div>
-      <div class="rv rv2">
+      <div class="rv" style="--i:1">
         <h2 class="foot-h">Reach Us</h2>
         <ul>
           <li><a href="tel:+16188953229">(618) 895-3229</a></li>
           <li><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></li>
         </ul>
       </div>
-      <div class="rv rv3">
+      <div class="rv" style="--i:2">
         <h2 class="foot-h">Explore</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="about.html">Beliefs</a></li>
-          <li><a href="jesus.html">Jesus</a></li>
-          <li><a href="visit.html">Visit</a></li>
+          <li><a href="about.html">What We Believe</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
           <li><a href="media.html">Media</a></li>
+          <li><a href="jesus.html">The Final Hours</a></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h2 class="foot-h">Giving</h2>
+        <ul>
+          <li><a href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a></li>
+          <li><a href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a></li>
         </ul>
       </div>
     </div>
@@ -639,172 +656,261 @@
   </div>
 </footer>
 
+<div class="nav" id="nav">
+  <div class="nav-top">
+    <div class="bar-in">
+      <a class="bar-mark" href="index.html">COTH</a>
+      <button class="bar-burger" type="button" data-nav-close>
+        <span>Close</span>
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-body">
+    <div class="nav-grid">
+      <nav aria-label="All pages">
+        <ul class="nav-list">
+          <li><a href="index.html"><span class="n">01</span><span class="w"><b>Home</b><em>Home</em></span></a></li>
+          <li><a href="about.html"><span class="n">02</span><span class="w"><b>Beliefs</b><em>Beliefs</em></span></a></li>
+          <li><a href="visit.html"><span class="n">03</span><span class="w"><b>Visit</b><em>Visit</em></span></a></li>
+          <li><a href="media.html"><span class="n">04</span><span class="w"><b>Media</b><em>Media</em></span></a></li>
+          <li><a href="jesus.html" aria-current="page"><span class="n">05</span><span class="w"><b>Jesus</b><em>Jesus</em></span></a></li>
+        </ul>
+      </nav>
+      <div class="nav-side">
+        <div>
+          <h2 class="foot-h">Sunday</h2>
+          <p>10:00 AM, one service<br>110 Industrial Drive<br>Wayne City, Illinois 62895</p>
+        </div>
+        <div>
+          <h2 class="foot-h">Reach Us</h2>
+          <p><a href="tel:+16188953229">(618) 895-3229</a><br><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></p>
+        </div>
+        <img class="nav-obj" src="./assets/obj/o-cross.webp" alt="" loading="lazy" width="479" height="680">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- the film. Everything in here is the first cut's engine: the beat weights,
+     the per-beat dissolve lengths, the exponential follower with a half-life
+     in ms, smootherstep. The only addition is the overture at the head of the
+     timeline, which drives --p on the stage. -->
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---- reveal on scroll (epilogue + footer) ---- */
-  var rvEls = Array.prototype.slice.call(document.querySelectorAll('.rv'));
-  if (reduce || !('IntersectionObserver' in window)) {
-    rvEls.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    rvEls.forEach(function(el){ io.observe(el); });
-  }
+  var root   = document.documentElement;
+  var motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: no-preference)') : null;
+  var reduce = !(motion && motion.matches);
 
   var film   = document.getElementById('film');
+  var stage  = film && film.querySelector('.stage');
+  var over   = film && film.querySelector('.over');
   var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
   var imgs   = scenes.map(function(s){ return s.querySelector('.shot img'); });
   var shots  = scenes.map(function(s){ return s.querySelector('.shot'); });
-  var caps   = scenes.map(function(s){ return s.querySelector('.cap'); });
   var railFill = document.querySelector('.rail-fill');
   var hudI     = document.querySelector('.hud-i');
   var hudCh    = document.querySelector('.hud-chapter');
 
+  function loadAll(){
+    imgs.forEach(function(im){ if (im && !im.src && im.dataset.src) im.src = im.dataset.src; });
+  }
   function loadFrom(i){
     for (var k = Math.max(0, i - 1); k <= Math.min(imgs.length - 1, i + 3); k++){
       var im = imgs[k];
       if (im && !im.src && im.dataset.src) im.src = im.dataset.src;
     }
   }
+  /* a printed page needs every painting, not the three around the playhead */
+  window.addEventListener('beforeprint', loadAll);
 
-  /* reduced motion: everything is already a plain stacked page */
-  if (reduce) {
-    imgs.forEach(function(im){ if (im && im.dataset.src) im.src = im.dataset.src; });
-    scenes.forEach(function(s){ s.classList.add('on'); });
+  /* reduced motion, or nothing to run: the stacked page is already there */
+  if (reduce || !film || !stage || !over || !scenes.length) {
+    root.classList.remove('film');
+    loadAll();
     return;
   }
 
-  /* ---- layout: film height = sum of scene weights x unit ---- */
-  var W = scenes.map(function(s){ return parseFloat(s.dataset.w) || 1; });
-  var TOTAL = W.reduce(function(a,b){ return a + b; }, 0);
-  var STARTS = []; (function(){ var acc = 0; for (var i = 0; i < W.length; i++){ STARTS.push(acc); acc += W[i]; } })();
-  /* Each beat carries its own dissolve length (data-xf), the way an editor cuts:
-     tight through the arrest, long and slow into the dark act breaks and the dawn. */
-  var XFS  = scenes.map(function(s){ return parseFloat(s.dataset.xf) || 0.34; });
-  var LEAD = 0;      /* beat I is already up when the title card clears — never open on black */
-  var TAIL = 0.66;   /* the film still falls back to black after beat XV */
-  var HALFLIFE = 235;/* ms for the film to close half the gap to the scrollbar */
-  var MAXLAG   = 0.10;/* never trail the scrollbar by more than this much of the film */
-  var PUSH = 0.036;  /* ken-burns travel per beat */
-  var DRIFT = 0.9;   /* and a little lateral drift, in % of frame */
+  try {
+    /* ---- layout: film height = sum of scene weights x unit ---- */
+    var W = scenes.map(function(s){ return parseFloat(s.dataset.w) || 1; });
+    var TOTAL = W.reduce(function(a,b){ return a + b; }, 0);
+    var STARTS = []; (function(){ var acc = 0; for (var i = 0; i < W.length; i++){ STARTS.push(acc); acc += W[i]; } })();
+    /* Each beat carries its own dissolve length (data-xf), the way an editor cuts:
+       tight through the arrest, long and slow into the dark act breaks and the dawn. */
+    var XFS  = scenes.map(function(s){ return parseFloat(s.dataset.xf) || 0.34; });
+    var OVER = 1.2;     /* the overture: the first painting opens from a card to the full frame */
+    var HOLD = 0.15;    /* and holds, open, before beat I begins to rise through it */
+    var LEAD = OVER + HOLD + XFS[0];  /* beat I is fully up exactly here; never open on black */
+    var TAIL = 0.66;   /* the film still falls back to the room after beat XV */
+    var HALFLIFE = 235;/* ms for the film to close half the gap to the scrollbar */
+    var MAXLAG   = 0.10;/* never trail the scrollbar by more than this much of the film */
+    var PUSH = 0.036;  /* ken-burns travel per beat */
+    var DRIFT = 0.9;   /* and a little lateral drift, in % of frame */
 
-  /* re-base the timeline so beat I starts after the lead-in */
-  TOTAL = LEAD + TOTAL + TAIL;
-  for (var q = 0; q < STARTS.length; q++) STARTS[q] += LEAD;
+    /* re-base the timeline so beat I starts after the lead-in */
+    TOTAL = LEAD + TOTAL + TAIL;
+    for (var q = 0; q < STARTS.length; q++) STARTS[q] += LEAD;
 
-  function unit(){ return window.matchMedia('(max-width:760px)').matches ? 68 : 80; }
-  function layout(){ film.style.height = (TOTAL * unit()) + 'vh'; }
+    /* vh of scroll travel per beat. Raised from 80/68 on 2026-08-19 at the owner's
+       request: a mouse wheel was turning the film over too fast. This is the
+       sensitivity dial; the follower and the dissolves are left alone. */
+    function unit(){ return window.matchMedia('(max-width:760px)').matches ? 108 : 130; }
+    function layout(){ film.style.height = (TOTAL * unit()) + 'vh'; }
 
-  function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
-  /* smootherstep — flat entering AND flat leaving, so a dissolve has no perceptible
-     start or stop, only a middle. Plain smoothstep still shows a faint kick at each end. */
-  function ease(v){ return v * v * v * (v * (v * 6 - 15) + 10); }
+    function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+    /* smootherstep: flat entering AND flat leaving, so a dissolve has no perceptible
+       start or stop, only a middle. Plain smoothstep still shows a faint kick at each end. */
+    function ease(v){ return v * v * v * (v * (v * 6 - 15) + 10); }
 
-  var active = -1;
-  var target = 0, shown = 0, running = false, last = 0;
-  var lastO = new Array(scenes.length).fill(-1);
-  var lit   = new Array(scenes.length).fill(false);
+    var active = -1;
+    var target = 0, shown = 0, running = false, last = 0;
+    var lastO = new Array(scenes.length).fill(-1);
+    var lit   = new Array(scenes.length).fill(false);
+    var lastP = -1, lastH = -1, overHidden = false;
 
-  function measure(){
-    var r = film.getBoundingClientRect();
-    var span = r.height - window.innerHeight;
-    if (span <= 0) return false;
-    target = clamp01(-r.top / span);
-    return true;
-  }
-
-  function render(){
-    var f = shown * TOTAL;
-    var idx = 0;
-
-    for (var i = 0; i < scenes.length; i++){
-      var s = STARTS[i], e = s + W[i];
-      var xfIn  = XFS[i];
-      var xfOut = (i + 1 < XFS.length) ? XFS[i + 1] : TAIL * 0.86;
-      if (f >= s) idx = i;
-
-      /* the incoming painting rises over the one it replaces, rather than both
-         going half-transparent — so the stage never sags toward black mid-change */
-      var o = clamp01((f - (s - xfIn)) / xfIn);
-      if (f > e) o = Math.min(o, clamp01(1 - (f - e) / xfOut));
-      o = ease(o);
-
-      if (shots[i] && Math.abs(o - lastO[i]) > 0.0006) {
-        shots[i].style.opacity = o.toFixed(4);
-        lastO[i] = o;
-      }
-
-      /* slow push / pull plus a little lateral drift, alternating,
-         so no two neighbours move the same way through a dissolve */
-      if (o > 0.001 && imgs[i]) {
-        var k = (f - s) / W[i];
-        if (k < -0.6) k = -0.6; if (k > 1.6) k = 1.6;
-        var even = (i % 2 === 0);
-        var sc = 1.035 + PUSH * (even ? k : 1 - k);
-        var dx = DRIFT * (even ? (0.5 - k) : (k - 0.5));
-        imgs[i].style.transform = 'translate3d(' + dx.toFixed(3) + '%,0,0) scale(' + sc.toFixed(4) + ')';
-      }
-
-      /* Words out, THEN the picture turns over, THEN the next words arrive.
-         The caption clears the frame before its own cut begins, so a change is
-         never text and image moving at once. */
-      var wantLit = (f > s + 0.05) && (f < e - (xfOut + 0.02));
-      if (wantLit !== lit[i]) {
-        scenes[i].classList.toggle('on', wantLit);
-        lit[i] = wantLit;
-      }
+    function measure(){
+      var r = film.getBoundingClientRect();
+      var span = r.height - window.innerHeight;
+      if (span <= 0) return false;
+      target = clamp01(-r.top / span);
+      return true;
     }
 
-    if (idx !== active) {
-      active = idx;
-      loadFrom(active);
-      if (hudI)  hudI.textContent = ('0' + (active + 1)).slice(-2);
-      if (hudCh) hudCh.textContent = scenes[active].dataset.name || '';
+    function render(){
+      var f = shown * TOTAL;
+      var idx = 0;
+
+      /* the overture: --p opens the frame; the CSS does the rest */
+      var p = ease(clamp01(f / OVER));
+      if (Math.abs(p - lastP) > 0.0006) {
+        stage.style.setProperty('--p', p.toFixed(4));
+        lastP = p;
+      }
+      /* the slate and rail arrive as the frame finishes opening and leave as
+         the last painting falls back to the room */
+      var h = Math.min(clamp01((p - 0.7) / 0.3), 1 - ease(clamp01((f - (TOTAL - TAIL)) / (TAIL * 0.86))));
+      if (Math.abs(h - lastH) > 0.0006) {
+        stage.style.setProperty('--h', h.toFixed(4));
+        lastH = h;
+      }
+      /* once beat I is fully up the overture is covered, and it steps out so
+         the tail falls back to the room rather than to the city */
+      var hide = f >= STARTS[0];
+      if (hide !== overHidden) { over.style.visibility = hide ? 'hidden' : ''; overHidden = hide; }
+
+      for (var i = 0; i < scenes.length; i++){
+        var s = STARTS[i], e = s + W[i];
+        var xfIn  = XFS[i];
+        var xfOut = (i + 1 < XFS.length) ? XFS[i + 1] : TAIL * 0.86;
+        if (f >= s) idx = i;
+
+        /* the incoming painting rises over the one it replaces, rather than both
+           going half-transparent, so the stage never sags toward black mid-change */
+        var o = clamp01((f - (s - xfIn)) / xfIn);
+        if (f > e) o = Math.min(o, clamp01(1 - (f - e) / xfOut));
+        o = ease(o);
+
+        if (shots[i] && Math.abs(o - lastO[i]) > 0.0006) {
+          shots[i].style.opacity = o.toFixed(4);
+          lastO[i] = o;
+        }
+
+        /* slow push / pull plus a little lateral drift, alternating,
+           so no two neighbours move the same way through a dissolve */
+        if (o > 0.001 && imgs[i]) {
+          var k = (f - s) / W[i];
+          if (k < -0.6) k = -0.6; if (k > 1.6) k = 1.6;
+          var even = (i % 2 === 0);
+          var sc = 1.035 + PUSH * (even ? k : 1 - k);
+          var dx = DRIFT * (even ? (0.5 - k) : (k - 0.5));
+          imgs[i].style.transform = 'translate3d(' + dx.toFixed(3) + '%,0,0) scale(' + sc.toFixed(4) + ')';
+        }
+
+        /* Words out, THEN the picture turns over, THEN the next words arrive.
+           The caption clears the frame before its own cut begins, so a change is
+           never text and image moving at once. */
+        var wantLit = (f > s + 0.05) && (f < e - (xfOut + 0.02));
+        if (wantLit !== lit[i]) {
+          scenes[i].classList.toggle('on', wantLit);
+          lit[i] = wantLit;
+        }
+      }
+
+      if (idx !== active) {
+        active = idx;
+        loadFrom(active);
+        if (hudI)  hudI.textContent = ('0' + (active + 1)).slice(-2);
+        if (hudCh) hudCh.textContent = scenes[active].dataset.name || '';
+      }
+
+      if (railFill) railFill.style.transform = 'scaleY(' + shown.toFixed(4) + ')';
     }
 
-    if (railFill) railFill.style.transform = 'scaleY(' + shown.toFixed(4) + ')';
+    /* The film eases toward the scrollbar instead of being welded to it: a mouse wheel
+       arrives in coarse jumps, and without this the dissolve steps through them. The
+       rate is derived from elapsed time, so it glides identically at 60Hz and 120Hz. */
+    function tick(now){
+      try { step(now); }
+      catch (err) { teardown(err); }
+    }
+    function step(now){
+      var dt = last ? Math.min(64, now - last) : 16.7;
+      last = now;
+
+      var d = target - shown;
+      if (Math.abs(d) > MAXLAG) shown = target - (d > 0 ? MAXLAG : -MAXLAG);  /* never fall far behind */
+      d = target - shown;
+
+      if (Math.abs(d) < 0.00002) { shown = target; render(); running = false; last = 0; return; }
+      shown += d * (1 - Math.pow(2, -dt / HALFLIFE));
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    /* the stacked page is the finished page; the cinema was only ever an extra.
+       Reached on a throw, or if the visitor turns reduced motion on mid-film. */
+    var down = false;
+    function teardown(err){
+      if (down) return;
+      down = true;
+      root.classList.remove('film');
+      film.style.height = '';
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', snap);
+      loadAll();
+      if (err && window.console && console.warn) console.warn('[coth] film failed:', err);
+    }
+    if (motion && motion.addEventListener) {
+      motion.addEventListener('change', function (e) { if (!e.matches) teardown(null); });
+    }
+
+    function onScroll(){
+      if (!measure()) return;
+      if (!running) { running = true; last = 0; requestAnimationFrame(tick); }
+    }
+
+    /* jump straight to position on load and on resize: never animate from stale state */
+    function snap(){
+      layout();
+      if (measure()) { shown = target; render(); }
+    }
+
+    snap();
+    loadFrom(0);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', snap);
+    window.addEventListener('load', snap);
+  } catch (err) {
+    /* setup itself failed: same exit, by hand, since teardown may not exist yet */
+    root.classList.remove('film');
+    film.style.height = '';
+    loadAll();
+    if (window.console && console.warn) console.warn('[coth] film failed:', err);
   }
-
-  /* The film eases toward the scrollbar instead of being welded to it: a mouse wheel
-     arrives in coarse jumps, and without this the dissolve steps through them. The
-     rate is derived from elapsed time, so it glides identically at 60Hz and 120Hz. */
-  function tick(now){
-    var dt = last ? Math.min(64, now - last) : 16.7;
-    last = now;
-
-    var d = target - shown;
-    if (Math.abs(d) > MAXLAG) shown = target - (d > 0 ? MAXLAG : -MAXLAG);  /* never fall far behind */
-    d = target - shown;
-
-    if (Math.abs(d) < 0.00002) { shown = target; render(); running = false; last = 0; return; }
-    shown += d * (1 - Math.pow(2, -dt / HALFLIFE));
-    render();
-    requestAnimationFrame(tick);
-  }
-
-  function onScroll(){
-    if (!measure()) return;
-    if (!running) { running = true; last = 0; requestAnimationFrame(tick); }
-  }
-
-  /* jump straight to position on load and on resize — never animate from stale state */
-  function snap(){
-    layout();
-    if (measure()) { shown = target; render(); }
-  }
-
-  snap();
-  loadFrom(0);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', snap);
-  window.addEventListener('load', snap);
 })();
 </script>
 
+<script src="./assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove('js');},1800);})();
 </script>
 <title>Plan Your Visit · Church of the Harvest</title>
-<meta name="description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. What the hour is like, where to park, and what happens when you walk in.">
+<meta name="description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. Meet the pastors, find the door, and read the questions people ask before they come.">
 
 <!-- ===================================================================
      SHARE CARD + CRAWL METADATA
@@ -25,13 +25,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
      so this is a launch blocker rather than a nice-to-have.
      ================================================================= -->
 <link rel="canonical" href="/visit.html">
-<meta name="theme-color" content="#120E09">
+<meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Church of the Harvest">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Plan Your Visit · Church of the Harvest">
-<meta property="og:description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. What the hour is like, where to park, and what happens when you walk in.">
+<meta property="og:description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. Meet the pastors, find the door, and read the questions people ask before they come.">
 <meta property="og:url" content="/visit.html">
 <meta property="og:image" content="/assets/og/visit.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,83 +39,109 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <meta property="og:image:alt" content="An oil-painted open door beside the words: Sundays at ten, on Industrial Drive">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Plan Your Visit · Church of the Harvest">
-<meta name="twitter:description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. What the hour is like, where to park, and what happens when you walk in.">
+<meta name="twitter:description" content="Sundays at 10:00 AM, 110 Industrial Drive, Wayne City, Illinois. Meet the pastors, find the door, and read the questions people ask before they come.">
 <meta name="twitter:image" content="/assets/og/visit.jpg">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 <style>
-  /* ---- the welcome: one set-off passage in the church's own voice.
-     It costs a screen and buys the tone for everything under it, which is
-     what lets the logistics below be flat and factual without reading cold. */
-  .welcome{max-width:min(860px,92vw);margin:0 auto;text-align:center}
-  .welcome .rule{display:block;width:52px;height:1px;background:rgba(201,169,106,.5);margin:0 auto clamp(30px,4vh,46px)}
-  .welcome p{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(28px,4.2vw,56px);line-height:1.18;letter-spacing:-.01em;color:var(--parchment);
-  }
+  /* ---- the three acts of this page share the beliefs page's vocabulary:
+     a left-set opener with the fact held in gold serif, a hair-gold rule
+     over each article, 200-weight headings, and 19px reading copy. ---- */
+  .l-open .hi{color:var(--gold);font-size:1.1em}
+  #pastors .l-open p,#here .l-open p,#questions .l-open p{font-size:clamp(19px,1.7vw,22px);line-height:1.6;max-width:58ch;color:var(--on-field)}
+  .l-open p a{color:var(--gold);transition:color calc(var(--t-micro)*2.1) var(--e-in)}
+  .l-open p a:hover{color:var(--gold-lit);transition-duration:var(--t-micro)}
 
-  /* ---- the hour ---- */
-  .hour{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,26px)}
-  /* sized by HEIGHT, not width: these objects have wildly different aspect
-     ratios, and matching their widths makes a tall lamp read half the size of
-     a wide book. Equal height is what reads as equal weight. */
-  .hour .card .obj{height:clamp(46px,4.6vw,62px);width:auto;object-fit:contain;object-position:left center;opacity:.62;margin-bottom:clamp(22px,2.6vh,30px)}
-  @media (max-width:860px){.hour{grid-template-columns:1fr}}
-
-  .plain{
-    margin-top:clamp(30px,4vh,48px);padding:clamp(26px,3vw,40px);
-    border-left:1px solid var(--hair-gold);max-width:66ch;
+  /* ---- meet the pastors ---- */
+  .pastors{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(34px,5vw,80px);align-items:start}
+  /* no photograph of the pastors exists yet (DESIGN.md > Still to do), so the
+     slot holds the painted letter. When the church supplies a real one, put it
+     here in a .fr frame (hairline border, 10px padding, 2px radius, sepia'd
+     until warm) and give it an honest alt. Never a stock or generated face. */
+  .pastors-obj{display:flex;align-items:flex-start;justify-content:flex-start}
+  .pastors-obj img{width:min(100%,420px);height:auto;object-fit:contain;opacity:.62}
+  .pastors article{border-top:1px solid var(--hair-gold);padding-top:clamp(26px,3.4vh,40px)}
+  .pastors .n{
+    display:block;margin-bottom:12px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.8;
+    font-variant-numeric:tabular-nums lining;
   }
-  .plain p{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(21px,2.4vw,30px);line-height:1.36;color:var(--parchment);
-  }
+  .pastors h3{font-size:clamp(30px,3.2vw,42px);font-weight:200;letter-spacing:-.014em;line-height:1.14;color:var(--parchment)}
+  .pastors h3 .serif{font-size:1.08em}
+  .pastors p{margin-top:18px;max-width:56ch;font-size:19px;line-height:1.7;color:var(--on-field)}
+  .pastors p+p{margin-top:16px}
+  .pastors .btn{margin-top:clamp(28px,3.4vh,40px)}
+  @media (max-width:860px){.pastors{grid-template-columns:1fr;gap:38px}.pastors-obj img{width:min(60%,300px)}}
 
-  /* ---- the Sunday strip ---- */
-  .strip .car-slide figure{margin:0}
-  .strip .fr{overflow:hidden;border:1px solid var(--hair-light);border-radius:2px;padding:10px}
-  .strip img{
-    width:100%;height:clamp(220px,26vw,300px);object-fit:cover;border-radius:2px;
-    filter:sepia(.66) saturate(.82) contrast(1.04);
-    scale:1.001;transition:scale 640ms var(--e-out);
-  }
-  .strip .car-slide:hover img{scale:1.045}
-  .strip figcaption{margin-top:14px;font-size:13.5px;letter-spacing:.02em;color:var(--on-field-dim)}
-
-  /* ---- getting here ---- */
-  .here{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(34px,5vw,80px);align-items:start}
+  /* ---- where we are ---- */
+  .here{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(34px,5vw,80px);align-items:start}
   .here dl{border-top:1px solid var(--hair-light)}
   .here dt{
-    padding-top:clamp(20px,2.4vh,26px);font-size:10.5px;font-weight:500;
-    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.9;
+    padding-top:clamp(20px,2.4vh,26px);font-size:12.5px;font-weight:500;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.8;
   }
   .here dd{
     padding:12px 0 clamp(20px,2.4vh,26px);border-bottom:1px solid var(--hair-light);
-    font-size:clamp(18px,1.8vw,22px);font-weight:300;line-height:1.4;color:var(--parchment);
+    font-size:clamp(22px,2.2vw,28px);font-weight:200;line-height:1.3;letter-spacing:-.01em;color:var(--parchment);
     font-variant-numeric:tabular-nums lining;
   }
-  .here dd small{display:block;margin-top:8px;font-size:14.5px;color:var(--on-field-dim);letter-spacing:.01em}
+  .here dd small{display:block;margin-top:8px;font-size:15px;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--on-field-dim)}
   .here dd a{position:relative;transition:color calc(var(--t-micro)*2.1) var(--e-in)}
   .here dd a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform calc(var(--t-ui)*.6) var(--e-in)}
   .here dd a:hover{color:var(--gold);transition-duration:var(--t-micro)}
   .here dd a:hover::after{transform:scaleX(1);transform-origin:left;transition:transform 420ms var(--e-out)}
-  .here-obj{height:clamp(104px,11vw,150px);width:auto;object-fit:contain;object-position:left center;opacity:.55;margin-bottom:clamp(24px,3vh,36px)}
-  .here .btn{margin-top:clamp(28px,3.4vh,40px)}
-  @media (max-width:860px){.here{grid-template-columns:1fr;gap:38px}}
+  .here .note{margin-top:clamp(22px,3vh,32px);max-width:52ch;font-size:16.5px;line-height:1.68;color:var(--on-field-dim)}
+  .here .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(24px,3vh,34px)}
 
-  .close-l{text-align:center;max-width:900px;margin:0 auto}
-  .close-l p{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(28px,4.2vw,56px);line-height:1.2;color:var(--parchment);
+  /* the map is drawn once, by hand, from public road data, and ships as
+     markup. Nothing is fetched to show it, and it is flat paint on the
+     field like everything else: hairlines for the town, one gold road for
+     Route 15, one gold point for the door. */
+  .mapf{display:block;border:1px solid var(--hair-light);border-radius:2px;padding:10px;color:inherit;transition:border-color calc(var(--t-micro)*2.1) var(--e-in)}
+  .mapf:hover,.mapf:focus-visible{border-color:var(--hair-gold);transition-duration:var(--t-micro)}
+  .map{display:block;width:100%;height:auto}
+  .map path{vector-effect:non-scaling-stroke}
+  .map text{font-family:"Archivo",sans-serif;font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;fill:var(--on-field-dim)}
+  .m-minor path{stroke:var(--hair-light);stroke-width:1}
+  .m-rail path{stroke:rgba(238,238,238,.24);stroke-width:1;stroke-dasharray:3 5}
+  .m-sec path{stroke:rgba(238,238,238,.34);stroke-width:1.6}
+  .m-pri path{stroke:rgba(255,224,194,.55);stroke-width:2.2}
+  .m-pin .ring{fill:none;stroke:var(--gold);stroke-width:1;opacity:.55}
+  .m-pin .dot{fill:var(--gold)}
+  .m-pin text{fill:var(--gold);font-size:12px;letter-spacing:.14em}
+  .mapcap{margin-top:14px;font-size:13.5px;line-height:1.5;letter-spacing:.02em;color:var(--on-field-dim)}
+  .mapcap b{font-weight:500;color:var(--on-field)}
+  @media (max-width:860px){
+    .here{grid-template-columns:1fr;gap:38px}
+    /* the svg scales with its box, so the type is set larger in viewBox
+       units to land near the same size on screen */
+    .map text{font-size:17px}.m-pin text{font-size:18px}.m-pin .ring{r:17px}.m-pin .dot{r:6px}
   }
-  .close-l .btn{margin-top:clamp(34px,4.6vh,52px)}
-</style>
+  @media (max-width:480px){.map text{font-size:24px}.m-pin text{font-size:25px}.m-pin .ring{r:22px}.m-pin .dot{r:8px}}
 
-<!-- Structured data. Every value is a fact already stated on this site: no
-     coordinates, because they are not known and a wrong map pin is worse than
-     none. Add "geo" and "hasMap" once the real ones are confirmed. -->
+  /* ---- the questions, open on the page like the articles ---- */
+  .qs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,52px) clamp(36px,5vw,80px)}
+  .qs article{border-top:1px solid var(--hair-gold);padding-top:clamp(26px,3.4vh,40px)}
+  .qs .n{
+    display:block;margin-bottom:12px;font-size:12.5px;letter-spacing:.22em;color:var(--gold);opacity:.8;
+    font-variant-numeric:tabular-nums lining;
+  }
+  .qs h3{font-size:clamp(30px,3.2vw,42px);font-weight:200;letter-spacing:-.014em;line-height:1.14;color:var(--parchment)}
+  .qs h3 .serif{font-size:1.08em}
+  .qs p{margin-top:16px;max-width:48ch;font-size:19px;line-height:1.7;color:var(--on-field)}
+  .qs p a{color:var(--gold);transition:color calc(var(--t-micro)*2.1) var(--e-in)}
+  .qs p a:hover{color:var(--gold-lit);transition-duration:var(--t-micro)}
+  @media (max-width:820px){.qs{grid-template-columns:1fr;gap:40px}}
+
+  /* the door is tall, so it is sized by height here, as the cross is on
+     jesus.html; at the shared footer width it towered over the other pages' objects */
+  .foot-obj{width:auto;height:clamp(170px,19vw,270px);bottom:-6%}
+</style>
+<!-- Structured data. Every value is a fact already stated on this site. No
+     "geo" block: the drawn map below is for a person reading it, and its point
+     comes from a public geocoder, not from the church. Add "geo" and "hasMap"
+     once the church confirms the coordinates. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -126,6 +152,10 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   "founder": [
     { "@type": "Person", "name": "Bill Clark" },
     { "@type": "Person", "name": "Vicki Clark" }
+  ],
+  "employee": [
+    { "@type": "Person", "name": "Laythan Musgrave", "jobTitle": "Pastor" },
+    { "@type": "Person", "name": "Kristin Musgrave", "jobTitle": "Pastor" }
   ],
   "telephone": "+1-618-895-3229",
   "email": "contactcoth@yahoo.com",
@@ -175,293 +205,167 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="tooth" aria-hidden="true"></div>
-<canvas class="field" id="field" aria-hidden="true"></canvas>
 
 <header class="bar static" id="bar" role="banner">
   <div class="bar-in">
-    <a class="bar-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
-    <nav class="bar-nav" aria-label="Primary">
+    <div class="bar-pill">
+      <nav class="bar-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">Beliefs</a>
       <a href="visit.html" aria-current="page">Visit</a>
       <a href="media.html">Media</a>
       <a href="jesus.html">Jesus</a>
-    </nav>
-    <a class="btn btn-line bar-cta" href="tel:+16188953229">
-      <span class="lbl"><i>(618) 895-3229</i><i aria-hidden="true">(618) 895-3229</i></span>
-    </a>
-    <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
-      <span class="rules" aria-hidden="true"><i></i><i></i></span>
-      <span>Menu</span>
-    </button>
+      </nav>
+      <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
-  <span class="bar-rule" aria-hidden="true"></span>
 </header>
 
 <!-- ============ THE HERO ============ -->
 <main id="main">
 <section class="ph" aria-label="Page introduction">
-  <span class="ph-ghost" data-ghost="Visit" aria-hidden="true"></span>
-  <img class="ph-obj" src="./assets/obj/o-door.webp" alt="" width="451" height="680">
+  <span class="ph-ghost rv" data-ghost="Visit" aria-hidden="true"></span>
+  <img class="ph-obj rv" style="--i:2;--obj-x:-14%" src="./assets/obj/o-door.webp" alt="" width="451" height="680">
   <div class="wrap ph-in">
     <p class="eyebrow rv">Plan Your Visit</p>
     <h1 class="rv" style="--i:1">Sundays at ten,<br>on <span class="serif">Industrial Drive</span></h1>
-    <p class="lead rv" style="--i:2">One service, about an hour, at 110 Industrial Drive in Wayne City. Everything that will happen is written out below, so that none of it has to be a surprise. No pressure. Come as you are.</p>
+    <p class="lead rv" style="--i:2">One service, about an hour, at 110 Industrial Drive in Wayne City. The people who lead it, where the door is, and the questions people ask before they come are all written out below, so that none of it has to be a surprise. No pressure. Come as you are.</p>
     <div class="orn rv" style="--i:3" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>
   </div>
 </section>
 
-<!-- ============ THE WELCOME ============ -->
-<section class="l-sec" aria-label="A welcome">
+<!-- ============ MEET THE PASTORS ============ -->
+<section class="l-sec" id="pastors" aria-labelledby="pastors-h">
   <div class="wrap">
-    <div class="welcome rv">
-      <span class="rule" aria-hidden="true"></span>
-      <p>You do not have to know anybody, believe anything yet, or be having a good week. Park, walk in, sit anywhere. That is the whole of what is asked.</p>
+    <div class="l-open left rv">
+      <h2 class="l-h2" id="pastors-h">Meet the <span class="serif">Pastors</span></h2>
+      <p>Laythan and Kristin Musgrave have led this church since <span class="serif hi">2019</span>.</p>
     </div>
-  </div>
-</section>
 
-<!-- ============ WHEN YOU ARRIVE ============ -->
-<section class="l-sec l-proc" aria-labelledby="arrive-h">
-  <div class="wrap">
-    <div class="l-proc-grid">
-      <div class="l-proc-left">
-        <span class="l-chip">If You Have Never Come</span>
-        <h2 class="l-h2" id="arrive-h">Your first Sunday,<br><span class="serif">start to finish</span></h2>
-        <p class="lead">About an hour, door to door. Here it is in advance, in the order it happens, so you can picture the whole of it before you turn off the road.</p>
-        <a class="btn btn-line" href="tel:+16188953229">
-          <span class="lbl"><i>Call And Ask</i><i aria-hidden="true">Call And Ask</i></span>
+    <div class="pastors rvs">
+      <div class="pastors-obj">
+        <img src="./assets/obj/o-letter.webp" alt="" loading="lazy" width="606" height="680">
+      </div>
+      <article>
+        <span class="n">Pastors &middot; Since 2019</span>
+        <h3>Laythan &amp; Kristin <span class="serif">Musgrave</span></h3>
+        <p>Bill and Vicki Clark planted this church in 1989 and led it until 2019. When Laythan and Kristin stepped in, they did not start over. They took up the same message and the same plan the Clarks carried from the beginning: teach people who they are in Christ, and teach them how to pray.</p>
+        <p>On a Sunday you will find them in the room before and after the service, not behind a door. If you would like to say hello, come a few minutes early or stay a while after. If you would rather slip in and out, nobody will mind, and nobody will chase you to the car.</p>
+        <a class="btn btn-line" href="mailto:contactcoth@yahoo.com?subject=A%20note%20for%20the%20pastors">
+          <span class="lbl"><i>Write To The Pastors</i><i aria-hidden="true">Write To The Pastors</i></span>
+          <span class="arr" aria-hidden="true">&#8599;</span>
         </a>
-      </div>
-
-      <ol class="l-steps">
-        <li class="lstep">
-          <span class="n">01<span class="dot" aria-hidden="true"></span></span>
-          <h3>Park</h3>
-          <p>110 Industrial Drive, Wayne City. The lot sits right beside the doors, so there is no long walk and nothing to work out once you are there. Come a few minutes early if you would rather arrive before the room fills.</p>
-        </li>
-        <li class="lstep">
-          <span class="n">02<span class="dot" aria-hidden="true"></span></span>
-          <h3>Walk <span class="serif">in</span></h3>
-          <p>Somebody will say hello and point you toward the coffee, which is on before the first song. Nobody hands you a clipboard, nobody asks for your details, and nobody will ask you to stand up and be introduced.</p>
-        </li>
-        <li class="lstep">
-          <span class="n">03<span class="dot" aria-hidden="true"></span></span>
-          <h3>Sit <span class="serif">anywhere</span></h3>
-          <p>There is no reserved seating and no wrong row. Sit near the back if that is easier. Children are welcome in the room with you, and nobody minds the noise they make.</p>
-        </li>
-        <li class="lstep">
-          <span class="n">04<span class="dot" aria-hidden="true"></span></span>
-          <h3>Stay, or <span class="serif">go</span></h3>
-          <p>Afterward people talk for a while, and on fellowship days they eat. Stay as long as you like or leave straight away. Both are completely normal here and neither will be remarked on.</p>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE HOUR ============ -->
-<section class="l-sec" aria-labelledby="hour-h">
-  <div class="wrap">
-    <div class="l-open left rv">
-      <span class="l-chip">The Hour Itself</span>
-      <h2 class="l-h2" id="hour-h">What actually <span class="serif">happens</span></h2>
-      <p>One service. Three things in it, in roughly this order, finishing about an hour after it starts.</p>
-    </div>
-
-    <div class="hour rvs">
-      <article class="card">
-        <span class="tick" aria-hidden="true"></span>
-        <img class="obj" src="./assets/obj/o-bell.webp" alt="" loading="lazy" width="680" height="680">
-        <span class="idx">01</span>
-        <h3>Songs</h3>
-        <p>A handful of songs, played simply. Sing if you want to and stay quiet if you would rather. Both are completely ordinary in this room.</p>
-      </article>
-      <article class="card">
-        <span class="tick" aria-hidden="true"></span>
-        <img class="obj" src="./assets/obj/o-book.webp" alt="" loading="lazy" width="680" height="473">
-        <span class="idx">02</span>
-        <h3>Teaching</h3>
-        <p>Scripture opened and explained in plain language, usually about who you are in Christ. Bring a Bible or borrow one at the door.</p>
-      </article>
-      <article class="card">
-        <span class="tick" aria-hidden="true"></span>
-        <img class="obj" src="./assets/obj/o-lamp.webp" alt="" loading="lazy" width="680" height="678">
-        <span class="idx">03</span>
-        <h3>Prayer</h3>
-        <p>Prayed together, out loud and in quiet. Nobody will put a microphone in front of you or ask you to pray on the spot.</p>
       </article>
     </div>
-
-    <div class="plain rv">
-      <p>You will not be singled out, asked to stand, or introduced to the room. In a congregation this size a visitor is noticed, and being noticed is not the same as being put on the spot.</p>
-    </div>
   </div>
 </section>
 
-<!-- ============ THE SUNDAY STRIP ============ -->
-<section class="l-sec" aria-labelledby="strip-h">
+<!-- ============ WHERE WE ARE ============ -->
+<section class="l-sec" id="here" aria-labelledby="here-h">
   <div class="wrap">
     <div class="l-open left rv">
-      <span class="l-chip">The Room</span>
-      <h2 class="l-h2" id="strip-h">What it is <span class="serif">actually like</span></h2>
-      <p>An ordinary building on an industrial road, and a room that has been used every Sunday since 1989.</p>
+      <h2 class="l-h2" id="here-h">Where we are, and<br>how to <span class="serif">find us</span></h2>
+      <p>Sundays at <span class="serif hi">10:00 AM</span>, one service, at <span class="serif hi">110 Industrial Drive</span> in Wayne City, Illinois.</p>
     </div>
 
-    <div class="car strip rv" role="region" aria-label="Sunday mornings">
-      <ul class="car-track" data-cursor="Drag">
-        <li class="car-slide"><figure>
-          <div class="fr"><img src="./assets/lobby.webp" alt="The entrance, where the coffee is set out before the service" loading="lazy" width="1200" height="800"></div>
-          <figcaption>The way in, and the coffee</figcaption>
-        </figure></li>
-        <li class="car-slide"><figure>
-          <div class="fr"><img src="./assets/sanctuary.webp" alt="The room where the church meets, chairs facing forward in warm light" loading="lazy" width="1200" height="800"></div>
-          <figcaption>One room, one service</figcaption>
-        </figure></li>
-        <li class="car-slide"><figure>
-          <div class="fr"><img src="./assets/group.webp" alt="A circle of people praying together after the service" loading="lazy" width="1200" height="800"></div>
-          <figcaption>Prayer, afterward</figcaption>
-        </figure></li>
-        <li class="car-slide"><figure>
-          <div class="fr"><img src="./assets/dinner.webp" alt="The long fellowship table set for a meal" loading="lazy" width="1200" height="800"></div>
-          <figcaption>The long table</figcaption>
-        </figure></li>
-        <li class="car-slide"><figure>
-          <div class="fr"><img src="./assets/courtyard.webp" alt="Outside the building in evening light" loading="lazy" width="1200" height="800"></div>
-          <figcaption>Outside, on the way home</figcaption>
-        </figure></li>
-      </ul>
-      <div class="car-foot">
-        <div class="car-nav">
-          <button class="car-btn prev" type="button" aria-label="Previous"><span class="cv" aria-hidden="true"></span></button>
-          <button class="car-btn next" type="button" aria-label="Next"><span class="cv" aria-hidden="true"></span></button>
-        </div>
-        <span class="car-rail" aria-hidden="true"><span class="car-fill"></span></span>
-        <span class="car-count" aria-hidden="true">01 / 05</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ QUESTIONS ============ -->
-<section class="l-sec" aria-labelledby="q-h">
-  <div class="wrap">
-    <div class="l-open left rv">
-      <span class="l-chip">Before You Come</span>
-      <h2 class="l-h2" id="q-h">The questions people <span class="serif">actually ask</span></h2>
-    </div>
-
-    <div class="acc rv" style="max-width:940px">
-      <details>
-        <summary>
-          <span class="q">What should I wear?</span>
-          <span class="ico" aria-hidden="true"></span>
-        </summary>
-        <div class="body"><div>
-          <p>Whatever you already own. Some people wear a tie, most do not, and nobody is counting. If you are worried about it, that worry is the only thing here that would stand out.</p>
-        </div></div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="q">How long does it last?</span>
-          <span class="ico" aria-hidden="true"></span>
-        </summary>
-        <div class="body"><div>
-          <p>About an hour. It starts at 10:00 AM and it is not dragged out. People stay and talk afterward for as long as they like, and slipping out at the end is completely normal.</p>
-        </div></div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="q">Where do I park?</span>
-          <span class="ico" aria-hidden="true"></span>
-        </summary>
-        <div class="body"><div>
-          <p>In the lot beside the building at 110 Industrial Drive. It is a short walk to the door and there is no charge, no attendant, and nothing to work out when you get there.</p>
-        </div></div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="q">Can I bring my children?</span>
-          <span class="ico" aria-hidden="true"></span>
-        </summary>
-        <div class="body"><div>
-          <p>Yes, and they are welcome in the room with you. Nobody minds the noise. If you want to know anything more specific than that before you come, call <a href="tel:+16188953229" style="color:var(--gold)">(618) 895-3229</a> and ask.</p>
-        </div></div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="q">Will I be singled out?</span>
-          <span class="ico" aria-hidden="true"></span>
-        </summary>
-        <div class="body"><div>
-          <p>No. Nobody is asked to stand, to speak, or to introduce themselves. Somebody will almost certainly say hello, because it is a small church and a new face is visible, but that is where it stops.</p>
-        </div></div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="q">Is anything asked of a visitor?</span>
-          <span class="ico" aria-hidden="true"></span>
-        </summary>
-        <div class="body"><div>
-          <p>Nothing at all. No form, no card to fill in, and no envelope handed to you. Come, sit, and see what you think of it.</p>
-        </div></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ GETTING HERE ============ -->
-<section class="l-sec" aria-labelledby="here-h">
-  <div class="wrap">
     <div class="here">
-      <div class="rv">
-        <span class="l-chip">Getting Here</span>
-        <h2 class="l-h2" id="here-h">Where we are, and<br>who to <span class="serif">call</span></h2>
+      <div>
         <dl>
           <dt>The Address</dt>
-          <dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Church%20of%20the%20Harvest%2C%20110%20Industrial%20Drive%2C%20Wayne%20City%2C%20IL%2062895" target="_blank" rel="noopener">110 Industrial Drive</a><small>Wayne City, Illinois 62895 &middot; opens in maps</small></dd>
+          <dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Church%20of%20the%20Harvest%2C%20110%20Industrial%20Drive%2C%20Wayne%20City%2C%20IL%2062895" target="_blank" rel="noopener">110 Industrial Drive</a><small>Wayne City, Illinois 62895</small></dd>
           <dt>The Hour</dt>
-          <dd>Sundays, 10:00 AM<small>One service, about an hour</small></dd>
+          <dd>Sundays, 10:00 AM<small>One service, about an hour. The lot is beside the doors and the coffee is on before the first song.</small></dd>
           <dt>By Phone</dt>
           <dd><a href="tel:+16188953229">(618) 895-3229</a><small>A real person, not a menu</small></dd>
           <dt>By Email</dt>
           <dd><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a><small>Answered by hand</small></dd>
         </dl>
+        <p class="note">You do not have to tell us you are coming. Nobody is keeping a list and nothing is booked. But if you would rather somebody be watching for you at the door, call or write and one of us will be. There is no form on this page on purpose. A form that quietly sends nowhere is worse than a phone number that works.</p>
+        <div class="acts">
+          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Church%20of%20the%20Harvest%2C%20110%20Industrial%20Drive%2C%20Wayne%20City%2C%20IL%2062895" target="_blank" rel="noopener">
+            <span class="lbl"><i>Get Directions</i><i aria-hidden="true">Get Directions</i></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
       </div>
-      <div class="rv" style="--i:1">
-        <img class="obj here-obj" src="./assets/obj/o-key.webp" alt="" loading="lazy" width="680" height="680">
-        <h3 class="l-h2" style="font-size:clamp(26px,2.8vw,36px)">Telling us you are <span class="serif">coming</span></h3>
-        <p style="margin-top:20px;max-width:44ch;font-size:16.5px;line-height:1.68;color:var(--on-field)">You do not have to. Nobody is keeping a list and nothing is booked. But if you would rather somebody be watching for you at the door, call or write and one of us will be.</p>
-        <p style="margin-top:14px;max-width:44ch;font-size:16.5px;line-height:1.68;color:var(--on-field-dim)">There is no form on this page on purpose. A form that quietly sends nowhere is worse than a phone number that works.</p>
-        <a class="btn btn-gold" href="mailto:contactcoth@yahoo.com?subject=Visiting%20on%20Sunday">
-          <span class="lbl"><i>Write To Us</i><i aria-hidden="true">Write To Us</i></span>
-          <span class="arr" aria-hidden="true">&#8599;</span>
-        </a>
-      </div>
+
+      <figure>
+        <a class="mapf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Church%20of%20the%20Harvest%2C%20110%20Industrial%20Drive%2C%20Wayne%20City%2C%20IL%2062895" target="_blank" rel="noopener" aria-label="Open directions to 110 Industrial Drive in a maps app">
+          <svg class="map" viewBox="0 0 640 352" role="img" aria-labelledby="map-t map-d" focusable="false">
+          <title id="map-t">A schematic map of Wayne City, Illinois</title>
+          <desc id="map-d">Illinois Route 15 runs east to west through town and Main Street runs north to south. A point marks 110 Industrial Drive, off Route 15.</desc>
+          <g class="m-minor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M303.2 -5.3L312.9 -6L336.4 -7.4L340.9 -7.7L359.6 -8.6L371.5 -8.9L394.6 -10.4L406.1 -11.1L410.6 -11.3L419.4 -11.7L422.6 -11.7M383.6 117.3L412.4 116.4L416.8 116L424.5 115.8L427.4 115.8M343.6 119.6L348.1 119.4L351.1 119.2L355.2 118.9L359.6 118.5L362.9 118.3L363.4 118.2M364.6 176.9L384.1 175.8M334.5 94.1L331.1 88.5L330.6 86.2L331.7 83.1M48.9 2L49.2 -28.9L49.7 -56.7L49 -107.9M364 212.2L370.1 212.2L383.3 212.4L383.8 212.1M488.6 245.5L488.6 239.5L488.6 233.2L488.7 220.9L488.4 213.5L488.4 197.9M504.8 213.9L500.5 214L488.4 213.5L483.8 213.4L476 213.3L461.7 213.1L428.9 213L426 212.9M173.3 194.6L175.7 192.9L190.7 193.1L208.8 192.9L214.1 192.9L221.7 192.8L225.1 192.9L229.2 193.7L231.3 194.7M320.4 249.5L320.1 231.2L320.1 220.6M347.4 248.4L348.2 218.8M357.3 83.4L353.3 84.3L351.3 85.4L346.4 88L342.8 90.3L339.2 92.3L334.5 94.1L330 95.6L325.5 97.3M342.8 90.3L343.5 93.6L343.6 100.5L343.6 104L343.5 112.5L343.4 114.6L343.5 118.2L343.6 119.6M334.9 186.8L334.4 171.9L334.4 168.8L334.1 156.7M357.3 70.5L345.4 69.9M425.1 381.5L419.8 381.5L399 380.5L385.8 380.2L382.8 380.3M412.1 202.6L400.8 202.6L383.8 202.2L373.5 202.2L364.3 201.9M412.1 212.7L412.1 202.6L412.3 200.6L412.5 195.9M316.9 113.1L316.9 110L317.2 106.3L320.4 105.9L324.9 107.9L328.2 109.7L332.2 112.6M426 212.9L412.1 212.7L401.1 212.7M426.8 164.9L446.1 164.9L448.5 165L455.1 164.2L458.4 163.4L464.2 163.5L468.7 162.7L474.4 161.4L477.9 160.3L480.7 159.2L483.1 158.2L490.7 154.6L496.9 150.6L510.9 143.3L515.2 140.3L521.9 134.7M425.4 11.3L427.6 10.5L428 8.2L427.9 5.5L427.8 -5.1L428 -8.6L429.8 -10.3L437.9 -10.2L441.2 -12.2L442.5 -14.5L443.2 -17L443.4 -20.9L444.2 -23.4L448.8 -28L451.1 -29.3L453.7 -29.5L463.6 -26.8L467.4 -25.4L473.3 -22.6L477.1 -21.3L479.7 -20.8L481 -20.8M490.7 154.6L490.8 137.6L490.9 127L491.1 120L490.7 117.4L489.3 111.2L489.2 108.4L490.4 102L491.1 90.2L491.9 81.1M504.8 213.9L504.9 208.7L504.8 198.5L504.8 195.8L504.9 189L505 181.2L505.2 165.6L505.3 163.3L507.3 161.6L510.3 159.9L512.9 158.5L516 156.8M460 226.5L451.9 226.6L425.9 226.5M501.9 233.6L488.6 233.2L480.4 233.3L460 233M300.6 189.2L300.4 180.3L300.6 176.6L302.2 174.6M530.8 177.5L531 181.4M315.8 143.1L301.3 143.8M504.9 207.1L508 207.1L514 207.2L522.1 207.3M392.9 18.3L394.2 19.9L393.8 22.6L392.2 21.3L392.9 18.3M473.6 197.8L473.6 189.3M412.5 195.9L405.5 195.4L400.7 195.8L395.1 195L390.9 194.8M364.4 134.2L357.3 134.4L354.7 134.4L351.7 134.5M418 179.7L418.3 165.7L418.8 154.9L418.9 150.7M412.4 151.3L412.5 132.4L412.4 116.4M460 233L454.4 233.1L440.1 233.4L431.8 233.4L425.9 233.3M363.2 264.3L381.9 263.5L401 262.4L411 261.9L415.9 261.6M502.2 189L477.3 189.3L473.6 189.3L463.6 189.1L460.7 189.2L453.6 189.3L445.4 189L437.5 188.7L430.2 188.5L426.5 188.4M426.4 197.1L423.1 196.8L415.3 195.9L412.5 195.9M504.9 189L502.2 189M552.7 318.3L553.3 313L553.4 278.2L553.6 273.2L553.7 254.3L553.8 246.1M-77.2 4.1L-77.1 1.9L-76.3 0L-37.8 1.1L-31.4 1.3L-28.9 1.4L7.3 1.6L48.9 2L112.1 2.6L169.9 2.5L173 2.4L227.8 -0.1L256.5 -1.7L303.2 -5.3M458.4 163.4L460.3 160.7L461.4 157.5L461.7 150.8L462.2 137.1L462.6 125.9L462.4 123.8L462.9 118.2M459.7 245.4L460 233L460 226.5L460.1 213.1L460.8 197.6L460.7 189.2L460.9 180.5L461.2 174.5M172 256.9L227 254.3L238.7 253.7L248.1 253.3L262.7 252.5L267.3 252.3L275.4 251.9L280.5 251.6L284.7 251.4L289.5 251.2L299.3 250.6L314.8 249.9L320.4 249.5L347.4 248.4L350.1 248.3L363.1 248.1L392.9 246.7L401 246.3L422.2 245.4L425.7 245.5M504.8 198.5L496.8 198.1L491.8 197.9L488.4 197.9L483.1 197.8L475.6 197.8L470.9 197.8L464.3 197.7L460.8 197.6L453 197.5L426.4 197.1M475.3 150.9L461.7 150.8L445.2 150.5L430.6 150.5L426.9 150.7M427.6 93.3L483.7 94.1L485.7 94.5M401.1 232.7L401 227.8L401.1 212.7L400.8 204.2L400.7 195.8M401 262.4L401 246.3M364.6 184.8L364.6 176.9L364.5 169.4L364.6 154.7L364.5 137.7L364.4 134.2M384.1 183.2L384.1 175.8L384 167.8L384.1 153.2L383.8 144.1L383.8 133.3M383.8 202.2L383.8 207.4L383.8 212.1M510 245.6L509.9 250.6M624.9 182.6L601.8 182.3L580.8 182.5L559.8 182.3L554.7 182L540.5 181.7L531 181.4L518.6 181.6L505 181.2L490.6 181.1L485.1 180.9L479.9 180.7L473.6 180.6L463.9 180.5L460.9 180.5L449.5 180.5L433.7 180.2L426.7 180.9M410.6 -11.3L400.3 -13.6L383.6 -15.4L380 -15.8M412.5 195.9L412.7 188.2L418.7 188.3L426.5 188.4M490.8 137.6L466.4 137.3L462.2 137.1L456.7 137.2L445.1 137M316 139.2L320.3 138.7L336.1 135.5L348 134.7L351.7 134.5M351.7 134.5L351.5 129.2L351.2 123L351.1 119.2M349.5 185.7L349.5 182.2L349.6 170.8L349.5 155.9M357.1 118.7L357.1 116.1L357.1 111.3L357.2 105.2L357.3 97.9L357.4 93.7L357.4 86.5L357.3 83.8L357.5 78.9L357.4 75.5L357.3 70.5L357.3 65.8L357.6 62M394.6 -10.4L394.2 -8.2L394.5 16.7L394.2 18M473.6 189.3L473.6 180.6M302.2 174.6L315.5 173.4L319.7 173.1L334.4 171.9L349.6 170.8L364.5 169.4L384 167.8L400.9 166.7L418.3 165.7L426.8 164.9M528.9 245.8L528.9 253.2M445.2 150.5L445.1 137L445.1 123.6M236.3 193.1L236.3 187.9L236.5 177.7L236.5 170.8L236.9 157.7L236.9 151.2L236.9 148.5M315.5 173.4L315.3 170L315.6 158L315.7 154.6L315.7 150.6L315.8 143.1L316 139.2L316.2 123.6L316.9 115L316.9 113.1M319.9 187.9L319.7 181.1L319.7 173.1M363.1 248.1L363.2 255.5L363.2 264.3L363.3 272.5M364.1 248L364 236L364.1 224.2L364 212.2L364.3 201.9L364.4 199.7L364.4 196.8L364.3 186.2L364.6 184.8M398.7 143.6L398.6 132.7M401.2 182.2L400.9 166.7L401 164.3L400.7 151.9M623 246.5L577 246.1L553.8 246.1L528.9 245.8L510 245.6L488.6 245.5L485.3 245.5L459.7 245.4L441.7 245.5L432.9 245.6L427.8 245.4L425.7 245.5M315.6 158L318.4 158L320.8 157.8L334.1 156.7L349.5 155.9L364.6 154.7L373 154L384.1 153.2L398.6 152L400.7 151.9L409 151.5L412.4 151.3L418.9 150.7L426.9 150.7M160.7 766.9L161.2 751.3L164.2 630.7L164.3 625.4L164.6 613.7L164.9 597L166.5 529.8L166.7 511.3L166.7 507.4L168.2 436.4L169.1 399.6L169.5 384.3L170 350.5L171.1 301.7L172 256.9L172 253.5L172.1 250.2L172.2 243.6L172.1 237.4L172.2 233.9L172.7 211.3L173.1 195.3L173.3 194.6M462.4 123.8L459.8 123.6L454.5 123.5L447.6 123.5L445.1 123.6L442.2 124.2L439.5 125.1L436.7 125.6L433.1 125.6L429.2 125L427.3 125M427.3 132.1L412.5 132.4L398.6 132.7L383.8 133.3L373.2 133.6L364.4 134.2M816.5 250.4L745.6 248.9L693.6 247.4L664.2 247L643.9 246.7L623 246.5"/></g>
+          <g class="m-rail" fill="none" stroke-linecap="butt"><path d="M370.3 197.7L373.3 196.2L376.7 194.9L384.7 192.3L395.6 188.8L404.9 185.9L415.1 182.8L422.3 180.6L426.6 179.3L430.9 177.9M430.9 177.9L439.5 175.2L469.4 165.6L475.5 163.7L482.3 161.2L485.3 160.1L487.9 159L493.9 156.2L498.7 153.7L503.3 151.2L519.5 142.1L525.6 138.8L533.6 134.3L538.4 131.5L541.4 130.3L545.6 128.4M-1475.7 433.6L-1459.9 427.6L-1451.9 425.1L-1448.4 424.2L-1445.1 423.4L-1439.1 422.6L-1432.2 422.1L-1412 421.2L-1367.8 419.2L-1356 418.8L-1301.2 416.3L-1207.7 412.3L-1190.7 411.6L-1140.7 409.2L-1099.9 407.6L-978.5 402.4L-846.8 396.4L-844 396.2L-822.3 395.3L-799.9 394.1L-753.7 392.6L-702.5 389.5L-659.3 386L-576.5 380.4L-502.4 375.3L-462.5 372.5L-451.7 371.4L-447.6 370.7L-442.7 369.8L-431.2 367.4L-390 359L-352.2 351.1L-339.4 348.5L-318.3 344.1L-283.7 337.1L-276.2 335.5L-262.4 332.7L-250 330.1L-146.3 308.9L-112.1 301.9L-76 294.5L-62.4 291.7L-8.9 280.7L30.9 272.6L94.5 259.6L119.7 254.5L172.2 243.6L227.3 232.4L281.6 221.3L295.3 218.5L309.2 215.6L321.8 212.9L338.6 207.9L350.4 204.1L362.5 200.3L364.4 199.7L366.6 199L370.3 197.7L380.2 194.6L385.2 193L395.9 189.7L401 188L405.7 186.6L410.5 185L426.6 179.8L431.4 178.3L441.3 175.2L455.8 170.6L461.5 168.8L475 164.5L482.1 162.1L489.1 159.3L494.9 156.6L500.7 153.5L521.2 142L545.6 128.4L561.9 119.3L623 85.1L643.8 73.5M649.6 70.2L659.6 64.6L745.4 16.6L781.3 -3.4L844.4 -38.3L854.7 -41.8L863.8 -44.5L877.8 -47.2L891.9 -48.5L928.8 -50.6L1009.2 -55.5L1066.2 -58.9L1072 -59.2L1125.1 -63L1156.4 -64.3L1203 -66.7L1221.4 -67.4L1268.2 -65.7L1317.1 -63L1343.6 -62L1373.3 -60.9L1476.3 -56L1498.8 -54.7L1523.4 -53.6L1602.1 -50.1L1626.3 -50.4L1647.1 -50L1719.5 -47.1L1777.5 -45.7M643.8 73.5L649.6 70.2M561.9 119.3L556.6 122.9L553.1 125L550.4 126.5L545.8 129.1L538.2 133.4L530.8 137.4L523.6 141.4L514.6 146.5L507.1 150.7L499.9 154.7L494.5 157.5L490.3 159.6L485.2 161.7L480.7 163.4L474.9 165.4L447.7 174L440.3 176.4L437.5 177.2L431.4 178.3"/></g>
+          <g class="m-sec" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M425.3 365.6L425.4 322.4L425.6 271.7L425.6 263.9L425.7 245.5L425.9 233.3L425.9 226.5L426 212.9L426.4 197.1L426.5 188.4L426.7 180.9L426.6 177M424.5 510.9L424.4 505.9L425.2 384.1L425.1 381.5L425.3 365.6"/></g>
+          <g class="m-pri" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M102.8 254.2L96.7 255.4L93.1 256L89.3 256.5L85.6 256.9L81.8 257L75.6 257.1L61.6 256.8L59.5 256.8L49.5 256.8L3.8 256.3L-20.1 256L-36.2 255.8L-51.2 255.7L-81.4 255.4L-85.5 255.3L-145.3 254.2L-163.8 254L-181.1 253.7L-198.3 253.3L-208.9 253.2L-272.2 252.5L-307.3 252.2L-316.4 252L-336.5 251.7L-360.6 251.5L-386.7 251.1L-436.3 250.3L-447.9 250.2L-513.2 249.2L-550.5 248.5L-590.3 247.9L-643.9 247.4L-685.7 246.9L-691 246.9L-710.5 246.6L-719.8 246.4L-739.1 246.2L-750.7 246L-766.2 245.8L-769.5 245.8L-772.2 245.7L-785 245.6L-792.3 245.6L-846.4 245.1L-850.8 245L-912.6 244.4L-968.1 243.8L-973.2 243.7L-1011.9 243.4L-1069 242.9L-1071.1 242.9L-1080.3 243L-1096.9 243.7M172.1 237.4L178 234.2L183.2 230.8L188.7 226.8L192.2 224.2L201.9 216.4L214 206.8L217.5 204L225.4 197.9L227.3 196.9L231.3 194.7L234.5 193.6L240.6 192.6L270.6 190.9L300.6 189.2L315.7 188.2L319.9 187.9L334.9 186.8L349.5 185.7L364.6 184.8L384.1 183.2L401.2 182.2L403.9 182L408 181.7L411.1 181.4L414.3 180.8L418 179.7L421.6 178.6L426.6 177M102.8 254.2L108.8 253L120.3 250.7L126.7 249.3L146.9 245.1L155.1 243.5L159.5 242.2L162.1 241.5L164.6 240.6L172.1 237.4M426.6 177L426.8 164.9L426.9 150.7L427.3 132.1L427.3 125L427.4 115.8L427.6 93.3L427.7 68.1L428.1 33.1L428 24.4L427.7 20.6L427.3 18.2L426.4 14.5L425.4 11.3L424.3 8.2L423.4 5.1L423 2.5L422.4 -1.3L422.2 -3.8L422.2 -6.4L422.3 -8.6L422.6 -11.7L424.8 -22.5M426 -29.2L427 -38.1L427.4 -44.1L427.4 -46.7L427.4 -65.9L427.6 -85.5L428 -96.7L428.2 -99.9L428.4 -102.7L428.6 -105.4L429 -107.8L429.5 -112.2M424.8 -22.5L426 -29.2"/></g>
+          <g class="m-lab">
+            <text x="26" y="242.4">IL 15</text>
+            <text x="440.7" y="334">Main St</text>
+            <text x="440.7" y="69.4">Wayne City</text>
+            <text x="618" y="30" text-anchor="end" class="m-n">N &#8593;</text>
+          </g>
+          <g class="m-pin">
+            <circle cx="171.1" cy="247.9" r="12" class="ring"/>
+            <circle cx="171.1" cy="247.9" r="4.5" class="dot"/>
+            <text x="185.1" y="277.9">110 Industrial Drive</text>
+          </g>
+          </svg>        </a>
+        <figcaption class="mapcap"><b>Wayne City, Illinois.</b> The gold point is 110 Industrial Drive, off Route 15. Tap the map for turn-by-turn directions.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ THE CLOSE ============ -->
-<section class="l-sec" aria-label="Come as you are">
+<!-- ============ THE QUESTIONS ============
+     Open on the page, like the articles on the beliefs page. A collapsed
+     answer cannot be found with find-in-page, and on this page the whole
+     point is that nothing is a surprise. -->
+<section class="l-sec" id="questions" aria-labelledby="q-h">
   <div class="wrap">
-    <div class="close-l rv">
-      <p>The doors, and the mornings, are open to you.</p>
-      <a class="btn btn-line" href="media.html">
-        <span class="lbl"><i>Hear Something First</i><i aria-hidden="true">Hear Something First</i></span>
-        <span class="arr" aria-hidden="true">&#8599;</span>
-      </a>
+    <div class="l-open left rv">
+      <h2 class="l-h2" id="q-h">The questions people <span class="serif">actually ask</span></h2>
+      <p>Six of them, answered in advance. If yours is not here, <a href="tel:+16188953229">call</a> and a person will answer it.</p>
+    </div>
+
+    <div class="qs rvs">
+      <article>
+        <span class="n">01</span>
+        <h3>What should I <span class="serif">wear</span>?</h3>
+        <p>Whatever you already own. Some people wear a tie, most do not, and nobody is counting. If you are worried about it, that worry is the only thing here that would stand out.</p>
+      </article>
+      <article>
+        <span class="n">02</span>
+        <h3>How long does it <span class="serif">last</span>?</h3>
+        <p>About an hour. It starts at 10:00 AM and it is not dragged out. People stay and talk afterward for as long as they like, and slipping out at the end is completely normal.</p>
+      </article>
+      <article>
+        <span class="n">03</span>
+        <h3>Where do I <span class="serif">park</span>?</h3>
+        <p>In the lot beside the building at 110 Industrial Drive. It is a short walk to the door and there is no charge, no attendant, and nothing to work out when you get there.</p>
+      </article>
+      <article>
+        <span class="n">04</span>
+        <h3>Can I bring my <span class="serif">children</span>?</h3>
+        <p>Yes, and they are welcome in the room with you. Nobody minds the noise. If you want to know anything more specific than that before you come, call <a href="tel:+16188953229">(618) 895-3229</a> and ask.</p>
+      </article>
+      <article>
+        <span class="n">05</span>
+        <h3>Will I be <span class="serif">singled out</span>?</h3>
+        <p>No. Nobody is asked to stand, to speak, or to introduce themselves. Somebody will almost certainly say hello, because it is a small church and a new face is visible, but that is where it stops.</p>
+      </article>
+      <article>
+        <span class="n">06</span>
+        <h3>Is anything asked of a <span class="serif">visitor</span>?</h3>
+        <p>Nothing at all. There is no card to fill in and no envelope handed to you. Come, sit, and see what you think of it.</p>
+      </article>
     </div>
   </div>
 </section>
 
 </main>
-
 <footer class="footer">
   <div class="wrap">
     <div class="foot-top">
@@ -499,6 +403,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
           <li><a href="visit.html">Plan Your Visit</a></li>
           <li><a href="media.html">Media</a></li>
           <li><a href="jesus.html">The Final Hours</a></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h2 class="foot-h">Giving</h2>
+        <ul>
+          <li><a href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a></li>
+          <li><a href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a></li>
         </ul>
       </div>
     </div>
@@ -545,34 +456,6 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   </div>
 </div>
 
-<aside aria-label="Ask a question">
-<button class="ask-open" type="button" aria-label="Ask a question about Sunday">
-  <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
-  <span>Ask A Question</span>
-</button>
-
-<div class="ask" role="dialog" aria-label="Ask the Harvest">
-  <div class="ask-head">
-    <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
-    <span class="ti"><b>The answering desk</b><span>Automated &middot; not a person</span></span>
-    <button class="ask-x" type="button">Close</button>
-  </div>
-  <div class="ask-log" role="log" aria-live="polite"></div>
-  <div class="ask-sug">
-    <button type="button">Where are you?</button>
-    <button type="button">Can I bring my children?</button>
-    <button type="button">Is it accessible?</button>
-  </div>
-  <form class="ask-form">
-    <label class="vh" for="askq">Your question</label>
-    <textarea id="askq" rows="1" autocomplete="off" placeholder="Ask about Sunday morning"></textarea>
-    <button type="submit">Ask</button>
-  </form>
-  <p class="ask-note">Answers come from a short written list, not from a person. Anything it does not know, it hands you the phone number for.</p>
-</div>
-</aside>
-
-<div class="ret" aria-hidden="true"><i></i><b></b></div>
 
 <script src="./assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>

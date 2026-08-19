@@ -29,7 +29,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
      so this is a launch blocker rather than a nice-to-have.
      ================================================================= -->
 <link rel="canonical" href="/">
-<meta name="theme-color" content="#120E09">
+<meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Church of the Harvest">
@@ -57,7 +57,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
      ====================================================================== */
   .hero{position:relative;min-height:100vh;height:100vh;overflow:hidden;color:var(--parchment)}
   .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-  .hero-veil{position:absolute;inset:0;background:rgba(12,10,8,.30)}
+  .hero-veil{position:absolute;inset:0;background:rgba(11,11,11,.30)}
   .hero-inner{position:absolute;inset:0}
   .hero-top{
     position:absolute;top:0;left:0;right:0;
@@ -79,35 +79,19 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .hero-nav .grp{display:flex;gap:clamp(22px,3vw,56px)}
   .hero-nav a{opacity:.92}
   .hero-nav a:hover{color:var(--gold);opacity:1}
-  .hero-whisper{
-    position:absolute;top:21%;right:clamp(24px,9vw,150px);
-    text-align:right;font-size:16px;line-height:1.55;font-weight:300;
-  }
-  .hero-whisper .serif{font-size:1.15em}
   .hero-title{
     position:absolute;top:33%;left:0;right:0;text-align:center;
     transform:translateY(-14%);
   }
   .hero-title .t-serif{
     display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(58px,9.4vw,126px);line-height:.9;letter-spacing:-.01em;
+    font-size:clamp(64px,10.8vw,146px);line-height:.96;letter-spacing:.02em;
   }
   .hero-title .t-sans{
-    display:block;font-weight:200;letter-spacing:0;
-    font-size:clamp(42px,7vw,100px);line-height:1.04;margin-top:.02em;
+    display:block;font-weight:200;letter-spacing:.09em;text-indent:.09em;
+    font-size:clamp(48px,8.2vw,118px);line-height:1.12;margin-top:.12em;
   }
-  .hero-title .t-sub{display:block;margin-top:26px;font-size:clamp(15px,1.4vw,19px);font-weight:300;letter-spacing:.04em}
-  .hero-name{
-    position:absolute;left:clamp(20px,3vw,42px);bottom:34px;
-    display:flex;align-items:baseline;gap:18px;
-  }
-  .hero-name .nm{font-weight:200;font-size:clamp(30px,4.4vw,58px);letter-spacing:-.01em;line-height:1}
-  .hero-name .nm .serif{font-size:1.08em}
-  .hero-name .yr{font-size:15px;font-weight:400;opacity:.85}
-  .hero-intro{
-    position:absolute;right:clamp(20px,3vw,42px);bottom:38px;
-    max-width:370px;font-size:15.5px;line-height:1.6;font-weight:300;text-align:left;
-  }
+  .hero-title .t-sub{display:block;margin-top:40px;font-size:clamp(17px,1.65vw,23px);font-weight:300;letter-spacing:.14em;text-indent:.14em}
   .hero-scroll{
     position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
     font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;opacity:.85;
@@ -118,11 +102,32 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
      eating every click on it. The two nav rows are lifted above the type, and
      are themselves transparent to the pointer except at the links, so nothing
      here blankets anything else. Type stays selectable. */
+  /* the church mark in gold, top left, centred on the floating pill's row (2026-08-19, owner request) */
+  .hero-logo{ /* design-law:allow icon-circle — owner asked for the mark ringed (2026-08-19) */
+    position:absolute;top:22px;left:clamp(26px,3.4vw,56px);z-index:2;
+    display:flex;align-items:center;justify-content:center;line-height:0;
+    width:100px;height:100px;border-radius:50%;
+    border:1px solid rgba(255,224,194,.62);background:rgba(11,11,11,.28);
+    transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
+  }
+  /* the mark is painted in the gold token: the webp is only the mask, the colour is --gold (2026-08-19, owner request) */
+  .hero-logo .hero-mark{
+    display:block;height:62px;aspect-ratio:164/320;opacity:.94;
+    background:var(--gold);
+    -webkit-mask:url(./assets/harvest-mark.webp) center/contain no-repeat;
+    mask:url(./assets/harvest-mark.webp) center/contain no-repeat;
+    transition:opacity calc(var(--t-micro)*2.1) var(--e-in);
+  }
+  .hero-logo:hover{border-color:var(--gold);transition-duration:var(--t-micro);transition-timing-function:var(--e-micro)}
+  .hero-logo:hover .hero-mark{opacity:1;transition:opacity var(--t-micro) var(--e-micro)}
+  @media (max-width:640px){
+    .hero-logo{top:16px;left:18px;width:78px;height:78px}
+    .hero-logo .hero-mark{height:48px}
+  }
   .hero-top,.hero-nav{z-index:2;pointer-events:none}
   .hero-top a,.hero-top .hero-mark,.hero-nav a{pointer-events:auto}
   @media (max-width:980px){
-    .hero-nav,.hero-whisper{display:none}
-    .hero-intro{display:none}
+    .hero-nav{display:none}
     .hero-scroll{display:none}
     .hero-title{top:38%}
     .hero-top .grp.left{display:none}
@@ -151,14 +156,14 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   /* ---- the beat: type standing where a picture used to hang ---- */
   .l-beat{padding:clamp(76px,10vh,132px) 0}
   .beat{max-width:min(900px,92vw);margin:0 auto;text-align:center}
-  .beat-rule{display:block;width:52px;height:1px;background:rgba(201,169,106,.5);margin:0 auto clamp(32px,4.5vh,52px)}
+  .beat-rule{display:block;width:52px;height:1px;background:rgba(255,224,194,.5);margin:0 auto clamp(32px,4.5vh,52px)}
   .beat-line{
     font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
     font-size:clamp(30px,4.6vw,62px);line-height:1.16;letter-spacing:-.01em;color:var(--parchment);
   }
   .beat-ref{
     display:block;margin-top:clamp(26px,3.6vh,40px);
-    font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(201,169,106,.86);
+    font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,224,194,.86);
   }
 
   /* ---- the cases: a giant italic word drifting behind a framed photo ---- */
@@ -190,7 +195,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .case-meta .chips{display:flex;gap:8px;flex-wrap:wrap}
   .chip{
     border:1px solid var(--hair-light);border-radius:2px;padding:8px 14px;
-    font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:rgba(233,223,203,.85);
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:rgba(238,238,238,.85);
   }
   .l-cases-head{padding:clamp(64px,8vh,104px) 0 0}
 
@@ -269,6 +274,10 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     { "@type": "Person", "name": "Bill Clark" },
     { "@type": "Person", "name": "Vicki Clark" }
   ],
+  "employee": [
+    { "@type": "Person", "name": "Laythan Musgrave", "jobTitle": "Pastor" },
+    { "@type": "Person", "name": "Kristin Musgrave", "jobTitle": "Pastor" }
+  ],
   "telephone": "+1-618-895-3229",
   "email": "contactcoth@yahoo.com",
   "address": {
@@ -311,6 +320,728 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   }
 }
 </script>
+
+<style id="fused">
+  /* The floating cluster replaces the hero's own chrome: its top strip and
+     floating nav duplicate the bar's links. Hidden here, not edited out of
+     the frozen hero markup. */
+  .hero .hero-nav{display:none}
+  .hero .hero-top{display:none}
+</style>
+<style id="v2css">
+
+/* ============================================================
+   CHURCH OF THE HARVEST — dark, warm, cinematic
+   Playfair Display + Inter · charcoal / cream / cedar / olive
+   Views: Home · About · Events · Visit · Media
+   ============================================================ */.v2body{
+  /* HarvestPalette — matched to The Harvest iOS app.
+     Renaissance pigments: candlelit ink canvas, antique gold, parchment. */
+  --bg:#111111;           /* ink — warm near-black canvas */
+  --bg-raise:#191919;     /* inkRaised — elevated surfaces */
+  --bg-soft:#222222;      /* inkSoft — cards on dark */
+  --bg-deep:#0B0B0B;      /* the floor the heavens melt into */
+  --night:#191919;        /* deep navy accent surface */
+  --cream:#FFE0C2;        /* parchment */
+  --cream-dim:#FFDFB5;    /* parchmentDeep */
+  --ink:#111111;          /* inkOnParchment */
+  --ink-dim:#393028;      /* quillOnParchment */
+  --text:#EEEEEE;         /* linen */
+  --text-dim:#B4B4B4;     /* linenDim */
+  --text-faint:#808080;   /* linenFaint */
+  --cedar:#FFE0C2;        /* antique gold — THE accent */
+  --cedar-bright:#FFF0DF; /* lit gold */
+  --bronze:#644A40;       /* gold spoken as text on parchment */
+  --sage:#B4B4B4;         /* highlight ink — growth */
+  --olive:#FFE0C2;        /* primary button = gold, ink text */
+  --olive-bright:#FFF0DF;
+  --rust:#644A40;         /* terracotta */
+  --pine:#222222;         /* deep forest-olive */
+  --line:rgba(255,224,194,.16);
+  --line-strong:rgba(255,224,194,.34);
+  --gold-grad:linear-gradient(135deg,#FFF0DF,#FFE0C2,#644A40);
+  --hairline:linear-gradient(135deg,rgba(255,224,194,.55),rgba(255,224,194,.12),rgba(255,224,194,.4));
+  /* HarvestRadius — every rounded rect picks from these four */
+  --r-control:12px;
+  --r-card:18px;
+  --r-panel:24px;
+  --r-hero:28px;
+  --radius:18px;
+  --radius-sm:12px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --script:"Pinyon Script",cursive;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --container:1200px;
+  --shadow:0 24px 60px rgba(0,0,0,.4);
+  --shadow-deep:0 34px 90px rgba(0,0,0,.55);
+  --shadow-light:0 18px 44px rgba(17,17,17,.12);
+}.v2body *,.v2body *::before,.v2body *::after{box-sizing:border-box;margin:0;padding:0}.v2body{-webkit-text-size-adjust:100%}.v2body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}.v2body-noop{overflow:hidden}.v2body img{display:block;max-width:100%}.v2body svg{display:block}.v2body button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}.v2body a{color:inherit;text-decoration:none}.v2body ::selection{background:var(--cedar);color:var(--ink)}.v2body :focus-visible{outline:2px solid var(--cedar);outline-offset:3px;border-radius:3px}.v2body .light :focus-visible{outline-color:var(--cedar)}.v2body .skip-link{
+  position:fixed;top:12px;left:12px;z-index:300;
+  background:var(--cream);color:var(--ink);
+  padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:500;
+  transform:translateY(-70px);opacity:0;pointer-events:none;
+  transition:transform .3s var(--ease),opacity .3s var(--ease);
+}.v2body .skip-link:focus{transform:none;opacity:1;pointer-events:auto}.v2body .visually-hidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* Filmic grain */.v2body .grain{
+  position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:240px 240px;
+}.v2body .container{width:min(var(--container),92vw);margin-inline:auto}.v2body .section{padding-block:clamp(88px,11vw,168px)}.v2body .light{background:var(--cream);color:var(--ink)}
+
+/* Light sections float as rounded sheets on the dark canvas — never full-bleed bands */.v2body .section.light{
+  width:min(1380px,96vw);margin-inline:auto;
+  border-radius:clamp(24px,3vw,44px);
+  padding-inline:clamp(8px,2vw,40px);
+  margin-block:clamp(10px,1.5vw,22px);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+
+/* ---------- Blanket-stripe pattern band ---------- */.v2body .pattern-band{
+  height:30px;
+  border-top:1px solid rgba(255,224,194,.35);
+  border-bottom:1px solid rgba(255,224,194,.35);
+  background-color:var(--bg-deep);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath d='M0 14 L7 7 L14 14 L7 21 Z' fill='%23A34D33'/%3E%3Cpath d='M14 14 L21 7 L28 14 L21 21 Z' fill='%23D89B5A'/%3E%3Cpath d='M28 14 L35 7 L42 14 L35 21 Z' fill='%234A5A43'/%3E%3Cpath d='M42 14 L49 7 L56 14 L49 21 Z' fill='%23D89B5A'/%3E%3Cpath d='M7 3 h42 v1.5 h-42 z M7 23.5 h42 v1.5 h-42 z' fill='%23543F2C'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;background-position:center;background-size:56px 28px;
+}
+
+/* ---------- Manifesto (full-screen pinned scene) ---------- */.v2body .manifesto{
+  position:relative;overflow:hidden;
+  min-height:100svh;display:flex;align-items:center;
+  padding-block:clamp(80px,12vh,140px);
+}.v2body .mani-glow{
+  position:absolute;inset:-30%;pointer-events:none;
+  background:radial-gradient(38% 30% at 62% 42%,rgba(255,224,194,.16),transparent 70%);
+  animation:v2-maniDrift 26s var(--ease) infinite alternate;
+}
+@keyframes v2-maniDrift{
+  from{transform:translate3d(-3%,-2%,0)}
+  to{transform:translate3d(3%,3%,0)}
+}.v2body .mani-line{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(3rem,8.6vw,7.6rem);line-height:1.06;max-width:none;
+}.v2body .mani-line em{font-style:italic;color:var(--cedar)}.v2body .mani-line .w{display:inline-block;margin-right:.24em}.v2body .mani-line .w:last-child{margin-right:0}.v2body .mani-line + .mani-line{margin-top:.3em}
+
+/* ---------- Horizontal ministries flow ---------- */.v2body .hwrap{overflow:hidden}.v2body .hpin{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(28px,5vh,52px);padding-block:48px;
+}.v2body .htrack{
+  display:flex;gap:clamp(16px,2vw,28px);width:max-content;
+  padding-inline:max(4vw,calc((100vw - var(--container)) / 2));
+  will-change:transform;
+}.v2body .htrack .ministry-card{width:clamp(280px,26vw,400px);aspect-ratio:4/5;flex:none}
+@media (max-width:899px){.v2body .hpin{min-height:0;display:block;padding-block:0}.v2body .hpin > .container{margin-bottom:28px}.v2body .htrack{
+    width:auto;overflow-x:auto;padding-bottom:16px;
+    -webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;
+  }.v2body .htrack .ministry-card{scroll-snap-align:start;width:min(76vw,340px)}
+}
+
+/* ---------- Kinetic type strip ---------- */
+
+/* ---------- Type (Cormorant runs small — scaled up, elegant weight) ---------- */.v2body h1,.v2body h2,.v2body h3{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:.005em}.v2body h1,.v2body h2{font-weight:300;text-transform:uppercase;line-height:.95;letter-spacing:.035em}.v2body h1 em,.v2body h2 em{text-transform:none;letter-spacing:.01em}.v2body h1{font-size:clamp(3.4rem,8.6vw,7.6rem)}.v2body h2{font-size:clamp(2.7rem,5.8vw,4.9rem)}.v2body h3{font-size:clamp(1.4rem,2.5vw,1.95rem);line-height:1.22}.v2body h1 em,.v2body h2 em,.v2body h3 em{font-style:italic;font-weight:500;color:var(--cedar)}.v2body #h-story em{font-size:1.32em;line-height:.9}.v2body h1:focus,.v2body h1:focus-visible{outline:none}.v2body p{max-width:66ch}.v2body .lede{font-size:clamp(1.08rem,1.5vw,1.25rem);line-height:1.65;color:var(--text-dim)}.v2body .light .lede{color:var(--ink-dim)}.v2body .muted{color:var(--text-dim)}.v2body .light .muted{color:var(--ink-dim)}.v2body .eyebrow{
+  display:block;
+  font-family:var(--sans);
+  font-weight:600;font-size:.7rem;line-height:1.6;
+  letter-spacing:.26em;text-transform:uppercase;
+  color:var(--cedar-bright);margin-bottom:16px;
+}.v2body .light .eyebrow{color:var(--bronze)}.v2body .eyebrow::before{content:none}.v2body .eyebrow.no-rule::before{content:none}.v2body .sec-head{margin-bottom:clamp(40px,6vw,72px)}.v2body .sec-head h2::after{
+  content:"";display:block;width:56px;height:1px;margin-top:22px;
+  background:linear-gradient(90deg,rgba(255,224,194,.75),rgba(255,224,194,.1));
+}.v2body .sec-head.center h2::after{margin-inline:auto}.v2body .light .sec-head h2::after{background:linear-gradient(90deg,rgba(138,102,66,.7),rgba(138,102,66,.08))}.v2body .sec-head p.sub{margin-top:12px;color:var(--text-dim);font-size:1.05rem}.v2body .light .sec-head p.sub{color:var(--ink-dim)}.v2body .sec-head.center{text-align:center}.v2body .sec-head.center .eyebrow{justify-content:center}.v2body .sec-head.center h2,.v2body .sec-head.center p.sub{margin-inline:auto}.v2body .sec-head.split-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+/* ---------- Buttons (flat matte brass — pinboard style) ---------- */.v2body .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:14px 26px;border-radius:999px;
+  font-weight:500;font-size:.95rem;letter-spacing:.01em;text-transform:none;
+  white-space:nowrap;
+  transition:background .3s var(--ease),border-color .3s var(--ease);
+}.v2body .btn .arrow{transition:transform .3s var(--ease)}.v2body .btn:hover .arrow{transform:translateX(4px)}.v2body .btn-solid{
+  background:var(--gold-grad);color:#1A1408;font-weight:600;
+  box-shadow:0 8px 26px rgba(255,224,194,.22);
+}.v2body .btn-solid:hover{filter:brightness(1.07)}.v2body .btn-ghost{
+  background:rgba(238,238,238,.05);color:var(--text);
+  border:1px solid rgba(255,224,194,.34);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}.v2body .btn-ghost:hover{background:rgba(255,224,194,.12);border-color:rgba(255,224,194,.6)}.v2body .light .btn-ghost{color:var(--ink);border-color:rgba(17,17,17,.3)}.v2body .light .btn-ghost:hover{border-color:var(--cedar);background:rgba(126,74,52,.07)}.v2body .btn-sm{min-height:44px;padding:9px 20px;font-size:.85rem}.v2body .link{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  font-weight:500;font-size:.95rem;color:var(--cedar);
+  padding:10px 2px;margin:-10px -2px;
+}.v2body .light .link{color:var(--cedar)}.v2body .link::after{
+  content:"";position:absolute;left:2px;right:2px;bottom:6px;height:1px;
+  background:var(--cedar);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease);
+}.v2body .link:hover::after,.v2body .link:focus-visible::after{transform:scaleX(1)}.v2body .link .arrow{transition:transform .3s var(--ease)}.v2body .link:hover .arrow{transform:translateX(4px)}
+
+/* ---------- Header ---------- */.v2body .site-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  border-bottom:1px solid transparent;
+  transition:background .4s var(--ease),border-color .4s var(--ease);
+}.v2body .site-header.scrolled{
+  background:rgba(17,17,17,.82);
+  -webkit-backdrop-filter:blur(16px) saturate(1.1);
+  backdrop-filter:blur(16px) saturate(1.1);
+  border-bottom-color:var(--line);
+}.v2body .header-inner{
+  width:min(1360px,94vw);margin-inline:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding-block:16px;transition:padding .4s var(--ease);
+}.v2body .site-header.scrolled .header-inner{padding-block:11px}.v2body .brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);min-height:44px}.v2body .brand-mark{width:40px;height:40px;flex:none;color:var(--cedar);transition:color .3s var(--ease)}.v2body .brand:hover .brand-mark{color:var(--cream)}.v2body .brand-name{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;line-height:1.5}.v2body .primary-nav{display:flex;align-items:center;gap:4px}.v2body .nav-link{
+  position:relative;padding:10px 14px;font-size:.74rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text);opacity:.75;transition:opacity .3s var(--ease);
+}.v2body .nav-link:hover{opacity:1}.v2body .nav-link::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;
+  background:var(--cedar);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease);
+}.v2body .nav-link:hover::after{transform:scaleX(1)}.v2body .nav-link.is-active{opacity:1}.v2body .nav-link.is-active::after{transform:scaleX(1)}.v2body .nav-cta{margin-left:10px}.v2body .menu-btn{
+  display:none;position:relative;z-index:160;
+  width:48px;height:48px;border-radius:50%;
+  align-items:center;justify-content:center;
+}.v2body .menu-btn span{
+  position:absolute;left:13px;width:22px;height:1.5px;background:var(--text);
+  transition:transform .4s var(--ease);
+}.v2body .menu-btn span:nth-child(1){transform:translateY(-4px)}.v2body .menu-btn span:nth-child(2){transform:translateY(4px)}.v2body .menu-btn.open span:nth-child(1){transform:rotate(45deg)}.v2body .menu-btn.open span:nth-child(2){transform:rotate(-45deg)}.v2body .mobile-menu{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(17,17,17,.97);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:96px 9vw 64px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .4s var(--ease),visibility 0s linear .4s;
+}.v2body .mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s var(--ease)}.v2body .m-link{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(2.1rem,8.5vw,3.2rem);line-height:1.35;
+  color:var(--text);width:fit-content;padding:4px 0;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s var(--ease);
+}.v2body .m-link:hover,.v2body .m-link.is-active{color:var(--cedar)}.v2body .mobile-menu.open .m-link{opacity:1;transform:none}.v2body .mobile-menu.open .m-link:nth-child(1){transition-delay:.06s}.v2body .mobile-menu.open .m-link:nth-child(2){transition-delay:.12s}.v2body .mobile-menu.open .m-link:nth-child(3){transition-delay:.18s}.v2body .mobile-menu.open .m-link:nth-child(4){transition-delay:.24s}.v2body .mobile-menu.open .m-link:nth-child(5){transition-delay:.3s}.v2body .m-meta{
+  margin-top:44px;font-size:.85rem;color:var(--text-dim);line-height:2;
+  opacity:0;transition:opacity .5s var(--ease) .38s;
+}.v2body .mobile-menu.open .m-meta{opacity:1}
+
+/* ---------- Views & motion ---------- */.v2body .view{display:none;position:relative}.v2body .view.active{display:block}
+
+/* ---------- Signature: scroll-drawn grain line (home) ---------- */.v2body .grain-line{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;overflow:visible;
+}.v2body .grain-line path{
+  fill:none;stroke:var(--cedar);stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+}.v2body .grain-line .stem{stroke-width:1.5;opacity:.5}.v2body .grain-line .awn{stroke-width:1.2;opacity:.45}
+@media (max-width:980px){.v2body .grain-line{display:none}}.v2body .view.enter{opacity:0;transform:translateY(16px)}.v2body .view.enter-active{opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}.v2body .view.exit{opacity:0;transition:opacity .25s ease}.v2body.v2-armed [data-reveal]{
+  opacity:0;transform:translateY(22px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+  transition-delay:var(--d,0s);
+}.v2body [data-reveal].revealed{opacity:1;transform:none}
+
+/* ---------- Photography ---------- */.v2body .photo{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  background:var(--bg-raise);box-shadow:var(--shadow);
+}.v2body .photo img{width:100%;height:100%;object-fit:cover}.v2body .photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(17,17,17,0) 55%,rgba(17,17,17,.38) 100%);
+}
+/* Film-slate captions — a chip inside the frame, like a credit */.v2body .photo-cap{
+  position:absolute;left:14px;bottom:14px;right:auto;z-index:3;
+  padding:7px 12px;border-radius:var(--r-control);
+  background:rgba(17,17,17,.6);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,224,194,.18);
+  font-family:var(--sans);
+  font-size:.6rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(232,194,115,.92);
+}
+
+/* ---------- Hero ---------- */
+/* Cathedral Light — the title card. One shot, one type block. */.v2body .hero{position:relative;min-height:100svh;min-height:640px;overflow:hidden;background:var(--bg-deep)}.v2body .hero-film{position:absolute;inset:0;z-index:0}.v2body .hero-film img,.v2body .hero-film video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 38%;
+}.v2body .hero-scrim-top{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(17,17,17,.55),transparent 22%);
+}.v2body .hero-tint{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:rgba(17,17,17,1);opacity:.25;
+}.v2body .hero-scrim-seat{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 45%,rgba(17,17,17,.86) 92%,#111111 100%);
+}.v2body .hero-card{
+  position:absolute;z-index:3;left:0;right:0;margin-inline:auto;
+  bottom:clamp(96px,14svh,150px);
+  width:min(92vw,880px);text-align:center;
+}.v2body .hero-card{text-shadow:0 2px 26px rgba(17,17,17,.6)}.v2body .hero-kicker{color:var(--cedar);margin-bottom:18px}.v2body .hero-card h1{
+  font-size:clamp(2.35rem,6.4vw,5.6rem);
+  letter-spacing:clamp(.06em,.5vw,.14em);line-height:1.02;
+  text-wrap:balance;color:var(--text);
+}.v2body .hero-rule{
+  display:block;width:64px;height:1px;margin:22px auto;
+  background:rgba(255,224,194,.55);
+  transform-origin:center;
+}.v2body .hero-subline{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.5;
+  color:rgba(238,238,238,.88);margin-bottom:30px;
+}.v2body .hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.v2body .hero-times-mobile{
+  display:none;margin-top:22px;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(238,238,238,.65);
+}.v2body .hero-credits{
+  position:absolute;z-index:3;bottom:26px;left:0;right:0;
+  padding:0 clamp(20px,4vw,56px);
+  display:flex;justify-content:space-between;gap:16px;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(238,238,238,.6);
+}
+@media (max-width:640px){.v2body .hero-film img,.v2body .hero-film video{object-position:50% 30%}.v2body .hero-credits{display:none}.v2body .hero-times-mobile{display:block}.v2body .hero-card{bottom:calc(48px + env(safe-area-inset-bottom))}.v2body .hero-actions .btn{flex:1;min-width:200px}
+}
+
+/* Sub-page heroes — chapter cards: same grammar as the home title card */.v2body .page-hero{
+  position:relative;overflow:hidden;
+  min-height:72svh;background:var(--bg-deep);
+}.v2body .page-hero .hero-media{
+  position:absolute;inset:0;left:0;right:0;top:0;bottom:0;
+  width:auto;height:auto;margin:0;opacity:1;
+  -webkit-mask-image:none;mask-image:none;
+}.v2body .page-hero .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}.v2body .page-hero .hero-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(180deg,rgba(17,17,17,.55),transparent 22%),
+    linear-gradient(0deg,rgba(17,17,17,.3),rgba(17,17,17,.3)),
+    linear-gradient(180deg,transparent 42%,rgba(17,17,17,.88) 92%,#111111 100%);
+}.v2body .page-hero .hero-content{
+  position:absolute;z-index:3;left:0;right:0;margin-inline:auto;
+  bottom:clamp(64px,10svh,104px);
+  width:min(92vw,860px);
+  display:block;text-align:center;padding-block:0;
+}.v2body .page-hero .hero-content{text-shadow:0 2px 26px rgba(17,17,17,.7)}.v2body .page-hero .eyebrow{color:var(--cedar);margin-bottom:16px}.v2body .page-hero h1{
+  max-width:none;font-size:clamp(2rem,5vw,4.2rem);
+  letter-spacing:clamp(.05em,.4vw,.11em);line-height:1.04;text-wrap:balance;
+}.v2body .page-hero .lede{
+  margin:22px auto 0;max-width:52ch;
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.02rem,1.5vw,1.28rem);color:rgba(238,238,238,.86);
+}.v2body .page-hero .hero-rule{margin:20px auto}.v2body .hero-credits.page-credits{color:rgba(238,238,238,.55)}
+@media (max-width:640px){.v2body .page-hero{min-height:66svh}.v2body .page-hero .hero-media img{object-position:50% 36%}.v2body .page-hero .hero-content{bottom:clamp(48px,7svh,72px)}
+}
+
+/* The heavens — dawn glow at the crown, faint stars, melting into ink.
+   Ported from HeavensDark / HeavenlyBackground in the app. */.v2body .heavens{
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}.v2body .heavens::before{
+  content:"";position:absolute;inset:0;
+  background-image:url("./assets/v2/heavens-dark.jpg");
+  background-size:cover;background-position:50% 0;
+  opacity:.17;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.3) 38%,transparent 68%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.3) 38%,transparent 68%);
+}.v2body .heavens::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(17,17,17,.28),rgba(17,17,17,.68) 70%,#111111 100%),
+    radial-gradient(60% 34% at 50% 0%,rgba(232,194,115,.09),transparent 70%),
+    radial-gradient(1px 1px at 12% 18%,rgba(238,238,238,.22),transparent),
+    radial-gradient(1px 1px at 28% 9%,rgba(238,238,238,.16),transparent),
+    radial-gradient(1.2px 1.2px at 43% 24%,rgba(238,238,238,.2),transparent),
+    radial-gradient(1px 1px at 61% 12%,rgba(238,238,238,.14),transparent),
+    radial-gradient(1.4px 1.4px at 74% 27%,rgba(238,238,238,.18),transparent),
+    radial-gradient(1px 1px at 88% 15%,rgba(238,238,238,.2),transparent),
+    radial-gradient(1px 1px at 35% 38%,rgba(238,238,238,.1),transparent),
+    radial-gradient(1px 1px at 67% 44%,rgba(238,238,238,.1),transparent);
+}.v2body .mission-grid{
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(32px,5vw,80px);align-items:center;
+}.v2body .arch-frame{
+  margin:0;position:relative;overflow:hidden;
+  border-radius:999px 999px var(--r-card) var(--r-card);
+  border:1px solid rgba(255,224,194,.28);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);
+  aspect-ratio:3/4;
+}.v2body .arch-frame img{width:100%;height:100%;object-fit:cover;display:block}.v2body .script-line{
+  margin-top:26px;font-family:var(--script);
+  font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.3;
+  color:var(--bronze);
+}.v2body .light .script-line{color:var(--bronze)}
+@media (max-width:820px){.v2body .mission-grid{grid-template-columns:1fr}.v2body .arch-frame{max-width:420px;margin-inline:auto}
+}
+
+/* Arch motif — the renaissance doorway from the app's ArchShape */.v2body .arch{border-radius:999px 999px var(--r-card) var(--r-card);overflow:hidden}
+
+/* Film grain — ties every frame on the site to the hero */.v2body .frame-grain{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}.v2body .photo .frame-grain{opacity:.05}.v2body .photo::after,.v2body .player-frame::after,.v2body .thumb::after,.v2body .ministry-card::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Cards ---------- */.v2body .card{
+  background:var(--bg-raise);border:1px solid var(--line);
+  border-radius:var(--r-card);
+  transition:border-color .35s var(--ease),transform .5s var(--ease);
+}.v2body .card:hover{border-color:var(--line-strong);transform:translateY(-3px)}.v2body .light .card{background:#FFF0DF;border-color:rgba(17,17,17,.1);box-shadow:none}.v2body .light .card:hover{border-color:rgba(126,74,52,.35)}
+
+/* ---------- Home: story collage (overlapping layers) ---------- */.v2body .collage{position:relative;display:grid;grid-template-columns:repeat(12,1fr);align-items:center}.v2body .collage-photo{grid-column:5 / 13;grid-row:1;aspect-ratio:16/11}.v2body .collage-panel{
+  grid-column:1 / 7;grid-row:1;z-index:2;
+  border-radius:clamp(20px,2vw,32px);
+  padding:clamp(28px,3.5vw,56px);
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}.v2body .collage-float{
+  position:absolute;left:34%;bottom:-84px;z-index:3;
+  width:clamp(200px,24vw,320px);aspect-ratio:4/3;
+}.v2body .collage-room{padding-bottom:clamp(96px,12vw,160px)}
+@media (max-width:900px){.v2body .collage{display:block}.v2body .collage-photo{margin-bottom:-56px}.v2body .collage-panel{position:relative;margin-inline:3vw}.v2body .collage-float{display:none}.v2body .collage-room{padding-bottom:clamp(72px,10vw,120px)}
+}
+
+/* ---------- Home: story split (legacy) ---------- */.v2body .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,84px);align-items:center}.v2body .story-grid .photo{aspect-ratio:4/3}.v2body .story-body p{margin-bottom:1.3em}.v2body .story-sig{
+  margin-top:8px;font-family:var(--script);font-style:normal;
+  font-size:1.9rem;line-height:1.15;color:var(--cedar);
+  transform:rotate(-2deg);transform-origin:left bottom;
+}.v2body .story-sig span{
+  display:block;margin-top:6px;transform:rotate(2deg);
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);
+}
+
+/* Hand-drawn underline on the hero accent word */.v2body .hand-accent{position:relative;display:inline-block}.v2body .hand-underline{
+  position:absolute;left:-2%;bottom:-.06em;width:104%;height:.2em;
+  overflow:visible;pointer-events:none;
+}.v2body .hand-underline path{
+  fill:none;stroke:var(--cedar);stroke-width:3;stroke-linecap:round;
+  vector-effect:non-scaling-stroke;opacity:.9;
+}
+
+/* ---------- Sermon feature ---------- */.v2body .sermon-card{
+  display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;
+  background:var(--bg-raise);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-deep);
+}.v2body .sermon-media{position:relative;min-height:420px}.v2body .sermon-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v2body .sermon-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(17,17,17,0) 60%,rgba(14,24,29,.85) 100%);
+}.v2body .sermon-body{padding:clamp(32px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center}.v2body .sermon-series{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cedar);margin-bottom:16px}.v2body .sermon-body h3{font-size:clamp(1.9rem,3.2vw,2.7rem);margin-bottom:14px}.v2body .sermon-meta{font-size:.88rem;color:var(--text-dim);margin-bottom:18px}.v2body .sermon-body>p{color:var(--text-dim);margin-bottom:28px}.v2body .sermon-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}.v2body .play-btn{
+  position:absolute;top:50%;left:50%;z-index:3;transform:translate(-50%,-50%);
+  width:76px;height:76px;border-radius:50%;
+  background:rgba(238,238,238,.94);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 44px rgba(0,0,0,.45);
+  transition:transform .3s var(--ease),background .3s var(--ease);
+}.v2body .play-btn:hover{transform:translate(-50%,-50%) scale(1.04);background:var(--cream)}.v2body .play-btn svg{margin-left:4px}
+
+/* ---------- Events list (date blocks, mockup style) ---------- */.v2body .event-list{display:grid;gap:16px}.v2body .event-item{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  gap:clamp(18px,3vw,32px);padding:clamp(20px,2.6vw,28px) clamp(20px,2.6vw,32px);
+}.v2body .date-block{
+  width:72px;height:72px;flex:none;border-radius:var(--radius-sm);
+  background:var(--bg-deep);border:1px solid var(--line-strong);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--text);
+}.v2body .light .date-block{background:var(--ink);border-color:var(--ink);color:var(--cream)}.v2body .date-block .mo{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cedar)}.v2body .date-block .dy{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.15}.v2body .event-item h3{font-size:clamp(1.15rem,1.9vw,1.45rem);margin-bottom:4px}.v2body .event-item .ev-meta{font-size:.88rem;color:var(--text-dim)}.v2body .light .event-item .ev-meta{color:var(--ink-dim)}.v2body .event-item .ev-desc{font-size:.95rem;color:var(--text-dim);margin-top:8px;max-width:56ch}.v2body .light .event-item .ev-desc{color:var(--ink-dim)}
+
+/* ---------- Ministries photo grid ---------- */.v2body .ministry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:clamp(16px,2vw,24px)}.v2body .ministry-card{
+  position:relative;display:block;overflow:hidden;border-radius:var(--radius);
+  aspect-ratio:4/5;box-shadow:var(--shadow);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}.v2body .ministry-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-deep)}.v2body .ministry-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}.v2body .ministry-card:hover img{transform:scale(1.04)}.v2body .ministry-card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(17,17,17,.05) 40%,rgba(17,17,17,.86) 100%);
+}.v2body .ministry-body{
+  position:absolute;left:22px;right:22px;bottom:20px;z-index:2;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+}.v2body .ministry-body h3{font-size:clamp(1.25rem,1.9vw,1.6rem);margin-bottom:2px}.v2body .ministry-body p{font-size:.85rem;color:rgba(238,238,238,.78)}.v2body .ministry-arrow{
+  flex:none;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(238,238,238,.4);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cream);transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
+}.v2body .ministry-card:hover .ministry-arrow{background:var(--cedar);border-color:var(--cedar);transform:translateX(3px)}
+
+/* ---------- Visit info rows ---------- */.v2body .info-rows{display:grid;gap:2px;border-radius:var(--radius);overflow:hidden}.v2body .info-row{
+  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+  background:var(--bg-raise);padding:20px 24px;
+}.v2body .light .info-row{background:#FFF0DF}.v2body .info-ic{
+  width:40px;height:40px;flex:none;border-radius:50%;
+  border:1px solid var(--line-strong);color:var(--cedar);
+  display:flex;align-items:center;justify-content:center;
+}.v2body .light .info-ic{border-color:rgba(17,17,17,.18);color:var(--cedar)}.v2body .info-row h3{font-family:var(--sans);font-weight:600;font-size:.98rem;margin-bottom:2px}.v2body .info-row p{font-size:.92rem;color:var(--text-dim)}.v2body .light .info-row p{color:var(--ink-dim)}.v2body .visit-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(32px,4.5vw,72px);align-items:center}.v2body .visit-grid .photo{aspect-ratio:4/5}
+
+/* ---------- Steps ---------- */.v2body .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,36px)}.v2body .step{border-top:1px solid var(--line-strong);padding-top:22px}.v2body .light .step{border-top-color:rgba(17,17,17,.2)}.v2body .step .step-no{
+  font-family:var(--serif);font-style:italic;font-size:1.05rem;
+  color:var(--cedar);margin-bottom:12px;display:block;
+}.v2body .light .step .step-no{color:var(--cedar)}.v2body .step h3{margin-bottom:10px}.v2body .step p{font-size:.98rem;color:var(--text-dim)}.v2body .light .step p{color:var(--ink-dim)}
+
+/* ---------- Accordion ---------- */.v2body .acc{border-bottom:1px solid var(--line-strong)}.v2body .light .acc{border-bottom-color:rgba(17,17,17,.16)}.v2body .acc-item{border-top:1px solid var(--line-strong)}.v2body .light .acc-item{border-top-color:rgba(17,17,17,.16)}.v2body .acc-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:22px;
+  padding:24px 4px;text-align:left;min-height:64px;
+}.v2body .acc-q{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.3;
+  transition:color .25s var(--ease);
+}.v2body .acc-btn:hover .acc-q{color:var(--cedar)}.v2body .light .acc-btn:hover .acc-q{color:var(--cedar)}.v2body .acc-icon{flex:none;position:relative;width:16px;height:16px;transition:transform .45s var(--ease)}.v2body .acc-icon::before,.v2body .acc-icon::after{content:"";position:absolute;background:var(--cedar)}.v2body .light .acc-icon::before,.v2body .light .acc-icon::after{background:var(--cedar)}.v2body .acc-icon::before{left:0;right:0;top:7.25px;height:1.5px}.v2body .acc-icon::after{top:0;bottom:0;left:7.25px;width:1.5px}.v2body .acc-item.open .acc-icon{transform:rotate(45deg)}.v2body .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}.v2body .acc-panel-inner{overflow:hidden;visibility:hidden;transition:visibility .45s}.v2body .acc-item.open .acc-panel{grid-template-rows:1fr}.v2body .acc-item.open .acc-panel-inner{visibility:visible}.v2body .acc-panel p{padding:0 4px 26px;max-width:64ch;color:var(--text-dim);font-size:1.02rem}.v2body .light .acc-panel p{color:var(--ink-dim)}
+
+/* ---------- Timeline ---------- */.v2body .tl-row{
+  display:grid;grid-template-columns:minmax(120px,200px) 1fr;
+  gap:clamp(24px,5vw,64px);padding:clamp(36px,4.5vw,56px) 0;
+  border-top:1px solid var(--line);
+}.v2body .tl-row:last-child{border-bottom:1px solid var(--line)}.v2body .tl-year{
+  font-family:var(--serif);font-weight:500;line-height:.95;
+  font-size:clamp(2.6rem,5.6vw,4.4rem);color:var(--cedar);
+}.v2body .tl-row:nth-child(even) .tl-year{color:rgba(255,224,194,.45)}.v2body .tl-body h3{margin-bottom:10px}.v2body .tl-body p{color:var(--text-dim);max-width:58ch}
+
+/* ---------- Pastors ---------- */.v2body .pastor-grid{display:grid;grid-template-columns:38fr 27fr 35fr;gap:clamp(22px,3vw,36px);align-items:start}
+@media (min-width:901px){.v2body .pastor-grid > :nth-child(2){transform:translateY(64px)}.v2body .pastor-grid > :nth-child(3){transform:translateY(28px)}.v2body .pastor-grid{padding-bottom:64px}
+}.v2body .pastor-card .photo{aspect-ratio:4/5;margin-bottom:22px}.v2body .pastor-card h3{margin-bottom:4px}.v2body .pastor-role{
+  font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cedar);margin-bottom:12px;
+}.v2body .light .pastor-role{color:var(--cedar)}.v2body .pastor-card p{font-size:.95rem;color:var(--text-dim)}.v2body .light .pastor-card p{color:var(--ink-dim)}
+
+/* ---------- Mission ---------- */.v2body .mission-statement{
+  font-family:var(--serif);font-weight:500;line-height:1.22;
+  font-size:clamp(1.9rem,4.4vw,3.3rem);max-width:24ch;
+  margin-bottom:clamp(40px,5vw,64px);
+}.v2body .vision-block{border-left:1px solid var(--cedar);padding-left:clamp(24px,3vw,44px);max-width:62ch}.v2body .vision-block p{color:var(--text-dim);font-size:1.08rem;line-height:1.75}.v2body .light .vision-block{border-left-color:var(--cedar)}.v2body .light .vision-block p{color:var(--ink-dim)}
+
+/* ---------- Media ---------- */.v2body .player-card{position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:var(--shadow-deep)}.v2body .player-frame{position:relative;aspect-ratio:16/9;min-height:300px}.v2body .player-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v2body .player-frame::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(17,17,17,.1) 40%,rgba(17,17,17,.7) 100%);
+}.v2body .player-duration{
+  position:absolute;right:18px;bottom:16px;z-index:3;
+  background:rgba(17,17,17,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:var(--text);font-size:.8rem;font-weight:500;
+  padding:6px 12px;border-radius:999px;
+}.v2body .player-info{
+  background:var(--bg-raise);border-top:1px solid var(--line);
+  padding:clamp(24px,3vw,40px);
+  display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;
+}.v2body .player-info h3{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:6px}.v2body .player-info .meta{font-size:.88rem;color:var(--text-dim)}.v2body .sermon-grid{display:grid;grid-template-columns:42fr 28fr 30fr;gap:clamp(18px,2.4vw,28px);align-items:start}
+@media (min-width:901px){.v2body .sermon-grid > :nth-child(2){transform:translateY(52px)}.v2body .sermon-grid > :nth-child(3){transform:translateY(20px)}.v2body .sermon-grid{padding-bottom:52px}
+}.v2body .sermon-tile{overflow:hidden}.v2body .sermon-tile .thumb{position:relative;aspect-ratio:16/10;overflow:hidden}.v2body .sermon-tile .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}.v2body .sermon-tile:hover .thumb img{transform:scale(1.05)}.v2body .sermon-tile .thumb::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(17,17,17,0) 55%,rgba(17,17,17,.55) 100%);
+}.v2body .mini-play{
+  position:absolute;right:14px;bottom:14px;z-index:3;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(238,238,238,.92);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s var(--ease);
+}.v2body .sermon-tile:hover .mini-play{transform:scale(1.05)}.v2body .sermon-tile-body{padding:20px 24px 24px}.v2body .sermon-tile-body .series{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cedar);margin-bottom:8px}.v2body .light .sermon-tile-body .series{color:var(--cedar)}.v2body .sermon-tile-body h3{font-size:1.25rem;margin-bottom:4px}.v2body .sermon-tile-body .meta{font-size:.84rem;color:var(--ink-dim)}.v2body .podcast-card{
+  display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,3.5vw,56px);
+  align-items:center;padding:clamp(28px,4vw,52px);
+}.v2body .podcast-art{
+  width:clamp(110px,13vw,160px);aspect-ratio:1;border-radius:var(--radius-sm);
+  overflow:hidden;box-shadow:var(--shadow);position:relative;
+}.v2body .podcast-art img{width:100%;height:100%;object-fit:cover}.v2body .podcast-body h3{margin-bottom:10px}.v2body .podcast-body p{color:var(--text-dim);font-size:.98rem;max-width:48ch}.v2body .podcast-platforms{display:flex;flex-direction:column;gap:12px}.v2body .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}.v2body .ig-tile{
+  position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-light);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}.v2body .ig-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}.v2body .ig-tile:hover{transform:translateY(-4px)}.v2body .ig-tile:hover img{transform:scale(1.05)}
+
+/* ---------- CTA band ---------- */.v2body .cta-band{position:relative;overflow:hidden}.v2body .cta-media{position:absolute;inset:0}.v2body .cta-media img{width:100%;height:100%;object-fit:cover}.v2body .cta-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(17,17,17,.82),rgba(17,17,17,.62))
+}.v2body .cta-band{background:var(--bg-deep)}.v2body .cta-inner{
+  position:relative;z-index:2;text-align:left;
+  padding-block:clamp(72px,9vw,120px);
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(32px,5vw,72px);align-items:center;
+}.v2body .cta-inner h2{max-width:19ch;margin-bottom:18px;font-size:clamp(2.1rem,4.6vw,3.6rem)}.v2body .cta-inner .lede{margin-bottom:38px;max-width:42ch;color:rgba(238,238,238,.82)}.v2body .cta-art{margin:0;position:relative}.v2body .cta-cap{
+  position:absolute;left:8%;bottom:6%;
+  padding:7px 12px;border-radius:var(--r-control);
+  background:rgba(17,17,17,.6);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,224,194,.18);
+  font-family:var(--sans);
+  font-size:.58rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(232,194,115,.9);
+}.v2body .cta-note{
+  margin-top:14px;font-family:var(--script);
+  font-size:1.5rem;color:rgba(255,224,194,.8);transform:rotate(-2deg);
+  transform-origin:left center;
+}
+@media (max-width:900px){.v2body .cta-cap{left:4%;bottom:4%}}.v2body .cta-art img{
+  width:100%;height:auto;display:block;
+  -webkit-mask-image:radial-gradient(ellipse 76% 76% at 50% 48%,#000 55%,transparent 98%);
+  mask-image:radial-gradient(ellipse 76% 76% at 50% 48%,#000 55%,transparent 98%);
+}
+@media (max-width:900px){.v2body .cta-inner{display:block}.v2body .cta-art{margin-top:40px;max-width:560px}
+}.v2body .cta-meta{margin-top:26px;font-size:.86rem;color:rgba(238,238,238,.7)}.v2body .cta-inner h2.prayer-q{max-width:26ch;font-size:clamp(1.9rem,3.6vw,2.9rem)}.v2body .prayer{max-width:48ch}.v2body .prayer p{font-family:var(--serif);font-size:clamp(1.12rem,1.6vw,1.32rem);line-height:1.62;color:rgba(238,238,238,.88);margin:0 0 .9em}.v2body .prayer p:last-child{margin-bottom:0}
+
+/* ---------- Forms ---------- */.v2body .form-grid{display:grid;gap:22px}.v2body .form-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}.v2body .field label{
+  display:block;font-size:.78rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text-dim);margin-bottom:10px;
+}.v2body .field input,.v2body .field textarea{
+  width:100%;background:var(--bg-raise);color:var(--text);
+  border:1px solid var(--line-strong);border-radius:var(--radius-sm);
+  padding:15px 18px;font:inherit;font-size:1rem;
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
+}.v2body .field input:focus,.v2body .field textarea:focus{
+  outline:none;border-color:var(--cedar);
+  box-shadow:0 0 0 3px rgba(255,224,194,.18);
+}.v2body .field textarea{min-height:150px;resize:vertical}.v2body .form-success{
+  margin-top:4px;padding:16px 20px;border-radius:var(--radius-sm);
+  border:1px solid rgba(255,224,194,.4);background:rgba(255,224,194,.1);
+  font-size:.95rem;
+}.v2body .form-success:empty{padding:0;border-width:0}.v2body .light .field label{color:var(--ink-dim)}.v2body .light .field input,.v2body .light .field textarea{background:#FFF0DF;color:var(--ink);border-color:rgba(17,17,17,.2)}.v2body .light .field input:focus,.v2body .light .field textarea:focus{border-color:var(--cedar);box-shadow:0 0 0 3px rgba(126,74,52,.15)}.v2body .light .form-success{border-color:rgba(126,74,52,.45);background:rgba(126,74,52,.08)}
+
+/* ---------- Contact split ---------- */.v2body .contact-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,5vw,80px)}.v2body .contact-aside p{color:var(--text-dim);margin-bottom:24px}.v2body .contact-lines{list-style:none;font-size:.95rem;line-height:2.2;color:var(--text-dim)}.v2body .contact-lines strong{color:var(--text);font-weight:500}
+
+/* ---------- Footer ---------- */.v2body .end-credits{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(18px,3vw,38px);
+  padding:clamp(30px,4vw,48px) 0;margin-bottom:8px;
+  border-top:1px solid rgba(255,224,194,.16);
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(238,238,238,.55);text-align:center;
+}.v2body .site-footer{background:var(--bg-deep);border-top:1px solid var(--line);padding-block:clamp(60px,8vw,88px) 36px}.v2body .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:clamp(32px,4vw,64px);margin-bottom:56px}.v2body .footer-mission{
+  font-family:var(--serif);font-size:1.35rem;line-height:1.5;
+  max-width:24ch;margin-top:22px;
+}.v2body .footer-head{font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:18px}.v2body .footer-list{list-style:none}.v2body .footer-list li{margin-bottom:4px}.v2body .footer-list a{
+  display:inline-block;position:relative;font-size:.95rem;color:var(--text-dim);
+  padding:6px 0;transition:color .3s var(--ease);
+}.v2body .footer-list a:hover{color:var(--text)}.v2body .footer-times{font-size:.95rem;color:var(--text-dim);line-height:1.9}.v2body .footer-times strong{color:var(--text);font-weight:500}.v2body .footer-bottom{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
+  padding-top:30px;border-top:1px solid var(--line);
+  font-size:.82rem;color:var(--text-dim);
+}
+
+/* ---------- Toast ---------- */.v2body .toast{
+  position:fixed;left:50%;bottom:28px;z-index:250;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--cream);color:var(--ink);
+  max-width:min(460px,88vw);padding:14px 22px;border-radius:var(--radius-sm);
+  font-size:.92rem;line-height:1.5;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+  transition:transform .35s var(--ease),opacity .35s var(--ease);
+}.v2body .toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ============================================================
+   UNIFIED DARK WORLD — former cream sheets become raised
+   charcoal panels; these overrides come last and win.
+   ============================================================ */
+/* Panels: flat dark-jungle surfaces with a thin brass hairline */.v2body .light{
+  background:var(--bg-raise);
+  color:var(--text);
+}.v2body .section.light{
+  border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,224,194,.22),0 26px 64px rgba(0,0,0,.45);
+  border:1px solid rgba(255,224,194,.12);
+}.v2body .light .eyebrow{color:var(--cedar)}.v2body .light .lede,.v2body .light .muted,.v2body .light .sec-head p.sub{color:var(--text-dim)}.v2body .light .btn-ghost{color:var(--text);border-color:var(--line-strong)}.v2body .light .btn-ghost:hover{border-color:var(--cedar);background:rgba(255,224,194,.08)}.v2body .light .btn-solid{box-shadow:0 12px 30px rgba(0,0,0,.3)}.v2body .light .card{background:#2A2A2A;border-color:var(--line);box-shadow:var(--shadow)}.v2body .light .card:hover{border-color:rgba(255,224,194,.3);box-shadow:var(--shadow-deep)}.v2body .light .event-item .ev-meta,.v2body .light .event-item .ev-desc{color:var(--text-dim)}.v2body .light .date-block{background:var(--bg-deep);border-color:var(--line-strong);color:var(--text)}.v2body .light .link{color:var(--cedar)}.v2body .light .acc{border-bottom-color:var(--line-strong)}.v2body .light .acc-item{border-top-color:var(--line-strong)}.v2body .light .acc-btn:hover .acc-q{color:var(--cedar)}.v2body .light .acc-icon::before,.v2body .light .acc-icon::after{background:var(--cedar)}.v2body .light .acc-panel p{color:var(--text-dim)}.v2body .light .pastor-role{color:var(--cedar)}.v2body .light .pastor-card p{color:var(--text-dim)}.v2body .light .step{border-top-color:var(--line-strong)}.v2body .light .step .step-no{color:var(--cedar)}.v2body .light .step p{color:var(--text-dim)}.v2body .light .info-row{background:#2A2A2A}.v2body .light .info-ic{border-color:var(--line-strong);color:var(--cedar)}.v2body .light .info-row p{color:var(--text-dim)}.v2body .light .field label{color:var(--text-dim)}.v2body .light .field input,.v2body .light .field textarea{background:var(--bg-deep);color:var(--text);border-color:var(--line-strong)}.v2body .light .field input:focus,.v2body .light .field textarea:focus{border-color:var(--cedar);box-shadow:0 0 0 3px rgba(255,224,194,.16)}.v2body .light .form-success{border-color:rgba(255,224,194,.4);background:rgba(255,224,194,.08);color:var(--text)}.v2body .light .sermon-tile-body .series{color:var(--cedar)}.v2body .light .sermon-tile-body .meta{color:var(--text-dim)}.v2body .light .vision-block{border-left-color:var(--cedar)}.v2body .light .vision-block p{color:var(--text-dim)}.v2body .light :focus-visible{outline-color:var(--cedar)}.v2body .light .contact-lines{color:var(--text-dim)}.v2body .light .contact-lines strong{color:var(--text)}.v2body .light .contact-aside p{color:var(--text-dim)}.v2body .light .story-sig{color:var(--cedar)}.v2body .light .story-sig span{color:var(--text-dim)}.v2body .collage-panel.light{
+  position:relative;
+  background:var(--bg-raise);
+  border:1px solid rgba(255,224,194,.18);
+  box-shadow:inset 0 1px 0 rgba(255,224,194,.26),0 26px 64px rgba(0,0,0,.5);
+}
+
+/* ---------- Icon feature band (thin-line icons, hairline dividers) ---------- */.v2body .feature-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.v2body .feature-band .container{display:grid;grid-template-columns:repeat(2,1fr)}.v2body .feature{padding:clamp(30px,3.6vw,48px) clamp(14px,2vw,32px);text-align:center;position:relative}.v2body .feature + .feature::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:var(--line)}.v2body .feature svg{width:34px;height:34px;margin:0 auto 14px;color:var(--cedar)}.v2body .feature h3{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;margin-bottom:8px;line-height:1.6}.v2body .feature p{font-size:.88rem;color:var(--text-dim);max-width:24ch;margin-inline:auto}
+@media (max-width:900px){.v2body .feature-band .container{grid-template-columns:1fr 1fr}.v2body .feature + .feature::before{display:none}
+}
+
+/* ---------- Stat band ---------- */.v2body .stat-band{
+  background:var(--bg-raise);border:1px solid rgba(255,224,194,.14);
+  border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,224,194,.2),0 22px 56px rgba(0,0,0,.4);
+}.v2body .stat{padding:clamp(24px,2.8vw,38px) 12px;text-align:center;position:relative}.v2body .stat + .stat::before{content:"";position:absolute;left:0;top:26%;bottom:26%;width:1px;background:var(--line)}.v2body .stat .n{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.2vw,3rem);color:var(--cedar);line-height:1.05}.v2body .stat .l{font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--text-dim);margin-top:8px}
+@media (max-width:640px){.v2body .stat-band{grid-template-columns:1fr 1fr}}
+
+/* ---------- Ornament rule — ✦ — ---------- */
+/* GoldFlourish — •———◆———• , the app's chapter break */.v2body .orn-rule{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:var(--cedar);padding-block:clamp(14px,2vw,28px);
+}.v2body .orn-rule::before,.v2body .orn-rule::after{
+  content:"";height:1px;width:min(120px,16vw);
+  position:relative;
+}.v2body .orn-rule::before{background:linear-gradient(90deg,rgba(255,224,194,.12),rgba(255,224,194,.7))}.v2body .orn-rule::after{background:linear-gradient(90deg,rgba(255,224,194,.7),rgba(255,224,194,.12))}.v2body .orn-rule svg{
+  width:10px;height:10px;
+  fill:#FFE0C2;
+}.v2body .orn-bud{
+  width:3px;height:3px;border-radius:50%;
+  background:rgba(255,224,194,.65);flex:none;
+}
+
+/* ---------- Rotating stamp badge ---------- */.v2body .badge-rot{
+  position:absolute;right:-28px;top:-28px;width:112px;height:112px;z-index:4;
+  color:var(--cedar);animation:v2-spinSlow 28s linear infinite;
+}
+@keyframes v2-spinSlow{to{transform:rotate(360deg)}}
+@media (max-width:900px){.v2body .badge-rot{display:none}}
+@media (prefers-reduced-motion: reduce){.v2body .badge-rot{animation:none}}
+
+/* ---------- Opening title ---------- */.v2body .intro{
+  position:fixed;inset:0;z-index:260;
+  background:var(--bg-deep);
+  display:flex;align-items:center;justify-content:center;
+}.v2body .intro-inner{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}.v2body .intro-inner svg{width:64px;height:64px;color:var(--cedar)}.v2body .intro-name{
+  font-family:var(--serif);font-weight:500;max-width:none;
+  font-size:clamp(1.2rem,3vw,1.8rem);letter-spacing:.14em;text-transform:uppercase;
+}.v2body .intro-sub{font-size:.7rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim);max-width:none}
+
+/* ---------- Route wipe ---------- */.v2body .wipe{
+  position:fixed;left:0;right:0;top:-2%;bottom:-2%;z-index:240;pointer-events:none;
+  background:linear-gradient(180deg,var(--cedar) 0%,var(--bg-deep) 12%);
+  transform:translateY(103%);
+}
+
+/* ---------- Living media (video loops over their stills) ---------- */.v2body .hero-video,.v2body .cta-media video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+@media (prefers-reduced-motion: reduce){.v2body .hero-video,.v2body .cta-media video,.v2body .intro,.v2body .wipe{display:none}
+}
+
+/* ---------- Footer end-scene ---------- */.v2body .footer-end{
+  font-family:var(--serif);font-weight:500;line-height:1.05;
+  font-size:clamp(2.6rem,6.5vw,5.4rem);max-width:none;
+  margin-bottom:clamp(44px,6vw,80px);
+}.v2body .footer-end em{font-style:italic;color:var(--cedar)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){.v2body .ministry-grid{grid-template-columns:1fr 1fr}.v2body .pastor-grid,.v2body .sermon-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){.v2body .primary-nav,.v2body .nav-cta{display:none}.v2body .menu-btn{display:flex}.v2body .story-grid,.v2body .visit-grid,.v2body .contact-split{grid-template-columns:1fr}.v2body .sermon-card{grid-template-columns:1fr}.v2body .sermon-media{min-height:300px}.v2body .steps-grid{grid-template-columns:1fr}.v2body .podcast-card{grid-template-columns:1fr}.v2body .podcast-platforms{flex-direction:row;flex-wrap:wrap}.v2body .tl-row{grid-template-columns:minmax(96px,140px) 1fr}.v2body .visit-grid .photo{max-width:520px}.v2body .event-item{grid-template-columns:auto 1fr;grid-template-rows:auto auto}.v2body .event-item .btn{grid-column:1 / -1;justify-self:start}
+}
+@media (max-width:640px){.v2body{font-size:1rem}.v2body .pastor-grid,.v2body .sermon-grid,.v2body .ministry-grid{grid-template-columns:1fr}.v2body .ministry-card{aspect-ratio:4/3}.v2body .form-row{grid-template-columns:1fr}.v2body .ig-grid{grid-template-columns:1fr 1fr}.v2body .footer-grid{grid-template-columns:1fr 1fr;gap:36px}.v2body .tl-row{grid-template-columns:1fr;gap:12px}.v2body .hero-actions .btn{flex:1;min-width:200px}
+}
+@media (max-width:420px){.v2body .footer-grid{grid-template-columns:1fr}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){.v2body *,.v2body *::before,.v2body *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }.v2body [data-reveal]{opacity:1 !important;transform:none !important}.v2body .view.enter{opacity:1;transform:none}.v2body .page-hero .hero-media{top:0;bottom:0}.v2body .card:hover,.v2body .ministry-card:hover,.v2body .ig-tile:hover{transform:none}.v2body .mani-glow{animation:none}.v2body .hpin{min-height:0;display:block;padding-block:0}.v2body .htrack{width:auto;overflow-x:auto;flex-wrap:wrap}.v2body{scroll-behavior:auto}
+}
+
+/* ---- transplant shims (the only non-verbatim CSS) ---- */
+.v2body{
+  --sans:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --script:"Cormorant Garamond",Georgia,serif;
+}
+.v2body .story-sig,.v2body .cta-note{font-style:italic}  /* Pinyon was an upright script */
+.v2body{position:relative;z-index:1}                      /* above the host's dust canvas */
+/* the manifesto sits on the same flat field as the rest of the body: no starfield, no glow */
+.v2body .manifesto .heavens,.v2body .manifesto .mani-glow{display:none}
+/* the CTA band too: no deeper floor, no starfield - it sits on the body's own field */
+.v2body .cta-band{background:transparent}
+.v2body .cta-band .heavens{display:none}
+/* ministry cards are display only: no lift, no zoom, no pointer, nothing that reads as a link */
+.v2body .ministry-card:hover{transform:none;box-shadow:var(--shadow)}
+.v2body .ministry-card:hover img{transform:none}
+
+</style>
 </head>
 <body>
 
@@ -338,8 +1069,6 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       </nav>
     </div>
 
-    <p class="hero-whisper"><span class="serif">Who you are</span> in Christ<br>and <span class="serif">how to pray</span></p>
-
     <nav class="hero-nav" aria-label="Primary">
       <div class="grp">
         <a href="index.html">Home</a>
@@ -353,225 +1082,215 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     </nav>
 
     <h1 class="hero-title">
-      <span class="t-serif">Come home</span>
-      <span class="t-sans">TO THE HARVEST</span>
-      <span class="t-sub">A church in the fields of Wayne City, Illinois</span>
+      <span class="t-serif">Church of the</span>
+      <span class="t-sans">HARVEST</span>
+      <span class="t-sub">Established in 1989</span>
     </h1>
 
-    <div class="hero-name">
-      <span class="nm">Church of the <span class="serif">Harvest</span></span>
-      <span class="yr">1989</span>
-    </div>
-
-    <p class="hero-intro">We are a small church planted in 1989 to teach people who they are in Christ and how to pray. One service, one room, one long table. No pressure. Come as you are.</p>
-
     <span class="hero-scroll">Scroll to Explore</span>
+    <a class="hero-logo" href="index.html" aria-label="Church of the Harvest, home"><span class="hero-mark" aria-hidden="true"></span></a>
   </div>
 </header>
 
 <!-- ============ THE BAR (drops in once the hero has gone) ============ -->
-<div class="bar" id="bar" role="navigation" aria-label="Site">
+<div class="bar static" id="bar" role="navigation" aria-label="Site">
   <div class="bar-in">
-    <a class="bar-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
-    <div class="bar-nav">
+    <div class="bar-pill">
+      <nav class="bar-nav" aria-label="Primary">
       <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">Beliefs</a>
       <a href="visit.html">Visit</a>
       <a href="media.html">Media</a>
       <a href="jesus.html">Jesus</a>
+      </nav>
+      <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
     </div>
-    <a class="btn btn-line bar-cta" href="visit.html">
-      <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-    </a>
-    <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
-      <span class="rules" aria-hidden="true"><i></i><i></i></span>
-      <span>Menu</span>
-    </button>
   </div>
-  <span class="bar-rule" aria-hidden="true"></span>
 </div>
 
 <main id="main">
 
-<!-- ============ 1. THE MANIFESTO ============ -->
-<section class="l-manifesto" aria-label="Who we are">
-  <p class="l-statement" data-lit>Thirty-seven years on one road, in one room, teaching the same two things: <span class="serif">who you are in Christ,</span> and <span class="serif">how to pray.</span> Come and see whether it is true.</p>
-</section>
-
-<!-- ============ 2. THE STANDING PANEL ============
-     A dashboard on a church site is not KPIs. There is no funnel and no
-     uptime, and fabricating stat tiles would import the one visual language
-     that reads as untrustworthy. The honest version of "the state of things
-     at a glance" is: when is the next one, what time, where, and who to call.
-     It is information, so it is present at first paint and never animates in.
-     Only one value is computed, and the HTML under it is already true if the
-     script never runs. ==================================================== -->
-<section class="l-sec panel-sec" aria-labelledby="glance-h">
-  <div class="wrap">
-    <h2 class="vh" id="glance-h">The next gathering</h2>
-    <dl class="panel">
-      <div>
-        <dt>Next Gathering</dt>
-        <dd><time data-next-sunday>Sunday</time><small>One service, every week</small></dd>
-      </div>
-      <div>
-        <dt>It Begins</dt>
-        <dd>10:00 AM<small>About an hour, door to door</small></dd>
-      </div>
-      <div>
-        <dt>Where</dt>
-        <dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Church%20of%20the%20Harvest%2C%20110%20Industrial%20Drive%2C%20Wayne%20City%2C%20IL%2062895" target="_blank" rel="noopener">110 Industrial Drive</a><small>Wayne City, Illinois 62895</small></dd>
-      </div>
-      <div>
-        <dt>Ask Anything</dt>
-        <dd><a href="tel:+16188953229">(618) 895-3229</a><small>A real person answers</small></dd>
-      </div>
-    </dl>
-
-    <div class="glance-cta rv">
-      <p>Nothing about the morning is a surprise. It is all written down before you come.</p>
-      <a class="btn btn-gold" href="visit.html">
-        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-        <span class="arr" aria-hidden="true">&#8599;</span>
-      </a>
+<div class="v2body">
+<!-- Feature band -->
+  <!-- Manifesto — builds as you scroll -->
+  <section class="manifesto" aria-label="Jesus is the Way. Jesus is the Truth. Jesus is the Life.">
+    <div class="heavens" aria-hidden="true"></div>
+    <div class="mani-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="mani-line"><span class="w">Jesus</span> <span class="w">is</span> <span class="w">the</span> <em class="w">Way</em></p>
+      <p class="mani-line"><span class="w">Jesus</span> <span class="w">is</span> <span class="w">the</span> <em class="w">Truth</em></p>
+      <p class="mani-line"><span class="w">Jesus</span> <span class="w">is</span> <span class="w">the</span> <em class="w">Life</em></p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ 3. THE BEAT (the church's namesake verse) ============ -->
-<section class="l-beat" aria-label="The harvest">
-  <div class="wrap">
-    <div class="beat rv">
-      <span class="beat-rule" aria-hidden="true"></span>
-      <p class="beat-line">The harvest truly is plentiful,<br>but the laborers are few.</p>
-      <span class="beat-ref">Matthew 9:37</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 4. THREE THINGS WE KEEP DOING ============ -->
-<section class="l-cases-head">
-  <div class="wrap">
-    <div class="l-open rv">
-      <span class="l-chip">The Rhythm</span>
-      <h2 class="l-h2">Three things we <span class="serif">keep doing</span></h2>
-    </div>
-  </div>
-</section>
-
-<div class="cases">
-
-  <section class="case" aria-label="Gather: Sunday worship">
-    <span class="case-word" data-dir="ltr" aria-hidden="true">GATHER</span>
-    <div class="case-card rv">
-      <div class="case-frame">
-        <img src="./assets/worship.webp" alt="Hands raised in warm light during Sunday worship" loading="lazy" width="1200" height="800">
+  <!-- Our Story — layered collage -->
+  <section class="section collage-room" aria-labelledby="h-story">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Our story</p>
+        <h2 id="h-story">Who you are in <em>Christ.</em></h2>
       </div>
-      <div class="case-meta">
-        <span class="nm">Sunday <span class="serif">Worship</span></span>
-        <span class="chips">
-          <span class="chip">Songs</span><span class="chip">Scripture</span><span class="chip">About An Hour</span>
-        </span>
+      <div class="collage">
+        <figure class="photo collage-photo" data-inner data-speed="0.96">
+          <img src="./assets/v2/building.jpg" alt="Church of the Harvest building at golden hour — concrete facade with a tall slender cross" loading="lazy">
+          <figcaption class="photo-cap">110 Industrial Drive · Golden hour</figcaption>
+        </figure>
+        <div class="light collage-panel" data-lag="0.12" data-reveal>
+          <svg class="badge-rot" viewBox="0 0 112 112" aria-hidden="true">
+            <defs><path id="badge-circ" d="M56,56 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <circle cx="56" cy="56" r="31" fill="none" stroke="currentColor" stroke-width="1"/>
+            <text font-size="9.5" letter-spacing="2.6" fill="currentColor" font-family="Inter, sans-serif" font-weight="600">
+              <textPath href="#badge-circ">EST. 1989 · ALL WELCOME · WAYNE CITY, IL ·&#160;</textPath>
+            </text>
+          </svg>
+          <p>Church of the Harvest has been teaching people who they are in Christ — and how to pray — since 1989, when Bill &amp; Vicki Clark came home to Wayne City to start a church. We believe the Lord paid the price for us to have life abundantly, and to live in victory.</p>
+          <p style="margin-top:1em">In 2019, Laythan &amp; Kristin Musgrave stepped in as pastors. They did not start over. They took up the same message and the same plan the Clarks carried from the beginning: teach people who they are in Christ, and teach them how to pray.</p>
+          <p class="story-sig" style="margin-top:22px">Laythan &amp; Kristin Musgrave<span>Pastors</span></p>
+          <div style="margin-top:28px">
+            <a class="btn btn-ghost" href="about.html">Our Story &amp; Values <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <figure class="photo collage-float" data-speed="1.1">
+          <img src="./assets/v2/lobby.jpg" alt="Coffee and conversation in The Commons" loading="lazy">
+        </figure>
+      </div>
+      <div class="stat-band" style="margin-top:clamp(56px,8vw,110px)" data-reveal>
+        <div class="stat"><p class="n">1989</p><p class="l">Established</p></div>
+        <div class="stat"><p class="n">37</p><p class="l">Years in Wayne City</p></div>
+        <div class="stat"><p class="n">2019</p><p class="l">The Musgraves became pastors</p></div>
+        <div class="stat"><p class="n">10 AM</p><p class="l">Sunday worship</p></div>
       </div>
     </div>
   </section>
 
-  <section class="case" aria-label="Pray: prayer together">
-    <span class="case-word" data-dir="rtl" aria-hidden="true">PRAY</span>
-    <div class="case-card rv">
-      <div class="case-frame">
-        <img src="./assets/group.webp" alt="A circle of people praying together" loading="lazy" width="1200" height="800">
+  <div class="orn-rule" aria-hidden="true"><span class="orn-bud"></span><svg viewBox="0 0 12 12"><path d="M6 0 L8 4 L12 6 L8 8 L6 12 L4 8 L0 6 L4 4 Z"/></svg><span class="orn-bud"></span></div>
+
+  <!-- Current Sermon -->
+  <section class="section" aria-labelledby="h-sermon">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">This week's teaching</p>
+        <h2 id="h-sermon">This week's <em>teaching</em>.</h2>
       </div>
-      <div class="case-meta">
-        <span class="nm">Prayer <span class="serif">Together</span></span>
-        <span class="chips">
-          <span class="chip">Out Loud</span><span class="chip">In Quiet</span><span class="chip">Every Week</span>
-        </span>
+      <article class="sermon-card" data-rise>
+        <div class="sermon-media">
+          <img src="./assets/v2/sermon.jpg" alt="Teaching under warm stage light" loading="lazy">
+          <button class="play-btn" data-play aria-label="Watch the latest message on YouTube">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M0 0 L20 12 L0 24 Z"/></svg>
+          </button>
+        </div>
+        <div class="sermon-body">
+          <p class="sermon-series">Sunday Teaching</p>
+          <h3>The latest <em>message</em></h3>
+          <p class="sermon-meta">Pastor Laythan Musgrave · New messages every week</p>
+          <p>Missed a Sunday? Every message is on our YouTube channel — teaching straight from the Word on who you are in Christ, how to pray, and how to live in victory.</p>
+          <div class="sermon-actions">
+            <a class="btn btn-ghost" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">Watch on YouTube <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link" href="media.html">More ways to watch <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Follow along: social media -->
+  <section class="section light" aria-labelledby="h-social">
+    <div class="container">
+      <div class="sec-head split-head" data-reveal>
+        <div>
+          <p class="eyebrow">Follow along</p>
+          <h2 id="h-social">Find us <em>online</em>.</h2>
+        </div>
+        <p class="ev-meta" style="max-width:40ch">Messages, announcements, and life around Harvest, one tap away.</p>
+      </div>
+      <div class="event-list" data-reveal-group>
+        <article class="card event-item" data-reveal>
+          <p class="date-block"><span class="mo">Follow</span><span class="dy">FB</span></p>
+          <div>
+            <h3>Facebook</h3>
+            <p class="ev-meta">facebook.com/wccoth · Announcements, special services, and the week around here land here first</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Follow on Facebook <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card event-item" data-reveal>
+          <p class="date-block"><span class="mo">Watch</span><span class="dy">YT</span></p>
+          <div>
+            <h3>YouTube</h3>
+            <p class="ev-meta">@churchoftheharvesttoday4667 · Every Sunday message, posted after the service</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">Watch on YouTube <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="case" aria-label="Eat: the long table">
-    <span class="case-word" data-dir="ltr" aria-hidden="true">EAT</span>
-    <div class="case-card rv">
-      <div class="case-frame">
-        <img src="./assets/dinner.webp" alt="A long fellowship dinner table set in warm light" loading="lazy" width="1200" height="800">
+  <!-- Our Ministries — pinned horizontal flow -->
+  <section class="hwrap" aria-labelledby="h-min">
+    <div class="hpin">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="eyebrow">Our ministries</p>
+          <h2 id="h-min">Real people. Real growth. Real <em>impact</em>.</h2>
+        </div>
       </div>
-      <div class="case-meta">
-        <span class="nm">The Long <span class="serif">Table</span></span>
-        <span class="chips">
-          <span class="chip">Fellowship Dinners</span><span class="chip">All Welcome</span>
-        </span>
+      <div class="htrack">
+        <div class="ministry-card">
+          <img src="./assets/v2/kids.jpg" alt="Harvest Kids — children doing crafts in warm morning light" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Kids</h3><p>Little ones are part of the family</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/bonfire.jpg" alt="Youth and young adults around a bonfire at night" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Youth</h3><p>Invest in the next generation</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/worship-team.jpg" alt="Worship team silhouetted in warm amber stage light" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Worship</h3><p>Encounter God together</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/lobby.jpg" alt="People talking over coffee in the warm church lobby" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Groups</h3><p>Build lasting relationships</p></div>
+          </div>
+        </div>
+        <div class="ministry-card">
+          <img src="./assets/v2/wheat.jpg" alt="Golden wheat at sunset — the harvest we're named for" loading="lazy">
+          <div class="ministry-body">
+            <div><h3>Outreach</h3><p>Make a difference in Wayne City</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- CTA band -->
+  <section class="cta-band" aria-labelledby="h-cta">
+    <div class="heavens" aria-hidden="true"></div>
+    <div class="container cta-inner">
+      <div class="cta-copy">
+        <p class="eyebrow no-rule" data-reveal>Salvation Prayer</p>
+        <h2 id="h-cta" class="prayer-q" data-reveal style="--d:.08s">Have you ever made Jesus the Lord and Savior of your <em>life</em>?</h2>
+        <p class="lede" data-reveal style="--d:.16s">If not, pray this prayer and start a new life in Christ.</p>
+        <div class="prayer" data-reveal style="--d:.24s">
+          <p>Dear God,</p>
+          <p>I come to You in the Name of Jesus. I admit that I am not right with You, and I want to be right with You. I ask You to forgive me of all my sins. The Bible says if I confess with my mouth that “Jesus is Lord,” and believe in my heart that God raised Him from the dead, I will be saved (Rom. 10:9). I believe with my heart and I confess with my mouth that Jesus is the Lord and Savior of my life. Thank You for saving me!</p>
+          <p>In Jesus’ Name, I pray. Amen.</p>
+        </div>
+      </div>
+      <figure class="cta-art" data-reveal style="--d:.14s">
+        <img src="./assets/v2/cross-road.webp" alt="An oil painting of a lone figure bent under a heavy wooden cross, climbing a dark rocky hill as one shaft of gold light breaks through the clouds" loading="lazy">
+      </figure>
+    </div>
+  </section>
 </div>
-
-<!-- ============ 5. THE FINAL HOURS · the turning cross ============ -->
-<section class="cross" aria-labelledby="cross-h" data-cursor="Scroll to turn">
-  <div class="cross-inner">
-
-    <div class="cross-pin" aria-hidden="true">
-      <div class="cross-holder" id="crossHolder" data-frames="32" data-src="./assets/cross/f-">
-        <canvas class="cross-canvas" id="crossCanvas" width="520" height="520"></canvas>
-      </div>
-    </div>
-
-    <div class="cross-notes">
-      <article class="note l rv">
-        <span class="l-chip">The Passion</span>
-        <h2 class="l-h2" id="cross-h">The night He was <span class="serif">betrayed</span></h2>
-      </article>
-
-      <article class="note r rv">
-        <p>Fifteen moments, from a borrowed upper room to an empty tomb, in paint and in the words written down at the time. Most of it was written down centuries before it happened.</p>
-      </article>
-
-      <article class="note l rv">
-        <p class="note-close">There is no church on Industrial Drive without it.</p>
-        <a class="go" href="jesus.html">Walk through it <span class="arr" aria-hidden="true">&#8599;</span></a>
-      </article>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============ 6. THE FINALE ============ -->
-<section class="finale" aria-label="Come home to the harvest">
-  <div class="fin-stage">
-    <p class="fin-line">
-      <span class="fin-word">Come</span>
-      <span class="fin-word serif">home</span>
-      <span class="fin-word">to</span>
-      <span class="fin-word">the</span>
-      <span class="fin-word serif">harvest.</span>
-      <span class="fin-word">One</span>
-      <span class="fin-word">service,</span>
-      <span class="fin-word serif">one</span>
-      <span class="fin-word serif">long</span>
-      <span class="fin-word serif">table.</span>
-      <span class="fin-word">The</span>
-      <span class="fin-word">doors,</span>
-      <span class="fin-word">and</span>
-      <span class="fin-word">the</span>
-      <span class="fin-word">mornings,</span>
-      <span class="fin-word">are</span>
-      <span class="fin-word serif">open</span>
-      <span class="fin-word serif">to</span>
-      <span class="fin-word serif">you.</span>
-    </p>
-    <div class="fin-ctas">
-      <a class="btn btn-gold" href="visit.html">
-        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-        <span class="arr" aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="btn btn-line" href="media.html">
-        <span class="lbl"><i>Watch Sermons</i><i aria-hidden="true">Watch Sermons</i></span>
-      </a>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -614,6 +1333,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
           <li><a href="visit.html">Plan Your Visit</a></li>
           <li><a href="media.html">Media</a></li>
           <li><a href="jesus.html">The Final Hours</a></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h2 class="foot-h">Giving</h2>
+        <ul>
+          <li><a href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a></li>
+          <li><a href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a></li>
         </ul>
       </div>
     </div>
@@ -661,41 +1387,6 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   </div>
 </div>
 
-<aside aria-label="Ask a question">
-<button class="ask-open" type="button" aria-label="Ask a question about Sunday">
-  <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
-  <span>Ask A Question</span>
-</button>
-
-<div class="ask" role="dialog" aria-label="Ask the Harvest">
-  <div class="ask-head">
-    <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
-    <span class="ti"><b>The answering desk</b><span>Automated &middot; not a person</span></span>
-    <button class="ask-x" type="button">Close</button>
-  </div>
-  <div class="ask-log" role="log" aria-live="polite"></div>
-  <div class="ask-sug">
-    <button type="button">What time is the service?</button>
-    <button type="button">Where are you?</button>
-    <button type="button">What should I wear?</button>
-    <button type="button">What do you believe?</button>
-  </div>
-  <form class="ask-form">
-    <label class="vh" for="askq">Your question</label>
-    <textarea id="askq" rows="1" autocomplete="off" placeholder="Ask about Sunday morning"></textarea>
-    <button type="submit">Ask</button>
-  </form>
-  <p class="ask-note">Answers come from a short written list, not from a person. Anything it does not know, it hands you the phone number for.</p>
-</div>
-</aside>
-
-<div class="ret" aria-hidden="true"><i></i><b></b></div>
-
-<style>
-  .panel-sec{padding-top:clamp(48px,6vh,80px)}
-  .glance-cta{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;margin-top:clamp(30px,4vh,48px)}
-  .glance-cta p{font-size:16.5px;line-height:1.6;color:var(--on-field-dim);max-width:46ch}
-</style>
 
 <!-- ============ THE TURNING CROSS ============
      Scroll position drives which frame of the turntable is drawn, so the cross
@@ -703,184 +1394,128 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
      scroll -> frame index rather than a clock, there is no loop point to hide.
      Discrete frames rather than a scrubbed video: seeking a video on every
      scroll event stutters, decoded images do not. ========================= -->
-<script>
-(function(){
-  var holder = document.getElementById('crossHolder');
-  var canvas = document.getElementById('crossCanvas');
-  if (!holder || !canvas || !canvas.getContext) return;
-
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COUNT  = parseInt(holder.dataset.frames, 10) || 24;
-  var BASE   = holder.dataset.src;
-  /* alpha must stay on: the frames are keyed transparent and the field, its
-     dust and its tooth all show through. clearRect before every draw or the
-     frames stack on top of each other. */
-  var ctx    = canvas.getContext('2d');
-  var SIZE   = canvas.width;
-
-  var frames = new Array(COUNT);
-  var loaded = 0;
-  var current = -1;
-  var section = document.querySelector('.cross');
-
-  /* The frames ship OPAQUE on pure black, because a webp carrying an alpha
-     channel costs ~5x the bytes. So the key is done here instead, once per
-     frame at load: alpha = the brightest channel, gained up so the painted
-     subject goes solid and only its faint outer halo stays soft. */
-  function keyed(img){
-    var c = document.createElement('canvas');
-    c.width = c.height = SIZE;
-    var cx = c.getContext('2d', { willReadFrequently: true });
-    cx.drawImage(img, 0, 0, SIZE, SIZE);
-    var d = cx.getImageData(0, 0, SIZE, SIZE), p = d.data, i, m;
-    for (i = 0; i < p.length; i += 4){
-      m = p[i] > p[i + 1] ? p[i] : p[i + 1];
-      if (p[i + 2] > m) m = p[i + 2];
-      m *= 3;
-      p[i + 3] = m > 255 ? 255 : m;
-    }
-    cx.putImageData(d, 0, 0);
-    return c;
-  }
-
-  function draw(i){
-    if (i === current) return;
-    var f = frames[i];
-    if (!f) return;
-    current = i;
-    ctx.clearRect(0, 0, SIZE, SIZE);
-    ctx.drawImage(f, 0, 0, SIZE, SIZE);
-  }
-
-  /* how much rotation happens per unit of scroll. 1 spreads the full turn
-     across the whole pinned stretch, the slowest complete revolution
-     possible: any lower and the cross unpins mid-turn. */
-  var SPEED = 1;
-
-  function frameForScroll(){
-    if (!section) return 0;
-    var r = section.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var total = r.height - vh;
-    if (total <= 0) return 0;
-    var p = ((-r.top) / total) * SPEED;
-    p = p < 0 ? 0 : (p > 1 ? 1 : p);
-    return Math.min(COUNT - 1, Math.round(p * (COUNT - 1)));
-  }
-
-  var ticking = false;
-  function onScroll(){
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function(){
-      ticking = false;
-      draw(frameForScroll());
-    });
-  }
-
-  if (reduce){
-    var one = new Image();
-    one.onload = function(){ frames[0] = keyed(one); current = -1; draw(0); };
-    one.src = BASE + '00.webp';
-    return;
-  }
-
-  function load(idx){
-    var img = new Image();
-    img.decoding = 'async';
-    img.onload = function(){
-      frames[idx] = keyed(img);
-      loaded++;
-      if (idx === 0) { current = -1; draw(0); }
-      if (loaded === COUNT) { current = -1; draw(frameForScroll()); }
-    };
-    img.onerror = function(){ loaded++; };
-    img.src = BASE + (idx < 10 ? '0' + idx : idx) + '.webp';
-  }
-
-  /* THE FRAMES ARE NOT FETCHED ON PAGE LOAD.
-     Thirty-two frames is 1.15 MB, and the cross sits about six screens down.
-     Pulling all of it during the first paint made the home page 1.8 MB before
-     a visitor had scrolled anywhere, which is the wrong trade for a rural
-     congregation on a thin connection.
-
-     So frame 00 loads immediately, because it is what the canvas shows at
-     rest, and the other thirty-one wait until the section is roughly two
-     screens away. By the time the cross is on screen the set is in memory,
-     and the turn is never seen half-loaded. */
-  load(0);
-  var started = false;
-  function begin(){
-    if (started) return;
-    started = true;
-    for (var i = 1; i < COUNT; i++) load(i);
-  }
-
-  if ('IntersectionObserver' in window && section){
-    var io = new IntersectionObserver(function(entries){
-      if (entries[0].isIntersecting){ begin(); io.disconnect(); }
-    }, { rootMargin: '200% 0px' });
-    io.observe(section);
-  } else {
-    begin();
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-})();
-</script>
-
 <!-- ============ THE PIECES ONLY THIS PAGE HAS ============ -->
+<script src="./assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="./assets/vendor/gsap.min.js"></script>
+<script src="./assets/vendor/ScrollTrigger.min.js"></script>
 <script>
-(function(){
+(function () {
+  'use strict';
+  var root = document.querySelector('.v2body');
+  if (!root) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var slice = function(n){ return Array.prototype.slice.call(n); };
-  var words   = slice(document.querySelectorAll('.case-word'));
-  var finale  = document.querySelector('.finale');
-  var finWords= slice(document.querySelectorAll('.fin-word'));
-  var finCtas = document.querySelector('.fin-ctas');
+  function $(s, c) { return (c || root).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); }
 
-  if (reduce) {
-    finWords.forEach(function(w){ w.style.opacity = 1; w.style.transform = 'none'; });
-    if (finCtas) finCtas.classList.add('on');
-    return;
-  }
+  root.classList.add('v2-armed');   // arms [data-reveal] hiding; without JS nothing hides
 
-  var ticking = false;
-  function update(){
-    ticking = false;
-    var vh = window.innerHeight, vw = window.innerWidth;
-
-    /* the giant italic word drifts edge to edge as its section crosses */
-    words.forEach(function(w){
-      var r = w.parentElement.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) return;
-      var p = 1 - r.bottom / (vh + r.height);
-      var dir = w.dataset.dir === 'rtl' ? -1 : 1;
-      w.style.transform = 'translate(-50%,-50%) translateX(' + ((p - 0.5) * dir * vw * 1.1).toFixed(1) + 'px)';
+  /* reveal groups: stagger children */
+  $$('[data-reveal-group]').forEach(function (group) {
+    $$('[data-reveal]', group).forEach(function (el, i) {
+      if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (i * 0.08).toFixed(2) + 's');
     });
+  });
 
-    /* the pinned finale assembles word by word */
-    if (finale) {
-      var fr = finale.getBoundingClientRect();
-      var fp = Math.min(1, Math.max(0, -fr.top / (fr.height - vh)));
-      var n = finWords.length;
-      finWords.forEach(function(w, i){
-        var t = Math.min(1, Math.max(0, fp * (n + 3) - i));
-        w.style.opacity = (0.12 + 0.88 * t).toFixed(3);
-        w.style.transform = 'translateY(' + ((1 - t) * 14).toFixed(1) + 'px)';
+  /* IO reveals */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); }
       });
-      if (finCtas) finCtas.classList.toggle('on', fp > 0.9);
-    }
+    }, { threshold: 0.08, rootMargin: '0px 0px -3% 0px' });
+    $$('[data-reveal]').forEach(function (el) { io.observe(el); });
+  } else {
+    $$('[data-reveal]').forEach(function (el) { el.classList.add('revealed'); });
   }
-  window.addEventListener('scroll', function(){
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+
+  /* the play button goes to the real channel */
+  $$('[data-play]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      window.open('https://www.youtube.com/@churchoftheharvesttoday4667', '_blank', 'noopener');
+    });
+  });
+
+  var gsapReady = typeof window.gsap !== 'undefined' &&
+                  typeof window.ScrollTrigger !== 'undefined' && !reduce;
+  if (!gsapReady) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  var mm = gsap.matchMedia();
+
+  /* manifesto: pinned full-screen build on desktop, per-line scrub on small */
+  mm.add('(min-width: 768px)', function () {
+    var mani = $('.manifesto');
+    if (!mani) return;
+    var lines = $$('.mani-line', mani);
+    var mtl = gsap.timeline({
+      scrollTrigger: { trigger: mani, start: 'top top', end: '+=190%', pin: true, scrub: 1 }
+    });
+    lines.forEach(function (line, i) {
+      var words = $$('.w', line);
+      gsap.set(words, { opacity: 0.06, y: 46 });
+      mtl.to(words, { opacity: 1, y: 0, ease: 'none', duration: 1, stagger: 0.28 }, i * 1.05);
+    });
+    mtl.to({}, { duration: 0.55 });
+  });
+  mm.add('(max-width: 767px)', function () {
+    $$('.mani-line').forEach(function (line) {
+      gsap.fromTo($$('.w', line), { opacity: 0.08, y: 34 }, {
+        opacity: 1, y: 0, ease: 'none', stagger: 0.12,
+        scrollTrigger: { trigger: line, start: 'top 92%', end: 'top 48%', scrub: true }
+      });
+    });
+  });
+
+  /* photos drift inside their frames */
+  $$('.photo[data-inner] img').forEach(function (img) {
+    gsap.fromTo(img, { yPercent: -6, scale: 1.13 }, {
+      yPercent: 6, scale: 1.13, ease: 'none',
+      scrollTrigger: { trigger: img.closest('.photo'), start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+
+  /* feature cards rise and settle */
+  $$('[data-rise]').forEach(function (el) {
+    gsap.fromTo(el, { y: 70, scale: 0.955 }, {
+      y: 0, scale: 1, ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 45%', scrub: true }
+    });
+  });
+
+  /* photos develop from a mask as they enter */
+  $$('.photo, .player-frame, .ministry-card').forEach(function (el) {
+    gsap.fromTo(el, { clipPath: 'inset(12% 9% 12% 9% round 18px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 18px)', duration: 1.15, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+    });
+  });
+
+  /* CTA diorama settles from a gentle zoom */
+  $$('.cta-art img').forEach(function (media) {
+    gsap.fromTo(media, { scale: 1.08, y: 24 }, {
+      scale: 1, y: 0, ease: 'none',
+      scrollTrigger: { trigger: media.closest('.cta-band'), start: 'top bottom', end: 'center center', scrub: true }
+    });
+  });
+
+  /* ministries: pinned horizontal gallery (desktop) */
+  mm.add('(min-width: 900px)', function () {
+    var track = $('.htrack');
+    var wrap = $('.hwrap');
+    if (!track || !wrap) return;
+    gsap.to(track, {
+      x: function () { return -Math.max(0, track.scrollWidth - window.innerWidth + 48); },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: wrap, start: 'top top',
+        end: function () { return '+=' + Math.max(600, track.scrollWidth - window.innerWidth + 48); },
+        pin: true, scrub: 1, invalidateOnRefresh: true
+      }
+    });
+  });
+
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
 </script>
-
-<script src="./assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

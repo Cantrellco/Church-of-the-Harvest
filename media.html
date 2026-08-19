@@ -13,7 +13,7 @@
 setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove('js');},1800);})();
 </script>
 <title>Media · Church of the Harvest</title>
-<meta name="description" content="What Church of the Harvest teaches, and where to find it. The Final Hours, a scroll film of the Passion in fifteen paintings, and how to hear a message.">
+<meta name="description" content="Where to watch Sunday services, listen to the podcast, and follow Church of the Harvest online.">
 
 <!-- ===================================================================
      SHARE CARD + CRAWL METADATA
@@ -25,13 +25,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
      so this is a launch blocker rather than a nice-to-have.
      ================================================================= -->
 <link rel="canonical" href="/media.html">
-<meta name="theme-color" content="#120E09">
+<meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Church of the Harvest">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Media · Church of the Harvest">
-<meta property="og:description" content="What Church of the Harvest teaches, and where to find it. The Final Hours, a scroll film of the Passion in fifteen paintings, and how to hear a message.">
+<meta property="og:description" content="Where to watch Sunday services, listen to the podcast, and follow Church of the Harvest online.">
 <meta property="og:url" content="/media.html">
 <meta property="og:image" content="/assets/og/media.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,61 +39,56 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <meta property="og:image:alt" content="An oil-painted brass horn beside the words: everything there is to watch and hear">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Media · Church of the Harvest">
-<meta name="twitter:description" content="What Church of the Harvest teaches, and where to find it. The Final Hours, a scroll film of the Passion in fifteen paintings, and how to hear a message.">
+<meta name="twitter:description" content="Where to watch Sunday services, listen to the podcast, and follow Church of the Harvest online.">
 <meta name="twitter:image" content="/assets/og/media.jpg">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 <style>
-  /* ---- the featured piece ---- */
-  .feat{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,5vw,70px);align-items:center}
-  .feat-shot{border:1px solid var(--hair-light);border-radius:2px;padding:12px}
-  .feat-shot .veil{border-radius:2px}
-  .feat-shot img{width:100%;height:clamp(260px,32vw,420px);object-fit:cover;border-radius:2px}
-  .feat .kind{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-  .feat .kind i{width:34px;height:1px;background:var(--hair-gold);display:block;flex:none}
-  .feat h2{font-size:clamp(32px,3.8vw,50px);font-weight:200;letter-spacing:-.018em;line-height:1.06;color:var(--parchment)}
-  .feat h2 .serif{font-size:1.07em}
-  .feat p{margin-top:20px;max-width:48ch;font-size:16.5px;line-height:1.68;color:var(--on-field)}
-  .feat .meta{
-    display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;
-    font-size:12.5px;letter-spacing:.06em;color:var(--on-field-dim);
-    font-variant-numeric:tabular-nums lining;
+  /* ---- the three places ---- */
+  .places{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:clamp(32px,4vw,64px);
   }
-  .feat .meta span{display:flex;align-items:center;gap:9px}
-  .feat .meta span::before{content:"";width:4px;height:4px;background:var(--gold);flex:none}
-  .feat .btn{margin-top:clamp(28px,3.4vh,40px)}
-  @media (max-width:900px){.feat{grid-template-columns:1fr;gap:32px}}
-
-  /* ---- the plates ---- */
-  .plate-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vh,44px)}
-  .plate .car-slide figure{margin:0}
-  .plate .fr{overflow:hidden;border:1px solid var(--hair-light);border-radius:2px;padding:10px;background-color:transparent}
-  .plate img{
-    width:100%;height:clamp(200px,23vw,268px);object-fit:cover;border-radius:2px;
-    scale:1.001;transition:scale 640ms var(--e-out);
+  .place{
+    border-top:1px solid var(--hair-light);
+    padding-top:clamp(24px,3vh,34px);
   }
-  .plate .car-slide:hover img{scale:1.045}
-  .plate figcaption{display:flex;justify-content:space-between;gap:14px;margin-top:14px;align-items:baseline}
-  .plate .t{font-size:16.5px;font-weight:300;color:var(--parchment)}
-  .plate .t .serif{font-size:1.08em}
-  .plate .no{font-size:11.5px;letter-spacing:.18em;color:var(--gold);opacity:.8;font-variant-numeric:tabular-nums lining}
-  .car-slide[hidden]{display:none}
+  .place .kind{
+    display:flex;align-items:center;gap:12px;margin-bottom:20px;
+    font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);white-space:nowrap;
+  }
+  .place .kind i{width:28px;height:1px;background:var(--hair-gold);display:block;flex:none}
+  .place h2{
+    font-size:clamp(28px,2.8vw,38px);font-weight:200;letter-spacing:-.015em;line-height:1.1;
+    color:var(--parchment);
+  }
+  .place h2 .serif{font-size:1.08em}
+  .place p{margin-top:16px;max-width:38ch;font-size:16px;line-height:1.66;color:var(--on-field)}
+  .place .handle{
+    display:block;margin-top:12px;font-size:12.5px;letter-spacing:.06em;
+    color:var(--on-field-dim);font-variant-numeric:tabular-nums lining;
+  }
+  .place .go{margin-top:clamp(24px,3vh,32px)}
+  @media (max-width:860px){
+    .places{grid-template-columns:1fr;gap:clamp(36px,5vh,52px)}
+    .place p{max-width:48ch}
+  }
 
-  /* ---- how to hear it ---- */
-  .listen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px);align-items:start}
-  .listen .obj{height:clamp(96px,10vw,140px);width:auto;object-fit:contain;object-position:left center;opacity:.55;margin-bottom:clamp(22px,2.8vh,32px)}
-  .listen p{font-size:16.5px;line-height:1.68;color:var(--on-field);max-width:46ch}
-  .listen p+p{margin-top:14px}
-  @media (max-width:820px){.listen{grid-template-columns:1fr;gap:40px}}
-
-  .close-l{text-align:center;max-width:900px;margin:0 auto}
-  .close-l p{
+  /* ---- the one line at the end ---- */
+  .ask{text-align:center;max-width:760px;margin:0 auto}
+  .ask p{
     font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(28px,4.2vw,56px);line-height:1.2;color:var(--parchment);
+    font-size:clamp(24px,3.4vw,40px);line-height:1.25;color:var(--parchment);
   }
-  .close-l .btn{margin-top:clamp(34px,4.6vh,52px)}
+  .ask .tel{
+    display:inline-block;margin-top:18px;font-size:14px;letter-spacing:.06em;
+    color:var(--on-field);font-variant-numeric:tabular-nums lining;
+    transition:color calc(var(--t-micro)*2.1) var(--e-in);
+  }
+  .ask .tel:hover,.ask .tel:focus-visible{color:var(--gold);transition-duration:var(--t-micro);transition-timing-function:var(--e-out)}
 </style>
 </head>
 <body>
@@ -101,244 +96,77 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="tooth" aria-hidden="true"></div>
-<canvas class="field" id="field" aria-hidden="true"></canvas>
 
 <header class="bar static" id="bar" role="banner">
   <div class="bar-in">
-    <a class="bar-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
-    <nav class="bar-nav" aria-label="Primary">
+    <div class="bar-pill">
+      <nav class="bar-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html">Beliefs</a>
       <a href="visit.html">Visit</a>
       <a href="media.html" aria-current="page">Media</a>
       <a href="jesus.html">Jesus</a>
-    </nav>
-    <a class="btn btn-line bar-cta" href="visit.html">
-      <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-    </a>
-    <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
-      <span class="rules" aria-hidden="true"><i></i><i></i></span>
-      <span>Menu</span>
-    </button>
+      </nav>
+      <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
-  <span class="bar-rule" aria-hidden="true"></span>
 </header>
 
 <!-- ============ THE HERO ============ -->
 <main id="main">
 <section class="ph" aria-label="Page introduction">
-  <span class="ph-ghost" data-ghost="Media" aria-hidden="true"></span>
-  <img class="ph-obj" src="./assets/obj/o-horn.webp" alt="" width="680" height="644">
+  <span class="ph-ghost rv" data-ghost="Media" aria-hidden="true"></span>
+  <img class="ph-obj rv" style="--i:2" src="./assets/obj/o-horn.webp" alt="" width="680" height="644">
   <div class="wrap ph-in">
     <p class="eyebrow rv">Media</p>
     <h1 class="rv" style="--i:1">Everything there is<br>to <span class="serif">watch and hear</span></h1>
-    <p class="lead rv" style="--i:2">This page says exactly what exists and nothing more. There is one long piece, made here, that walks the last hours of Jesus in fifteen paintings. The rest is honest about being early.</p>
+    <p class="lead rv" style="--i:2">Sunday mornings are recorded and posted to YouTube, the podcast lives on the same channel, and the rest of the week is on Facebook. Three links, and that is the page.</p>
     <div class="orn rv" style="--i:3" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>
   </div>
 </section>
 
-<!-- ============ THE FEATURED PIECE ============ -->
-<section class="l-sec" aria-labelledby="feat-h">
+<!-- ============ THE THREE PLACES ============ -->
+<section class="l-sec" aria-label="Where to watch, listen, and follow">
   <div class="wrap">
-    <div class="feat">
-      <div class="feat-shot rv">
-        <div class="veil">
-          <img src="./assets/passion/14-dawn-lg.webp" alt="Oil painting of first light over an open tomb" loading="lazy" decoding="async" width="1400" height="788">
-        </div>
-      </div>
-      <div class="rv" style="--i:1">
-        <p class="kind"><i aria-hidden="true"></i>A Scroll Film &middot; One Minute</p>
-        <h2 id="feat-h">The Final <span class="serif">Hours</span></h2>
-        <p>Fifteen moments, from a borrowed upper room to an empty tomb, in paint and in the words that were written down at the time. It plays as you scroll, at whatever pace you scroll it, and it takes about a minute if you do not stop.</p>
-        <p>Made here for this site, scripted from a message on the Passion by Michael Koulianos.</p>
-        <div class="meta">
-          <span>Fifteen paintings</span>
-          <span>Scroll to play</span>
-          <span>No sound</span>
-        </div>
-        <a class="btn btn-gold" href="jesus.html">
-          <span class="lbl"><i>Walk Through It</i><i aria-hidden="true">Walk Through It</i></span>
-          <span class="arr" aria-hidden="true">&#8599;</span>
-        </a>
-      </div>
+    <div class="places">
+
+      <article class="place rv">
+        <p class="kind"><i aria-hidden="true"></i>Watch</p>
+        <h2>Sunday mornings <span class="serif">on YouTube</span></h2>
+        <p>The ten o'clock service is recorded and posted to the church's channel after the service, and the past years are there too, filed by year.</p>
+        <span class="handle">@churchoftheharvesttoday4667</span>
+        <a class="go" href="https://www.youtube.com/@churchoftheharvesttoday4667" target="_blank" rel="noopener">Open the channel <span class="arr" aria-hidden="true">&#8599;</span></a>
+      </article>
+
+      <article class="place rv" style="--i:1">
+        <p class="kind"><i aria-hidden="true"></i>Listen</p>
+        <h2>The <span class="serif">podcast</span></h2>
+        <p>The same Sunday messages, as a podcast on YouTube, for the drive to work or the kitchen table. Start it and let it run.</p>
+        <span class="handle">YouTube Podcasts</span>
+        <a class="go" href="https://www.youtube.com/@churchoftheharvesttoday4667/podcasts" target="_blank" rel="noopener">Listen to the podcast <span class="arr" aria-hidden="true">&#8599;</span></a>
+      </article>
+
+      <article class="place rv" style="--i:2">
+        <p class="kind"><i aria-hidden="true"></i>Follow</p>
+        <h2>The week <span class="serif">in between</span></h2>
+        <p>Announcements, photos, and whatever is happening between one Sunday and the next. A change of plans gets posted there first.</p>
+        <span class="handle">facebook.com/wccoth</span>
+        <a class="go" href="https://www.facebook.com/wccoth" target="_blank" rel="noopener">Follow on Facebook <span class="arr" aria-hidden="true">&#8599;</span></a>
+      </article>
+
     </div>
   </div>
 </section>
 
-<!-- ============ THE PLATES ============
-     A carousel over content that genuinely exists: the fifteen paintings the
-     Passion film is built from. The filter is over real acts of a real
-     sequence, not a year picker with one year in it. -->
-<section class="l-sec" aria-labelledby="plate-h">
+<!-- ============ THE ONE LINE ============ -->
+<section class="l-sec" aria-label="If you cannot find something">
   <div class="wrap">
-    <div class="plate-head rv">
-      <div>
-        <span class="l-chip">Painting By Painting</span>
-        <h2 class="l-h2" id="plate-h">The fifteen <span class="serif">plates</span></h2>
-      </div>
-
-      <div class="drop" id="act">
-        <button class="drop-btn" type="button" aria-labelledby="act-lab">
-          <span>
-            <span class="lab" id="act-lab">Show</span>
-            <span class="val">All fifteen</span>
-          </span>
-          <span class="cv" aria-hidden="true"></span>
-        </button>
-        <div class="drop-panel">
-          <ul>
-            <li><button class="drop-opt" type="button" data-value="all" aria-selected="true">All fifteen</button></li>
-            <li><button class="drop-opt" type="button" data-value="upper">The upper room</button></li>
-            <li><button class="drop-opt" type="button" data-value="night">The garden, and the night</button></li>
-            <li><button class="drop-opt" type="button" data-value="morning">The morning</button></li>
-            <li><button class="drop-opt" type="button" data-value="hill">The hill</button></li>
-            <li><button class="drop-opt" type="button" data-value="dawn">The tomb, and after</button></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="car plate rv" role="region" aria-label="The fifteen Passion paintings">
-      <ul class="car-track" id="plateTrack" data-cursor="Drag">
-        <li class="car-slide" data-act="upper"><figure><div class="fr"><img src="./assets/passion/w900/00-city.webp" alt="Oil painting of a city at dusk" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">City</span></span><span class="no">01</span></figcaption></figure></li>
-        <li class="car-slide" data-act="upper"><figure><div class="fr"><img src="./assets/passion/w900/01-table.webp" alt="Oil painting of a table laid in a borrowed upper room" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The Upper <span class="serif">Room</span></span><span class="no">02</span></figcaption></figure></li>
-        <li class="car-slide" data-act="night"><figure><div class="fr"><img src="./assets/passion/w900/02-garden.webp" alt="Oil painting of olive trees at night" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Garden</span></span><span class="no">03</span></figcaption></figure></li>
-        <li class="car-slide" data-act="night"><figure><div class="fr"><img src="./assets/passion/w900/03-torches.webp" alt="Oil painting of torches approaching through trees" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Torches</span></span><span class="no">04</span></figcaption></figure></li>
-        <li class="car-slide" data-act="night"><figure><div class="fr"><img src="./assets/passion/w900/04-stairs.webp" alt="Oil painting of stone stairs lit from above" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Stairs</span></span><span class="no">05</span></figcaption></figure></li>
-        <li class="car-slide" data-act="night"><figure><div class="fr"><img src="./assets/passion/w900/05-hall.webp" alt="Oil painting of an empty hall by lamplight" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Hall</span></span><span class="no">06</span></figcaption></figure></li>
-        <li class="car-slide" data-act="night"><figure><div class="fr"><img src="./assets/passion/w900/06-pit.webp" alt="Oil painting looking up out of a stone pit" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Pit</span></span><span class="no">07</span></figcaption></figure></li>
-        <li class="car-slide" data-act="morning"><figure><div class="fr"><img src="./assets/passion/w900/07-courtyard.webp" alt="Oil painting of an empty courtyard at first light" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Courtyard</span></span><span class="no">08</span></figcaption></figure></li>
-        <li class="car-slide" data-act="morning"><figure><div class="fr"><img src="./assets/passion/w900/08-crown.webp" alt="Oil painting of a woven ring of thorns" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Crown</span></span><span class="no">09</span></figcaption></figure></li>
-        <li class="car-slide" data-act="morning"><figure><div class="fr"><img src="./assets/passion/w900/09-behold.webp" alt="Oil painting of a balcony above a crowd" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">Behold the <span class="serif">Man</span></span><span class="no">10</span></figcaption></figure></li>
-        <li class="car-slide" data-act="hill"><figure><div class="fr"><img src="./assets/passion/w900/10-road.webp" alt="Oil painting of a road climbing out of a city" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Road</span></span><span class="no">11</span></figcaption></figure></li>
-        <li class="car-slide" data-act="hill"><figure><div class="fr"><img src="./assets/passion/w900/11-hill.webp" alt="Oil painting of three crosses on a distant hill" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Hill</span></span><span class="no">12</span></figcaption></figure></li>
-        <li class="car-slide" data-act="hill"><figure><div class="fr"><img src="./assets/passion/w900/12-darkness.webp" alt="Oil painting of a land under darkness at midday" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The Ninth <span class="serif">Hour</span></span><span class="no">13</span></figcaption></figure></li>
-        <li class="car-slide" data-act="dawn"><figure><div class="fr"><img src="./assets/passion/w900/13-tomb.webp" alt="Oil painting of a sealed tomb in a garden" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The <span class="serif">Tomb</span></span><span class="no">14</span></figcaption></figure></li>
-        <li class="car-slide" data-act="dawn"><figure><div class="fr"><img src="./assets/passion/w900/14-dawn.webp" alt="Oil painting of first light over an open tomb" loading="lazy" decoding="async" width="900" height="506"></div><figcaption><span class="t">The First <span class="serif">Day</span></span><span class="no">15</span></figcaption></figure></li>
-      </ul>
-      <div class="car-foot">
-        <div class="car-nav">
-          <button class="car-btn prev" type="button" aria-label="Previous"><span class="cv" aria-hidden="true"></span></button>
-          <button class="car-btn next" type="button" aria-label="Next"><span class="cv" aria-hidden="true"></span></button>
-        </div>
-        <span class="car-rail" aria-hidden="true"><span class="car-fill"></span></span>
-        <span class="car-count" aria-hidden="true"></span>
-      </div>
-      <p class="vh" role="status" id="plateStatus"></p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WHAT IS TAUGHT HERE ============ -->
-<section class="l-sec" aria-labelledby="teach-h">
-  <div class="wrap">
-    <div class="l-open left rv">
-      <span class="l-chip">The Subject</span>
-      <h2 class="l-h2" id="teach-h">What gets <span class="serif">taught</span></h2>
-      <p>Whatever a given Sunday is about, it is almost always downstream of one of these three. They are written out in full on the beliefs page.</p>
-    </div>
-
-    <ol class="rows rv" style="max-width:1020px">
-      <li class="row">
-        <a href="about.html#a-5">
-          <span class="n">01</span>
-          <span class="t">Who you are <span class="serif">in Christ</span></span>
-          <span class="m">2 Corinthians 5:17</span>
-        </a>
-      </li>
-      <li class="row">
-        <a href="about.html#a-7">
-          <span class="n">02</span>
-          <span class="t">How to <span class="serif">pray</span></span>
-          <span class="m">Luke 11:1-4</span>
-        </a>
-      </li>
-      <li class="row">
-        <a href="about.html#a-11">
-          <span class="n">03</span>
-          <span class="t">The <span class="serif">harvest</span>, and the few</span>
-          <span class="m">Matthew 9:37</span>
-        </a>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ THE ARCHIVE ============
-     An honest empty state rather than a grid of placeholder rectangles. The
-     archive is genuinely early, and saying so is better than pretending. -->
-<section class="l-sec" aria-labelledby="arch-h">
-  <div class="wrap">
-    <div class="l-open left rv">
-      <span class="l-chip">The Archive</span>
-      <h2 class="l-h2" id="arch-h">Sunday <span class="serif">recordings</span></h2>
-    </div>
-
-    <div class="empty rv">
-      <img class="obj" src="./assets/obj/o-chair.webp" alt="" loading="lazy" width="556" height="680">
-      <span class="mk" aria-hidden="true"></span>
-      <h3>The archive is <span class="serif">just beginning</span></h3>
-      <p>Sunday mornings are not posted here yet. Until they are, the honest answer is that the teaching happens in the room at ten o'clock, and you are welcome in it.</p>
-      <a class="go" href="visit.html">Come on Sunday instead <span class="arr" aria-hidden="true">&#8599;</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HOW TO HEAR IT ============ -->
-<section class="l-sec" aria-labelledby="listen-h">
-  <div class="wrap">
-    <div class="listen">
-      <div class="rv">
-        <img class="obj" src="./assets/obj/o-horn.webp" alt="" loading="lazy" width="680" height="644">
-        <h2 class="l-h2" id="listen-h" style="font-size:clamp(28px,3vw,40px)">How to hear <span class="serif">a message</span></h2>
-        <p>In the room, at 10:00 AM on a Sunday, at 110 Industrial Drive. That is the only place a message from this church is currently given.</p>
-        <p>If that is not possible for you, call and say so. Somebody will talk it through with you, and there is no charge and no catch in that offer.</p>
-      </div>
-      <div class="rv" style="--i:1">
-        <ol class="rows">
-          <li class="row">
-            <a href="tel:+16188953229">
-              <span class="n">01</span>
-              <span class="t">Call the <span class="serif">church</span></span>
-              <span class="m">(618) 895-3229</span>
-            </a>
-          </li>
-          <li class="row">
-            <a href="mailto:contactcoth@yahoo.com">
-              <span class="n">02</span>
-              <span class="t">Write to <span class="serif">us</span></span>
-              <span class="m">contactcoth@yahoo.com</span>
-            </a>
-          </li>
-          <li class="row">
-            <a href="jesus.html">
-              <span class="n">03</span>
-              <span class="t">Watch The Final <span class="serif">Hours</span></span>
-              <span class="m">On this site</span>
-            </a>
-          </li>
-          <li class="row">
-            <a href="https://www.youtube.com/watch?v=vYtY1vzM9Ts" target="_blank" rel="noopener">
-              <span class="n">04</span>
-              <span class="t">The message it was <span class="serif">drawn from</span></span>
-              <span class="m">Jesus Image &middot; opens elsewhere</span>
-            </a>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE CLOSE ============ -->
-<section class="l-sec" aria-label="Come and see">
-  <div class="wrap">
-    <div class="close-l rv">
-      <p>Some things are better seen than described.</p>
-      <a class="btn btn-gold" href="jesus.html">
-        <span class="lbl"><i>Walk Through It</i><i aria-hidden="true">Walk Through It</i></span>
-        <span class="arr" aria-hidden="true">&#8599;</span>
-      </a>
+    <div class="ask rv">
+      <p>If you are looking for something that is not here, call and ask.</p>
+      <a class="tel" href="tel:+16188953229">(618) 895-3229</a>
     </div>
   </div>
 </section>
@@ -385,6 +213,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
           <li><a href="jesus.html">The Final Hours</a></li>
         </ul>
       </div>
+      <div class="rv">
+        <h2 class="foot-h">Giving</h2>
+        <ul>
+          <li><a href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a></li>
+          <li><a href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a></li>
+        </ul>
+      </div>
     </div>
     <div class="foot-base">
       <span>Planted 1989 by Bill and Vicki Clark</span>
@@ -428,61 +263,6 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     </div>
   </div>
 </div>
-
-<aside aria-label="Ask a question">
-<button class="ask-open" type="button" aria-label="Ask a question about Sunday">
-  <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
-  <span>Ask A Question</span>
-</button>
-
-<div class="ask" role="dialog" aria-label="Ask the Harvest">
-  <div class="ask-head">
-    <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
-    <span class="ti"><b>The answering desk</b><span>Automated &middot; not a person</span></span>
-    <button class="ask-x" type="button">Close</button>
-  </div>
-  <div class="ask-log" role="log" aria-live="polite"></div>
-  <div class="ask-sug">
-    <button type="button">Are sermons online?</button>
-    <button type="button">What do you teach?</button>
-    <button type="button">What time is the service?</button>
-  </div>
-  <form class="ask-form">
-    <label class="vh" for="askq">Your question</label>
-    <textarea id="askq" rows="1" autocomplete="off" placeholder="Ask about Sunday morning"></textarea>
-    <button type="submit">Ask</button>
-  </form>
-  <p class="ask-note">Answers come from a short written list, not from a person. Anything it does not know, it hands you the phone number for.</p>
-</div>
-</aside>
-
-<div class="ret" aria-hidden="true"><i></i><b></b></div>
-
-<!-- the act filter. Hiding a slide rather than rebuilding the track keeps the
-     carousel's own scroll state valid, and the count in its footer re-syncs
-     off the visible set. -->
-<script>
-(function(){
-  var drop  = document.getElementById('act');
-  var track = document.getElementById('plateTrack');
-  var status= document.getElementById('plateStatus');
-  if (!drop || !track) return;
-  var slides = Array.prototype.slice.call(track.querySelectorAll('.car-slide'));
-
-  drop.addEventListener('pick', function(e){
-    var v = e.detail.value;
-    var shown = 0;
-    slides.forEach(function(s){
-      var on = (v === 'all' || s.dataset.act === v);
-      s.hidden = !on;
-      if (on) shown++;
-    });
-    track.scrollTo({ left: 0, behavior: 'auto' });
-    window.dispatchEvent(new Event('resize'));
-    if (status) status.textContent = shown + (shown === 1 ? ' painting' : ' paintings') + ' shown.';
-  });
-})();
-</script>
 
 <script src="./assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>

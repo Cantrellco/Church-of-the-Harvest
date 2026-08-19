@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- The authored HTML is the finished page. This class is what allows the
+     stylesheet to take things away in order to animate them back, so a
+     script failure, a crawler or Reader mode all get a complete document.
+     It must run before first paint, so it stays inline and stays here. -->
+<script>
+/* The stylesheet hides every reveal on the strength of this class, and
+   assets/site.js is what gives them back. Those two can fail apart: this
+   inline script always runs, an external file can 404 or throw. So the class
+   is taken straight back off if the reveal never happens, and the page is a
+   complete document either way. */
+(function(){var d=document.documentElement;d.className+=' js';
+setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove('js');},1800);})();
+</script>
+<title>Church of the Harvest · Wayne City, Illinois</title>
+<meta name="description" content="A church in the fields of Wayne City, Illinois, planted in 1989 to teach people who they are in Christ and how to pray. One service, Sundays at 10:00 AM.">
+
+<!-- ===================================================================
+     SHARE CARD + CRAWL METADATA
+
+     SITE_ORIGIN below is the one thing that must change at launch. Set it
+     to the real domain (no trailing slash) here and in every other page,
+     then re-check with a share-card debugger. Relative og:image URLs work
+     in Slack, Discord and iMessage but several crawlers require absolute,
+     so this is a launch blocker rather than a nice-to-have.
+     ================================================================= -->
+<link rel="canonical" href="/">
+<meta name="theme-color" content="#111111">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Church of the Harvest">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Church of the Harvest · Wayne City, Illinois">
+<meta property="og:description" content="A church in the fields of Wayne City, Illinois, planted in 1989 to teach people who they are in Christ and how to pray. One service, Sundays at 10:00 AM.">
+<meta property="og:url" content="/">
+<meta property="og:image" content="/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An oil painting of a storm sky breaking into light over wheat fields, with a small church on the horizon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Church of the Harvest · Wayne City, Illinois">
+<meta name="twitter:description" content="A church in the fields of Wayne City, Illinois, planted in 1989 to teach people who they are in Christ and how to pray. One service, Sundays at 10:00 AM.">
+<meta name="twitter:image" content="/assets/og/home.jpg">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
+<style>
+  /* =========================================================================
+     THE HERO — FROZEN
+     Everything in this block is locked: the painterly storm, its type, its
+     layout. To change the home page, edit below </header>, never in here.
+     ====================================================================== */
+  .hero{position:relative;min-height:100vh;height:100vh;overflow:hidden;color:var(--parchment)}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .hero-veil{position:absolute;inset:0;background:rgba(11,11,11,.30)}
+  .hero-inner{position:absolute;inset:0}
+  .hero-top{
+    position:absolute;top:0;left:0;right:0;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px clamp(20px,3vw,42px);font-size:14px;font-weight:400;letter-spacing:.02em;
+  }
+  .hero-top .grp{display:flex;gap:clamp(14px,2.4vw,34px)}
+  .hero-top a:hover{color:var(--gold)}
+  .hero-mark{
+    position:absolute;left:50%;transform:translateX(-50%);
+    font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:400;
+    font-size:22px;letter-spacing:.34em;text-indent:.34em;
+  }
+  .hero-nav{
+    position:absolute;top:43.5%;left:0;right:0;
+    display:flex;justify-content:space-between;
+    padding:0 clamp(20px,3vw,44px);font-size:15px;font-weight:400;
+  }
+  .hero-nav .grp{display:flex;gap:clamp(22px,3vw,56px)}
+  .hero-nav a{opacity:.92}
+  .hero-nav a:hover{color:var(--gold);opacity:1}
+  .hero-title{
+    position:absolute;top:33%;left:0;right:0;text-align:center;
+    transform:translateY(-14%);
+  }
+  .hero-title .t-serif{
+    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(64px,10.8vw,146px);line-height:.96;letter-spacing:.02em;
+  }
+  .hero-title .t-sans{
+    display:block;font-weight:200;letter-spacing:.09em;text-indent:.09em;
+    font-size:clamp(48px,8.2vw,118px);line-height:1.12;margin-top:.12em;
+  }
+  .hero-title .t-sub{display:block;margin-top:40px;font-size:clamp(17px,1.65vw,23px);font-weight:300;letter-spacing:.14em;text-indent:.14em}
+  .hero-scroll{
+    position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;opacity:.85;
+  }
+  /* Every block in here is absolutely positioned and full-bleed, so they lie on
+     top of one another: the title's box alone is 266px tall and runs edge to
+     edge, straight across the nav row, and being later in the source it was
+     eating every click on it. The two nav rows are lifted above the type, and
+     are themselves transparent to the pointer except at the links, so nothing
+     here blankets anything else. Type stays selectable. */
+  /* the church mark in gold, top left, centred on the floating pill's row (2026-08-19, owner request) */
+  .hero-logo{ /* design-law:allow icon-circle — owner asked for the mark ringed (2026-08-19) */
+    position:absolute;top:22px;left:clamp(26px,3.4vw,56px);z-index:2;
+    display:flex;align-items:center;justify-content:center;line-height:0;
+    width:100px;height:100px;border-radius:50%;
+    border:1px solid rgba(255,224,194,.62);background:rgba(11,11,11,.28);
+    transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
+  }
+  /* the mark is painted in the gold token: the webp is only the mask, the colour is --gold (2026-08-19, owner request) */
+  .hero-logo .hero-mark{
+    display:block;height:62px;aspect-ratio:164/320;opacity:.94;
+    background:var(--gold);
+    -webkit-mask:url(./assets/harvest-mark.webp) center/contain no-repeat;
+    mask:url(./assets/harvest-mark.webp) center/contain no-repeat;
+    transition:opacity calc(var(--t-micro)*2.1) var(--e-in);
+  }
+  .hero-logo:hover{border-color:var(--gold);transition-duration:var(--t-micro);transition-timing-function:var(--e-micro)}
+  .hero-logo:hover .hero-mark{opacity:1;transition:opacity var(--t-micro) var(--e-micro)}
+  @media (max-width:640px){
+    .hero-logo{top:16px;left:18px;width:78px;height:78px}
+    .hero-logo .hero-mark{height:48px}
+  }
+  .hero-top,.hero-nav{z-index:2;pointer-events:none}
+  .hero-top a,.hero-top .hero-mark,.hero-nav a{pointer-events:auto}
+  @media (max-width:980px){
+    .hero-nav{display:none}
+    .hero-scroll{display:none}
+    .hero-title{top:38%}
+    .hero-top .grp.left{display:none}
+  }
+
+  /* =========================================================================
+     THE BODY
+     Six sections and then the footer. The home page is a lobby: it answers
+     who we are, when to come, what we keep doing, and who this is all about,
+     and then it gets out of the way. Every other fact lives on the page that
+     owns it.
+     ====================================================================== */
+
+  /* ---- the manifesto: one screen, one sentence ---- */
+  .l-manifesto{
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(88px,12vh,150px) clamp(20px,6vw,80px);
+  }
+  .l-statement{
+    max-width:min(760px,92vw);text-align:center;color:var(--parchment);
+    font-weight:200;font-size:clamp(23px,3.1vw,40px);line-height:1.34;letter-spacing:-.012em;
+  }
+  .l-statement .serif{font-size:1.08em}
+  .lw{display:inline-block;opacity:.13;transform:translateY(10px);will-change:opacity,transform}
+
+  /* ---- the beat: type standing where a picture used to hang ---- */
+  .l-beat{padding:clamp(76px,10vh,132px) 0}
+  .beat{max-width:min(900px,92vw);margin:0 auto;text-align:center}
+  .beat-rule{display:block;width:52px;height:1px;background:rgba(255,224,194,.5);margin:0 auto clamp(32px,4.5vh,52px)}
+  .beat-line{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(30px,4.6vw,62px);line-height:1.16;letter-spacing:-.01em;color:var(--parchment);
+  }
+  .beat-ref{
+    display:block;margin-top:clamp(26px,3.6vh,40px);
+    font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,224,194,.86);
+  }
+
+  /* ---- the cases: a giant italic word drifting behind a framed photo ---- */
+  .cases{padding:2vh 0 3vh}
+  .case{
+    position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;padding:4vh 0;
+  }
+  .case-word{
+    position:absolute;top:50%;left:50%;z-index:1;white-space:nowrap;
+    transform:translate(-50%,-50%);
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
+    font-size:clamp(150px,30vw,470px);line-height:1;color:var(--parchment);
+    letter-spacing:-.02em;will-change:transform;user-select:none;pointer-events:none;
+  }
+  .case-card{position:relative;z-index:2;width:min(640px,86vw)}
+  .case-frame{border:1px solid var(--hair-light);padding:12px;border-radius:2px;overflow:hidden}
+  /* these sources carry cool stage light; the sepia runs deep enough to kill
+     every trace of blue, per the field's strictly warm rule */
+  .case-frame img{
+    width:100%;height:min(58vh,460px);object-fit:cover;border-radius:2px;
+    filter:sepia(.72) saturate(.8) contrast(1.04);
+    transition:transform 1.5s var(--e-out),filter var(--t-slow) var(--e-out);
+  }
+  .case-card:hover .case-frame img{transform:scale(1.04);filter:sepia(.6) saturate(.9) contrast(1.05)}
+  .case-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+  .case-meta .nm{font-size:22px;font-weight:300;letter-spacing:.01em;color:var(--parchment)}
+  .case-meta .nm .serif{font-size:1.1em}
+  .case-meta .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--hair-light);border-radius:2px;padding:8px 14px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:rgba(238,238,238,.85);
+  }
+  .l-cases-head{padding:clamp(64px,8vh,104px) 0 0}
+
+  /* ---- the turning cross ----
+     The pin and the notes occupy the SAME grid cell, so they overlap. The
+     notes give the cell its height; the pin sticks inside it and stays
+     centred while the notes ride past. No JS drives the pinning. */
+  .cross{padding:clamp(40px,6vh,90px) 0}
+  .cross-inner{display:grid;grid-template-columns:100%}
+  .cross-pin,.cross-notes{grid-area:1 / 1}
+  .cross-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  /* The frames carry a real alpha channel: the background is genuinely
+     transparent, not painted to match the field. So the dust, the tooth and
+     the field itself all show through and around the cross, and there is
+     nothing to keep in sync if --black ever changes.
+     Never put mix-blend-mode in here: position:sticky on .cross-pin creates a
+     stacking context, so it would isolate and silently do nothing. */
+  .cross-holder{position:relative;width:min(46vw,520px);line-height:0}
+  .cross-canvas{width:100%;height:auto;display:block}
+  .cross-notes{
+    display:flex;flex-direction:column;position:relative;z-index:2;
+    padding:0 clamp(20px,4vw,56px);
+    /* trailing runway: without it the cell ends before the last note has
+       finished crossing, and the cross unpins early and slides away */
+    padding-bottom:30vh;
+  }
+  .note{width:min(360px,38vw);min-height:72vh;display:flex;flex-direction:column;justify-content:center}
+  .note.l{margin-right:auto;text-align:left}
+  .note.r{margin-left:auto;text-align:left}
+  .note .l-chip{align-self:flex-start;margin-bottom:22px}
+  .note .l-h2{font-size:clamp(30px,3.2vw,44px)}
+  .note p{font-size:16.5px;line-height:1.68;color:var(--on-field)}
+  .note-close{color:var(--parchment)}
+  .note .go{align-self:flex-start;margin-top:30px}
+  @media (max-width:900px){
+    .cross-inner{display:block}
+    .cross-pin{position:static;height:auto;margin-bottom:clamp(30px,6vh,60px)}
+    .cross-holder{width:min(78vw,420px);margin:0 auto}
+    .note{width:100%;min-height:0;padding:clamp(26px,5vh,48px) 0}
+  }
+
+  /* ---- the finale: the sentence assembles as the screen holds ---- */
+  .finale{position:relative;height:130vh;color:var(--ivory)}
+  .fin-stage{
+    position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:0 6vw;overflow:hidden;
+  }
+  .fin-line{max-width:1000px;font-weight:200;font-size:clamp(30px,4.6vw,62px);line-height:1.28;letter-spacing:-.01em;color:var(--parchment)}
+  .fin-word{display:inline-block;opacity:.12;will-change:opacity,transform;transform:translateY(14px)}
+  .fin-word.serif{font-size:1.12em}
+  .fin-ctas{
+    margin-top:56px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;
+    opacity:0;transform:translateY(20px);
+    transition:opacity var(--t-slow) var(--e-out),transform var(--t-slow) var(--e-out);
+  }
+  .fin-ctas.on{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .lw,.fin-word{opacity:1 !important;transform:none !important}
+    .fin-ctas{opacity:1;transform:none}
+    .case-word{transform:translate(-50%,-50%) !important}
+  }
+</style>
+
+<!-- Structured data. Every value is a fact already stated on this site: no
+     coordinates, because they are not known and a wrong map pin is worse than
+     none. Add "geo" and "hasMap" once the real ones are confirmed. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "name": "Church of the Harvest",
+  "description": "A church in Wayne City, Illinois, planted in 1989 to teach people who they are in Christ and how to pray.",
+  "foundingDate": "1989",
+  "founder": [
+    { "@type": "Person", "name": "Bill Clark" },
+    { "@type": "Person", "name": "Vicki Clark" }
+  ],
+  "employee": [
+    { "@type": "Person", "name": "Laythan Musgrave", "jobTitle": "Pastor" },
+    { "@type": "Person", "name": "Kristin Musgrave", "jobTitle": "Pastor" }
+  ],
+  "telephone": "+1-618-895-3229",
+  "email": "contactcoth@yahoo.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "110 Industrial Drive",
+    "addressLocality": "Wayne City",
+    "addressRegion": "IL",
+    "postalCode": "62895",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Sunday",
+    "opens": "10:00",
+    "closes": "11:00"
+  }],
+  "event": {
+    "@type": "Event",
+    "name": "Sunday Worship",
+    "description": "One service, about an hour. Songs, teaching and prayer.",
+    "eventSchedule": {
+      "@type": "Schedule",
+      "byDay": "https://schema.org/Sunday",
+      "startTime": "10:00",
+      "repeatFrequency": "P1W"
+    },
+    "location": {
+      "@type": "Place",
+      "name": "Church of the Harvest",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "110 Industrial Drive",
+        "addressLocality": "Wayne City",
+        "addressRegion": "IL",
+        "postalCode": "62895",
+        "addressCountry": "US"
+      }
+    },
+    "isAccessibleForFree": true
+  }
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ THE CONTINUOUS FIELD (fixed, behind everything) ============ -->
+<div class="tooth" aria-hidden="true"></div>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+
+<!-- ============ THE HERO — FROZEN ============ -->
+<header class="hero" id="home">
+  <img class="hero-img" src="./assets/painterly.webp" alt="Oil painting of a storm sky breaking into light over golden wheat fields, a small white church on the horizon">
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+
+    <div class="hero-top">
+      <nav class="grp left" aria-label="Quick links">
+        <a href="visit.html">Sundays 10:00 AM</a>
+        <a href="visit.html">Wayne City, IL</a>
+      </nav>
+      <span class="hero-mark">COTH</span>
+      <nav class="grp" aria-label="Contact links">
+        <a href="visit.html">Visit</a>
+        <a href="mailto:contactcoth@yahoo.com">Contact</a>
+      </nav>
+    </div>
+
+    <nav class="hero-nav" aria-label="Primary">
+      <div class="grp">
+        <a href="index.html">Home</a>
+        <a href="about.html">Beliefs</a>
+        <a href="visit.html">Visit</a>
+      </div>
+      <div class="grp">
+        <a href="media.html">Media</a>
+        <a href="jesus.html">Jesus</a>
+      </div>
+    </nav>
+
+    <h1 class="hero-title">
+      <span class="t-serif">Church of the</span>
+      <span class="t-sans">HARVEST</span>
+      <span class="t-sub">Established in 1989</span>
+    </h1>
+
+    <span class="hero-scroll">Scroll to Explore</span>
+    <a class="hero-logo" href="index.html" aria-label="Church of the Harvest, home"><span class="hero-mark" aria-hidden="true"></span></a>
+  </div>
+</header>
+
+<!-- ============ THE BAR (drops in once the hero has gone) ============ -->
+<div class="bar static" id="bar" role="navigation" aria-label="Site">
+  <div class="bar-in">
+    <div class="bar-pill">
+      <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">Beliefs</a>
+      <a href="visit.html">Visit</a>
+      <a href="media.html">Media</a>
+      <a href="jesus.html">Jesus</a>
+      </nav>
+      <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ 1. THE MANIFESTO ============ -->
+<section class="l-manifesto" aria-label="Who we are">
+  <p class="l-statement" data-lit>Thirty-seven years on one road, in one room, teaching the same two things: <span class="serif">who you are in Christ,</span> and <span class="serif">how to pray.</span> Come and see whether it is true.</p>
+</section>
+
+<!-- ============ 2. THE STANDING PANEL ============
+     A dashboard on a church site is not KPIs. There is no funnel and no
+     uptime, and fabricating stat tiles would import the one visual language
+     that reads as untrustworthy. The honest version of "the state of things
+     at a glance" is: when is the next one, what time, where, and who to call.
+     It is information, so it is present at first paint and never animates in.
+     Only one value is computed, and the HTML under it is already true if the
+     script never runs. ==================================================== -->
+<section class="l-sec panel-sec" aria-labelledby="glance-h">
+  <div class="wrap">
+    <h2 class="vh" id="glance-h">The next gathering</h2>
+    <dl class="panel">
+      <div>
+        <dt>Next Gathering</dt>
+        <dd><time data-next-sunday>Sunday</time><small>One service, every week</small></dd>
+      </div>
+      <div>
+        <dt>It Begins</dt>
+        <dd>10:00 AM<small>About an hour, door to door</small></dd>
+      </div>
+      <div>
+        <dt>Where</dt>
+        <dd><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Church%20of%20the%20Harvest%2C%20110%20Industrial%20Drive%2C%20Wayne%20City%2C%20IL%2062895" target="_blank" rel="noopener">110 Industrial Drive</a><small>Wayne City, Illinois 62895</small></dd>
+      </div>
+      <div>
+        <dt>Ask Anything</dt>
+        <dd><a href="tel:+16188953229">(618) 895-3229</a><small>A real person answers</small></dd>
+      </div>
+    </dl>
+
+    <div class="glance-cta rv">
+      <p>Nothing about the morning is a surprise. It is all written down before you come.</p>
+      <a class="btn btn-gold" href="visit.html">
+        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
+        <span class="arr" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. THE BEAT (the church's namesake verse) ============ -->
+<section class="l-beat" aria-label="The harvest">
+  <div class="wrap">
+    <div class="beat rv">
+      <span class="beat-rule" aria-hidden="true"></span>
+      <p class="beat-line">The harvest truly is plentiful,<br>but the laborers are few.</p>
+      <span class="beat-ref">Matthew 9:37</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. THREE THINGS WE KEEP DOING ============ -->
+<section class="l-cases-head">
+  <div class="wrap">
+    <div class="l-open rv">
+      <span class="l-chip">The Rhythm</span>
+      <h2 class="l-h2">Three things we <span class="serif">keep doing</span></h2>
+    </div>
+  </div>
+</section>
+
+<div class="cases">
+
+  <section class="case" aria-label="Gather: Sunday worship">
+    <span class="case-word" data-dir="ltr" aria-hidden="true">GATHER</span>
+    <div class="case-card rv">
+      <div class="case-frame">
+        <img src="./assets/worship.webp" alt="Hands raised in warm light during Sunday worship" loading="lazy" width="1200" height="800">
+      </div>
+      <div class="case-meta">
+        <span class="nm">Sunday <span class="serif">Worship</span></span>
+        <span class="chips">
+          <span class="chip">Songs</span><span class="chip">Scripture</span><span class="chip">About An Hour</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" aria-label="Pray: prayer together">
+    <span class="case-word" data-dir="rtl" aria-hidden="true">PRAY</span>
+    <div class="case-card rv">
+      <div class="case-frame">
+        <img src="./assets/group.webp" alt="A circle of people praying together" loading="lazy" width="1200" height="800">
+      </div>
+      <div class="case-meta">
+        <span class="nm">Prayer <span class="serif">Together</span></span>
+        <span class="chips">
+          <span class="chip">Out Loud</span><span class="chip">In Quiet</span><span class="chip">Every Week</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" aria-label="Eat: the long table">
+    <span class="case-word" data-dir="ltr" aria-hidden="true">EAT</span>
+    <div class="case-card rv">
+      <div class="case-frame">
+        <img src="./assets/dinner.webp" alt="A long fellowship dinner table set in warm light" loading="lazy" width="1200" height="800">
+      </div>
+      <div class="case-meta">
+        <span class="nm">The Long <span class="serif">Table</span></span>
+        <span class="chips">
+          <span class="chip">Fellowship Dinners</span><span class="chip">All Welcome</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ 5. THE FINAL HOURS · the turning cross ============ -->
+<section class="cross" aria-labelledby="cross-h" data-cursor="Scroll to turn">
+  <div class="cross-inner">
+
+    <div class="cross-pin" aria-hidden="true">
+      <div class="cross-holder" id="crossHolder" data-frames="32" data-src="./assets/cross/f-">
+        <canvas class="cross-canvas" id="crossCanvas" width="520" height="520"></canvas>
+      </div>
+    </div>
+
+    <div class="cross-notes">
+      <article class="note l rv">
+        <span class="l-chip">The Passion</span>
+        <h2 class="l-h2" id="cross-h">The night He was <span class="serif">betrayed</span></h2>
+      </article>
+
+      <article class="note r rv">
+        <p>Fifteen moments, from a borrowed upper room to an empty tomb, in paint and in the words written down at the time. Most of it was written down centuries before it happened.</p>
+      </article>
+
+      <article class="note l rv">
+        <p class="note-close">There is no church on Industrial Drive without it.</p>
+        <a class="go" href="jesus.html">Walk through it <span class="arr" aria-hidden="true">&#8599;</span></a>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 6. THE FINALE ============ -->
+<section class="finale" aria-label="Come home to the harvest">
+  <div class="fin-stage">
+    <p class="fin-line">
+      <span class="fin-word">Come</span>
+      <span class="fin-word serif">home</span>
+      <span class="fin-word">to</span>
+      <span class="fin-word">the</span>
+      <span class="fin-word serif">harvest.</span>
+      <span class="fin-word">One</span>
+      <span class="fin-word">service,</span>
+      <span class="fin-word serif">one</span>
+      <span class="fin-word serif">long</span>
+      <span class="fin-word serif">table.</span>
+      <span class="fin-word">The</span>
+      <span class="fin-word">doors,</span>
+      <span class="fin-word">and</span>
+      <span class="fin-word">the</span>
+      <span class="fin-word">mornings,</span>
+      <span class="fin-word">are</span>
+      <span class="fin-word serif">open</span>
+      <span class="fin-word serif">to</span>
+      <span class="fin-word serif">you.</span>
+    </p>
+    <div class="fin-ctas">
+      <a class="btn btn-gold" href="visit.html">
+        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
+        <span class="arr" aria-hidden="true">&#8599;</span>
+      </a>
+      <a class="btn btn-line" href="media.html">
+        <span class="lbl"><i>Watch Sermons</i><i aria-hidden="true">Watch Sermons</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ THE FOOTER (the one place the field ends) ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="lead rv">A church in the fields of southern Illinois, teaching people who they are in Christ and how to pray. The door is open and the coffee is on before the first song.</p>
+      <a class="btn btn-ink rv" href="visit.html">
+        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
+        <span class="arr" aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+    <div class="foot-name rv" aria-hidden="true">
+      <span class="l1">Church of the</span>
+      <span class="l2">Harvest</span>
+      <img class="foot-obj" src="./assets/obj/o-wheat.webp" alt="" loading="lazy" width="613" height="680">
+    </div>
+    <div class="foot-cols">
+      <div class="rv">
+        <h2 class="foot-h">Visit Us</h2>
+        <ul>
+          <li>110 Industrial Drive</li>
+          <li>Wayne City, IL 62895</li>
+          <li>Sundays &middot; 10:00 AM &middot; One service</li>
+        </ul>
+      </div>
+      <div class="rv rv2">
+        <h2 class="foot-h">Reach Us</h2>
+        <ul>
+          <li><a href="tel:+16188953229">(618) 895-3229</a></li>
+          <li><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></li>
+        </ul>
+      </div>
+      <div class="rv rv3">
+        <h2 class="foot-h">Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">What We Believe</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="jesus.html">The Final Hours</a></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h2 class="foot-h">Giving</h2>
+        <ul>
+          <li><a href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a></li>
+          <li><a href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Planted 1989 by Bill and Vicki Clark</span>
+      <span>&copy; 2026 Church of the Harvest, Wayne City, Illinois</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SITE CHROME ============ -->
+<div class="nav" id="nav">
+  <div class="nav-top">
+    <div class="bar-in">
+      <a class="bar-mark" href="index.html">COTH</a>
+      <button class="bar-burger" type="button" data-nav-close aria-label="Close menu">
+        <span>Close</span>
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-body">
+    <div class="nav-grid">
+      <nav aria-label="All pages">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page"><span class="n">01</span><span class="w"><b>Home</b><em>Home</em></span></a></li>
+          <li><a href="about.html"><span class="n">02</span><span class="w"><b>Beliefs</b><em>Beliefs</em></span></a></li>
+          <li><a href="visit.html"><span class="n">03</span><span class="w"><b>Visit</b><em>Visit</em></span></a></li>
+          <li><a href="media.html"><span class="n">04</span><span class="w"><b>Media</b><em>Media</em></span></a></li>
+          <li><a href="jesus.html"><span class="n">05</span><span class="w"><b>Jesus</b><em>Jesus</em></span></a></li>
+        </ul>
+      </nav>
+      <div class="nav-side">
+        <div>
+          <h2 class="foot-h">Sunday</h2>
+          <p>10:00 AM, one service<br>110 Industrial Drive<br>Wayne City, Illinois 62895</p>
+        </div>
+        <div>
+          <h2 class="foot-h">Reach Us</h2>
+          <p><a href="tel:+16188953229">(618) 895-3229</a><br><a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a></p>
+        </div>
+        <img class="nav-obj" src="./assets/obj/o-lamp.webp" alt="" loading="lazy" width="680" height="680">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<style>
+  .panel-sec{padding-top:clamp(48px,6vh,80px)}
+  .glance-cta{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;margin-top:clamp(30px,4vh,48px)}
+  .glance-cta p{font-size:16.5px;line-height:1.6;color:var(--on-field-dim);max-width:46ch}
+</style>
+
+<!-- ============ THE TURNING CROSS ============
+     Scroll position drives which frame of the turntable is drawn, so the cross
+     turns as you scroll and turns back as you scroll up. Because the mapping is
+     scroll -> frame index rather than a clock, there is no loop point to hide.
+     Discrete frames rather than a scrubbed video: seeking a video on every
+     scroll event stutters, decoded images do not. ========================= -->
+<script>
+(function(){
+  var holder = document.getElementById('crossHolder');
+  var canvas = document.getElementById('crossCanvas');
+  if (!holder || !canvas || !canvas.getContext) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COUNT  = parseInt(holder.dataset.frames, 10) || 24;
+  var BASE   = holder.dataset.src;
+  /* alpha must stay on: the frames are keyed transparent and the field, its
+     dust and its tooth all show through. clearRect before every draw or the
+     frames stack on top of each other. */
+  var ctx    = canvas.getContext('2d');
+  var SIZE   = canvas.width;
+
+  var frames = new Array(COUNT);
+  var loaded = 0;
+  var current = -1;
+  var section = document.querySelector('.cross');
+
+  /* The frames ship OPAQUE on pure black, because a webp carrying an alpha
+     channel costs ~5x the bytes. So the key is done here instead, once per
+     frame at load: alpha = the brightest channel, gained up so the painted
+     subject goes solid and only its faint outer halo stays soft. */
+  function keyed(img){
+    var c = document.createElement('canvas');
+    c.width = c.height = SIZE;
+    var cx = c.getContext('2d', { willReadFrequently: true });
+    cx.drawImage(img, 0, 0, SIZE, SIZE);
+    var d = cx.getImageData(0, 0, SIZE, SIZE), p = d.data, i, m;
+    for (i = 0; i < p.length; i += 4){
+      m = p[i] > p[i + 1] ? p[i] : p[i + 1];
+      if (p[i + 2] > m) m = p[i + 2];
+      m *= 3;
+      p[i + 3] = m > 255 ? 255 : m;
+    }
+    cx.putImageData(d, 0, 0);
+    return c;
+  }
+
+  function draw(i){
+    if (i === current) return;
+    var f = frames[i];
+    if (!f) return;
+    current = i;
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    ctx.drawImage(f, 0, 0, SIZE, SIZE);
+  }
+
+  /* how much rotation happens per unit of scroll. 1 spreads the full turn
+     across the whole pinned stretch, the slowest complete revolution
+     possible: any lower and the cross unpins mid-turn. */
+  var SPEED = 1;
+
+  function frameForScroll(){
+    if (!section) return 0;
+    var r = section.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var total = r.height - vh;
+    if (total <= 0) return 0;
+    var p = ((-r.top) / total) * SPEED;
+    p = p < 0 ? 0 : (p > 1 ? 1 : p);
+    return Math.min(COUNT - 1, Math.round(p * (COUNT - 1)));
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      ticking = false;
+      draw(frameForScroll());
+    });
+  }
+
+  if (reduce){
+    var one = new Image();
+    one.onload = function(){ frames[0] = keyed(one); current = -1; draw(0); };
+    one.src = BASE + '00.webp';
+    return;
+  }
+
+  function load(idx){
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function(){
+      frames[idx] = keyed(img);
+      loaded++;
+      if (idx === 0) { current = -1; draw(0); }
+      if (loaded === COUNT) { current = -1; draw(frameForScroll()); }
+    };
+    img.onerror = function(){ loaded++; };
+    img.src = BASE + (idx < 10 ? '0' + idx : idx) + '.webp';
+  }
+
+  /* THE FRAMES ARE NOT FETCHED ON PAGE LOAD.
+     Thirty-two frames is 1.15 MB, and the cross sits about six screens down.
+     Pulling all of it during the first paint made the home page 1.8 MB before
+     a visitor had scrolled anywhere, which is the wrong trade for a rural
+     congregation on a thin connection.
+
+     So frame 00 loads immediately, because it is what the canvas shows at
+     rest, and the other thirty-one wait until the section is roughly two
+     screens away. By the time the cross is on screen the set is in memory,
+     and the turn is never seen half-loaded. */
+  load(0);
+  var started = false;
+  function begin(){
+    if (started) return;
+    started = true;
+    for (var i = 1; i < COUNT; i++) load(i);
+  }
+
+  if ('IntersectionObserver' in window && section){
+    var io = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting){ begin(); io.disconnect(); }
+    }, { rootMargin: '200% 0px' });
+    io.observe(section);
+  } else {
+    begin();
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+})();
+</script>
+
+<!-- ============ THE PIECES ONLY THIS PAGE HAS ============ -->
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slice = function(n){ return Array.prototype.slice.call(n); };
+  var words   = slice(document.querySelectorAll('.case-word'));
+  var finale  = document.querySelector('.finale');
+  var finWords= slice(document.querySelectorAll('.fin-word'));
+  var finCtas = document.querySelector('.fin-ctas');
+
+  if (reduce) {
+    finWords.forEach(function(w){ w.style.opacity = 1; w.style.transform = 'none'; });
+    if (finCtas) finCtas.classList.add('on');
+    return;
+  }
+
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight, vw = window.innerWidth;
+
+    /* the giant italic word drifts edge to edge as its section crosses */
+    words.forEach(function(w){
+      var r = w.parentElement.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      var p = 1 - r.bottom / (vh + r.height);
+      var dir = w.dataset.dir === 'rtl' ? -1 : 1;
+      w.style.transform = 'translate(-50%,-50%) translateX(' + ((p - 0.5) * dir * vw * 1.1).toFixed(1) + 'px)';
+    });
+
+    /* the pinned finale assembles word by word */
+    if (finale) {
+      var fr = finale.getBoundingClientRect();
+      var fp = Math.min(1, Math.max(0, -fr.top / (fr.height - vh)));
+      var n = finWords.length;
+      finWords.forEach(function(w, i){
+        var t = Math.min(1, Math.max(0, fp * (n + 3) - i));
+        w.style.opacity = (0.12 + 0.88 * t).toFixed(3);
+        w.style.transform = 'translateY(' + ((1 - t) * 14).toFixed(1) + 'px)';
+      });
+      if (finCtas) finCtas.classList.toggle('on', fp > 0.9);
+    }
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<script src="./assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

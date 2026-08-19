@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/design-law-guard.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Checking design laws"
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/facts-guard.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Checking the facts"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -91,9 +91,10 @@
     var dust = [];
     var COUNT = 190;
 
-    var GOLD = [201, 169, 106];
-    var IVORY = [242, 234, 217];
-    var AMBER = [176, 132, 72];
+    /* Caffeine: primary, foreground, light secondary */
+    var GOLD = [255, 224, 194];
+    var IVORY = [238, 238, 238];
+    var AMBER = [255, 223, 181];
 
     /* the shaft: high and left of centre, tilted like the break in the hero */
     var LX = 0.32, LY = -0.14, ANG = 0.19, SPREAD = 0.25;
@@ -329,32 +330,27 @@
   });
 
   /* =======================================================================
-     THE RETICLE
-     The native cursor is never hidden: system pointer size, high-contrast
-     pointers and pointer trails all matter for this audience, and a second
-     visible pointer would simply look broken. So the companion is not a
-     pointer. It is a highlight, and it only exists over a target.
-
-     The pointer is tracked at all times regardless, because the field's dust
-     is stirred by it whether or not anything is drawn.
+     THE POINTER
+     There is no cursor companion: the native cursor is the only pointer on
+     this site. The pointer is still tracked, because the home field's dust
+     is stirred by it. The rAF loop stops once the pointer settles, because a
+     permanently running one is a measurable battery cost.
      ==================================================================== */
-  safe('reticle', function () {
+  safe('pointer', function () {
     if (coarse) return;
-    var ret = $('.ret');
-    var mx = -300, my = -300, rx = -300, ry = -300, px = -300, py = -300;
-    var HALF = 60;                       /* ms to close half the remaining gap */
+    if (!$('#field')) return;
+    var mx = -300, my = -300, px = -300, py = -300;
     var lastT = 0, idle = 0, running = false, shown = false;
 
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       mx = e.clientX; my = e.clientY;
-      if (!shown) { shown = true; rx = mx; ry = my; px = mx; py = my; }
+      if (!shown) { shown = true; px = mx; py = my; }
       idle = 0;
       if (!running) { running = true; lastT = 0; window.requestAnimationFrame(frame); }
     }, { passive: true });
 
     document.addEventListener('pointerleave', function () {
-      document.body.classList.remove('ret-on', 'ret-lg', 'ret-press');
       shown = false;
       if (COTH.unstir) COTH.unstir();
     });
@@ -362,11 +358,6 @@
     function frame(now) {
       var dt = lastT ? Math.min(33, now - lastT) : 16;
       lastT = now;
-      var k = reduce ? 1 : 1 - Math.pow(2, -dt / HALF);
-      rx += (mx - rx) * k;
-      ry += (my - ry) * k;
-
-      if (ret) ret.style.translate = rx.toFixed(1) + 'px ' + ry.toFixed(1) + 'px';
 
       if (shown && COTH.stir) {
         var sx = mx - px, sy = my - py;
@@ -374,30 +365,10 @@
         COTH.stir(mx, my, Math.sqrt(sx * sx + sy * sy));
       }
 
-      /* a permanently running rAF is a measurable battery cost, so it stops
-         once the pointer has settled and restarts on the next move */
       idle += dt;
-      if (Math.abs(mx - rx) < 0.05 && Math.abs(my - ry) < 0.05 && idle > 220) { running = false; return; }
+      if (idle > 220) { running = false; return; }
       window.requestAnimationFrame(frame);
     }
-
-    if (!ret || reduce) return;
-
-    /* state is read off whatever is under the pointer, so it keeps working
-       for anything added to the page later */
-    var LAB = ret.querySelector('b');
-    document.addEventListener('pointerover', function (e) {
-      var t = e.target;
-      if (!t || !t.closest) return;
-      var big = t.closest('[data-cursor]');
-      var link = t.closest('a[href],button:not([disabled]),summary,[role="option"],input,textarea,select,label');
-      var b = document.body.classList;
-      b.toggle('ret-on', !!(big || link));
-      b.toggle('ret-lg', !!big);
-      if (big && LAB) LAB.textContent = big.dataset.cursor;
-    }, { passive: true });
-    document.addEventListener('pointerdown', function () { document.body.classList.add('ret-press'); });
-    document.addEventListener('pointerup', function () { document.body.classList.remove('ret-press'); });
   });
 
   /* =======================================================================
@@ -697,159 +668,6 @@
     }, { passive: true });
     window.addEventListener('resize', update);
     update();
-  });
-
-  /* =======================================================================
-     ASK — the answering desk
-     An answering desk, not an oracle. Every reply is written by hand from
-     what this site already says. When a question is not in the set it says
-     so and hands over the phone number rather than guessing, because a
-     church that invents an answer about its own beliefs has done real harm.
-     ==================================================================== */
-  safe('ask', function () {
-    var ask = $('.ask');
-    if (!ask) return;
-    var opener = $('.ask-open');
-    var log = $('.ask-log', ask);
-    var form = $('.ask-form', ask);
-    var input = $('textarea', form);
-    var sug = $('.ask-sug', ask);
-    var closeBtn = $('.ask-x', ask);
-    var greeted = false, lastFocus = null;
-
-    var PHONE = '<a href="tel:+16188953229">(618) 895-3229</a>';
-    var MAIL = '<a href="mailto:contactcoth@yahoo.com">contactcoth@yahoo.com</a>';
-
-    /* Every answer is a fact already on this site. Nothing here is inferred,
-       and nothing about doctrine is paraphrased: those questions are sent to
-       the page that owns the wording. */
-    var BOOK = [
-      { k: ['when', 'time', 'what time', 'service', 'start', 'sunday', 'schedule', 'hours', 'morning', 'begin'],
-        lead: 'One service, Sundays at 10:00 AM.',
-        a: 'It runs about an hour, and the doors are open well before it starts. <a href="visit.html">The visit page</a> walks through the whole morning in advance.' },
-      { k: ['where', 'address', 'located', 'location', 'directions', 'find', 'map', 'street', 'wayne', 'drive'],
-        lead: '110 Industrial Drive, Wayne City, Illinois.',
-        a: 'Parking sits right beside the doors. <a href="visit.html">The visit page</a> has the map link and everything else you would want before driving out.' },
-      { k: ['wear', 'dress', 'clothes', 'dress code', 'formal', 'suit', 'jeans', 'tie'],
-        lead: 'Whatever you already own.',
-        a: 'Some wear a tie, most do not, and nobody is counting.' },
-      { k: ['long', 'how long', 'length', 'over', 'end', 'finish', 'hour'],
-        lead: 'About an hour, door to door.',
-        a: 'People stay and talk afterward for as long as they like, and leaving straight away is just as fine.' },
-      { k: ['first', 'first time', 'new', 'never', 'visitor', 'expect', 'what happens', 'nervous', 'alone'],
-        lead: 'Nobody will single you out.',
-        a: 'Someone will say hello and point you toward a seat and the coffee. No clipboard, no microphone, and no standing up to be introduced. <a href="visit.html">Your first Sunday</a> has the whole hour written out.' },
-      { k: ['believe', 'belief', 'beliefs', 'doctrine', 'faith', 'statement', 'teach', 'denomination', 'theology', 'bible', 'scripture'],
-        lead: 'There is a page for that, in the church’s own words.',
-        a: 'I will not paraphrase it. <a href="about.html">What we believe</a> sets it out article by article, with the scripture each one rests on.' },
-      { k: ['pastor', 'who', 'leader', 'leads', 'clark', 'founded', 'started', 'history', 'planted', '1989', 'bill', 'vicki'],
-        lead: 'Bill and Vicki Clark planted this church in 1989.',
-        a: 'Thirty-seven years later it is still one service in one room. <a href="about.html">The beliefs page</a> tells the rest of it.' },
-      { k: ['sermon', 'sermons', 'listen', 'watch', 'video', 'audio', 'online', 'stream', 'recording', 'podcast', 'media', 'message'],
-        lead: 'Teaching lives on the media page.',
-        a: 'It is an honest archive rather than a large one. <a href="media.html">Have a look.</a>' },
-      { k: ['pray', 'prayer', 'praying', 'pray for me', 'request', 'need prayer'],
-        lead: 'We would count that a privilege.',
-        a: 'Call ' + PHONE + ' or write to ' + MAIL + ' and it will be prayed over. Teaching people how to pray is half of why this church exists.' },
-      { k: ['coffee', 'food', 'eat', 'meal', 'dinner', 'table', 'lunch', 'potluck', 'fellowship'],
-        lead: 'The coffee is on before the first song.',
-        a: 'Fellowship dinners happen at the long table afterward, and everyone is welcome at it.' },
-      { k: ['contact', 'phone', 'call', 'email', 'reach', 'number', 'talk', 'speak'],
-        lead: 'A real person answers both of these.',
-        a: 'Call ' + PHONE + ' or write to ' + MAIL + '.' },
-      { k: ['jesus', 'cross', 'passion', 'easter', 'good friday', 'crucifixion', 'resurrection'],
-        lead: 'There is a page for that alone.',
-        a: '<a href="jesus.html">The Final Hours</a> walks His last hours in fifteen paintings.' },
-      { k: ['kid', 'kids', 'child', 'children', 'nursery', 'youth', 'family', 'baby', 'toddler'],
-        lead: 'Children are welcome in the service with you.',
-        a: 'For anything more specific than that, call ' + PHONE + ' and ask. You will get a straight answer rather than a guess from me.' },
-      { k: ['accessible', 'accessibility', 'wheelchair', 'step', 'stairs', 'ramp', 'mobility', 'hearing'],
-        lead: 'Best to ask before you drive out.',
-        a: 'Call ' + PHONE + ' and someone will tell you exactly what the building is like, rather than me guessing at it.' },
-      { k: ['give', 'giving', 'tithe', 'donate', 'offering', 'money'],
-        lead: 'Nothing is asked of a visitor.',
-        a: 'There is no giving page on this site, and no one will hand you an envelope on your first morning. If you want to know more, ask on a Sunday.' }
-    ];
-
-    var FALLBACK = {
-      lead: 'I do not have an answer for that one.',
-      a: 'It is not written down anywhere on this site and I would rather not guess. Call ' + PHONE + ' or write to ' + MAIL + ' and someone here will tell you properly.'
-    };
-
-    function bubble(cls, html, who) {
-      var d = document.createElement('div');
-      d.className = 'msg ' + cls;
-      d.innerHTML = (who ? '<span class="vh">' + who + '</span>' : '') + html;
-      log.appendChild(d);
-      log.scrollTop = log.scrollHeight;
-      return d;
-    }
-
-    function answer(q) {
-      var s = ' ' + q.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ') + ' ';
-      var best = null, bestScore = 0;
-      BOOK.forEach(function (e) {
-        var score = 0;
-        e.k.forEach(function (k) {
-          if (s.indexOf(' ' + k + ' ') > -1) score += k.indexOf(' ') > -1 ? 4 : 2;
-          else if (s.indexOf(k) > -1) score += 1;
-        });
-        if (score > bestScore) { bestScore = score; best = e; }
-      });
-      return (bestScore >= 2 && best) ? best : FALLBACK;
-    }
-
-    function send(q) {
-      q = (q || '').trim();
-      if (!q) return;
-      bubble('you', q.replace(/[<>]/g, ''), 'You asked: ');
-      if (sug) sug.hidden = true;
-      var wait = bubble('wait', '<i></i><i></i><i></i>');
-      window.setTimeout(function () {
-        wait.remove();
-        var r = answer(q);
-        bubble('them', '<span class="op">' + r.lead + '</span>' + r.a, 'Automated answer: ');
-      }, reduce ? 40 : 420);
-    }
-
-    function open() {
-      lastFocus = document.activeElement;
-      ask.classList.add('on');
-      ask.setAttribute('aria-hidden', 'false');
-      if (opener) opener.hidden = true;
-      if (!greeted) {
-        greeted = true;
-        bubble('them', '<span class="op">Ask me anything about Sunday morning here.</span>I answer from a short written list, so if a thing is not on this site I will say so and give you the number rather than invent it.', 'Automated answer: ');
-      }
-      window.setTimeout(function () { if (input) input.focus(); }, 240);
-    }
-    function close() {
-      ask.classList.remove('on');
-      ask.setAttribute('aria-hidden', 'true');
-      if (opener) opener.hidden = false;
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-      else if (opener) opener.focus();
-    }
-
-    ask.setAttribute('aria-hidden', 'true');
-    if (opener) opener.addEventListener('click', open);
-    if (closeBtn) closeBtn.addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && ask.classList.contains('on')) { e.preventDefault(); close(); }
-    });
-    if (form) {
-      form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); input.value = ''; input.style.height = ''; });
-    }
-    if (input) {
-      input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }
-      });
-      input.addEventListener('input', function () {
-        input.style.height = 'auto';
-        input.style.height = Math.min(120, input.scrollHeight) + 'px';
-      });
-    }
-    if (sug) $$('button', sug).forEach(function (b) { b.addEventListener('click', function () { send(b.textContent.trim()); }); });
   });
 
 })();

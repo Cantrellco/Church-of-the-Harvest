@@ -48,29 +48,30 @@
 /* ---------------------------------------------------------------- tokens */
 :root{
   /* ground and ink */
-  --black:#120E09;          /* the field, a warm umber near-black */
-  --black-deep:#0B0908;     /* the Passion page's darker ground */
-  --parchment:#F2EAD9;      /* 16.1:1 on the field */
-  --parchment-dim:#EDE5D4;
-  --ivory:#E9DFCB;          /* 14.6:1 */
-  --gold:#C9A96A;           /* 8.6:1 */
-  --gold-lit:#D8BC85;
-  --gold-deep:#8A6D3E;      /* large gold text on parchment only */
-  --gold-label:#6E5530;     /* 12px gold on parchment needs this for AA */
-  --ink:#1C1712;
-  --ink-soft:#4A4034;
+  --black:#111111;          /* the field. Caffeine `background`, a neutral near-black */
+  --black-deep:#0B0B0B;     /* the Passion page's darker ground (derived: the field stepped down; Caffeine has no deeper ground) */
+  --surface:#191919;        /* Caffeine `card`: the opaque bar and any raised plane */
+  --parchment:#EEEEEE;      /* Caffeine `foreground`. The brightest text. 16.3:1 on the field */
+  --cream:#FFE0C2;          /* Caffeine `primary` used as a surface: the footer, the single light break */
+  --ivory:#EEEEEE;          /* body text; Caffeine draws body and headline in one ink, weight does the work */
+  --gold:#FFE0C2;           /* Caffeine `primary`, the accent. 15.0:1 on the field */
+  --gold-lit:#FFF0DF;       /* hover (derived: primary raised to L.965) */
+  --gold-deep:#644A40;      /* Caffeine light `primary`: large accent text on the cream footer, 6.4:1 */
+  --gold-label:#582D1D;     /* Caffeine light `secondary-foreground`: 12px labels on cream, 9.2:1 */
+  --ink:#111111;            /* text on cream */
+  --ink-soft:#393028;       /* Caffeine `secondary`, 10.3:1 on cream */
 
   /* hairlines */
-  --hair-dark:rgba(28,23,18,.22);
-  --hair-light:rgba(233,223,203,.16);
-  --hair-gold:rgba(201,169,106,.34);
+  --hair-dark:rgba(17,17,17,.22);
+  --hair-light:rgba(238,238,238,.16);
+  --hair-gold:rgba(255,224,194,.34);
 
-  /* The dim floor. Ivory at .62 alpha over the field measures 6.1:1 and
-     passes AA; .4 measures 3.18:1 and does not. No readable text on this
+  /* The dim floor. Ivory at .62 alpha over the field measures 6.7:1 and
+     passes AA; .4 measures 3.4:1 and does not. No readable text on this
      site may sit below .62, and that is why this is a token. */
   --dim:.62;
-  --on-field:rgba(233,223,203,.82);
-  --on-field-dim:rgba(233,223,203,.62);
+  --on-field:rgba(238,238,238,.82);
+  --on-field-dim:rgba(238,238,238,.62);
 
   /* --- five curves, each with one job -----------------------------------
      Quint, not expo: expo front-loads ~90% of its travel into the first
@@ -86,7 +87,7 @@
   --t-tap:90ms;      /* :active press */
   --t-micro:140ms;   /* hover-in: colour, border, a few px of travel */
   --t-ui:260ms;      /* dropdown, accordion, a message arriving */
-  --t-panel:460ms;   /* nav overlay, the ask panel */
+  --t-panel:460ms;   /* nav overlay */
   --t-nav:520ms;     /* the cross-document view transition */
   --t-veil:700ms;    /* one half of the curtain */
   --t-rise:820ms;    /* section reveal, editorial line rise */
@@ -140,7 +141,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,
 .skip{
   position:fixed;left:12px;top:12px;z-index:100;
   padding:14px 22px;border-radius:2px;
-  background:var(--gold);color:#1C1712;
+  background:var(--gold);color:var(--ink);
   font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
   /* parked off-screen by transform, not by `top`: nothing on this site
      animates a layout property */
@@ -192,7 +193,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   display:inline-block;border:1px solid var(--hair-light);border-radius:2px;
   padding:9px 18px;margin-bottom:26px;
   font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
-  color:rgba(233,223,203,.84);
+  color:rgba(238,238,238,.84);
 }
 .eyebrow{
   display:inline-flex;align-items:center;gap:11px;
@@ -248,7 +249,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 .veil{position:relative;overflow:hidden}
 .veil>img{display:block;width:100%}
 .veil::after{
-  content:"";position:absolute;inset:0;background:var(--parchment);
+  content:"";position:absolute;inset:0;background:var(--cream);
   clip-path:inset(0 0 100% 0);pointer-events:none;
 }
 .veil.on-parchment::after{background:var(--black)}
@@ -295,7 +296,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 .btn:hover .arr,.btn:focus-visible .arr{translate:4px -4px}
 
 /* primary: one per page. The label rolls; the plane stays put. */
-.btn-gold{background:var(--gold);color:#1C1712;border-color:var(--gold)}
+.btn-gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .btn-gold:hover,.btn-gold:focus-visible{background:var(--gold-lit);border-color:var(--gold-lit)}
 
 /* secondary: a solid gold plane sweeps up behind the label, and retracts out
@@ -315,7 +316,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   transform:scaleY(1);transform-origin:bottom;
   transition:transform var(--t-ui) var(--e-out);
 }
-.btn-line:hover,.btn-line:focus-visible{color:#1C1712;border-color:var(--gold);transition-delay:80ms}
+.btn-line:hover,.btn-line:focus-visible{color:var(--ink);border-color:var(--gold);transition-delay:80ms}
 
 /* on the parchment footer the polarity flips */
 .btn-ink{overflow:hidden;border-color:var(--hair-dark);color:var(--ink);background:transparent}
@@ -326,7 +327,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 }
 .btn-ink>*{position:relative;z-index:1}
 .btn-ink:hover::before,.btn-ink:focus-visible::before{transform:scaleY(1);transform-origin:bottom;transition:transform var(--t-ui) var(--e-out)}
-.btn-ink:hover,.btn-ink:focus-visible{color:var(--parchment);border-color:var(--ink);transition-delay:80ms}
+.btn-ink:hover,.btn-ink:focus-visible{color:var(--cream);border-color:var(--ink);transition-delay:80ms}
 
 /* tertiary: a rule that draws itself in full gold */
 .go{
@@ -335,7 +336,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   text-transform:uppercase;color:var(--ivory);
   transition:color calc(var(--t-micro)*2.1) var(--e-in);
 }
-.go::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(233,223,203,.22)}
+.go::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(238,238,238,.22)}
 .go::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);
   transform:scaleX(0);transform-origin:right;
@@ -360,11 +361,44 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 
 .ph-obj{
   position:absolute;z-index:0;pointer-events:none;
-  right:0;top:0;width:clamp(200px,25vw,360px);
-  translate:17% -17%;rotate:13deg;
-  opacity:.6;
+  right:clamp(0px,5vw,72px);top:44%;
+  /* sized by HEIGHT and contained, so the tall door and the wide open book
+     land at the same weight beside the copy; the box is right-anchored so the
+     art hangs off the edge whatever its aspect */
+  height:clamp(320px,66vh,660px);width:clamp(260px,40vw,600px);
+  object-fit:contain;object-position:right center;
+  /* --obj-x is set inline per page: tall objects (door, cross) come further in
+     than wide ones (book, horn), so each meets the words at the same place */
+  translate:var(--obj-x,2%) calc(-50% + var(--drift,0px));rotate:13deg;
+  opacity:.9;
 }
-@media (max-width:720px){.ph-obj{width:190px;opacity:.34;translate:28% -22%}}
+@media (max-width:1100px){.ph-obj{height:clamp(300px,56vh,520px);width:clamp(240px,34vw,420px)}}
+@media (max-width:720px){.ph-obj{right:0;height:290px;width:230px;top:0;opacity:.4;translate:24% calc(-20% + var(--drift,0px))}}
+/* DEPTH. As the page scrolls away the ghost lags most (it is the back layer),
+   the object lags a little (the middle), and the words travel with the page
+   (the front). Device class: scrubbed to the root scroll, reverses exactly,
+   and it is over within the first viewport. Same mechanism as the bar's
+   read-progress rule, so it costs no script and degrades to nothing. */
+@property --drift{syntax:"<length>";inherits:false;initial-value:0px}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .ph-ghost{animation:ph-drift-back var(--e-lin) both;animation-timeline:scroll(root block);animation-range:0 100vh}
+    .ph-obj{animation:ph-drift-mid var(--e-lin) both;animation-timeline:scroll(root block);animation-range:0 100vh}
+    @keyframes ph-drift-back{from{--drift:0px}to{--drift:26vh}}
+    @keyframes ph-drift-mid{from{--drift:0px}to{--drift:11vh}}
+  }
+}
+/* The object is the one thing in the hero that arrives from somewhere. The
+   arrival rides `transform` (below) and the scroll drift rides `translate`
+   (above): two properties, two classes of motion, never one easing on both.
+   It leans in off the corner (a little further out, a little larger) and
+   settles, once, on the .rv clock. Narrative class, never reverses. The
+   resting opacity is restated here because .rv.in would otherwise set 1. */
+@media (prefers-reduced-motion:no-preference){
+  html.js .ph-obj.rv{opacity:0;transform:translate(7%,-6%) scale(1.06)}
+}
+html.js .ph-obj.rv.in{opacity:.9;transform:none}
+@media (max-width:720px){html.js .ph-obj.rv.in{opacity:.4}}
 
 /* ======================================================================== */
 /*  THE INTERIOR PAGE HERO                                                   */
@@ -376,23 +410,53 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   position:relative;overflow:hidden;
   padding:calc(var(--bar-h) + clamp(58px,11vh,116px)) 0 clamp(48px,7vh,84px);
 }
+/* the hero clips sideways only (the object and the ghost hang off the right
+   edge), never downward, so the lagging object is not sliced by the section's
+   bottom edge as it drifts. `hidden` stays the floor for engines without clip. */
+@supports (overflow:clip visible){.ph{overflow:clip visible}}
 .ph-ghost::before{content:attr(data-ghost)}
 .ph-ghost{
-  position:absolute;left:0;top:-.06em;z-index:0;
+  position:absolute;left:0;top:-.06em;z-index:0;translate:0 var(--drift,0px);
   padding:0 clamp(20px,4vw,56px);
   font-weight:200;font-size:clamp(96px,20vw,258px);line-height:.8;letter-spacing:-.045em;
-  color:rgba(242,234,217,.05);
+  color:rgba(255,224,194,.075);
   pointer-events:none;user-select:none;white-space:nowrap;
 }
 .ph-in{position:relative;z-index:1}
 .ph h1{
-  margin-top:26px;max-width:15ch;
-  font-weight:200;font-size:clamp(42px,6.2vw,84px);line-height:1;letter-spacing:-.026em;
+  margin-top:26px;max-width:18ch;
+  font-weight:200;font-size:clamp(44px,7.2vw,100px);line-height:.98;letter-spacing:-.03em;
   color:var(--parchment);
 }
-.ph h1 .serif{font-size:1.07em;letter-spacing:-.01em}
-.ph .lead{margin-top:26px;max-width:58ch;font-size:clamp(16px,1.35vw,18.5px);line-height:1.6;color:var(--on-field)}
+.ph h1 .serif{position:relative;font-size:1.1em;letter-spacing:-.01em;color:var(--gold)}
+/* a gold hairline under the italic word, drawn left to right once the line has
+   landed: the .go rule at display scale */
+.ph h1 .serif::after{
+  content:"";position:absolute;left:.03em;right:.06em;bottom:-.04em;height:1px;
+  background:var(--gold);opacity:.55;transform-origin:left;
+}
+@media (prefers-reduced-motion:no-preference){
+  html.js .ph h1.rv .serif::after{transform:scaleX(0);transition:transform var(--t-rise) var(--e-out) calc(var(--t-rise) * .6)}
+  html.js .ph h1.rv.in .serif::after{transform:scaleX(1)}
+}
+.ph .lead{margin-top:28px;max-width:64ch;font-size:clamp(16.5px,1.45vw,20px);line-height:1.58;color:var(--on-field)}
+/* between the two-column desktop and the stacked phone layout the object
+   sits beside a narrower measure, so the lead never runs under it */
+@media (max-width:1100px){.ph .lead{max-width:48ch}}
 .ph .orn{margin-top:clamp(38px,6vh,64px)}
+/* The hero's ornament is drawn, not placed: the star lands, then the two
+   rules grow outward from it. The same device as the menu rows and .go,
+   at the scale of the hero. One-shot, on the .rv clock after its rise. */
+@media (prefers-reduced-motion:no-preference){
+  html.js .ph .orn.rv i{
+    transform:scaleX(0);
+    transition:transform var(--t-rise) var(--e-out);
+    transition-delay:calc(min(var(--i,0),6) * var(--s-ui) + var(--t-ui));
+  }
+  html.js .ph .orn.rv i:first-child{transform-origin:right}
+  html.js .ph .orn.rv i:last-child{transform-origin:left}
+  html.js .ph .orn.rv.in i{transform:scaleX(1)}
+}
 @media (max-width:720px){
   .ph h1{max-width:none}
   /* at this size the ghost is shorter than the bar, so anchored to the top
@@ -408,8 +472,8 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   display:flex;align-items:center;
   /* opaque, not translucent. Blur is banned as glassmorphism, and at any
      alpha below 1 the parchment type behind it bleeds through legibly. */
-  background:#130F0A;
-  border-bottom:1px solid rgba(201,169,106,.22);
+  background:var(--surface);
+  border-bottom:1px solid rgba(255,224,194,.22);
   translate:0 -102%;
   transition:translate 300ms var(--e-out);
 }
@@ -438,7 +502,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 .bar-mark:hover{color:var(--gold);transition-duration:var(--t-micro)}
 .bar-nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px)}
 .bar-nav a{
-  position:relative;font-size:14px;font-weight:300;color:rgba(233,223,203,.82);
+  position:relative;font-size:14px;font-weight:300;color:rgba(238,238,238,.82);
   padding:6px 0;transition:color calc(var(--t-micro)*2.1) var(--e-in);
 }
 .bar-nav a::after{
@@ -555,7 +619,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 .card .tick::before,.card .tick::after{content:"";position:absolute;background:var(--gold);transition:transform calc(var(--t-ui)*.6) var(--e-in)}
 .card .tick::before{top:0;right:0;height:1px;width:100%;transform:scaleX(0);transform-origin:right}
 .card .tick::after{top:0;right:0;width:1px;height:100%;transform:scaleY(0);transform-origin:top}
-.card:hover,.card:focus-within{border-color:rgba(201,169,106,.52);transition-duration:var(--t-micro)}
+.card:hover,.card:focus-within{border-color:rgba(255,224,194,.52);transition-duration:var(--t-micro)}
 .card:hover .tick::before,.card:focus-within .tick::before{transform:scaleX(1);transition:transform 420ms var(--e-out)}
 .card:hover .tick::after,.card:focus-within .tick::after{transform:scaleY(1);transition:transform 420ms var(--e-out) .1s}
 
@@ -721,7 +785,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   display:flex;align-items:center;justify-content:center;color:var(--parchment);
   transition:border-color calc(var(--t-micro)*2.1) var(--e-in),background-color calc(var(--t-micro)*2.1) var(--e-in),color calc(var(--t-micro)*2.1) var(--e-in);
 }
-.car-btn:hover:not(:disabled){border-color:var(--gold);background:var(--gold);color:#1C1712;transition-duration:var(--t-micro)}
+.car-btn:hover:not(:disabled){border-color:var(--gold);background:var(--gold);color:var(--ink);transition-duration:var(--t-micro)}
 .car-btn:disabled{opacity:.3;cursor:not-allowed}
 .car-btn .cv{width:9px;height:9px;border-left:1px solid currentColor;border-bottom:1px solid currentColor}
 .car-btn.next .cv{rotate:-135deg;translate:-1px -1px}
@@ -785,132 +849,6 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   .panel>div{border-right:0;border-bottom:1px solid var(--hair-light)}
   .panel>div:last-child{border-bottom:0}
 }
-
-/* ======================================================================== */
-/*  THE RETICLE                                                             */
-/*  The native cursor is never hidden: system pointer size, high-contrast    */
-/*  pointers and pointer trails all matter for this audience. This is not a  */
-/*  pointer, it is a highlight, and it only exists over a target.            */
-/*  No fill, no blur, no blend mode. A square, like everything else here.    */
-/* ======================================================================== */
-.ret{
-  position:fixed;left:0;top:0;z-index:80;pointer-events:none;
-  display:flex;flex-direction:column;align-items:center;gap:9px;
-  translate:-300px -300px;
-  opacity:0;transition:opacity var(--t-ui) var(--e-out);
-}
-.ret i{
-  display:block;width:44px;height:44px;border:1px solid rgba(201,169,106,.85);
-  margin:-22px 0 -22px;
-  scale:.27;transition:scale var(--t-ui) var(--e-out);
-}
-.ret b{
-  font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--parchment);white-space:nowrap;margin-top:22px;
-  opacity:0;transition:opacity var(--t-ui) var(--e-out);
-}
-body.ret-on .ret{opacity:1}
-body.ret-lg .ret i{scale:1}
-body.ret-lg .ret b{opacity:1}
-body.ret-press .ret i{scale:.86}
-@media (hover:none),(pointer:coarse){.ret{display:none}}
-
-/* ======================================================================== */
-/*  ASK — the answering desk                                                */
-/*  No bubbles. The answer is the site's own voice set in the site's own     */
-/*  type with a gold rule down its edge; the question is quiet and right     */
-/*  aligned. That one decision removes most of the bolted-on quality.        */
-/* ======================================================================== */
-.ask-open{
-  position:fixed;right:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:70;
-  display:flex;align-items:center;gap:12px;min-height:48px;
-  padding:10px 20px 10px 12px;
-  background:rgba(15,12,8,.94);border:1px solid var(--hair-gold);border-radius:2px;
-  font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--parchment);
-  transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
-}
-.ask-open:hover{border-color:var(--gold);transition-duration:var(--t-micro)}
-.ask-open .obj{width:30px;flex:none}
-.ask-open[hidden]{display:none}
-/* on a phone the launcher shrinks to the mark and one short word, so it
-   stops sitting across a paragraph of the page it is meant to serve */
-@media (max-width:560px){
-  .ask-open{padding:10px 15px 10px 10px;gap:9px;font-size:11px}
-  .ask-open .obj{width:24px}
-  .ask-open span{font-size:0}
-  .ask-open span::after{content:"Ask";font-size:11px;letter-spacing:.18em}
-}
-
-.ask{
-  position:fixed;right:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:88;
-  width:min(388px,calc(100vw - 32px));height:min(540px,calc(100dvh - 44px));
-  display:flex;flex-direction:column;
-  background:#150F09;border:1px solid var(--hair-gold);border-radius:2px;
-  /* the panel expands from the launcher's own geometry rather than sliding */
-  clip-path:inset(calc(100% - 48px) 0 0 calc(100% - 150px));opacity:0;visibility:hidden;
-  transition:clip-path calc(var(--t-panel)*.6) var(--e-in),opacity calc(var(--t-panel)*.6) var(--e-in),
-             visibility 0s linear calc(var(--t-panel)*.6);
-}
-.ask.on{
-  clip-path:inset(0 0 0 0);opacity:1;visibility:visible;
-  transition:clip-path var(--t-panel) var(--e-out),opacity var(--t-panel) var(--e-out),visibility 0s;
-}
-@media (max-width:640px){
-  .ask{right:0;bottom:0;width:100vw;height:100dvh;border-width:1px 0 0}
-}
-.ask-head{flex:none;display:flex;align-items:center;gap:13px;padding:16px 14px 16px 18px;border-bottom:1px solid var(--hair-light)}
-.ask-head .obj{width:28px;flex:none}
-.ask-head .ti{flex:1;min-width:0}
-.ask-head .ti b{display:block;font-size:14px;font-weight:400;color:var(--parchment)}
-.ask-head .ti span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-top:4px}
-.ask-x{
-  position:relative;flex:none;width:44px;height:44px;
-  font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--on-field-dim);
-  transition:color var(--t-micro) var(--e-micro);
-}
-.ask-x:hover{color:var(--parchment)}
-.ask-log{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:18px;scrollbar-width:thin}
-.msg{max-width:92%;font-size:15px;line-height:1.62;opacity:0;translate:0 6px;animation:msgin var(--t-ui) var(--e-out) forwards}
-@keyframes msgin{to{opacity:1;translate:0 0}}
-.msg.them{align-self:flex-start;color:var(--on-field);border-left:1px solid var(--hair-gold);padding-left:15px}
-.msg.them .op{
-  display:block;font-family:"Cormorant Garamond",serif;font-style:italic;
-  font-size:1.22em;line-height:1.32;color:var(--parchment);margin-bottom:8px;
-}
-.msg.them a{color:var(--gold);border-bottom:1px solid rgba(201,169,106,.4)}
-.msg.you{align-self:flex-end;text-align:right;color:rgba(233,223,203,.62);font-size:14.5px}
-.msg.wait{display:flex;gap:6px;align-self:flex-start;padding-left:16px}
-.msg.wait i{width:4px;height:4px;background:var(--gold);border-radius:50%;opacity:.35;animation:mote 1.15s var(--e-inout) infinite}
-.msg.wait i:nth-child(2){animation-delay:.15s}
-.msg.wait i:nth-child(3){animation-delay:.3s}
-@keyframes mote{0%,100%{translate:0 0;opacity:.28}50%{translate:0 -5px;opacity:1}}
-.ask-sug{flex:none;display:flex;flex-wrap:wrap;gap:7px;padding:0 18px 14px}
-/* a class rule beats the UA's [hidden], so it has to be restated here */
-.ask-sug[hidden]{display:none}
-.ask-sug button{
-  min-height:36px;padding:8px 13px;border:1px solid var(--hair-light);border-radius:2px;
-  font-size:12.5px;font-weight:300;color:var(--on-field);
-  transition:border-color var(--t-micro) var(--e-micro),color var(--t-micro) var(--e-micro);
-}
-.ask-sug button:hover{border-color:var(--gold);color:var(--parchment)}
-.ask-form{flex:none;display:flex;gap:10px;align-items:flex-end;padding:14px 18px;border-top:1px solid var(--hair-light)}
-.ask-form textarea{
-  flex:1;min-width:0;height:38px;max-height:120px;resize:none;
-  overflow-y:auto;scrollbar-width:none;
-  background:transparent;border:0;border-bottom:1px solid var(--hair-light);
-  padding:9px 2px;font-family:"Archivo",sans-serif;font-size:16px;font-weight:300;
-  line-height:1.35;color:var(--parchment);
-  transition:border-color var(--t-micro) var(--e-micro);
-}
-.ask-form textarea::placeholder{color:rgba(233,223,203,.62)}
-.ask-form textarea:focus{outline:none;border-color:var(--gold)}
-.ask-form button{
-  flex:none;min-height:40px;padding:10px 16px;border:1px solid var(--gold);border-radius:2px;
-  font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
-  transition:background-color var(--t-micro) var(--e-micro),color var(--t-micro) var(--e-micro);
-}
-.ask-form button:hover{background:var(--gold);color:#1C1712}
-.ask-note{flex:none;padding:0 18px 14px;font-size:11.5px;line-height:1.5;color:rgba(233,223,203,.62)}
 
 /* ======================================================================== */
 /*  THE LIT SPINE                                                           */
@@ -977,7 +915,7 @@ body.ret-press .ret i{scale:.86}
 /*  FOOTER — the single deliberate break in the field                       */
 /* ======================================================================== */
 .footer{
-  position:relative;z-index:1;background:var(--parchment);color:var(--ink);
+  position:relative;z-index:1;background:var(--cream);color:var(--ink);
   padding:clamp(76px,10vh,120px) 0 42px;overflow:hidden;
 }
 .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
@@ -997,7 +935,7 @@ body.ret-press .ret i{scale:.86}
 }
 @media (max-width:820px){.foot-obj{display:none}}
 .foot-cols{
-  display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:clamp(28px,4vw,60px);
+  display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:clamp(24px,3vw,48px);
   border-top:1px solid var(--hair-dark);padding-top:48px;position:relative;z-index:1;
 }
 .foot-cols h2,.foot-cols .foot-h{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gold-label);margin-bottom:20px}
@@ -1011,21 +949,23 @@ body.ret-press .ret i{scale:.86}
   border-top:1px solid var(--hair-dark);margin-top:54px;padding-top:26px;
   font-size:13.5px;color:var(--ink-soft);position:relative;z-index:1;
 }
+@media (max-width:1060px) and (min-width:761px){.foot-cols{grid-template-columns:repeat(2,1fr);row-gap:40px}}
 @media (max-width:760px){.foot-cols{grid-template-columns:1fr}}
 
 /* ======================================================================== */
 /*  PAGE TRANSITION                                                         */
-/*  Naming the dust canvas is the detail that matters: with its snapshot     */
-/*  held still on both sides, the continuous field is continuous ACROSS      */
-/*  navigations, not merely down a page. The building does not move.        */
+/*  The bar is named so it holds still while the page beneath it crossfades. */
+/*  The dust canvas is deliberately NOT named (2026-08-19): it lives on the   */
+/*  home page only, and a named snapshot with no partner on the other side   */
+/*  gets lifted above the root and then snaps away when the transition ends, */
+/*  which read as stray dots popping over the bar. Left unnamed, it fades    */
+/*  with the rest of the root, underneath the content where it belongs.      */
 /* ======================================================================== */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
 }
 ::view-transition-group(root){animation-duration:var(--t-nav);animation-timing-function:var(--e-out)}
-.field{view-transition-name:field}
 .bar{view-transition-name:masthead}
-::view-transition-old(field),::view-transition-new(field){animation:none;mix-blend-mode:normal}
 ::view-transition-old(masthead),::view-transition-new(masthead){animation:none}
 
 /* ======================================================================== */
@@ -1040,7 +980,7 @@ body.ret-press .ret i{scale:.86}
 /*  BLANK. Everything below it is ordinary ink economy.                      */
 /* ======================================================================== */
 @media print{
-  html.js .rv,html.js .rvs>*,html.js .rl>span,.lstep,.veil>img{
+  html.js .rv,html.js .rvs>*,html.js .rl>span,.lstep,.veil>img,.lw{
     opacity:1 !important;transform:none !important;translate:none !important;
     clip-path:none !important;animation:none !important;transition:none !important;
   }
@@ -1050,7 +990,7 @@ body.ret-press .ret i{scale:.86}
   html,body{background:#fff !important;color:#000 !important}
 
   /* the field, the chrome, and everything that only exists on screen */
-  .field,.tooth,.bar,.nav,.ask,.ask-open,.ret,
+  .field,.tooth,.bar,.nav,
   .ph-ghost,.ph-obj,.foot-obj,.nav-obj,.obj,.art .mark,
   .car-foot,.car-btn,.car-rail,.cross,.finale,.hero-scroll{
     display:none !important;
@@ -1059,8 +999,12 @@ body.ret-press .ret i{scale:.86}
   /* type back to ink on paper */
   .l-h2,.ph h1,.art h3,.card h3,.two h3,h1,h2,h3,h4{color:#000 !important}
   p,li,dd,.lead,.acc .body p,.art p,.lstep p{color:#1a1a1a !important}
-  .eyebrow,.l-chip,.art .ref,.arts-idx h3,.panel dt{color:#5a4620 !important}
+  .eyebrow,.l-chip,.art .ref,.arts-idx h3,.panel dt{color:#644A40 !important}
   .l-chip{border-color:#bbb !important}
+  /* the fused home's gold accents and labels: a hint of the accent, never white ink */
+  .l-display .serif,.mani-line em{color:#644A40 !important}
+  .stat-band dt,.sermon-series,.ev-date .mo{color:#644A40 !important}
+  .min-body b,.min-body i,.ev-date .dy,.stat-band dd{color:#1a1a1a !important}
 
   /* the field's photographs are warm-filtered for a dark ground */
   img{filter:none !important;max-width:100% !important}
@@ -1092,6 +1036,9 @@ body.ret-press .ret i{scale:.86}
   .acc .body>div{overflow:visible !important}
   .car-track{display:block !important;overflow:visible !important}
   .car-slide{break-inside:avoid}
+  /* paper cannot scroll a rail: stack the fused home's ministry cards */
+  .mins-rail{display:block !important;overflow:visible !important}
+  .min-card{width:auto !important;break-inside:avoid;margin-bottom:14px}
 
   /* gold on paper is nearly invisible. !important is needed because a couple
      of inline links carry their colour as a style attribute. */
@@ -1126,13 +1073,45 @@ body.ret-press .ret i{scale:.86}
   .btn .lbl i+i{display:none}
   .btn-line::before,.btn-ink::before{transition:none}
   .row .t,.acc summary .q{translate:0 0 !important}
-  .ret{display:none}
-  .msg{opacity:1;translate:0 0;animation:none}
-  .msg.wait i{animation:none;opacity:.7}
   .car-track{scroll-behavior:auto}
   .drop-panel{transition:opacity 120ms var(--e-lin),visibility 0s linear 120ms;clip-path:none}
   .drop.open .drop-panel{transition:opacity 120ms var(--e-lin),visibility 0s}
-  .ask{transition:opacity 160ms var(--e-lin),visibility 0s linear 160ms;clip-path:none}
-  .ask.on{transition:opacity 160ms var(--e-lin),visibility 0s}
   .empty .mk{transform:scaleX(1);transition:none}
+}
+
+/* ========================================================================= */
+/*  THE FLOATING BAR (2026-08-19) — a centred link pill detached from the    */
+/*  top edge. Layout pattern studied from a portfolio-site nav; re-cut here  */
+/*  in the site's own palette and type. Replaces the full-width bar. The     */
+/*  pill radius is an owner-approved exception to the pill ban. The wheat    */
+/*  chip and round gold action that once flanked it were removed at the      */
+/*  owner's direction (2026-08-19).                                          */
+/* ========================================================================= */
+.bar{background:transparent;border-bottom:0;height:auto;padding-top:14px;pointer-events:none}
+.bar-in{
+  width:auto;max-width:none;margin:0 auto;padding:0 16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  pointer-events:auto;
+}
+.bar-pill{ /* design-law:allow no-pill */
+  display:flex;align-items:center;
+  background:var(--surface);border:2px solid rgba(255,224,194,.38);
+  border-radius:999px;padding:5px; /* design-law:allow no-pill */
+}
+.bar-pill .bar-nav{display:flex;align-items:center;gap:2px}
+.bar-pill .bar-nav a{
+  font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(238,238,238,.85);padding:9px 16px;
+  border-radius:999px; /* design-law:allow no-pill */
+  transition:color calc(var(--t-micro)*2.1) var(--e-in),background-color calc(var(--t-micro)*2.1) var(--e-in);
+}
+.bar-pill .bar-nav a::after{display:none}
+.bar-pill .bar-nav a:hover{color:var(--parchment);background-color:rgba(255,224,194,.1);transition-duration:var(--t-micro)}
+.bar-pill .bar-nav a[aria-current="page"]{color:var(--gold);background-color:rgba(255,224,194,.14)}
+.bar-pill .bar-burger{padding:9px 16px;color:rgba(238,238,238,.85)}
+.bar .bar-rule{display:none}
+/* the new selector out-specifies the old .bar-nav hide, so restate it */
+@media (max-width:999px){.bar-pill .bar-nav{display:none}}
+@media (max-width:640px){
+  .bar-in{gap:8px}
 }

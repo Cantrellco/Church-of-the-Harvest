@@ -22,7 +22,7 @@
 
   .card{
     position:relative;width:1200px;height:630px;overflow:hidden;
-    background:#120E09;color:#F2EAD9;
+    background:#111111;color:#EEEEEE;
   }
   /* the same canvas tooth the site uses, so the ground matches */
   .card .tooth{
@@ -31,14 +31,14 @@
     background-size:200px 200px;
   }
   .card .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .card .veil{position:absolute;inset:0;background:rgba(12,10,8,.62)}
+  .card .veil{position:absolute;inset:0;background:rgba(11,11,11,.62)}
   .card.plain .shot,.card.plain .veil{display:none}
 
   /* the giant ghost word, exactly as the interior heroes use it */
   .ghost{
     position:absolute;left:52px;top:-26px;
     font-weight:200;font-size:230px;line-height:.8;letter-spacing:-.045em;
-    color:rgba(242,234,217,.055);white-space:nowrap;
+    color:rgba(238,238,238,.055);white-space:nowrap;
   }
   .obj{
     position:absolute;right:-40px;top:-40px;height:430px;width:auto;
@@ -49,23 +49,23 @@
   .in{position:absolute;left:74px;top:0;bottom:0;right:420px;display:flex;flex-direction:column;justify-content:center}
   .eyebrow{
     display:flex;align-items:center;gap:12px;
-    font-size:15px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#C9A96A;
+    font-size:15px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#FFE0C2;
     margin-bottom:26px;
   }
   .eyebrow::before{content:"\2726";font-size:12px}
-  h1{font-weight:200;font-size:78px;line-height:1;letter-spacing:-.028em;color:#F2EAD9}
+  h1{font-weight:200;font-size:78px;line-height:1;letter-spacing:-.028em;color:#EEEEEE}
   h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.07em}
   /* balance keeps a one-word orphan off the second line at these widths */
-  .lead{margin-top:26px;max-width:38ch;font-size:23px;line-height:1.5;color:rgba(233,223,203,.82);font-weight:300;text-wrap:balance}
+  .lead{margin-top:26px;max-width:38ch;font-size:23px;line-height:1.5;color:rgba(238,238,238,.82);font-weight:300;text-wrap:balance}
   h1{text-wrap:balance}
 
   .foot{
     position:absolute;left:74px;right:74px;bottom:52px;
     display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
-    padding-top:24px;border-top:1px solid rgba(201,169,106,.34);
+    padding-top:24px;border-top:1px solid rgba(255,224,194,.34);
   }
-  .mark{font-family:"Cormorant Garamond",serif;font-style:normal;font-size:26px;letter-spacing:.34em;text-indent:.34em;color:#F2EAD9}
-  .meta{text-align:right;font-size:19px;line-height:1.45;color:rgba(233,223,203,.72);font-weight:300}
+  .mark{font-family:"Cormorant Garamond",serif;font-style:normal;font-size:26px;letter-spacing:.34em;text-indent:.34em;color:#EEEEEE}
+  .meta{text-align:right;font-size:19px;line-height:1.45;color:rgba(238,238,238,.72);font-weight:300}
 </style>
 </head>
 <body>
@@ -101,7 +101,7 @@ const CARDS = {
   beliefs: {
     plain: true, obj: '../assets/obj/o-book.webp', ghost: 'Believe',
     eyebrow: 'What We Believe',
-    title: 'Plain words about<br>what we <em>hold</em>',
+    title: 'Jesus is the Way, the Truth,<br>and the <em>Life</em>.',
     lead: 'Eleven articles, each with the scripture it rests on.'
   },
   visit: {
@@ -114,7 +114,7 @@ const CARDS = {
     plain: true, obj: '../assets/obj/o-horn.webp', ghost: 'Media',
     eyebrow: 'Media',
     title: 'Everything there is<br>to <em>watch and hear</em>',
-    lead: 'The Final Hours, and how to hear a message.'
+    lead: 'Sunday services, the podcast, and Facebook.'
   },
   jesus: {
     plain: false, shot: '../assets/passion/14-dawn.webp', obj: '', ghost: '',

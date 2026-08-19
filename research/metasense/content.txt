@@ -1,0 +1,514 @@
+
+
+==================== home ====================
+TITLE: Metasense - AI Automation, Integrations &amp; Augmented Resources
+DESC: Transform your business with AI automation, intelligent system integrations, and on-demand expert talent. Metasense helps organizations and founders build for the future.
+[p] We help you build for the future. Today.
+[a] PROJECTS
+[a] CASE STUDIES
+[a] TESTIMONIALS
+[a] SERVICES
+[p] METASESNSE
+[p] YOUR PARTNER IN BUILDING THE FUTURE
+[p] At Metasense,
+[p] timeless thinking meets accelerated development.
+[p] Technology is no longer evolving in steps—it’s accelerating all at once. Ideas move faster, tools are more powerful, and the line between human thinking and digital execution is blurring. What was once slow and deliberate is now instant and adaptive.
+[p] Metasense has grown within this shift. Starting from building products from the ground up, they’ve continuously adapted their approach as the landscape changed—integrating AI, accelerating development cycles, and refining how ideas are translated into scalable startups. Instead of chasing trends, th
+[p] Building the Intelligence Layer.
+[p] Our technical methodology is built on a modular, multi-layered approach to artificial intelligence. We don't just implement models; we architect entire ecosystems that allow your business to think, adapt, and scale at the speed of neural computation.
+[a] BOOK A CALL
+[a] READ CASE STUDIES
+[button] AI Capabilities
+[button] Research Lab
+[button] AI Intelligence Module
+[button] Core AI Research Module
+[button] Predictive Intelligence Module
+[h3] Neural Linguistics & RAG
+[p] Neural Linguistics & RAG combines advanced language understanding with retrieval-based intelligence to help AI systems generate more accurate, context-aware, and reliable responses. It enables models to interpret human language deeply while grounding outputs in real external knowledge.
+[p] Neural Linguistics & RAG creates a powerful AI framework where deep language understanding meets knowledge retrieval. This combination improves contextual awareness, response quality, and decision-making by ensuring AI communicates intelligently while staying grounded in relevant data.
+[p] At its core, Neural Linguistics focuses on how AI understands semantics, intent, sentence structure, and contextual meaning—similar to how humans process language. It helps systems move beyond keyword matching toward true comprehension of conversations, queries, and instructions. RAG (Retrieval-Augm
+[p] A few selected case-studies built with our AI-powered systems.
+[p] We help organizations transform their operations through custom software and AI-driven solutions. By combining technical expertise with a deep understanding of business processes, we deliver systems that streamline workflows, improve decision-making, and drive measurable results.
+[p] The projects below highlight how we partner with companies to move beyond experimentation, integrating intelligent systems into real-world environments that deliver lasting operational and strategic impact.
+[h2] Projects
+[button] Climate Tracker Initiative
+[button] Hired Swift
+[button] Look Atlas
+[h3] Climate Tracker Initiative
+[p] Climate Tracker Initiative streamlines ESG data tracking, helping companies assess and compare the environmental, social, and governance performance of others. We provide clear, curated reports that highlight key data and global results, making sustainability insights more accessible.
+[p] With Climate Tracker, companies can effortlessly track ESG performance, integrate data via APIs, and stay informed with real-time updates—empowering them to make smarter, more impactful decisions.
+[a] Read Detailed Case Study
+[h4] Challenges
+[h4] Solutions
+[p] Metasense provides a wide breadth of services.
+[p] Metasense operates at the intersection of design, development, and digital strategy, where AI shapes every outcome. We craft scalable systems from raw ideas, turning complexity into seamless experiences that feel cinematic in their precision, flow, and impact.
+[h3] Web Development
+[p] Custom web applications built with modern frameworks and best practices for optimal performance.
+[h3] UI/UX Design
+[p] Beautiful, intuitive interfaces designed to enhance user experience and drive engagement.
+[h3] Mobile Apps
+[p] Native and cross-platform mobile applications for iOS and Android devices.
+[h3] Security Audit
+[p] Comprehensive security assessments to protect your applications and data.
+[h3] Data Analytics
+[p] Transform your data into actionable insights with advanced analytics and visualization.
+[h3] Cloud Solutions
+[p] Scalable cloud infrastructure and deployment strategies for modern applications.
+[h3] Database Design
+[p] Efficient database architecture and optimization for high-performance applications.
+[h3] API Development
+[p] RESTful and GraphQL APIs designed for scalability and ease of integration.
+[h3] Process Automation
+[p] Streamline workflows and increase efficiency with intelligent automation solutions.
+[h3] Technical Support
+[p] 24/7 technical support and maintenance to keep your systems running smoothly.
+[h1] At Metasense, every partnership is an opportunity to redefine what’s possible through intelligent innovation.
+[p] Our work is built on collaboration, transparency, and a shared commitment to meaningful outcomes. The perspectives below come from the organizations we’ve partnered with, reflecting the trust, impact, and long-term value that define every engagement.
+[a] GET STARTED
+[a] SEE OUR WORK
+[p] SWIPE TO VIEW & HOVER TO FLIP
+[p] SWIPE TO VIEW & TAP TO FLIP
+[h2] Jason Stek
+[p] MetaSense helped us streamline operations and automate time-consuming workflows across our organization. The impact on productivity was noticeable almost immediately
+[p] ENTREPRENEUR
+[p] Zenith Dynamics
+[h2] Isabella Moore
+[p] MetaSense delivered exactly what modern businesses need, intelligent automation, actionable insights, and reliable results. I would highly recommend their solutions.
+[p] FOUNDER, CEO
+[p] VERTEX MIND
+[h2] Joy Newsmith
+[p] From implementation to results, the experience with MetaSense has been exceptional. Their AI technology helped us improve efficiency while reducing manual effort.
+[p] CHIEF OPERATING OFFICER
+[p] COGNIFY
+[h2] Amelia Brooks
+[p] MetaSense combines innovation with real-world business value. Their AI solutions helped us optimize workflows and focus more on strategic growth
+[p] PRODUCT HEAD
+[p] INSIGT CORE
+[h2] Henry Scott
+[p] We've worked with several AI providers, but MetaSense stood out immediately. Their intelligent automation helped us save countless hours every week and significantly improved our team's productivity
+[p] FUTURE SCALE
+[p] Intelligent systems that automate. Exceptional talent that elevates.
+[p] Metasense combines Al-powered automation with a network of carefully vetted experts to help you build, scale, and lead with confidence.
+[p] From streamlining operations to strengthening your team, we deliver the intelligence and people you need to grow-faster and smarter.
+[a] EXPLORE MORE
+[p] AI integrations that transforms how industries work.
+[p] We help businesses integrate AI into their systems, processes, and workflows - eliminating repetitive tasks, mundane operations, and empowering teams to work faster with greater accuracy. Every solution is custom-designed around your business from day one.
+[p] From customer support and internal operations to data analysis and decision-making, we design AI solutions that integrate seamlessly into your existing technology stack.
+[p] PROJECTS
+[p] INDUSTRIES
+[p] REVENUE
+[p] Taking your first step into AI or scaling enterprise-wide automation, we partner with you from strategy through deployment.
+[p] Build the solution that's right for you.
+[p] Explore our AI Automation and Augmented Resources services by selecting the capabilities that match your objectives. As you build your solution, receive a transparent estimate that helps you plan with confidence.
+[h4] Add-ons
+[button] Tailored On-boarding+$550
+[h4] Features
+[h3] Mobile App Development
+[a] SEND MESSAGE
+[button] API Integration+$1,200
+[button] Database Setup & Management+$2,200
+[button] Custom Dashboard / Admin Panel+$500
+[p] 'Tis the perfect time to build.
+[p] Build with us.
+[p] METASENSE
+[p] Metasense has grown within this shift. Starting from building products from the ground up, they’ve continuously adapted their approach as the landscape changed—integrating.
+[p] 1111B S Governors Ave STE 29539 Dover, DE 19904, USA
+[p] support@metasense.org
+[p] QUICK LINKS
+[a] Case Studies
+[a] Augmented Resources
+[a] About Us
+[a] Contact Us
+[p] LEGAL
+[a] Privacy Policy
+[a] Terms & Conditions
+[p] SOCIALS
+[a] ')">
+[p] Join our newsletter
+[button] Submit
+[p] © 2026 Metasense. All Rights Reserved
+[p] 'Tis the perfect time to build with us.
+
+
+==================== about ====================
+TITLE: Metasense - AI Automation, Integrations &amp; Augmented Resources
+DESC: Transform your business with AI automation, intelligent system integrations, and on-demand expert talent. Metasense helps organizations and founders build for the future.
+[p] The
+[p] Founding
+[p] Scroll
+[h1] Founded in 2022, Metasense was built to turn complex ideas into intelligent, scalable solutions that empower businesses, accelerate innovation, and drive sustainable growth.
+[p] Est.
+[p] Clients
+[p] Experts
+[p] M etasense began with a simple yet powerful realization from our founder, Abdullah: while artificial intelligence was evolving at an extraordinary pace, many businesses were still struggling to adopt it in meaningful ways. Instead of creating opportunities, emerging AI technologies often introduced 
+[p] CORE PHILOSOPHY
+[p] Intelligence With Purpose
+[h1] Every meaningful innovation begins with a belief that the future can be better than the present. At Metasense, we believe technology should inspire progress rather than create complexity, empowering businesses to innovate with confidence and embrace new opportunities. Our philosophy is defined not o
+[a] BOOK A CALL
+[a] SEE OUR WORK
+[p] Every Milestone at Metasense Begins with Purpose and Grows Through Strong Values.
+[h1] Lux per Intelligentiam
+[h1] ~ Light through intelligence.
+[p] We empower businesses with intelligent, scalable, and human-centered digital solutions that transform ideas into meaningful impact. Through innovation, collaboration, and technical excellence, we help organizations navigate complexity, accelerate growth, and build a future driven by technology.
+[h1] Visio in Futurum
+[h1] ~ Vision toward the future
+[p] Our values define how we work, create, and grow. We believe in integrity, continuous learning, purposeful innovation, and putting people at the center of every solution. By fostering trust, accountability, and collaboration, we build lasting relationships and deliver technology that creates real val
+[a] GET STARTED
+[p] OUR TEAM
+[p] The Minds Behind Metasense
+[h1] Behind every intelligent solution is a team driven by curiosity, creativity, and innovation.
+[p] ABDULLAH RASHID
+[p] CEO, Founder
+[p] Behind every intelligent solution is a team driven by curiosity, creativity, and innovation.
+[p] AHMED RAZA
+[p] CTO
+[p] Drives technology innovation, scalable architecture, and engineering excellence across every digital solution.
+[p] HAMZA IQBAL
+[p] CFO
+[p] Leads financial strategy, sustainable growth, and operational excellence through informed business decisions.
+[p] 'Tis the perfect time to build.
+[p] Build with us.
+[p] METASENSE
+[p] Metasense has grown within this shift. Starting from building products from the ground up, they’ve continuously adapted their approach as the landscape changed—integrating.
+[p] 1111B S Governors Ave STE 29539 Dover, DE 19904, USA
+[p] support@metasense.org
+[p] QUICK LINKS
+[a] Case Studies
+[a] Augmented Resources
+[a] About Us
+[a] Contact Us
+[p] LEGAL
+[a] Privacy Policy
+[a] Terms & Conditions
+[p] SOCIALS
+[a] ')">
+[p] Join our newsletter
+[button] Submit
+[p] © 2026 Metasense. All Rights Reserved
+[p] 'Tis the perfect time to build with us.
+
+
+==================== ai-integrations-new ====================
+TITLE: Metasense - AI Automation, Integrations &amp; Augmented Resources
+DESC: Transform your business with AI automation, intelligent system integrations, and on-demand expert talent. Metasense helps organizations and founders build for the future.
+[p] AI Integrations
+[p] for E-commerce.
+[a] GET STARTED
+[a] SEE HOW IT WORKS
+[p] THE
+[p] AI Revolution
+[p] hath arrived.
+[p] Traditional
+[p] E-Commerce businesses are falling behind.
+[p] The rules of e-commerce have changed. Customers now expect instant responses, deeply personalized shopping experiences, accurate recommendations, and seamless operations behind the scenes. Yet many online businesses are still relying on outdated systems and workflows.
+[p] Businesses that fail to adapt are becoming slower, less efficient, and increasingly difficult to scale. AI is no longer a competitive advantage - it's becoming the new standard for modern e-commerce.
+[p] SWIPE TO VIEW
+[p] Disconnected Systems
+[p] Your tools don't communicate, creating inefficiencies, delays, and unnecessary manual work.
+[p] Manual
+[p] Workflows
+[p] Repetitive tasks like customer support, order management, and product updates consume precious time
+[p] Outdated Experience
+[p] Generic shopping experiences lead to lower engagement, conversions, and customer loyalty.
+[h1] Metasense is helpinge-commerce businesses to integrate AI quicker and scale faster.
+[p] WooCommerce
+[p] Magento
+[p] BigCommerce
+[p] Klaviyo
+[a] BOOK A CALL
+[a] READ CASE STUDIES
+[p] FORESIGHT
+[p] Tomorrow's Merchant
+[p] AI anticipates demand, ensuring every shelf stays prepared before customers ever arrive.
+[p] Demand Forecasting
+[p] Smart Replenishment
+[p] Stock Optimization
+[p] FORECAST ACCUARCY
+[p] INVENTORY PREDICTIONS
+[p] AUTOMATION
+[p] Silent Workshop
+[p] Intelligent workflows quietly handle repetitive operations while teams focus on meaningful business growth.
+[p] Workflow Automation
+[p] Order Processing
+[p] Task Scheduling
+[p] FASTER OPERATIONS
+[p] TASKS AUTOMATED
+[p] PERSONALIZATION
+[p] Guided Journey
+[p] Every shopper discovers relevant products through intelligent recommendations tailored to unique preferences instantly.
+[p] Smart Recommendations
+[p] Dynamic Offers
+[p] Customer Insights
+[p] RECOMMENDATION ACCURACY
+[p] PERSONALIZED JOURNEYS
+[p] UNITY
+[p] Grand Council
+[p] Every business decision is strengthened through connected intelligence across the entire commerce ecosystem.
+[p] Unified Commerce
+[p] Live Insights
+[p] Smart Analytics
+[p] DATA VISIBILITY
+[p] CONNECTED CHANNELS
+[p] Personalized solutions for every business.
+[p] Every e-commerce business is different. If our standard AI solutions don't fully match your workflows, goals, or technology stack, we'll design and build a custom AI solution tailored to your business. From bespoke automations to fully integrated AI systems, we create solutions that fit your operati
+[p] Speak with our team for custom solutions
+[p] Understand your unique needs
+[p] Recommend the right AI approach
+[p] Build a solution tailored for you
+[p] We typically respond within 24 hours.
+[p] Real impact.
+[p] On a global scale.
+[p] From startups to large enterprises, businesses across diverse industries have trusted our expertise to drive measurable results, strengthen their competitive advantage, and achieve long-term success in an ever-evolving digital landscape.
+[p] Our solutions have empowered organizations across the globe to streamline operations, accelerate growth, and solve complex business challenges with confidence.
+[p] CASE STUDY 01
+[p] FINTECH
+[h2] Scaling a Fintech Platform in Record Time
+[p] A fast-growing fintech needed to expand their engineering team to meet rapidly increasing demand. We provided 6 senior engineers within 10 days, enabling them to accelerate product development and ship critical features on schedule.
+[h3] 10
+[p] Days to
+[p] Deploy
+[p] Experts
+[p] Deployed
+[h3] 40%
+[p] Faster Time
+[p] to Market
+[p] “Metasense delivered exceptional engineers who integrated seamlessly with our team and made an immediate impact.”
+[p] CTO, LEADING FINTECH COMPANY
+[p] HEALTHCARE
+[h3] Building a HIPAA-Compliant Data Platform
+[p] E-COMMERCE
+[h3] Modernizing an E-commerce Experience
+[p] Days to Deploy
+[p] Experts Deployed
+[p] Faster Time to Market
+[p] Frequently Asked Questions
+[h1] How do you identify the right AI opportunities for our business?
+[h1] Metasense analyze your workflows, challenges, and goals to prioritize AI solutions that deliver the highest business impact and fastest return on investment.
+[h1] 11
+[h1] Will AI replace our existing team or support them?
+[h1] 111
+[h1] How do you ensure AI integrates without disrupting operations?
+[h1] 1V
+[h1] Can AI scale as our eCommerce business grows?
+[h1] How do you measure the success of an AI implementation?
+[p] 'Tis the perfect time to build.
+[p] Build with us.
+[p] METASENSE
+[p] Metasense has grown within this shift. Starting from building products from the ground up, they’ve continuously adapted their approach as the landscape changed—integrating.
+[p] 1111B S Governors Ave STE 29539 Dover, DE 19904, USA
+[p] support@metasense.org
+[p] QUICK LINKS
+[a] Case Studies
+[a] Augmented Resources
+[a] About Us
+[a] Contact Us
+[p] LEGAL
+[a] Privacy Policy
+[a] Terms & Conditions
+[p] SOCIALS
+[a] ')">
+[p] Join our newsletter
+[button] Submit
+[p] © 2026 Metasense. All Rights Reserved
+[p] 'Tis the perfect time to build with us.
+
+
+==================== augmented-resources ====================
+TITLE: Metasense - AI Automation, Integrations &amp; Augmented Resources
+DESC: Transform your business with AI automation, intelligent system integrations, and on-demand expert talent. Metasense helps organizations and founders build for the future.
+[p] Hire Better.
+[p] Scale Smarter.
+[p] Faster.
+[p] Scale without delays through Metasense Resource Augmentation, where skilled professionals seamlessly join your team, bridge talent gaps, and accelerate delivery with confidence.
+[a] GET STARTED
+[a] SEE HOW IT WORKS
+[p] Traditional hiring is slow, expensive, and distracting.
+[p] For startups and growing companies, building the right team the traditional way creates bottlenecks, burns resources, and pulls focus from what matters most—growth.
+[p] The statistics below highlight some of the challenges faced by start-ups in thier hiring processes and how it impacts their outcomes.
+[p] TIME TO HIRE
+[p] DAYS
+[p] Average time to fill a role
+[p] It takes an average of 44 days to fill a role from posting to acceptance.
+[p] SHRM 2023
+[p] TIME SPENT HIRING
+[p] HOURS
+[p] Per week spent by hiring managers
+[p] Hiring managers spend an average of 23 hours per week on hiring-related tasks.
+[p] LinkedIn 2024
+[p] COST PER HIRE
+[p] USD
+[p] Average cost per hire
+[p] The average cost per hire is $4,700, not including the cost of vacant productivity.
+[p] BAD HIRE IMPACT
+[p] PERCENT
+[p] Annual salary loss
+[p] A bad hire can cost up to 30% of the employee’s annual salary in lost productivity and turnover
+[p] U.S. Department of Labor
+[p] ROLE FILLING
+[p] Roles are hard to fill
+[p] 70% of employers report difficulty finding qualified talent.
+[p] Manpower Group 2024
+[p] GAIA
+[p] Kinterak
+[p] Turnie
+[p] Climate Tracker Initiative
+[p] Hired Swift
+[p] Nest
+[p] Naby
+[p] Fluently
+[p] Sendiate
+[h1] With Augmented Resources, Metasense gives you instant access to vetted experts - so you can build, ship, and scale without the delays of traditional hiring.
+[a] BOOK A CALL
+[a] READ CASE STUDIES
+[p] Flexibility
+[p] Add vetted experts on demand. Scale up or down based on project needs without long-term commitments.
+[p] Expert Supervision
+[p] Your team is constantly supervised by experts - from day to day routines to complex tasks.
+[p] Cost Predictability
+[p] Fixed monthly fee per role. No surprise costs, recruitment fees, or overhead expenses.
+[p] Extensive Services
+[p] We provide an exceptional level of skill across many domains to ensure you have the best team.
+[p] The Right Expertise for Every Stage of Growth.
+[p] As your business evolves, so do your talent needs. Metasense provides on-demand access to specialists across engineering, product, design, data, cloud, AI, quality assurance, DevOps, and business operations—allowing you to build high-performing teams without the delays of traditional hiring.
+[p] SCROLL TO VIEW
+[p] SOFTWARE
+[p] Software
+[p] Engineers
+[p] Build scalable web, mobile, and enterprise applications with experienced engineers across modern technology stacks.
+[p] Vetted & Interviewed
+[p] 5+ Years Experience
+[p] Available in 2 Days
+[p] CLOUD & DEVOPS
+[p] DevOps &
+[p] Cloud Engineers
+[p] Accelerate deployments, improve reliability, and scale cloud infrastructure with modern DevOps practices.
+[p] DATA & AI
+[p] AI & Machine
+[p] Learning Engineers
+[p] Design intelligent systems, automate workflows, and deploy production-ready machine learning solutions.
+[p] PRODUCT DESIGN
+[p] UI / UX
+[p] Designers
+[p] Create intuitive digital experiences through user research, interface design, and prototyping.
+[p] PRODUCT STRATEGY
+[p] Product
+[p] Managers
+[p] Lead product strategy, align stakeholders, and deliver customer-focused roadmaps from concept to launch.
+[p] QUALITY ASSURANCE
+[p] QA & Test
+[p] Ensure product quality with automated testing, performance, and security across the SDLC.
+[p] DATA ENGINEERING
+[p] Data
+[p] Build robust data pipelines, integrate systems, and turn complex data into reliable insights.
+[p] BUSINESS OPERATIONS
+[p] Business
+[p] Analysts
+[p] Bridge business goals and technical execution with clear requirements, analysis, and process improvement.
+[p] Real results. Measurable impact.
+[p] Discover how companies across industries leverage Augmented Resources to overcome critical talent challenges, accelerate delivery, and achieve their goals-faster.
+[p] Read a selection of our recent collaborations and see how we impacted their outcomes.
+[a] CHECK PRICING
+[p] CASE STUDY 01
+[p] FINTECH
+[h2] Scaling a Fintech Platform in Record Time
+[p] A fast-growing fintech needed to expand their engineering team to meet rapidly increasing demand. We provided 6 senior engineers within 10 days, enabling them to accelerate product development and ship critical features on schedule.
+[h3] 10
+[p] Days to
+[p] Deploy
+[p] Experts
+[p] Deployed
+[h3] 40%
+[p] Faster Time
+[p] to Market
+[p] “Metasense delivered exceptional engineers who integrated seamlessly with our team and made an immediate impact.”
+[p] CTO, LEADING FINTECH COMPANY
+[p] HEALTHCARE
+[h3] Building a HIPAA-Compliant Data Platform
+[p] E-COMMERCE
+[h3] Modernizing an E-commerce Experience
+[p] Days to Deploy
+[p] Experts Deployed
+[p] Faster Time to Market
+[p] Calculate Your Ideal Team Cost With Metasense Today
+[a] GET STARTED TODAY
+[h2] COST ESTIMATOR
+[button] Add Role
+[p] Frequently Asked Questions
+[h1] What makes Metasense different from traditional staffing?
+[h1] Metasense provides integrated experts who become part of your workflow, not temporary contractors.
+[h1] 11
+[h1] How fast can Metasense scale my team?
+[h1] 111
+[h1] Will augmented resources fit our existing workflow?
+[h1] 1V
+[h1] What types of specialists can Metasense provide?
+[h1] Can Metasense support both short and long-term projects?
+[p] 'Tis the perfect time to build.
+[p] Build with us.
+[p] METASENSE
+[p] Metasense has grown within this shift. Starting from building products from the ground up, they’ve continuously adapted their approach as the landscape changed—integrating.
+[p] 1111B S Governors Ave STE 29539 Dover, DE 19904, USA
+[p] support@metasense.org
+[p] QUICK LINKS
+[a] Case Studies
+[a] Augmented Resources
+[a] About Us
+[a] Contact Us
+[p] LEGAL
+[a] Privacy Policy
+[a] Terms & Conditions
+[p] SOCIALS
+[a] ')">
+[p] Join our newsletter
+[button] Submit
+[p] © 2026 Metasense. All Rights Reserved
+[p] 'Tis the perfect time to build with us.
+
+
+==================== case-studies ====================
+TITLE: Metasense - AI Automation, Integrations &amp; Augmented Resources
+DESC: Transform your business with AI automation, intelligent system integrations, and on-demand expert talent. Metasense helps organizations and founders build for the future.
+[p] For Innovative Companies
+[p] From fast-growing startups to enterprise leaders, we partner with companies that refuse to be held back by hiring delays
+[p] PROJECTS
+[p] REVENUE
+[p] Delivered by Top-tier Global Talent
+[p] Our vetted experts integrate seamlessly, bringing the right skills, mindset, and ownership to drive outcomes.
+[p] INDUSTRIES
+[p] COUNTRIES
+[p] Case
+[p] Studies
+[p] Real Work.
+[p] Proven Impact
+[p] Transforming ambitious businesses through intelligent AI integration, scalable automation, & purpose-built solutions
+[a] GET STARTED TODAY
+[a] GET STARTED
+[a] KinterakA legacy video platform for preserving messages to be shared with loved ones after you're gone.Mobile AppWeb AppWebsiteJanuary 10, 2024
+[a] TurnieA legacy video platform for preserving messages to be shared with loved ones after you're gone.Mobile AppWeb AppWebsiteJanuary 10, 2024
+[a] Hired SwiftA legacy video platform for preserving messages to be shared with loved ones after you're gone.Mobile AppWeb AppWebsiteJanuary 10, 2024
+[a] Climate Tracker InitiativeA legacy video platform for preserving messages to be shared with loved ones after you're gone.Mobile AppWeb AppWebsiteJanuary 10, 2024
+[a] NestA legacy video platform for preserving messages to be shared with loved ones after you're gone.Mobile AppWeb AppWebsiteJanuary 10, 2024
+[a] GaiaA legacy video platform for preserving messages to be shared with loved ones after you're gone.Mobile AppWeb AppWebsiteJanuary 10, 2024
+[a] NabyA legacy video platform for preserving messages to be shared with loved ones after you're gone.Mobile AppWeb AppWebsiteJanuary 10, 2024
+[a] SendiateA legacy video platform for preserving messages to be shared with loved ones after you're gone.Mobile AppWeb AppWebsiteJanuary 10, 2024
+[p] 'Tis the perfect time to build.
+[p] Build with us.
+[a] BOOK A CALL
+[p] METASENSE
+[p] Metasense has grown within this shift. Starting from building products from the ground up, they’ve continuously adapted their approach as the landscape changed—integrating.
+[p] 1111B S Governors Ave STE 29539 Dover, DE 19904, USA
+[p] support@metasense.org
+[p] QUICK LINKS
+[a] Case Studies
+[a] Augmented Resources
+[a] About Us
+[a] Contact Us
+[p] LEGAL
+[a] Privacy Policy
+[a] Terms & Conditions
+[p] SOCIALS
+[a] ')">
+[p] Join our newsletter
+[button] Submit
+[p] © 2026 Metasense. All Rights Reserved
+[p] 'Tis the perfect time to build with us.

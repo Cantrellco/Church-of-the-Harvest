@@ -21,3 +21,10 @@ shots2/*
 shots3/*
 !shots2/*.webp
 !shots3/*.webp
+
+# Personal Claude Code overrides. .claude/settings.json IS shared.
+.claude/settings.local.json
+
+# Playwright MCP scratch (screenshots, console logs) and stray screenshot copies.
+.playwright-mcp/
+/about-bar.jpeg

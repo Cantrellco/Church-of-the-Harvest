@@ -25,7 +25,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
      so this is a launch blocker rather than a nice-to-have.
      ================================================================= -->
 <link rel="canonical" href="/about.html">
-<meta name="theme-color" content="#120E09">
+<meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Church of the Harvest">
@@ -36,7 +36,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <meta property="og:image" content="/assets/og/beliefs.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An oil-painted open Bible beside the words: plain words about what we hold">
+<meta property="og:image:alt" content="An oil-painted open Bible beside the words: Jesus is the Way, the Truth, and the Life">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What We Believe · Church of the Harvest">
 <meta name="twitter:description" content="What Church of the Harvest holds, article by article, with the scripture each one rests on. Wayne City, Illinois, planted 1989 by Bill and Vicki Clark.">
@@ -46,32 +46,23 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/cormorant-italic.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 <style>
-  /* ---- the gospel, set off on its own ---- */
-  .gospel{max-width:min(880px,92vw);margin:0 auto;text-align:center}
-  .gospel .open{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(28px,4vw,52px);line-height:1.16;letter-spacing:-.01em;color:var(--parchment);
-  }
-  .gospel p{margin-top:clamp(26px,3.4vh,38px);font-size:clamp(16.5px,1.4vw,18.5px);line-height:1.68;color:var(--on-field);max-width:62ch;margin-inline:auto}
-  .gospel .rule{display:block;width:52px;height:1px;background:rgba(201,169,106,.5);margin:0 auto clamp(30px,4vh,46px)}
-
   /* ---- the articles: a sticky index beside open, readable statements ----
      Nothing here collapses. Collapsed doctrine is unsearchable by find-in-page,
      unlinkable, unprintable, and it reads as concealment on precisely the page
      where a visitor is checking whether anything is being hidden. */
-  .arts{display:grid;grid-template-columns:230px 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+  .arts{display:grid;grid-template-columns:280px 1fr;gap:clamp(36px,6vw,96px);align-items:start}
   .arts-idx{position:sticky;top:calc(var(--bar-h) + 34px)}
-  .arts-idx h3{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+  .arts-idx h3{font-size:12.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:26px}
   .arts-idx ol{list-style:none;counter-reset:a}
   .arts-idx li{counter-increment:a}
   .arts-idx a{
-    position:relative;display:flex;gap:12px;padding:7px 0;
-    font-size:14px;line-height:1.4;color:var(--on-field-dim);
+    position:relative;display:flex;gap:14px;padding:11px 0;
+    font-size:18px;line-height:1.4;color:var(--on-field-dim);
     transition:color calc(var(--t-micro)*2.1) var(--e-in);
   }
   .arts-idx a::before{
     content:counter(a,decimal-leading-zero);flex:none;
-    font-size:11px;letter-spacing:.12em;color:var(--gold);opacity:.6;padding-top:.24em;
+    font-size:13px;letter-spacing:.12em;color:var(--gold);opacity:.6;padding-top:.3em;
     font-variant-numeric:tabular-nums lining;
   }
   .arts-idx a:hover,.arts-idx a[aria-current="true"]{color:var(--parchment);transition-duration:var(--t-micro)}
@@ -81,25 +72,22 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .arts-list{list-style:none;counter-reset:b;border-top:1px solid var(--hair-light)}
   .art{
     counter-increment:b;
-    display:grid;grid-template-columns:58px 1fr;gap:clamp(18px,2.4vw,34px);
+    display:block;
     padding:clamp(30px,4.4vh,50px) 0;border-bottom:1px solid var(--hair-light);
     scroll-margin-top:calc(var(--bar-h) + 26px);
   }
-  .art .mark{position:relative}
-  /* height, not width: a tall cross and a wide open book must read as the
-     same weight in the margin, and matching their widths does the opposite */
-  .art .mark img{height:clamp(38px,3.6vw,50px);width:auto;max-width:100%;object-fit:contain;object-position:center top;opacity:.42;transition:opacity var(--t-panel) var(--e-out)}
-  .art:hover .mark img{opacity:.9}
   .art .n{
-    display:block;margin-bottom:12px;font-size:11px;letter-spacing:.22em;color:var(--gold);opacity:.8;
+    display:block;margin-bottom:12px;font-size:12.5px;letter-spacing:.22em;color:var(--gold);opacity:.8;
     font-variant-numeric:tabular-nums lining;
   }
-  .art h3{font-size:clamp(24px,2.6vw,34px);font-weight:200;letter-spacing:-.014em;line-height:1.14;color:var(--parchment)}
+  .art h3{font-size:clamp(30px,3.2vw,42px);font-weight:200;letter-spacing:-.014em;line-height:1.14;color:var(--parchment)}
   .art h3 .serif{font-size:1.08em}
-  .art p{margin-top:16px;max-width:62ch;font-size:16.5px;line-height:1.68;color:var(--on-field)}
-  .art p+p{margin-top:14px}
+  .art p{margin-top:16px;max-width:62ch;font-size:19px;line-height:1.7;color:var(--on-field)}
+  #articles .l-open p,#purpose .l-open p{font-size:clamp(19px,1.7vw,22px);line-height:1.6;max-width:58ch;color:var(--on-field)}
+  #articles .l-open .hi,#purpose .l-open .hi{color:var(--gold);font-size:1.1em}
+  .art p+p{margin-top:16px}
   .art .ref{
-    display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    display:inline-block;margin-top:22px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
     color:var(--gold);opacity:.86;font-variant-numeric:tabular-nums lining;
   }
   @media (max-width:900px){
@@ -107,39 +95,17 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     .arts-idx{position:static}
     .arts-idx ol{display:none}
     .arts-drop{display:block}
-    .art{grid-template-columns:44px 1fr;gap:18px}
   }
 
   /* ---- the two distinctives: the page's second act, set larger ---- */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,52px)}
   .two article{border-top:1px solid var(--hair-gold);padding-top:clamp(26px,3.4vh,40px)}
-  .two .obj{height:clamp(76px,7.6vw,104px);width:auto;object-fit:contain;object-position:left center;opacity:.75;margin-bottom:clamp(24px,3vh,34px)}
-  .two h3{font-size:clamp(27px,3vw,40px);font-weight:200;letter-spacing:-.016em;line-height:1.1;color:var(--parchment)}
+  .two h3{font-size:clamp(30px,3.2vw,42px);font-weight:200;letter-spacing:-.014em;line-height:1.14;color:var(--parchment)}
   .two h3 .serif{font-size:1.08em}
-  .two p{margin-top:20px;max-width:46ch;font-size:16.5px;line-height:1.7;color:var(--on-field)}
-  .two p+p{margin-top:14px}
+  .two p{margin-top:18px;max-width:52ch;font-size:19px;line-height:1.7;color:var(--on-field)}
+  .two p+p{margin-top:16px}
   @media (max-width:820px){.two{grid-template-columns:1fr;gap:44px}}
 
-  /* ---- where this came from ---- */
-  .found{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,6vw,86px);align-items:center}
-  .found-shot{border:1px solid var(--hair-light);border-radius:2px;padding:12px}
-  .found-shot img{width:100%;height:clamp(280px,32vw,400px);object-fit:cover;border-radius:2px;filter:sepia(.66) saturate(.82) contrast(1.04)}
-  .found p{font-size:16.5px;line-height:1.7;color:var(--on-field);max-width:52ch}
-  .found p+p{margin-top:16px}
-  .found .yr{
-    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:clamp(60px,8.4vw,124px);line-height:1;color:var(--gold);opacity:.9;margin-bottom:14px;
-    font-variant-numeric:lining-nums;
-  }
-  .found .go{margin-top:26px}
-  @media (max-width:820px){.found{grid-template-columns:1fr;gap:34px}}
-
-  .close-l{text-align:center;max-width:900px;margin:0 auto}
-  .close-l p{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;
-    font-size:clamp(28px,4.2vw,56px);line-height:1.2;color:var(--parchment);
-  }
-  .close-l .btn{margin-top:clamp(34px,4.6vh,52px)}
 </style>
 </head>
 <body>
@@ -147,27 +113,23 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="tooth" aria-hidden="true"></div>
-<canvas class="field" id="field" aria-hidden="true"></canvas>
 
 <header class="bar static" id="bar" role="banner">
   <div class="bar-in">
-    <a class="bar-mark" href="index.html" aria-label="Church of the Harvest, home">COTH</a>
-    <nav class="bar-nav" aria-label="Primary">
+    <div class="bar-pill">
+      <nav class="bar-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">Beliefs</a>
       <a href="visit.html">Visit</a>
       <a href="media.html">Media</a>
       <a href="jesus.html">Jesus</a>
-    </nav>
-    <a class="btn btn-line bar-cta" href="visit.html">
-      <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-    </a>
-    <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
-      <span class="rules" aria-hidden="true"><i></i><i></i></span>
-      <span>Menu</span>
-    </button>
+      </nav>
+      <button class="bar-burger" type="button" data-nav-open aria-label="Open menu">
+        <span class="rules" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </button>
+    </div>
   </div>
-  <span class="bar-rule" aria-hidden="true"></span>
 </header>
 
 <!-- ============ THE HERO ============
@@ -176,25 +138,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
      off the corner. ==================================================== -->
 <main id="main">
 <section class="ph" aria-label="Page introduction">
-  <span class="ph-ghost" data-ghost="Believe" aria-hidden="true"></span>
-  <img class="ph-obj" src="./assets/obj/o-book.webp" alt="" width="680" height="473">
+  <span class="ph-ghost rv" data-ghost="Believe" aria-hidden="true"></span>
+  <img class="ph-obj rv" style="--i:2" src="./assets/obj/o-book.webp" alt="" width="680" height="473">
   <div class="wrap ph-in">
     <p class="eyebrow rv">What We Believe</p>
-    <h1 class="rv" style="--i:1">Plain words about<br>what we <span class="serif">hold</span></h1>
+    <h1 class="rv" style="--i:1">Jesus is the Way, the Truth,<br>and the <span class="serif">Life</span>.</h1>
     <p class="lead rv" style="--i:2">Eleven articles, each with the scripture it rests on, none of them hidden behind a click. If you want to check any of it, every reference is printed so that you can.</p>
     <div class="orn rv" style="--i:3" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>
-  </div>
-</section>
-
-<!-- ============ THE GOSPEL, IN FOUR SENTENCES ============ -->
-<section class="l-sec" aria-labelledby="gospel-h">
-  <div class="wrap">
-    <div class="gospel rv">
-      <span class="rule" aria-hidden="true"></span>
-      <h2 class="open" id="gospel-h">God made everything, and He made it good.</h2>
-      <p>People turned away from Him, and every generation since has felt what that cost. So God did not wait to be found. He came Himself, in Jesus, lived the life we could not live, died the death we had earned, and walked out of the grave three days later.</p>
-      <p>Everything on this page is a consequence of those four sentences. Nothing on it is a condition of them.</p>
-    </div>
   </div>
 </section>
 
@@ -202,26 +152,25 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <section class="l-sec" id="articles" aria-labelledby="art-h">
   <div class="wrap">
     <div class="l-open left rv">
-      <span class="l-chip">Article By Article</span>
-      <h2 class="l-h2" id="art-h">What we <span class="serif">believe</span></h2>
-      <p>Written out in full rather than folded away. Each one ends with where it comes from, so you can go and read it for yourself rather than take our word for it.</p>
+      <h2 class="l-h2" id="art-h">What We <span class="serif">Believe</span></h2>
+      <p>We believe the whole Bible, from <span class="serif hi">Genesis to Revelation</span>.</p>
     </div>
 
     <div class="arts">
       <nav class="arts-idx" aria-label="Contents">
         <h3>Contents</h3>
         <ol>
-          <li><a href="#a-1">The Scriptures</a></li>
-          <li><a href="#a-2">God</a></li>
-          <li><a href="#a-3">Jesus Christ</a></li>
-          <li><a href="#a-4">Salvation</a></li>
-          <li><a href="#a-5">Who you are in Christ</a></li>
-          <li><a href="#a-6">The Holy Spirit</a></li>
-          <li><a href="#a-7">Prayer</a></li>
-          <li><a href="#a-8">The Church</a></li>
-          <li><a href="#a-9">Baptism and the table</a></li>
-          <li><a href="#a-10">How we are meant to live</a></li>
-          <li><a href="#a-11">The harvest to come</a></li>
+          <li><a href="#a-1">The Bible</a></li>
+          <li><a href="#a-2">The Godhead</a></li>
+          <li><a href="#a-3">Man, his fall, and redemption</a></li>
+          <li><a href="#a-4">Eternal life and the new birth</a></li>
+          <li><a href="#a-5">Water baptism</a></li>
+          <li><a href="#a-6">Baptism in the Holy Spirit</a></li>
+          <li><a href="#a-7">Resurrection of the just</a></li>
+          <li><a href="#a-8">Jesus will return</a></li>
+          <li><a href="#a-9">Hell and eternal retribution</a></li>
+          <li><a href="#a-10">Sanctification</a></li>
+          <li><a href="#a-11">Divine healing</a></li>
         </ol>
 
         <!-- under 900px the index becomes a jump control, which is the one
@@ -236,17 +185,17 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
           </button>
           <div class="drop-panel">
             <ul>
-              <li><button class="drop-opt" type="button" data-value="#a-1">01 &nbsp; The Scriptures</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-2">02 &nbsp; God</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-3">03 &nbsp; Jesus Christ</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-4">04 &nbsp; Salvation</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-5">05 &nbsp; Who you are in Christ</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-6">06 &nbsp; The Holy Spirit</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-7">07 &nbsp; Prayer</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-8">08 &nbsp; The Church</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-9">09 &nbsp; Baptism and the table</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-10">10 &nbsp; How we are meant to live</button></li>
-              <li><button class="drop-opt" type="button" data-value="#a-11">11 &nbsp; The harvest to come</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-1">01 &nbsp; The Bible</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-2">02 &nbsp; The Godhead</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-3">03 &nbsp; Man, his fall, and redemption</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-4">04 &nbsp; Eternal life and the new birth</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-5">05 &nbsp; Water baptism</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-6">06 &nbsp; Baptism in the Holy Spirit</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-7">07 &nbsp; Resurrection of the just</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-8">08 &nbsp; Jesus will return</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-9">09 &nbsp; Hell and eternal retribution</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-10">10 &nbsp; Sanctification</button></li>
+              <li><button class="drop-opt" type="button" data-value="#a-11">11 &nbsp; Divine healing</button></li>
             </ul>
           </div>
         </div>
@@ -255,117 +204,103 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
       <ol class="arts-list">
 
         <li class="art" id="a-1">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-book.webp" alt="" loading="lazy" width="680" height="473"></span>
           <div>
             <span class="n">01</span>
-            <h3>The <span class="serif">Scriptures</span></h3>
-            <p>We believe the Bible is the word of God, given by His Spirit through the people who wrote it, and that it is true and sufficient for teaching what to believe and how to live. It is the authority this church answers to, above any preference of ours, and it is why every article here carries a reference underneath it.</p>
-            <span class="ref">2 Timothy 3:16-17 &middot; 2 Peter 1:20-21</span>
+            <h3>The <span class="serif">Bible</span></h3>
+            <p>The Bible is the inspired Word of God, the product of holy men of old who spoke and wrote as they were moved by the Holy Spirit. We accept the new covenant, as recorded in the New Testament, as our infallible guide in matters pertaining to conduct and doctrine.</p>
+            <span class="ref">2 Timothy 3:16 &middot; 1 Thessalonians 2:13 &middot; 2 Peter 1:21</span>
           </div>
         </li>
 
         <li class="art" id="a-2">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-window.webp" alt="" loading="lazy" width="677" height="680"></span>
           <div>
             <span class="n">02</span>
-            <h3>God</h3>
-            <p>We believe in one God, eternal and unchanging, who exists as Father, Son and Holy Spirit. He made everything that is, He holds it together still, and He is good in a way that does not depend on how any given week has gone. He is not distant. The whole story of the Bible is God closing the distance Himself.</p>
-            <span class="ref">Deuteronomy 6:4 &middot; Matthew 28:19 &middot; 2 Corinthians 13:14</span>
+            <h3>The <span class="serif">Godhead</span></h3>
+            <p>Our God is One, but manifested in three Persons: the Father, the Son, and the Holy Spirit, being coequal. God the Father is greater than all; the Sender of the Word (Logos) and the Begetter. The Son is the Word flesh-covered, the One Begotten, and has existed with the Father from the beginning. The Holy Spirit proceeds forth from both the Father and the Son and is eternal.</p>
+            <span class="ref">Deuteronomy 6:4 &middot; Philippians 2:6 &middot; John 14:28 &middot; John 16:28 &middot; John 1:1, 14, 18 &middot; John 14:16 &middot; John 15:26</span>
           </div>
         </li>
 
         <li class="art" id="a-3">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-cross.webp" alt="" loading="lazy" width="479" height="680"></span>
           <div>
             <span class="n">03</span>
-            <h3>Jesus <span class="serif">Christ</span></h3>
-            <p>We believe Jesus is the Son of God, fully God and fully man, born of a virgin, who lived without sin, died on a cross in our place, was buried, and rose bodily on the third day. He ascended, He is alive now, and He is coming back.</p>
-            <p>Every other article here depends on that paragraph being true. There is <a href="jesus.html" class="serif" style="color:var(--gold)">a page on this site</a> that walks His last hours in fifteen paintings, if you would rather see it than read about it.</p>
-            <span class="ref">John 1:1-14 &middot; 1 Corinthians 15:3-4 &middot; Hebrews 4:15</span>
+            <h3>Man, his fall, and <span class="serif">redemption</span></h3>
+            <p>Man is a created being, made in the likeness and image of God. But through Adam's transgression and fall, sin came into the world. The Bible says &ldquo;all have sinned, and come short of the glory of God,&rdquo; and &ldquo;There is none righteous, no, not one.&rdquo; Jesus Christ, the Son of God, was manifested to undo the works of the devil, and He gave His life and shed His blood to redeem and restore mankind back to God.</p>
+            <p>Salvation is the gift of God to mankind, separate from works and the Law, and is made operative by grace through faith in Jesus Christ, producing works acceptable to God.</p>
+            <span class="ref">Romans 3:10, 23 &middot; Romans 5:14 &middot; 1 John 3:8 &middot; Ephesians 2:8-10</span>
           </div>
         </li>
 
         <li class="art" id="a-4">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-door.webp" alt="" loading="lazy" width="451" height="680"></span>
           <div>
             <span class="n">04</span>
-            <h3>Salvation</h3>
-            <p>We believe every person has sinned and cannot mend that on their own. Salvation is a gift, received by grace through faith in Jesus Christ, not earned by good behaviour and not kept by it either. It is not a reward handed to the people who were already doing well.</p>
-            <p>That is why nobody at this church is going to size you up at the door. The door is rather the point.</p>
-            <span class="ref">Romans 3:23 &middot; Ephesians 2:8-9 &middot; Romans 10:9-10</span>
+            <h3>Eternal life and the <span class="serif">new birth</span></h3>
+            <p>Man's first step toward salvation is godly sorrow that worketh repentance. The New Birth is necessary to all men, and when experienced, produces eternal life.</p>
+            <span class="ref">2 Corinthians 7:10 &middot; John 3:3-5 &middot; 1 John 5:12</span>
           </div>
         </li>
 
         <li class="art" id="a-5">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-key.webp" alt="" loading="lazy" width="680" height="680"></span>
           <div>
             <span class="n">05</span>
-            <h3>Who you are <span class="serif">in Christ</span></h3>
-            <p>We believe a person who has trusted Christ has been given a new identity, not merely a better record. Scripture calls them forgiven, righteous, adopted, loved, and seated with Him. Those are not compliments. They are statements of fact about a person's standing, and they were true before that person felt anything at all about them.</p>
-            <span class="ref">2 Corinthians 5:17 &middot; Ephesians 1:3-7 &middot; Romans 8:15-17</span>
+            <h3>Water <span class="serif">baptism</span></h3>
+            <p>Baptism in water is by immersion, is a direct commandment of our Lord, and is for believers only. The ordinance is a symbol of the Christian's identification with Christ in His death, burial, and resurrection.</p>
+            <p>The following recommendation regarding the water baptismal formula is adopted; to wit: &ldquo;On the confession of your faith in the Lord Jesus Christ, the Son of God, and by His authority, I baptize you in the Name of the Father, and of the Son, and of the Holy Spirit. Amen.&rdquo;</p>
+            <span class="ref">Matthew 28:19 &middot; Romans 6:4 &middot; Colossians 2:12 &middot; Acts 8:36-39</span>
           </div>
         </li>
 
         <li class="art" id="a-6">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-dove.webp" alt="" loading="lazy" width="680" height="680"></span>
           <div>
             <span class="n">06</span>
-            <h3>The Holy <span class="serif">Spirit</span></h3>
-            <p>We believe the Holy Spirit is God, not an atmosphere and not a feeling. He lives in every believer. He is the one who makes words on a page land, who produces real change in a person over years rather than minutes, and who gives gifts to the church for the good of everyone in it. He is also the one who teaches a person to pray.</p>
-            <span class="ref">John 14:16-17 &middot; Galatians 5:22-23 &middot; Romans 8:26</span>
+            <h3>Baptism in the <span class="serif">Holy Spirit</span></h3>
+            <p>The Baptism in the Holy Spirit and fire is a gift from God as promised by the Lord Jesus Christ to all believers in this dispensation and is received subsequent to the New Birth. This experience is accompanied by the initial evidence of speaking in other tongues as the Holy Spirit Himself gives utterance.</p>
+            <span class="ref">Matthew 3:11 &middot; John 14:16-17 &middot; Acts 1:8 &middot; Acts 2:1-4 &middot; Acts 2:38-39 &middot; Acts 19:1-7</span>
           </div>
         </li>
 
         <li class="art" id="a-7">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-lamp.webp" alt="" loading="lazy" width="680" height="678"></span>
           <div>
             <span class="n">07</span>
-            <h3>Prayer</h3>
-            <p>We believe prayer is talking with God, that He hears it, and that it changes things. It is taught here rather than assumed, because most people were never actually shown how. We pray out loud together, we pray quietly, and we pray for each other by name. Nobody is graded on their wording.</p>
-            <span class="ref">Luke 11:1-4 &middot; Philippians 4:6-7 &middot; James 5:16</span>
+            <h3>Resurrection of <span class="serif">the just</span></h3>
+            <p>The angels said to Jesus' disciples, &ldquo;This same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen him go into heaven.&rdquo; His coming is imminent. When He comes, &ldquo;The dead in Christ shall rise first: Then we which are alive and remain shall be caught up together with them in the clouds to meet the Lord in the air.&rdquo;</p>
+            <span class="ref">Acts 1:11 &middot; 1 Thessalonians 4:16-17</span>
           </div>
         </li>
 
         <li class="art" id="a-8">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-chair.webp" alt="" loading="lazy" width="556" height="680"></span>
           <div>
             <span class="n">08</span>
-            <h3>The <span class="serif">Church</span></h3>
-            <p>We believe the church is people, not a building and not a broadcast. Christians are meant to be known by other Christians, in one room, over a long time, which is slower and more inconvenient than the alternative and is also the only version that works.</p>
-            <p>This one has met on the same road for thirty-seven years. It is small on purpose and it has never tried to look larger than it is.</p>
-            <span class="ref">Acts 2:42-47 &middot; Hebrews 10:24-25 &middot; 1 Corinthians 12:12-27</span>
+            <h3>Jesus will <span class="serif">return</span></h3>
+            <p>Following the Tribulation, He shall return to earth as King of kings, and Lord of lords, and together with His saints, who shall be kings and priests, He shall reign a thousand years.</p>
+            <span class="ref">Revelation 5:10 &middot; Revelation 20:6</span>
           </div>
         </li>
 
         <li class="art" id="a-9">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-cup.webp" alt="" loading="lazy" width="680" height="680"></span>
           <div>
             <span class="n">09</span>
-            <h3>Baptism and <span class="serif">the table</span></h3>
-            <p>We believe Jesus gave His church two plain practices and that both are meant to be kept. Baptism is a public burial and raising, for a person who has already believed, saying outwardly what has happened inwardly. The Lord's table is bread and a cup, taken together, remembering His body and His blood until He comes.</p>
-            <p>Neither of them saves anyone. Both of them are worth doing properly.</p>
-            <span class="ref">Matthew 28:19 &middot; Romans 6:3-4 &middot; 1 Corinthians 11:23-26</span>
+            <h3>Hell and eternal <span class="serif">retribution</span></h3>
+            <p>The one who physically dies in his sins without accepting Christ is hopelessly and eternally lost in the lake of fire and, therefore, has no further opportunity of hearing the Gospel or repenting. The lake of fire is literal. The terms &ldquo;eternal&rdquo; and &ldquo;everlasting,&rdquo; used in describing the duration of the punishment of the damned in the lake of fire, carry the same thought and meaning of endless existence as used in denoting the duration of joy and ecstasy of saints in the Presence of God.</p>
+            <span class="ref">Hebrews 9:27 &middot; Revelation 19:20</span>
           </div>
         </li>
 
         <li class="art" id="a-10">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-bread.webp" alt="" loading="lazy" width="680" height="680"></span>
           <div>
             <span class="n">10</span>
-            <h3>How we are meant to <span class="serif">live</span></h3>
-            <p>We believe a person who has been given a new identity is meant to live like it, and that this is a response to grace rather than a condition of it. That looks like honesty, forgiveness, generosity, faithfulness in the ordinary things, and treating people the way Christ treated people. It is worked out slowly, in company, with a good deal of patience for one another. Nobody here has finished.</p>
-            <span class="ref">Micah 6:8 &middot; Galatians 5:16-25 &middot; Colossians 3:12-17</span>
+            <h3>Sanctification</h3>
+            <p>The Bible teaches that without holiness no man can see the Lord. We believe in the Doctrine of Sanctification as a definite, yet progressive work of grace, commencing at the time of regeneration and continuing until the consummation of salvation at Christ's return.</p>
+            <span class="ref">Hebrews 12:14 &middot; 1 Thessalonians 5:23 &middot; 2 Peter 3:18 &middot; 2 Corinthians 3:18 &middot; Philippians 3:12-14 &middot; 1 Corinthians 1:30</span>
           </div>
         </li>
 
         <li class="art" id="a-11">
-          <span class="mark" aria-hidden="true"><img src="./assets/obj/o-wheat.webp" alt="" loading="lazy" width="613" height="680"></span>
           <div>
             <span class="n">11</span>
-            <h3>The <span class="serif">harvest</span> to come</h3>
-            <p>We believe Jesus Christ will return, personally and visibly, that the dead will be raised, and that God will put right everything that is currently wrong. Those who belong to Him will be with Him for good.</p>
-            <p>This is where the name on the building comes from. A harvest is the part of the story where the waiting ends and the field is finally brought in.</p>
-            <span class="ref">Acts 1:11 &middot; 1 Thessalonians 4:16-17 &middot; Revelation 21:3-5</span>
+            <h3>Divine <span class="serif">healing</span></h3>
+            <p>Healing is for the physical ills of the human body and is brought about by the power of God through the prayer of faith, and by the laying on of hands. It is provided for in the atonement of Christ, and is the privilege of every member of the Church today.</p>
+            <span class="ref">James 5:14-15 &middot; Mark 16:18 &middot; Isaiah 53:4-5 &middot; Matthew 8:17 &middot; 1 Peter 2:24</span>
           </div>
         </li>
 
@@ -377,58 +312,24 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
 <!-- ============ THE TWO DISTINCTIVES ============
      The page's second act, and the church's actual thesis. Set larger than
      the articles, because the weighting has to be visible. -->
-<section class="l-sec" aria-labelledby="two-h">
+<section class="l-sec" id="purpose" aria-labelledby="two-h">
   <div class="wrap">
     <div class="l-open left rv">
-      <span class="l-chip">Why This Church Exists</span>
-      <h2 class="l-h2" id="two-h">Two things, taught <span class="serif">on purpose</span></h2>
-      <p>Bill and Vicki Clark did not plant a church in 1989 to cover every subject. They planted it to teach two, and thirty-seven years later those are still the two.</p>
+      <h2 class="l-h2" id="two-h">Two Things, Taught <span class="serif">On Purpose</span></h2>
+      <p>This church exists to teach people <span class="serif hi">who they are in Christ</span> and <span class="serif hi">how to pray</span>.</p>
     </div>
 
     <div class="two rvs">
       <article>
-        <img class="obj" src="./assets/obj/o-key.webp" alt="" loading="lazy" width="680" height="680">
         <h3>Who you are <span class="serif">in Christ</span></h3>
         <p>Most Christian struggle turns out to be a person trying very hard to earn something they have already been handed. A great deal of what gets taught in a lifetime is about behaviour, and comparatively little of it is about standing, so people end up working toward a position they were given on the first day.</p>
         <p>So we teach the standing. Not who you are trying to become, and not who your worst week says you are, but what God has already said is true of a person who belongs to Him, said plainly enough that you can carry it out of the door with you and still have it on Wednesday.</p>
       </article>
       <article>
-        <img class="obj" src="./assets/obj/o-lamp.webp" alt="" loading="lazy" width="680" height="678">
         <h3>How to <span class="serif">pray</span></h3>
         <p>Almost everyone has been told to pray. Very few have been shown how, and so prayer becomes the thing people believe in and quietly avoid, or else something they assume is being done properly by somebody nearer the front of the room.</p>
         <p>Prayer is taught here the way a trade is taught: out loud, in practice, and often enough to become ordinary. Not a performance, not a formula, and not reserved for anybody. If you have never prayed out loud in a room before, this is a safe room in which to do it, and there is no obligation to.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WHERE THIS CAME FROM ============ -->
-<section class="l-sec" aria-labelledby="found-h">
-  <div class="wrap">
-    <div class="found">
-      <div class="found-shot veil rv">
-        <img src="./assets/pastors.webp" alt="Bill and Vicki Clark, who planted Church of the Harvest in 1989" loading="lazy" width="1200" height="800">
-      </div>
-      <div class="rv" style="--i:1">
-        <span class="yr" aria-hidden="true">1989</span>
-        <h2 class="l-h2" id="found-h">Bill and Vicki <span class="serif">Clark</span></h2>
-        <p>They planted this church in 1989 with a purpose written down in a single sentence, and it has not been rewritten since. Thirty-seven years later it is still one service, in one room, on the same road.</p>
-        <p>Nothing has been added in that time to make the place look bigger than it is. If you want any of this page in more detail than it is written here, ask them on a Sunday. They will tell you straight.</p>
-        <a class="go" href="visit.html">Come and ask <span class="arr" aria-hidden="true">&#8599;</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE CLOSE ============ -->
-<section class="l-sec" aria-label="Come and see">
-  <div class="wrap">
-    <div class="close-l rv">
-      <p>Come and see whether it is true.</p>
-      <a class="btn btn-gold" href="visit.html">
-        <span class="lbl"><i>Plan Your Visit</i><i aria-hidden="true">Plan Your Visit</i></span>
-        <span class="arr" aria-hidden="true">&#8599;</span>
-      </a>
     </div>
   </div>
 </section>
@@ -475,6 +376,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
           <li><a href="jesus.html">The Final Hours</a></li>
         </ul>
       </div>
+      <div class="rv">
+        <h2 class="foot-h">Giving</h2>
+        <ul>
+          <li><a href="https://venmo.com/u/ChurchoftheHarvest-Waynecity" target="_blank" rel="noopener">Venmo</a></li>
+          <li><a href="https://paypal.me/churchoftheharvest" target="_blank" rel="noopener">PayPal</a></li>
+        </ul>
+      </div>
     </div>
     <div class="foot-base">
       <span>Planted 1989 by Bill and Vicki Clark</span>
@@ -519,34 +427,6 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   </div>
 </div>
 
-<aside aria-label="Ask a question">
-<button class="ask-open" type="button" aria-label="Ask a question about Sunday">
-  <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
-  <span>Ask A Question</span>
-</button>
-
-<div class="ask" role="dialog" aria-label="Ask the Harvest">
-  <div class="ask-head">
-    <img class="obj" src="./assets/obj/o-candle.webp" alt="" width="680" height="636">
-    <span class="ti"><b>The answering desk</b><span>Automated &middot; not a person</span></span>
-    <button class="ask-x" type="button">Close</button>
-  </div>
-  <div class="ask-log" role="log" aria-live="polite"></div>
-  <div class="ask-sug">
-    <button type="button">What do you believe?</button>
-    <button type="button">Who leads the church?</button>
-    <button type="button">What time is the service?</button>
-  </div>
-  <form class="ask-form">
-    <label class="vh" for="askq">Your question</label>
-    <textarea id="askq" rows="1" autocomplete="off" placeholder="Ask about Sunday morning"></textarea>
-    <button type="submit">Ask</button>
-  </form>
-  <p class="ask-note">Answers come from a short written list, not from a person. It will not paraphrase anything on this page.</p>
-</div>
-</aside>
-
-<div class="ret" aria-hidden="true"><i></i><b></b></div>
 
 <!-- the index follows the reading, and the mobile jump control scrolls -->
 <script>
