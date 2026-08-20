@@ -36,6 +36,7 @@ assets/obj/       19 keyed painted objects      assets/fonts/  2 self-hosted fac
 assets/passion/   the 15 Passion paintings      assets/cross/  32-frame turntable
 tools/og.html     the share-card generator      _retired/      out of the nav
 tools/key-object.mjs  keys a generated object off its black ground into assets/obj/
+tools/responsive.mjs  writes the phone-sized WebP beside each photo master in assets/v2/ (srcset candidates)
 ```
 
 Everything else at the repo root (`direction-*`, `fusion-*`, `index-*-backup`, `options`,
@@ -137,7 +138,9 @@ date, phone and index number.
 
 ## Quality floor
 
-390px with no horizontal scroll. Visible `:focus-visible` everywhere. All text WCAG AA.
+390px with no horizontal scroll (and 320, 360, 430 and 844x390 since the 2026-08-19 mobile
+pass; see DESIGN.md > Phones for what a phone gets: the hero object in the corner under the
+pill, 44px rows under a finger, the field standing down on the home page, phone-sized WebP). Visible `:focus-visible` everywhere. All text WCAG AA.
 `prefers-reduced-motion` degrades every animation to static **without hiding content**.
 Zero console errors. The whole site must stay readable with `site.js` blocked.
 

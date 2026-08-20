@@ -22,6 +22,13 @@
   var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
 
   var COTH = window.COTH = { reduce: reduce, coarse: coarse };
+  /* a computed colour with no alpha channel, or alpha 1, covers what is under it */
+  var isOpaque = function (c) {
+    var m = /rgba?\(([^)]+)\)/.exec(c || '');
+    if (!m) return false;
+    var ch = m[1].split(',');
+    return ch.length < 4 || parseFloat(ch[3]) >= 1;
+  };
 
   /* Twelve independent components share this file. A throw inside the
      carousel must not take the reveal observer down with it, so every block
@@ -85,6 +92,15 @@
   safe('field', function () {
     var cv = $('#field');
     if (!cv || !cv.getContext) return;
+    /* The field only shows where the page paints nothing over it. The fused
+       home body (.v2body) carries an opaque ground of its own, the hero is a
+       painting and the footer is cream, so on that page the canvas would be
+       driving 190 motes at 60fps under a plane nothing can see through: a
+       measurable battery cost on a phone with no pixel to show for it
+       (2026-08-19). Decided from the computed colour, not a flag, so if that
+       body is ever made transparent the field lets itself back in. */
+    var over = $('.v2body');
+    if (over && isOpaque(getComputedStyle(over).backgroundColor)) return;
     var ctx = cv.getContext('2d');
 
     var W = 0, H = 0, dpr = 1;
@@ -245,6 +261,9 @@
     function check() {
       ticking = false;
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      /* the menu closing puts the page back where it was in one jump; that
+         is not the reader scrolling down, so it must not hide the bar */
+      if (COTH.barSkip) { COTH.barSkip = false; last = y; acc = 0; return; }
       var d = y - last;
       last = y;
 
@@ -307,7 +326,17 @@
       document.body.style.top = '';
       document.body.style.width = '';
       document.documentElement.style.scrollbarGutter = '';
+      /* put the page back in one move. html{scroll-behavior:smooth} would
+         otherwise animate it from the top down to where the reader was, a
+         visible fly on a phone, and the bar would read that travel as a
+         scroll-down and hide itself (2026-08-19). */
+      var root = document.documentElement, sb = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      /* armed only when the jump will fire a scroll event: opened at the top,
+         nothing moves and an armed flag would swallow the next real scroll */
+      if (window.pageYOffset !== scrollY) COTH.barSkip = true;
       window.scrollTo(0, scrollY);
+      root.style.scrollBehavior = sb;
       opens.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
       if (last && last.focus) last.focus();
       closeT = window.setTimeout(function () { nav.classList.remove('closing'); }, 320);
@@ -339,6 +368,9 @@
   safe('pointer', function () {
     if (coarse) return;
     if (!$('#field')) return;
+    /* the field runs first; if it stood down (nothing to see through) there
+       is nothing to stir and no loop to start */
+    if (!COTH.stir) return;
     var mx = -300, my = -300, px = -300, py = -300;
     var lastT = 0, idle = 0, running = false, shown = false;
 
@@ -401,9 +433,13 @@
     var typed = '', typedAt = 0;
 
     list.setAttribute('role', 'listbox');
+    if (!list.id) list.id = (drop.id || 'drop') + '-list';
     btn.setAttribute('role', 'combobox');
     btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-controls', list.id);
     btn.setAttribute('aria-expanded', 'false');
+    /* the <li> wrappers are structure, not options, to a screen reader */
+    $$('li', list).forEach(function (li) { li.setAttribute('role', 'none'); });
     opts.forEach(function (o, i) {
       o.setAttribute('role', 'option');
       o.style.setProperty('--i', i);
@@ -419,7 +455,24 @@
         opts[cursor].scrollIntoView({ block: 'nearest' });
       }
     }
-    function open() { drop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); mark(); }
+    function open() {
+      drop.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+      /* a phone has no room under a control sat low on the screen: if the
+         list would open off the bottom edge, lift the control to the top
+         (its scroll-margin keeps it under the bar) so the list opens into view */
+      var panel = $('.drop-panel', drop);
+      if (panel && panel.getBoundingClientRect().bottom > window.innerHeight) {
+        /* in one move, as the menu does on closing: under the page's smooth
+           scroll the control flew for 300ms while the list wiped open, and
+           the bar read the travel as a scroll-down and hid itself */
+        var root = document.documentElement, sb = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        COTH.barSkip = true;
+        drop.scrollIntoView({ block: 'start' });
+        root.style.scrollBehavior = sb;
+      }
+      mark();
+    }
     function close() { drop.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.removeAttribute('aria-activedescendant'); }
     function pick(i) {
       if (!opts[i]) return;

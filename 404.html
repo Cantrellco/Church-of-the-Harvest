@@ -18,7 +18,8 @@
 <style>
   /* no reveal machinery here: a 404 should be complete the instant it paints */
   .lost{
-    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    min-height:100vh;min-height:100svh; /* the small viewport, so the links clear a phone's toolbar */
+    display:flex;flex-direction:column;align-items:center;
     justify-content:center;text-align:center;padding:clamp(90px,14vh,150px) 20px clamp(50px,8vh,90px);
   }
   .lost .obj{height:clamp(120px,15vw,190px);width:auto;object-fit:contain;opacity:.5;margin-bottom:clamp(30px,4vh,46px)}
@@ -37,6 +38,9 @@
     font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory);
     padding-bottom:8px;position:relative;transition:color var(--t-micro) var(--e-micro);
   }
+  /* 44px rows under a finger: this page has no bar and no menu, so these five
+     are the only way on. Gated on the pointer so a desktop renders as it did. */
+  @media (pointer:coarse){.lost .ways a{padding-top:17px}}
   .lost .ways a::after{
     content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);
     transform:scaleX(0);transform-origin:right;transition:transform calc(var(--t-ui)*.6) var(--e-in);

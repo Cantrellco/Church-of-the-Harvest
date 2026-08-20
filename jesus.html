@@ -388,6 +388,13 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .prayer p+p{margin-top:16px}
   .prayer .amen{display:block;margin-top:26px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
   @media (max-width:900px){.ep{grid-template-columns:1fr;gap:40px}.ep-body{padding:0}}
+  /* the script's x-height is small: at a phone's 20px floor the prayer was the
+     hardest read on the page, so under 900 (one column) it sits at 23px in a
+     tighter box, still inside the 20 to 25px range it was designed across */
+  @media (max-width:900px){.prayer{padding:24px 22px}.prayer p{font-size:23px}}
+  /* the authored break in the h1 forces a third ragged line once a phone's
+     width has already broken it once */
+  @media (max-width:720px){.ph h1 br{display:none}}
   /* the cross is tall where the other pages' objects are wide; sized by
      height so it carries the same weight in the footer's corner */
   .foot-obj{width:auto;height:clamp(150px,20vw,260px);bottom:-6%}
@@ -427,7 +434,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   <img class="ph-obj rv" style="--i:2;--obj-x:-8%" src="./assets/obj/o-cross.webp" alt="" width="479" height="680">
   <div class="wrap ph-in">
     <p class="eyebrow rv">A Scroll Film &middot; One Minute</p>
-    <h1 class="rv" style="--i:1">The last night and day<br>of <span class="serif">Jesus</span></h1>
+    <h1 class="rv" style="--i:1">The last night and day <br>of <span class="serif">Jesus</span></h1>
     <p class="lead rv" style="--i:2">Fifteen moments, from a borrowed upper room to an empty tomb, in paint and in the words written down at the time. Nothing here is invented, and most of it was written down centuries before it happened. It plays as you scroll, at whatever pace you scroll it. Take it slowly.</p>
     <div class="orn rv" style="--i:3" aria-hidden="true"><i></i><b>&#10022;</b><i></i></div>
   </div>
@@ -628,7 +635,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   <div class="wrap">
     <div class="l-open left rv">
       <span class="l-chip">Why This Page Exists</span>
-      <h2 class="l-h2" id="ep-h">He did all of that<br>with your <span class="serif">name</span> in mind.</h2>
+      <h2 class="l-h2" id="ep-h">He did all of that<br>with your <span class="serif">name</span>&nbsp;in&nbsp;mind.</h2>
     </div>
     <div class="ep">
       <div class="ep-body rv">
@@ -715,7 +722,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   </div>
 </footer>
 
-<div class="nav" id="nav">
+<div class="nav" id="nav" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nav-top">
     <div class="bar-in">
       <a class="bar-mark" href="index.html">COTH</a>
@@ -729,11 +736,11 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     <div class="nav-grid">
       <nav aria-label="All pages">
         <ul class="nav-list">
-          <li><a href="index.html"><span class="n">01</span><span class="w"><b>Home</b><em>Home</em></span></a></li>
-          <li><a href="about.html"><span class="n">02</span><span class="w"><b>Beliefs</b><em>Beliefs</em></span></a></li>
-          <li><a href="visit.html"><span class="n">03</span><span class="w"><b>Visit</b><em>Visit</em></span></a></li>
-          <li><a href="media.html"><span class="n">04</span><span class="w"><b>Media</b><em>Media</em></span></a></li>
-          <li><a href="jesus.html" aria-current="page"><span class="n">05</span><span class="w"><b>Jesus</b><em>Jesus</em></span></a></li>
+          <li><a href="index.html"><span class="n">01</span><span class="w"><b>Home</b><em aria-hidden="true">Home</em></span></a></li>
+          <li><a href="about.html"><span class="n">02</span><span class="w"><b>Beliefs</b><em aria-hidden="true">Beliefs</em></span></a></li>
+          <li><a href="visit.html"><span class="n">03</span><span class="w"><b>Visit</b><em aria-hidden="true">Visit</em></span></a></li>
+          <li><a href="media.html"><span class="n">04</span><span class="w"><b>Media</b><em aria-hidden="true">Media</em></span></a></li>
+          <li><a href="jesus.html" aria-current="page"><span class="n">05</span><span class="w"><b>Jesus</b><em aria-hidden="true">Jesus</em></span></a></li>
         </ul>
       </nav>
       <div class="nav-side">

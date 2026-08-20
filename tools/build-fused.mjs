@@ -63,49 +63,49 @@ let body = two.slice(featIdx, ctaClose + '</section>'.length);
    subtitles carry only the one known fact (Sundays at 10:00 AM) and no other times. */
 const MINISTRY_RAIL = `<div class="htrack">
         <div class="ministry-card">
-          <img src="./assets/v2/worship-team.jpg" alt="Worship team silhouetted in warm amber stage light" loading="lazy">
+          <img src="./assets/v2/worship-team-h1000.webp" alt="Worship team silhouetted in warm amber stage light" loading="lazy">
           <div class="ministry-body">
             <div><h3>Sunday Morning Service</h3><p>Sundays at 10:00 AM</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/bible-study.webp" alt="Open Bibles on a wooden table under one warm lamp, hands resting on the pages" loading="lazy">
+          <img src="./assets/v2/bible-study-800.webp" alt="Open Bibles on a wooden table under one warm lamp, hands resting on the pages" loading="lazy">
           <div class="ministry-body">
             <div><h3>Sunday Evening Service / Bible Study</h3><p>Go deeper in the Word together</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/prayer.webp" alt="A few people bowed in prayer in a quiet wooden sanctuary, one warm shaft of light across them" loading="lazy">
+          <img src="./assets/v2/prayer-800.webp" alt="A few people bowed in prayer in a quiet wooden sanctuary, one warm shaft of light across them" loading="lazy">
           <div class="ministry-body">
             <div><h3>Wednesday Night Prayer</h3><p>Learning how to pray, together</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/nursery.webp" alt="A quiet nursery corner: a wooden crib with a knitted blanket, a rocking chair, soft toys and a warm lamp" loading="lazy">
+          <img src="./assets/v2/nursery-800.webp" alt="A quiet nursery corner: a wooden crib with a knitted blanket, a rocking chair, soft toys and a warm lamp" loading="lazy">
           <div class="ministry-body">
             <div><h3>Nursery</h3><p>Ages 0 to 3</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/kids.jpg" alt="Young children doing crafts at a long table in warm morning light" loading="lazy">
+          <img src="./assets/v2/kids-h1000.webp" alt="Young children doing crafts at a long table in warm morning light" loading="lazy">
           <div class="ministry-body">
             <div><h3>Kinderchurch</h3><p>Ages 4 through kindergarten</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/childrens-church.webp" alt="Children seated on a rug with hands raised, listening to a teacher read from a storybook Bible in warm window light" loading="lazy">
+          <img src="./assets/v2/childrens-church-800.webp" alt="Children seated on a rug with hands raised, listening to a teacher read from a storybook Bible in warm window light" loading="lazy">
           <div class="ministry-body">
             <div><h3>Children's Church</h3><p>1st through 4th grade</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/bonfire.jpg" alt="Teens and young adults laughing around a bonfire at night" loading="lazy">
+          <img src="./assets/v2/bonfire-h1000.webp" alt="Teens and young adults laughing around a bonfire at night" loading="lazy">
           <div class="ministry-body">
             <div><h3>Harvest Rush Youth Group</h3><p>9th through 12th grade</p></div>
           </div>
         </div>
         <div class="ministry-card">
-          <img src="./assets/v2/lobby.jpg" alt="Young adults talking over coffee at a long candlelit table in a timber-framed hall" loading="lazy">
+          <img src="./assets/v2/lobby-h1000.webp" alt="Young adults talking over coffee at a long candlelit table in a timber-framed hall" loading="lazy">
           <div class="ministry-body">
             <div><h3>Young Lions</h3><p>Young adults</p></div>
           </div>
@@ -126,7 +126,7 @@ body = body
      painting in the Passion series' hand, the cross-bearer on the road to the hill,
      generated from the owner's reference photo. Lives in assets/v2/ with the rest. */
   .replace(/<img src="\.\/assets\/v2\/kingdom-diorama\.jpg" alt="[^"]*"/,
-           '<img src="./assets/v2/cross-road.webp" alt="An oil painting of a lone figure bent under a heavy wooden cross, climbing a dark rocky hill as one shaft of gold light breaks through the clouds"')
+           '<img src="./assets/v2/cross-road.webp" srcset="./assets/v2/cross-road-800.webp 800w, ./assets/v2/cross-road.webp 1172w" sizes="(max-width:900px) min(100vw,605px), min(51vw,658px)" alt="An oil painting of a lone figure bent under a heavy wooden cross, climbing a dark rocky hill as one shaft of gold light breaks through the clouds"')
   /* no caption on the painting (owner, 2026-08-19) */
   .replace(/\s*<figcaption class="cta-cap">A felt miniature of the Kingdom · MMXXVI<\/figcaption>/, '')
   /* ministry cards are not links (owner, 2026-08-19): the card and its photo
@@ -147,7 +147,13 @@ body = body
      image-to-image) for a golden-hour regrade only — same camera, same roofline,
      every window and door where it was. 1600px webp in assets/v2/building.webp. */
   .replace(/<img src="\.\/assets\/v2\/building\.jpg" alt="[^"]*" loading="lazy">/,
-           '<img src="./assets/v2/building.webp" alt="Church of the Harvest at 110 Industrial Drive, Wayne City, at golden hour" loading="lazy" width="1600" height="1195">')
+           '<img src="./assets/v2/building.webp" srcset="./assets/v2/building-1000.webp 1000w, ./assets/v2/building.webp 1600w" sizes="(max-width:900px) 104vw, min(69vw,904px)" alt="Church of the Harvest at 110 Industrial Drive, Wayne City, at golden hour" loading="lazy" width="1600" height="1195">')
+  /* the sermon still and the ministry rail's photographs ship as phone-sized WebP
+     (2026-08-19): tools/responsive.mjs writes the variants beside the masters. The
+     still gets two candidates because it grows to ~614px on desktop; the rail cards
+     never exceed 400px so their 800w file is the only one needed (see MINISTRY_RAIL). */
+  .replace('<img src="./assets/v2/sermon.jpg" alt="Teaching under warm stage light" loading="lazy">',
+           '<img src="./assets/v2/sermon-1400.webp" srcset="./assets/v2/sermon-800.webp 800w, ./assets/v2/sermon-1400.webp 1400w" sizes="(max-width:900px) 115vw, min(45vw,586px)" alt="Teaching under warm stage light" loading="lazy" width="1400" height="939">')
   .replace(/<figcaption class="photo-cap">110 Industrial Drive · Golden hour<\/figcaption>/,
            '<figcaption class="photo-cap">110 Industrial Drive · Wayne City</figcaption>')
   /* the Our Story button (owner, 2026-08-19): the ghost link into about.html reads
@@ -312,6 +318,46 @@ css += `
   .v2body:not(.v2-rail) .hpin{min-height:0;display:block;padding-block:48px}
   .v2body:not(.v2-rail) .hpin > .container{margin-bottom:28px}
   .v2body:not(.v2-rail) .htrack{width:auto;flex-wrap:wrap}
+}
+/* ---- phones (2026-08-19) ----
+   The manifesto only pins on desktop (the GSAP matchMedia splits at 767px); under
+   that it is three lines lit as they scroll past, so a full-screen min-height was an
+   844px box holding 337px of words. Each statement now sets on ONE line at a size
+   that fits a 360px phone: 8.6vw is what it always was, only the 3rem floor moved,
+   so nothing at 558px and up changes. The section paddings step down the same way
+   the shared .l-sec does at this width, and the rail's snap points line up with its
+   own gutter (padding on a scroller is not scroll-padding). */
+@media (max-width:767px){
+  .v2body .manifesto{min-height:0;padding-block:72px 56px}
+  .v2body .mani-line{font-size:clamp(1.9rem,8.6vw,7.6rem)}
+}
+@media (max-width:899px){
+  .v2body .htrack{scroll-padding-inline:max(4vw,calc((100vw - var(--container)) / 2))}
+}
+@media (max-width:900px){
+  /* the story panel overlaps the photo by 56px at this width and was sitting on
+     the caption chip; the chip moves up clear of the panel's edge */
+  .v2body .collage-photo .photo-cap{bottom:70px}
+}
+@media (max-width:640px){
+  .v2body .section{padding-block:64px}
+  .v2body .collage-room{padding-bottom:72px}
+  /* 9.6px at 390 wide is not a caption; the two 10.56px labels step up with it,
+     and the signature's role loses the monospace, a third face the sign does
+     not have */
+  .v2body .photo-cap{font-size:.72rem;letter-spacing:.18em}
+  .v2body .stat .l,.v2body .story-sig span{font-size:.72rem}
+  .v2body .story-sig span{font-family:var(--sans)}
+  /* 'Who you are in Christ.' breaks to two lines here and the script C of
+     Christ (1.57em on a .9 line) climbed into YOU above it; 1.3 clears it */
+  .v2body #h-story em{line-height:1.3}
+}
+/* a phone on its side: the pinned manifesto (the pin is live from 768 up) was
+   taller than the screen, and the story photo and rail cards each ran past it */
+@media (max-height:500px){
+  .v2body .manifesto{padding-block:40px}
+  .v2body .collage-photo{aspect-ratio:16/9}
+  .v2body .htrack .ministry-card{aspect-ratio:4/3;width:min(60vw,360px)}
 }
 `;
 

@@ -94,6 +94,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     .arts{grid-template-columns:1fr;gap:34px}
     .arts-idx{position:static}
     .arts-idx ol{display:none}
+    /* the jump control carries its own Contents label, so the heading over the
+       (hidden) list would print the word twice, one above the other */
+    .arts-idx h3{display:none}
     .arts-drop{display:block}
   }
 
@@ -119,6 +122,9 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   .two p:first-of-type{font-size:20px;color:var(--parchment)}
   .two p+p{margin-top:16px}
   @media (max-width:820px){.two{grid-template-columns:1fr;gap:44px}}
+  /* 19px copy ran ~31 characters a line at 360; 18px lands the measure nearer
+     35 without leaving the page's reading size */
+  @media (max-width:420px){.art p,.two p{font-size:18px}}
 
 </style>
 </head>
@@ -222,7 +228,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">01</span>
             <h3>The <span class="serif">Bible</span></h3>
             <p>The Bible is the inspired Word of God, the product of holy men of old who spoke and wrote as they were moved by the Holy Spirit. We accept the new covenant, as recorded in the New Testament, as our infallible guide in matters pertaining to conduct and doctrine.</p>
-            <span class="ref">2 Timothy 3:16 &middot; 1 Thessalonians 2:13 &middot; 2 Peter 1:21</span>
+            <span class="ref">2&nbsp;Timothy&nbsp;3:16&nbsp;&middot; 1&nbsp;Thessalonians&nbsp;2:13&nbsp;&middot; 2&nbsp;Peter&nbsp;1:21</span>
           </div>
         </li>
 
@@ -231,7 +237,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">02</span>
             <h3>The <span class="serif">Godhead</span></h3>
             <p>Our God is One, but manifested in three Persons: the Father, the Son, and the Holy Spirit, being coequal. God the Father is greater than all; the Sender of the Word (Logos) and the Begetter. The Son is the Word flesh-covered, the One Begotten, and has existed with the Father from the beginning. The Holy Spirit proceeds forth from both the Father and the Son and is eternal.</p>
-            <span class="ref">Deuteronomy 6:4 &middot; Philippians 2:6 &middot; John 14:28 &middot; John 16:28 &middot; John 1:1, 14, 18 &middot; John 14:16 &middot; John 15:26</span>
+            <span class="ref">Deuteronomy&nbsp;6:4&nbsp;&middot; Philippians&nbsp;2:6&nbsp;&middot; John&nbsp;14:28&nbsp;&middot; John&nbsp;16:28&nbsp;&middot; John&nbsp;1:1, 14, 18&nbsp;&middot; John&nbsp;14:16&nbsp;&middot; John&nbsp;15:26</span>
           </div>
         </li>
 
@@ -241,7 +247,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <h3>Man, his fall, and <span class="serif">redemption</span></h3>
             <p>Man is a created being, made in the likeness and image of God. But through Adam's transgression and fall, sin came into the world. The Bible says &ldquo;all have sinned, and come short of the glory of God,&rdquo; and &ldquo;There is none righteous, no, not one.&rdquo; Jesus Christ, the Son of God, was manifested to undo the works of the devil, and He gave His life and shed His blood to redeem and restore mankind back to God.</p>
             <p>Salvation is the gift of God to mankind, separate from works and the Law, and is made operative by grace through faith in Jesus Christ, producing works acceptable to God.</p>
-            <span class="ref">Romans 3:10, 23 &middot; Romans 5:14 &middot; 1 John 3:8 &middot; Ephesians 2:8-10</span>
+            <span class="ref">Romans&nbsp;3:10, 23&nbsp;&middot; Romans&nbsp;5:14&nbsp;&middot; 1&nbsp;John&nbsp;3:8&nbsp;&middot; Ephesians&nbsp;2:8&#8209;10</span>
           </div>
         </li>
 
@@ -250,7 +256,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">04</span>
             <h3>Eternal life and the <span class="serif">new birth</span></h3>
             <p>Man's first step toward salvation is godly sorrow that worketh repentance. The New Birth is necessary to all men, and when experienced, produces eternal life.</p>
-            <span class="ref">2 Corinthians 7:10 &middot; John 3:3-5 &middot; 1 John 5:12</span>
+            <span class="ref">2&nbsp;Corinthians&nbsp;7:10&nbsp;&middot; John&nbsp;3:3&#8209;5&nbsp;&middot; 1&nbsp;John&nbsp;5:12</span>
           </div>
         </li>
 
@@ -260,7 +266,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <h3>Water <span class="serif">baptism</span></h3>
             <p>Baptism in water is by immersion, is a direct commandment of our Lord, and is for believers only. The ordinance is a symbol of the Christian's identification with Christ in His death, burial, and resurrection.</p>
             <p>The following recommendation regarding the water baptismal formula is adopted; to wit: &ldquo;On the confession of your faith in the Lord Jesus Christ, the Son of God, and by His authority, I baptize you in the Name of the Father, and of the Son, and of the Holy Spirit. Amen.&rdquo;</p>
-            <span class="ref">Matthew 28:19 &middot; Romans 6:4 &middot; Colossians 2:12 &middot; Acts 8:36-39</span>
+            <span class="ref">Matthew&nbsp;28:19&nbsp;&middot; Romans&nbsp;6:4&nbsp;&middot; Colossians&nbsp;2:12&nbsp;&middot; Acts&nbsp;8:36&#8209;39</span>
           </div>
         </li>
 
@@ -269,7 +275,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">06</span>
             <h3>Baptism in the <span class="serif">Holy Spirit</span></h3>
             <p>The Baptism in the Holy Spirit and fire is a gift from God as promised by the Lord Jesus Christ to all believers in this dispensation and is received subsequent to the New Birth. This experience is accompanied by the initial evidence of speaking in other tongues as the Holy Spirit Himself gives utterance.</p>
-            <span class="ref">Matthew 3:11 &middot; John 14:16-17 &middot; Acts 1:8 &middot; Acts 2:1-4 &middot; Acts 2:38-39 &middot; Acts 19:1-7</span>
+            <span class="ref">Matthew&nbsp;3:11&nbsp;&middot; John&nbsp;14:16&#8209;17&nbsp;&middot; Acts&nbsp;1:8&nbsp;&middot; Acts&nbsp;2:1&#8209;4&nbsp;&middot; Acts&nbsp;2:38&#8209;39&nbsp;&middot; Acts&nbsp;19:1&#8209;7</span>
           </div>
         </li>
 
@@ -278,7 +284,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">07</span>
             <h3>Resurrection of <span class="serif">the just</span></h3>
             <p>The angels said to Jesus' disciples, &ldquo;This same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen him go into heaven.&rdquo; His coming is imminent. When He comes, &ldquo;The dead in Christ shall rise first: Then we which are alive and remain shall be caught up together with them in the clouds to meet the Lord in the air.&rdquo;</p>
-            <span class="ref">Acts 1:11 &middot; 1 Thessalonians 4:16-17</span>
+            <span class="ref">Acts&nbsp;1:11&nbsp;&middot; 1&nbsp;Thessalonians&nbsp;4:16&#8209;17</span>
           </div>
         </li>
 
@@ -287,7 +293,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">08</span>
             <h3>Jesus will <span class="serif">return</span></h3>
             <p>Following the Tribulation, He shall return to earth as King of kings, and Lord of lords, and together with His saints, who shall be kings and priests, He shall reign a thousand years.</p>
-            <span class="ref">Revelation 5:10 &middot; Revelation 20:6</span>
+            <span class="ref">Revelation&nbsp;5:10&nbsp;&middot; Revelation&nbsp;20:6</span>
           </div>
         </li>
 
@@ -296,7 +302,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">09</span>
             <h3>Hell and eternal <span class="serif">retribution</span></h3>
             <p>The one who physically dies in his sins without accepting Christ is hopelessly and eternally lost in the lake of fire and, therefore, has no further opportunity of hearing the Gospel or repenting. The lake of fire is literal. The terms &ldquo;eternal&rdquo; and &ldquo;everlasting,&rdquo; used in describing the duration of the punishment of the damned in the lake of fire, carry the same thought and meaning of endless existence as used in denoting the duration of joy and ecstasy of saints in the Presence of God.</p>
-            <span class="ref">Hebrews 9:27 &middot; Revelation 19:20</span>
+            <span class="ref">Hebrews&nbsp;9:27&nbsp;&middot; Revelation&nbsp;19:20</span>
           </div>
         </li>
 
@@ -305,7 +311,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">10</span>
             <h3>Sanctification</h3>
             <p>The Bible teaches that without holiness no man can see the Lord. We believe in the Doctrine of Sanctification as a definite, yet progressive work of grace, commencing at the time of regeneration and continuing until the consummation of salvation at Christ's return.</p>
-            <span class="ref">Hebrews 12:14 &middot; 1 Thessalonians 5:23 &middot; 2 Peter 3:18 &middot; 2 Corinthians 3:18 &middot; Philippians 3:12-14 &middot; 1 Corinthians 1:30</span>
+            <span class="ref">Hebrews&nbsp;12:14&nbsp;&middot; 1&nbsp;Thessalonians&nbsp;5:23&nbsp;&middot; 2&nbsp;Peter&nbsp;3:18&nbsp;&middot; 2&nbsp;Corinthians&nbsp;3:18&nbsp;&middot; Philippians&nbsp;3:12&#8209;14&nbsp;&middot; 1&nbsp;Corinthians&nbsp;1:30</span>
           </div>
         </li>
 
@@ -314,7 +320,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
             <span class="n">11</span>
             <h3>Divine <span class="serif">healing</span></h3>
             <p>Healing is for the physical ills of the human body and is brought about by the power of God through the prayer of faith, and by the laying on of hands. It is provided for in the atonement of Christ, and is the privilege of every member of the Church today.</p>
-            <span class="ref">James 5:14-15 &middot; Mark 16:18 &middot; Isaiah 53:4-5 &middot; Matthew 8:17 &middot; 1 Peter 2:24</span>
+            <span class="ref">James&nbsp;5:14&#8209;15&nbsp;&middot; Mark&nbsp;16:18&nbsp;&middot; Isaiah&nbsp;53:4&#8209;5&nbsp;&middot; Matthew&nbsp;8:17&nbsp;&middot; 1&nbsp;Peter&nbsp;2:24</span>
           </div>
         </li>
 
@@ -407,7 +413,7 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
   </div>
 </footer>
 
-<div class="nav" id="nav">
+<div class="nav" id="nav" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nav-top">
     <div class="bar-in">
       <a class="bar-mark" href="index.html">COTH</a>
@@ -421,11 +427,11 @@ setTimeout(function(){if(!(window.COTH&&window.COTH.revealed))d.classList.remove
     <div class="nav-grid">
       <nav aria-label="All pages">
         <ul class="nav-list">
-          <li><a href="index.html"><span class="n">01</span><span class="w"><b>Home</b><em>Home</em></span></a></li>
-          <li><a href="about.html" aria-current="page"><span class="n">02</span><span class="w"><b>Beliefs</b><em>Beliefs</em></span></a></li>
-          <li><a href="visit.html"><span class="n">03</span><span class="w"><b>Visit</b><em>Visit</em></span></a></li>
-          <li><a href="media.html"><span class="n">04</span><span class="w"><b>Media</b><em>Media</em></span></a></li>
-          <li><a href="jesus.html"><span class="n">05</span><span class="w"><b>Jesus</b><em>Jesus</em></span></a></li>
+          <li><a href="index.html"><span class="n">01</span><span class="w"><b>Home</b><em aria-hidden="true">Home</em></span></a></li>
+          <li><a href="about.html" aria-current="page"><span class="n">02</span><span class="w"><b>Beliefs</b><em aria-hidden="true">Beliefs</em></span></a></li>
+          <li><a href="visit.html"><span class="n">03</span><span class="w"><b>Visit</b><em aria-hidden="true">Visit</em></span></a></li>
+          <li><a href="media.html"><span class="n">04</span><span class="w"><b>Media</b><em aria-hidden="true">Media</em></span></a></li>
+          <li><a href="jesus.html"><span class="n">05</span><span class="w"><b>Jesus</b><em aria-hidden="true">Jesus</em></span></a></li>
         </ul>
       </nav>
       <div class="nav-side">

@@ -162,6 +162,9 @@ body{
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* the flash a finger gets: Android's default is a light blue wash, which is
+   the one hue this site does not allow, so every tap answers in the accent */
+a,button,summary,[role="button"]{-webkit-tap-highlight-color:rgba(255,209,163,.14)}
 h1,h2,h3,h4{text-wrap:balance}
 p{text-wrap:pretty}
 time,.num,.tab{font-variant-numeric:tabular-nums lining}
@@ -223,6 +226,9 @@ section,.cases,.case,.finale,.fin-stage,.l-sec,.l-manifesto,.l-beat,.l-proc{
 /*  TYPE                                                                    */
 /* ======================================================================== */
 .l-sec{padding:clamp(64px,8vh,104px) 0}
+/* a phone has no room for a desktop's breathing: the hero already ends in an
+   ornament, so the next section opens 56px under it, not 64 to 104 */
+@media (max-width:720px){.l-sec{padding:56px 0}}
 .l-open{text-align:center;max-width:900px;margin:0 auto clamp(36px,4.5vh,58px)}
 .l-open.left{text-align:left;margin-left:0}
 .l-h2{font-size:clamp(38px,4.4vw,52px);font-weight:200;letter-spacing:-.015em;line-height:1.1;color:var(--parchment)}
@@ -241,7 +247,10 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   display:inline-flex;align-items:center;gap:11px;
   font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
 }
-.eyebrow::before{content:"\2726";font-size:9px;opacity:.9}
+/* the star is decoration: the second declaration gives it an empty alternative
+   where the slash syntax is understood (Safari 17.4+), the first keeps it
+   drawn everywhere else */
+.eyebrow::before{content:"\2726";content:"\2726" / "";font-size:9px;opacity:.9}
 
 /* a hairline broken by the mark: closes a hero, never a section */
 .orn{display:flex;align-items:center;gap:18px;max-width:520px}
@@ -388,6 +397,9 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
 .go:hover,.go:focus-visible{color:var(--gold);transition-duration:var(--t-micro);transition-timing-function:var(--e-out)}
 .go:hover::after,.go:focus-visible::after{transform:scaleX(1);transform-origin:left;transition:transform 420ms var(--e-out)}
 .go:hover .arr,.go:focus-visible .arr{translate:4px -4px}
+/* under a finger the rule is the only thing to aim at, so the row grows to
+   44px: the extra is all above the label, the rule stays where it was */
+@media (pointer:coarse){.go{padding-top:13px}}
 
 /* ======================================================================== */
 /*  THE PAINTED OBJECT                                                      */
@@ -418,7 +430,19 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--bar-h) + 30px)}
   opacity:.9;
 }
 @media (max-width:1100px){.ph-obj{height:clamp(300px,56vh,520px);width:clamp(240px,34vw,420px)}}
-@media (max-width:720px){.ph-obj{right:0;height:290px;width:230px;top:0;opacity:.4;translate:24% calc(-20% + var(--drift,0px))}}
+/* On a phone the corner belongs to the floating MENU pill, so the object
+   keeps the corner but under the pill: it hangs off the right edge at the
+   ghost word's height (box 56 to 240px; the h1 begins at 201 at 390, and the
+   object's ink ends above it), so the headline is never set across it. It used to start above the bar and the pill sat across its
+   face (measured at 390: pill 14-62px, object -58 to 232px), and a first move
+   beside the h1 put the church under 'Industrial Drive'. Sized by height like
+   every object, right-anchored. */
+@media (max-width:720px){
+  .ph-obj{right:0;top:calc(var(--bar-h) - 14px);height:184px;width:160px;opacity:.4;translate:30% var(--drift,0px)}
+}
+/* the narrowest phones: the h1 starts higher (171px at 320) and the 184px box
+   reached it, so the object steps down to 128px there and stays clear */
+@media (max-width:360px){.ph-obj{height:128px;width:112px}}
 /* DEPTH. As the page scrolls away the ghost lags most (it is the back layer),
    the object lags a little (the middle), and the words travel with the page
    (the front). Device class: scrubbed to the root scroll, reverses exactly,
@@ -487,7 +511,13 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 .ph .lead{margin-top:28px;max-width:64ch;font-size:clamp(16.5px,1.45vw,20px);line-height:1.58;color:var(--on-field)}
 /* between the two-column desktop and the stacked phone layout the object
    sits beside a narrower measure, so the lead never runs under it */
-@media (max-width:1100px){.ph .lead{max-width:48ch}}
+@media (max-width:1100px){
+  /* measured at 844x390 and 768x1024: 18ch ran 'the Truth,' straight across
+     the open Bible and 48ch ran the lead under the church; capped to the left
+     54% both break before the object */
+  .ph .lead{max-width:min(48ch,54vw)}
+  .ph h1{max-width:min(18ch,54vw)}
+}
 .ph .orn{margin-top:clamp(38px,6vh,64px)}
 /* The hero's ornament is drawn, not placed: the star lands, then the two
    rules grow outward from it. The same device as the menu rows and .go,
@@ -503,7 +533,12 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
   html.js .ph .orn.rv.in i{transform:scaleX(1)}
 }
 @media (max-width:720px){
-  .ph h1{max-width:none}
+  /* 38px is the sitewide heading floor; from 408px up this is the 44px it was.
+     At 360 the fixed 44px floor left 'Drive' alone on a third line. */
+  .ph h1{max-width:none;font-size:clamp(38px,10.8vw,44px)}
+  /* the 54vw cap above is for the band where the object stands beside the
+     copy; here it sits above, so the lead takes the measure back */
+  .ph .lead{max-width:none}
   /* at this size the ghost is shorter than the bar, so anchored to the top
      of the page it would sit entirely behind it and never be seen */
   .ph-ghost{font-size:clamp(84px,24vw,150px);top:calc(var(--bar-h) - 8px)}
@@ -580,6 +615,19 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 .bar-burger:hover .rules i:nth-child(2){transform:scaleX(1);transition-duration:var(--t-micro)}
 @media (min-width:1000px){.bar-burger{display:none}}
 @media (max-width:999px){.bar-nav{display:none}}
+/* If site.js never arrives (the head script takes .js back off after 1800ms,
+   or at once on an onerror), the Menu button has nothing to open. On a phone
+   that would leave a dead control and no navigation above the footer, so the
+   five links come back into the pill, tightened to fit 390 wide, and the
+   button goes. Law 4: the authored page is the finished page. */
+@media (max-width:999px){
+  html:not(.js) .bar-burger{display:none}
+  html:not(.js) .bar-pill .bar-nav{display:flex;flex-wrap:wrap;justify-content:center}
+  html:not(.js) .bar-pill .bar-nav a{padding:9px 10px;letter-spacing:.14em}
+  /* on the home page the wider pill would lie across the hero's ringed mark
+     (frozen, top left, 16 to 94px), so there it drops below it */
+  html:not(.js) .hero + .bar{padding-top:104px}
+}
 
 /* --- the overlay: a solid plane wiping down, then the links rising ------ */
 .nav{
@@ -593,7 +641,7 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
   transition:clip-path 520ms var(--e-out),visibility 0s;
 }
 .nav-top{height:var(--bar-h);flex:none;display:flex;align-items:center;border-bottom:1px solid var(--hair-light)}
-.nav-body{flex:1;display:flex;align-items:center;padding:clamp(30px,6vh,70px) 0;overflow-y:auto}
+.nav-body{flex:1;display:flex;align-items:center;padding:clamp(30px,6vh,70px) 0 calc(clamp(30px,6vh,70px) + env(safe-area-inset-bottom,0px));overflow-y:auto}
 .nav-grid{
   width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px);
   display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(30px,5vw,80px);align-items:center;
@@ -635,11 +683,28 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 .nav-side h2,.nav-side .foot-h{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .nav-side p,.nav-side a{font-size:15.5px;line-height:1.62;color:var(--on-field)}
 .nav-side a:hover{color:var(--gold)}
+/* the phone and email rows, and the wordmark, read as 44px rows under a
+   finger; the two rows stack (a negative margin would overlap them, and the
+   lower 10px of the phone number would then answer to the email) */
+@media (pointer:coarse){
+  .nav-side p a{display:inline-block;padding:10px 0}
+  .nav-top .bar-mark{display:inline-block;padding:10px 0}
+}
 .nav-obj{width:180px;opacity:.5;margin-top:6px}
 @media (max-width:900px){
   .nav-grid{grid-template-columns:1fr;gap:34px}
   .nav-obj{display:none}
   .nav-body{align-items:flex-start}
+}
+/* a phone on its side: 320px of height held five 70px rows and the contact
+   block in a scroller with no cue while the right half sat empty. The two
+   columns come back, the rows shrink to 44px, and it all fits one screen. */
+@media (max-height:520px){
+  .nav-body{padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+  .nav-list a{font-size:clamp(26px,7.5vh,40px);padding:6px 0;min-height:44px}
+  .nav-grid{grid-template-columns:1.35fr .65fr;gap:32px;align-items:start}
+  .nav-side{gap:18px}
+  .nav-side p a{padding:8px 0}
 }
 
 /* ======================================================================== */
@@ -754,14 +819,14 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 /* ======================================================================== */
 /* the floor matters: inside a flex row the control would otherwise shrink to
    its label and every option would wrap to three lines */
-.drop{position:relative;display:block;min-width:min(258px,78vw);max-width:420px}
+.drop{position:relative;display:block;min-width:min(258px,78vw);max-width:420px;scroll-margin-top:calc(var(--bar-h) + 16px)}
 .drop-btn{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
   min-height:48px;padding:12px 2px;border-bottom:1px solid var(--hair-light);
   font-size:15px;font-weight:300;color:var(--parchment);text-align:left;
   transition:border-color calc(var(--t-micro)*2.1) var(--e-in);
 }
-.drop-btn .lab{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;opacity:.85}
+.drop-btn .lab{display:block;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;opacity:.85}
 .drop-btn .cv{flex:none;width:9px;height:9px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);rotate:45deg;translate:0 -2px;transition:rotate var(--t-ui) var(--e-inout)}
 .drop.open .drop-btn{border-color:var(--gold);transition-duration:var(--t-micro)}
 .drop.open .drop-btn .cv{rotate:225deg}
@@ -995,7 +1060,22 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
   font-size:13.5px;color:var(--ink-soft);position:relative;z-index:1;
 }
 @media (max-width:1060px) and (min-width:761px){.foot-cols{grid-template-columns:repeat(2,1fr);row-gap:40px}}
-@media (max-width:760px){.foot-cols{grid-template-columns:1fr}}
+/* under a finger a link reads as a row it can hit and an address reads as a
+   block: 24px rows measured at 390; links now sit in 44px rows. Gated on the
+   pointer, not a width, so a touch tablet with the two- or four-column footer
+   gets the same rows. */
+@media (pointer:coarse){
+  .foot-cols li{margin-bottom:4px}
+  .foot-cols a{display:inline-block;padding:10px 0}
+  .foot-cols a::after{bottom:8px}
+}
+@media (max-width:760px){
+  .foot-cols{grid-template-columns:1fr;gap:36px;padding-top:40px}
+  .footer{padding:64px 0 calc(32px + env(safe-area-inset-bottom,0px))}
+  .foot-top{gap:28px}
+  .foot-name{margin:44px 0 40px}
+  .foot-base{margin-top:40px}
+}
 
 /* ======================================================================== */
 /*  PAGE TRANSITION                                                         */
@@ -1162,4 +1242,9 @@ html.js .ph-obj.rv.in{opacity:.9;transform:none}
 @media (max-width:999px){.bar-pill .bar-nav{display:none}}
 @media (max-width:640px){
   .bar-in{gap:8px}
+}
+/* the home page at 320 wide: the hero's ringed mark (frozen, left) and the
+   centred pill were 2px apart, so on that page alone the pill keeps right */
+@media (max-width:360px){
+  .hero + .bar .bar-in{margin:0 2px 0 auto}
 }
