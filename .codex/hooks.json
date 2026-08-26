@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/cody/Church-of-the-Harvest/.codex/hooks/design-law-guard.mjs'",
+            "timeout": 10,
+            "statusMessage": "Checking design laws"
+          },
+          {
+            "type": "command",
+            "command": "node '/Users/cody/Church-of-the-Harvest/.codex/hooks/facts-guard.mjs'",
+            "timeout": 10,
+            "statusMessage": "Checking the facts"
+          }
+        ]
+      }
+    ]
+  }
+}
